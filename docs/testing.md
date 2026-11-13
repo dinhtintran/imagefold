@@ -86,7 +86,9 @@ HTTPS, Home/All tools/bốn tool, robots/sitemap và 404 trả đúng; canonical
 
 Trong lần đưa lên GitHub đã sửa đồng bộ test bàn phím: đợi Download nhận focus sau auto-compress trước khi thử icon Reset/Change image, kiểm chứng với encoder chậm. Trace WebKit 48 MP còn `Compressing` ở mốc chờ cũ 10 giây; ca ảnh lớn nay có 45 giây chờ kết quả, 90 giây tổng, vẫn kiểm tra đủ pixel, preview và giới hạn 64 MP. CI tách ba engine sang runner riêng, một worker/engine; trace lỗi giữ ba ngày. Đây là cấu hình kiểm thử, không đổi giới hạn hay thuật toán xử lý ảnh.
 
-Kết quả auto-deploy từ GitHub được cập nhật sau khi pipeline đạt; smoke test desktop không thay cho kiểm chứng điện thoại thật bên dưới.
+[Pipeline main thành công](https://github.com/dinhtintran/imagefold/actions/runs/43401582539) tại commit `5281109`: Chromium 67 pass/1 skip, Firefox 66 pass/2 skip, WebKit 66 pass/2 skip; tổng **199 pass, 5 skip, 0 fail**. Ba skip là fixture ảnh cá nhân không có trên runner, hai skip là native touch Firefox/WebKit. Mỗi job validate/build và Wrangler dry-run đạt; job deploy dùng GitHub Secrets đã triển khai lên custom domain thành công trong 36 giây. Toàn bộ workflow hoàn tất khoảng 7 phút.
+
+Smoke test desktop/giả lập không thay cho kiểm chứng điện thoại thật bên dưới.
 
 ## Kiểm thử thủ công còn chờ
 

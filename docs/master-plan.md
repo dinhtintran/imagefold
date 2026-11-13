@@ -11,11 +11,11 @@
 | Index và sitemap                             | Cả bốn route có trong bản build; không đồng nghĩa đã xuất hiện trên Google               |
 | UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt |
 | Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                  |
-| Ra mắt                                       | Bản đầu đã online tại imagefold.site; đang xác minh lượt tự deploy từ GitHub main        |
+| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công              |
 | Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                              |
 | Công cụ sau MVP                              | Chưa được chọn; xem [backlog](backlog.md)                                                |
 
-**Yêu cầu hiện tại:** deploy Cloudflare và tự deploy từ GitHub `main` với domain `imagefold.site`. Domain đã active, bản đầu đã deploy thủ công và smoke test cả bốn tool trên site thật đạt. CI đang được kiểm chứng; `develop`/PR chỉ kiểm tra. UAT thiết bị thật và các hạng mục phát hành khác còn chờ. Quy trình ở [README](../README.md#deployment).
+**Yêu cầu hiện tại:** deploy Cloudflare và tự deploy từ GitHub `main` với domain `imagefold.site`. Domain đã active, bản đầu đã deploy thủ công và smoke test cả bốn tool trên site thật đạt. CI đã đạt cả ba browser và tự deploy thành công; `develop`/PR chỉ kiểm tra. UAT thiết bị thật và các hạng mục phát hành khác còn chờ. Quy trình ở [README](../README.md#deployment).
 
 ## Tra cứu và cách cập nhật
 
@@ -125,11 +125,11 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 - [ ] Viết Privacy và Terms đúng cách xử lý dữ liệu, tạo route và link footer thật.
 - [ ] Bổ sung `og:image`, icon cần cho chia sẻ/thiết bị và kiểm tra hiển thị link.
 - [ ] Audit accessibility/zoom, Lighthouse, link/heading/metadata/canonical/noindex toàn site; lưu môi trường và kết quả.
-- [ ] Chạy lại bộ kiểm thử đầy đủ và xác minh không có request upload ảnh trên bản chuẩn bị phát hành.
+- [x] Bộ kiểm thử CI đủ ba engine đạt 199 pass, 5 skip có lý do; smoke test production bốn tool không ghi nhận upload ảnh.
 - [x] Người dùng đã mua `imagefold.site`; đồng bộ site config, canonical/sitemap, robots và Cloudflare custom-domain route.
 - [x] Thêm workflow GitHub: validate + E2E ba engine + Wrangler dry-run; chỉ main deploy.
 - [x] Cloudflare zone active; GitHub có `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN`.
-- [ ] Xác minh một lượt auto-deploy từ main thành công sau tất cả kiểm thử.
+- [x] Auto-deploy main thành công từ commit `5281109`: [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43401582539), cả ba job browser và deploy đều đạt.
 - [x] Theo yêu cầu, validate và deploy bản đầu lên `https://imagefold.site`; kiểm tra HTTPS, route, metadata và file tải của bốn tool. Đã xem screenshot desktop/mobile giả lập.
 - [x] Sitemap/robots production dùng đúng imagefold.site, liệt kê sáu URL hoạt động.
 - [ ] Thiết lập Search Console và gửi sitemap khi có quyền.
