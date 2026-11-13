@@ -358,6 +358,8 @@ test('releases original/result URLs and bitmap resources on change and reset', a
 test('handles a 48-megapixel image with bounded previews and rejects images over 64 MP', async ({
   page,
 }) => {
+  // Native 48 MP decode/encode needs more time on shared CI CPUs, especially WebKit.
+  test.setTimeout(90_000);
   const file = await page.evaluate(async () => {
     const canvas = document.createElement('canvas');
     canvas.width = 8000;
@@ -378,7 +380,7 @@ test('handles a 48-megapixel image with bounded previews and rejects images over
     .setInputFiles({ name: '48mp.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(file) });
   await expect(
     page.getByRole('link', { name: /Download (compressed image|original)/ }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 45_000 });
   await expect(page.getByText(/8,000 × 6,000 px/)).toBeVisible();
   const preview = page.getByRole('img', { name: /image preview/ }).first();
   await expect(preview).toBeVisible();

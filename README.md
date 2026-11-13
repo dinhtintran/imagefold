@@ -2,11 +2,11 @@
 
 Free, private image tools that run in your browser. **Every image, made simple.**
 
-Production domain: https://imagefold.site (purchased). Cloudflare zone activation and the first production deployment are being verified.
+Production: **https://imagefold.site** — deployed on Cloudflare Workers Static Assets on 13 November 2026.
 
 ## Status
 
-All four MVP tools — Compress, Convert, Resize and Crop — work locally and show **Available** on Home/All tools. They process one still JPG/PNG/WebP in the browser, without uploads. Physical-device UAT remains pending; deployment setup is tracked in the master plan.
+All four MVP tools — Compress, Convert, Resize and Crop — work locally and show **Available** on Home/All tools. They process one still JPG/PNG/WebP in the browser, without uploads. Physical-device UAT remains pending; deployment verification is tracked in the master plan.
 
 The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. Download is the primary result action. The four original SVG tool icons live in `src/assets/tool-icons/`.
 
@@ -100,9 +100,9 @@ The site uses **Cloudflare Workers Static Assets**, Worker `imagefold`, account 
 [CI and deploy](.github/workflows/ci.yml) runs for pushes and PRs targeting `main`/`develop`, plus manual dispatch:
 
 1. Install the pinned pnpm version and Node from `.nvmrc`, using the frozen lockfile.
-2. Run `pnpm validate`, then E2E on Chromium, Firefox and WebKit with two test workers. Failed browser traces are retained for three days.
+2. Run three independent jobs for Chromium, Firefox and WebKit. Each validates/builds the same commit and tests one engine with one worker, so large-image encoders do not compete on one runner. Failed browser traces are retained for three days.
 3. Dry-run the Wrangler configuration.
-4. Deploy only on `main` push or manual dispatch on `main`, after every check passes. `develop` and PRs never deploy production.
+4. A separate deploy job builds and deploys only on `main` push or manual dispatch on `main`, after all three browser jobs pass. `develop` and PRs never deploy production.
 
 Actions have read-only repository permissions. Production runs are serialized; outdated non-production runs can be cancelled. The deployment uses the repository's locked Wrangler version. Tests do not receive Cloudflare credentials.
 
@@ -115,7 +115,7 @@ Required [repository Actions secrets](https://github.com/dinhtintran/imagefold/s
 
 Token permissions: Account → Workers Scripts → Edit, Account → Account Settings → Read, Zone → Workers Routes → Edit, Zone → Zone → Read. Limit account resources to this account and zone resources to `imagefold.site`; leave Client IP filtering empty for GitHub-hosted runners. Create it in the Cloudflare dashboard and enter it directly into GitHub Secrets; never commit it. Local `wrangler login` uses OAuth and does not configure GitHub authentication. See [Cloudflare's GitHub Actions guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
 
-The zone must be active before binding the custom domain. Cloudflare assigned `diva.ns.cloudflare.com` and `robert.ns.cloudflare.com`; set these at the registrar if not already set. Zone status was pending when setup began. Wrangler manages the domain's Worker binding and certificate; verify activation before declaring the custom domain live. See [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+The zone must be active before binding the custom domain. Cloudflare assigned `diva.ns.cloudflare.com` and `robert.ns.cloudflare.com`; set these at the registrar if not already set. The zone is active and the custom domain is bound. Wrangler manages the domain's Worker binding and certificate; verify activation before declaring the custom domain live. See [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
 ### Manual deploy and rollback
 

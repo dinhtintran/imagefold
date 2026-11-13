@@ -78,6 +78,16 @@ Các lượt dưới đây đã chạy trong phiên phát triển ngày **13/11/
 
 Các số 51/54/96/135/150 trước đây thuộc các bộ test tại mốc cũ, đã được thay bằng các bằng chứng tổng hợp ở trên để tránh đọc nhầm thành kết quả hiện tại. Không cộng số test của các lượt có phạm vi trùng nhau. Code test trong repository là nơi xem các kịch bản hiện hành.
 
+## Kiểm chứng CI và production
+
+Ngày 13/11/2026, đã validate và deploy bản đầu lên `https://imagefold.site`. Smoke test Chromium trên site thật đã nén, chuyển JPG→PNG, resize và crop; file tải đúng chữ ký/MIME và kích thước (640×480 hoặc 320×240 theo thao tác), Compressor giảm byte. Không ghi nhận request upload hay lỗi JavaScript; đã xem screenshot Home desktop và Crop mobile giả lập.
+
+HTTPS, Home/All tools/bốn tool, robots/sitemap và 404 trả đúng; canonical dùng domain mới. Home không có script, asset hash có cache immutable và header nosniff/referrer-policy được áp dụng. Khi chạy automation qua mạng, đợi Astro island hydrate xong trước khi gửi file; DOM SSR xuất hiện trước handler React.
+
+Trong lần đưa lên GitHub đã sửa đồng bộ test bàn phím: đợi Download nhận focus sau auto-compress trước khi thử icon Reset/Change image, kiểm chứng với encoder chậm. Trace WebKit 48 MP còn `Compressing` ở mốc chờ cũ 10 giây; ca ảnh lớn nay có 45 giây chờ kết quả, 90 giây tổng, vẫn kiểm tra đủ pixel, preview và giới hạn 64 MP. CI tách ba engine sang runner riêng, một worker/engine; trace lỗi giữ ba ngày. Đây là cấu hình kiểm thử, không đổi giới hạn hay thuật toán xử lý ảnh.
+
+Kết quả auto-deploy từ GitHub được cập nhật sau khi pipeline đạt; smoke test desktop không thay cho kiểm chứng điện thoại thật bên dưới.
+
 ## Kiểm thử thủ công còn chờ
 
 Chạy dev server bằng `pnpm exec astro dev --background`, lấy URL thật qua `pnpm exec astro dev status`; cổng có thể khác 4321 khi đã có tiến trình khác. Xem log/dừng bằng `pnpm exec astro dev logs` và `pnpm exec astro dev stop`.

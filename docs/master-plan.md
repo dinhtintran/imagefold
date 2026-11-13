@@ -4,18 +4,18 @@
 
 ## Hiện trạng và bước tiếp theo
 
-| Hạng mục                                     | Trạng thái                                                                                 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Nền tảng Astro static                        | Đã có                                                                                      |
-| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                           |
-| Index và sitemap                             | Cả bốn route có trong bản build; không đồng nghĩa đã xuất hiện trên Google                 |
-| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt   |
-| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                    |
-| Ra mắt                                       | Đã mua imagefold.site; đang thiết lập Cloudflare và GitHub CI/CD, chưa xác minh production |
-| Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                                |
-| Công cụ sau MVP                              | Chưa được chọn; xem [backlog](backlog.md)                                                  |
+| Hạng mục                                     | Trạng thái                                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Nền tảng Astro static                        | Đã có                                                                                    |
+| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                         |
+| Index và sitemap                             | Cả bốn route có trong bản build; không đồng nghĩa đã xuất hiện trên Google               |
+| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt |
+| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                  |
+| Ra mắt                                       | Bản đầu đã online tại imagefold.site; đang xác minh lượt tự deploy từ GitHub main        |
+| Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                              |
+| Công cụ sau MVP                              | Chưa được chọn; xem [backlog](backlog.md)                                                |
 
-**Đang làm theo yêu cầu mới:** deploy lên Cloudflare và tự deploy từ GitHub `main` với domain `imagefold.site`. `develop`/PR chỉ kiểm tra. Domain đã mua; zone lúc kiểm tra đầu tiên còn pending. Người dùng duyệt bốn tool/UX và test thiết bị thật vẫn còn chờ. Yêu cầu deploy không tự duyệt thêm công cụ, i18n hoặc các trang pháp lý. Quy trình ở [README](../README.md#deployment).
+**Yêu cầu hiện tại:** deploy Cloudflare và tự deploy từ GitHub `main` với domain `imagefold.site`. Domain đã active, bản đầu đã deploy thủ công và smoke test cả bốn tool trên site thật đạt. CI đang được kiểm chứng; `develop`/PR chỉ kiểm tra. UAT thiết bị thật và các hạng mục phát hành khác còn chờ. Quy trình ở [README](../README.md#deployment).
 
 ## Tra cứu và cách cập nhật
 
@@ -60,7 +60,7 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 
 ### D1-01 — Image Compressor
 
-**Phụ thuộc:** nền tảng đợt 0. **Đầu ra:** một JPG/PNG/WebP giữ nguyên kích thước. **Giới hạn bản local:** 25 MiB/file, 64.000.000 pixel, tối đa 16.383 px mỗi cạnh. Chất lượng mặc định 80%, PNG native. **Available theo yêu cầu người dùng; chưa deploy, kiểm tra thiết bị thật còn chờ.** Bằng chứng triển khai: `src/lib/image/compress.ts`, `src/components/tool/CompressorWorkspace.tsx`, `tests/compressor.spec.ts`; kiểm thử tại [testing](testing.md#phạm-vi-tự-động).
+**Phụ thuộc:** nền tảng đợt 0. **Đầu ra:** một JPG/PNG/WebP giữ nguyên kích thước. **Giới hạn bản local:** 25 MiB/file, 64.000.000 pixel, tối đa 16.383 px mỗi cạnh. Chất lượng mặc định 80%, PNG native. **Available trên production; kiểm tra thiết bị thật còn chờ.** Bằng chứng triển khai: `src/lib/image/compress.ts`, `src/components/tool/CompressorWorkspace.tsx`, `tests/compressor.spec.ts`; kiểm thử tại [testing](testing.md#phạm-vi-tự-động).
 
 - [x] Có route `/compress-image/`, metadata và slot workspace: `src/pages/compress-image.astro`, `src/config/tools.ts`.
 - [x] Chốt giới hạn file/pixel, chất lượng mặc định và chính sách PNG: bản đầu dùng native, báo không giảm được nếu kết quả không nhỏ hơn.
@@ -86,7 +86,7 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 - [x] Encode thật và tạo tên file/MIME đúng; nêu rõ đầu ra có thể lớn hơn đầu vào.
 - [x] Kiểm chứng sáu chiều JPG↔PNG, JPG↔WebP, PNG↔WebP ở engine hỗ trợ encode; engine không encode WebP phải vô hiệu đúng lựa chọn. Giữ alpha ở PNG/WebP; nền JPG đúng màu.
 - [x] Kiểm thử tự động chức năng, file xuất, lỗi, tài nguyên và responsive trên Chromium/Firefox/WebKit. Bằng chứng và giới hạn tại [testing](testing.md#kết-quả-đã-ghi-nhận).
-- [x] Bật Available cho Converter trên Home/All tools và index/sitemap; chưa deploy.
+- [x] Bật Available cho Converter trên Home/All tools và index/sitemap; đã có trên production.
 - [ ] Người dùng duyệt chất lượng/UX Converter và kiểm chứng trên điện thoại thật.
 
 ### D1-03 — Image Resizer
@@ -99,7 +99,7 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 - [x] Thu nhỏ với chất lượng nội suy phù hợp; cho phóng lớn kèm cảnh báo sẽ không tạo thêm chi tiết.
 - [x] Preview, xuất file và báo định dạng không encode được; không tự đổi định dạng mà không nói rõ.
 - [x] Kiểm thử tự động chức năng, file xuất, lỗi, tài nguyên và responsive trên Chromium/Firefox/WebKit. Bằng chứng và giới hạn tại [testing](testing.md#kết-quả-đã-ghi-nhận).
-- [x] Bật Available cho Resizer, bỏ noindex và thêm vào sitemap; chưa deploy.
+- [x] Bật Available cho Resizer, bỏ noindex và thêm vào sitemap; đã có trên production.
 - [ ] Người dùng duyệt chất lượng/UX Resizer và kiểm chứng trên điện thoại thật.
 
 ### D1-04 — Image Cropper
@@ -113,7 +113,7 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 - [x] Dùng Pointer Events cho chuột/cảm ứng; bàn phím di chuyển và đổi kích thước vùng cắt, có hướng dẫn phím.
 - [x] Preview kết quả, reset vùng cắt và tải file; giữ alpha khi định dạng hỗ trợ.
 - [x] Kiểm thử tự động chức năng, file xuất, lỗi, tài nguyên và responsive trên Chromium/Firefox/WebKit. Bằng chứng và giới hạn tại [testing](testing.md#kết-quả-đã-ghi-nhận).
-- [x] Bật Available cho Cropper trên Home/All tools và index/sitemap; chưa deploy.
+- [x] Bật Available cho Cropper trên Home/All tools và index/sitemap; đã có trên production.
 - [ ] Người dùng test trên điện thoại thật, cảm ứng/đổi hướng màn hình và chất lượng thị giác. Dừng chờ lệnh trước Phase 5.
 
 ## Phase 5 / D1-05 — Hoàn thiện và ra mắt
@@ -128,9 +128,11 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 - [ ] Chạy lại bộ kiểm thử đầy đủ và xác minh không có request upload ảnh trên bản chuẩn bị phát hành.
 - [x] Người dùng đã mua `imagefold.site`; đồng bộ site config, canonical/sitemap, robots và Cloudflare custom-domain route.
 - [x] Thêm workflow GitHub: validate + E2E ba engine + Wrangler dry-run; chỉ main deploy.
-- [ ] Cloudflare zone active và GitHub có đủ secrets; xác minh một lượt auto-deploy thành công.
-- [ ] Khi được yêu cầu deploy: chạy validate, triển khai và smoke test site thật trên desktop/mobile.
-- [ ] Xác minh sitemap production, thiết lập Search Console và gửi sitemap khi có quyền.
+- [x] Cloudflare zone active; GitHub có `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN`.
+- [ ] Xác minh một lượt auto-deploy từ main thành công sau tất cả kiểm thử.
+- [x] Theo yêu cầu, validate và deploy bản đầu lên `https://imagefold.site`; kiểm tra HTTPS, route, metadata và file tải của bốn tool. Đã xem screenshot desktop/mobile giả lập.
+- [x] Sitemap/robots production dùng đúng imagefold.site, liệt kê sáu URL hoạt động.
+- [ ] Thiết lập Search Console và gửi sitemap khi có quyền.
 - [ ] Chỉ đánh dấu **đã ra mắt MVP** khi các điều kiện phát hành trên đạt; Available local không thay cho bước này.
 
 ## Sau MVP và ngôn ngữ

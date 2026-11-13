@@ -8,7 +8,7 @@ Read this file before changing anything. `README.md` covers commands and deploym
 ## Current stage
 
 - **All four MVP tools are implemented and available.** Compressor, Converter, Resizer and Cropper have `isAvailable: true`; Home and All tools show Available and their routes are included in the sitemap.
-- **Current handoff:** the user purchased `imagefold.site` and requested Cloudflare deployment with GitHub CI/CD. Set up production deployment from `main`; `develop`/PRs run checks only. Physical-device UAT and other release tasks remain tracked separately. Do not add backlog tools or unrelated Phase 5 work automatically. See README for credentials, DNS and deployment status.
+- **Current handoff:** production serves `https://imagefold.site` on Cloudflare Workers Static Assets. GitHub CI/CD is configured to deploy from `main` after all browser checks; `develop`/PRs run checks only. Deployment evidence is tracked in the master plan and testing docs. Physical-device UAT and other release tasks remain separate. Do not add backlog tools or unrelated Phase 5 work automatically. See README for credentials, DNS and deployment workflow.
 - `docs/master-plan.md` is the single source of truth for current MVP scope and progress. `docs/testing.md` holds verification/UAT, `docs/language-plan.md` holds the planned locales, and `docs/backlog.md` holds future-tool proposals. Backlog items are not approved scope until the user picks one. Update these documents instead of adding duplicate plans or per-tool handoff files.
 
 ## Product rules
