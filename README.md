@@ -100,7 +100,7 @@ The site uses **Cloudflare Workers Static Assets**, Worker `imagefold`, account 
 [CI and deploy](.github/workflows/ci.yml) runs for pushes and PRs targeting `main`/`develop`, plus manual dispatch:
 
 1. Install the pinned pnpm version and Node from `.nvmrc`, using the frozen lockfile.
-2. Run `pnpm validate`, then E2E on Chromium, Firefox and WebKit.
+2. Run `pnpm validate`, then E2E on Chromium, Firefox and WebKit with two test workers. Failed browser traces are retained for three days.
 3. Dry-run the Wrangler configuration.
 4. Deploy only on `main` push or manual dispatch on `main`, after every check passes. `develop` and PRs never deploy production.
 
@@ -108,12 +108,12 @@ Actions have read-only repository permissions. Production runs are serialized; o
 
 Required [repository Actions secrets](https://github.com/dinhtintran/imagefold/settings/secrets/actions):
 
-| Secret                  | Value                                                                                             |
-| ----------------------- | ------------------------------------------------------------------------------------------------- |
-| `CLOUDFLARE_ACCOUNT_ID` | `b44d488e5898f241c3923ad02ddf779a`                                                                |
-| `CLOUDFLARE_API_TOKEN`  | Cloudflare **Edit Cloudflare Workers** token scoped to this account and the `imagefold.site` zone |
+| Secret                  | Value                                                                     |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `CLOUDFLARE_ACCOUNT_ID` | `b44d488e5898f241c3923ad02ddf779a`                                        |
+| `CLOUDFLARE_API_TOKEN`  | Cloudflare API token scoped to this account and the `imagefold.site` zone |
 
-Create the API token in the Cloudflare dashboard and enter it directly into GitHub Secrets; never commit it. Local `wrangler login` uses OAuth and does not configure GitHub authentication. See [Cloudflare's GitHub Actions guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
+Token permissions: Account → Workers Scripts → Edit, Account → Account Settings → Read, Zone → Workers Routes → Edit, Zone → Zone → Read. Limit account resources to this account and zone resources to `imagefold.site`; leave Client IP filtering empty for GitHub-hosted runners. Create it in the Cloudflare dashboard and enter it directly into GitHub Secrets; never commit it. Local `wrangler login` uses OAuth and does not configure GitHub authentication. See [Cloudflare's GitHub Actions guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
 
 The zone must be active before binding the custom domain. Cloudflare assigned `diva.ns.cloudflare.com` and `robert.ns.cloudflare.com`; set these at the registrar if not already set. Zone status was pending when setup began. Wrangler manages the domain's Worker binding and certificate; verify activation before declaring the custom domain live. See [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 

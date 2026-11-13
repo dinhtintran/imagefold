@@ -41,7 +41,16 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium firefox webkit
 
       - name: Test tools on three browser engines
-        run: pnpm test:e2e
+        run: pnpm test:e2e --workers=2 --reporter=line,github
+
+      - name: Upload failed browser traces
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-failures
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Check Cloudflare configuration
         run: pnpm exec wrangler deploy --dry-run

@@ -79,11 +79,23 @@ for (const tool of ['compress', 'convert', 'resize', 'crop']) {
   }, testInfo) => {
     await page.goto(`/${tool}-image/`);
     await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+    if (tool === 'compress') {
+      // Exercise keyboard actions after an encoder that is slower than the local machine.
+      await page.addInitScript(() => {
+        const original = HTMLCanvasElement.prototype.toBlob;
+        HTMLCanvasElement.prototype.toBlob = function (callback, type, quality) {
+          original.call(this, (blob) => setTimeout(() => callback(blob), 750), type, quality);
+        };
+      });
+      await page.reload();
+    }
     const image = await fixture(page);
     image.name = 'IMG_0130-a-long-image-name-that-should-not-push-the-tool-out-of-view.jpg';
     await page.locator('input[type=file]').setInputFiles(image);
     const actions = page.getByRole('group', { name: 'Image actions', exact: true });
     await expect(actions).toBeVisible();
+    if (tool === 'compress')
+      await expect(page.getByRole('link', { name: /^Download/ })).toBeFocused();
     await expect(actions.locator('button')).toHaveCount(2);
     const change = actions.getByRole('button', { name: 'Change image', exact: true });
     const reset = actions.getByRole('button', { name: 'Reset', exact: true });
@@ -126,6 +138,8 @@ for (const tool of ['compress', 'convert', 'resize', 'crop']) {
     if (position !== null) await expect(slider).toHaveAttribute('aria-valuenow', position);
     await chooser.setFiles(image);
     await expect(actions).toBeVisible();
+    if (tool === 'compress')
+      await expect(page.getByRole('link', { name: /^Download/ })).toBeFocused();
     await reset.focus();
     await expect(reset.locator('span')).toHaveCSS('opacity', '1');
     await page.screenshot({
