@@ -1,6 +1,8 @@
-import { useId, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useId, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 
 interface Props {
+  actions: ReactNode;
+  info: ReactNode;
   original: string;
   compressed: string | null;
   width: number;
@@ -9,6 +11,8 @@ interface Props {
 }
 
 export default function ImagePreview({
+  actions,
+  info,
   original,
   compressed,
   width,
@@ -53,11 +57,12 @@ export default function ImagePreview({
 
   return (
     <figure>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-medium">{compressed ? 'Compare images' : 'Preview'}</h3>
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <h3 className="text-sm font-semibold">{compressed ? 'Compare images' : 'Preview'}</h3>
         {compressed && <span className="text-xs text-muted">Drag to compare</span>}
       </div>
-      <div className="relative h-64 overflow-hidden rounded-xl border border-line bg-canvas sm:h-80">
+      <div className="relative h-64 overflow-hidden rounded-lg border border-line bg-checker sm:h-80">
+        {actions}
         {compressed ? (
           <>
             <img
@@ -69,7 +74,7 @@ export default function ImagePreview({
               className="absolute inset-0 size-full object-contain p-3"
             />
             <div
-              className="absolute inset-0 bg-canvas"
+              className="absolute inset-0 bg-checker"
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
             >
               <img
@@ -82,16 +87,16 @@ export default function ImagePreview({
               />
             </div>
             <div
-              className="pointer-events-none absolute inset-x-3 top-3 flex justify-between gap-2"
+              className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-between gap-2"
               aria-hidden="true"
             >
               <span
-                className={`rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium ${position < 15 ? 'invisible' : ''}`}
+                className={`rounded border border-line bg-surface px-2 py-0.5 font-mono text-[11px] font-medium ${position < 15 ? 'invisible' : ''}`}
               >
                 Original
               </span>
               <span
-                className={`rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium ${position > 85 ? 'invisible' : ''}`}
+                className={`rounded border border-line bg-surface px-2 py-0.5 font-mono text-[11px] font-medium ${position > 85 ? 'invisible' : ''}`}
               >
                 {resultLabel}
               </span>
@@ -124,10 +129,10 @@ export default function ImagePreview({
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-accent"
+                className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-surface shadow-[0_0_0_1px_rgb(17_26_46/0.3)]"
                 style={{ left: `${position}%` }}
               >
-                <span className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent bg-surface text-accent shadow-lift">
+                <span className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink bg-ink text-surface shadow-lift">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -153,11 +158,12 @@ export default function ImagePreview({
           />
         )}
       </div>
-      <figcaption id={helpId} className="mt-3 text-xs leading-6 text-muted">
-        {compressed
-          ? 'Drag left or right to compare. Use arrow keys for fine adjustments.'
-          : `Your original image. A comparison will appear when ${resultLabel === 'Compressed' ? 'a smaller result' : 'the conversion'} is ready.`}{' '}
-        Downloads keep the original dimensions.
+      <figcaption className="mt-3">
+        {info}
+        <p id={helpId} className="sr-only">
+          Drag left or right to compare. Use arrow keys for fine adjustments. Downloads keep the
+          original dimensions.
+        </p>
       </figcaption>
     </figure>
   );

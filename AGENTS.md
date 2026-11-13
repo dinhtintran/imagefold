@@ -1,15 +1,15 @@
 # Imagefold — Agent Instructions
 
-Imagefold (https://imagefold.online) is a free, privacy-focused image toolkit. Tagline: "Every image, made simple."
+Imagefold (https://imagefold.site) is a free, privacy-focused image toolkit. Tagline: "Every image, made simple."
 Read this file before changing anything. `README.md` covers commands and deployment.
 
 **Priority order when goals conflict: Simplicity → Correctness → Maintainability → Performance → Extensibility.**
 
 ## Current stage
 
-- **Compressor, Converter and Resizer are implemented and available.** All three have `isAvailable: true`; Home and All tools show Available. Cropper remains a placeholder with Coming soon, noindex and no sitemap entry.
-- **Current handoff:** let the user test Resizer locally, then wait for their next instruction. Do not start Cropper automatically. Remaining physical-device checks are documented separately from functional availability. A domain purchase is not required for local development; do not deploy unless requested.
-- `docs/master-plan.md` is a long-term backlog of possible tools. Nothing in it is approved scope until the user picks it.
+- **All four MVP tools are implemented and available.** Compressor, Converter, Resizer and Cropper have `isAvailable: true`; Home and All tools show Available and their routes are included in the sitemap.
+- **Current handoff:** the user purchased `imagefold.site` and requested Cloudflare deployment with GitHub CI/CD. Set up production deployment from `main`; `develop`/PRs run checks only. Physical-device UAT and other release tasks remain tracked separately. Do not add backlog tools or unrelated Phase 5 work automatically. See README for credentials, DNS and deployment status.
+- `docs/master-plan.md` is the single source of truth for current MVP scope and progress. `docs/testing.md` holds verification/UAT, `docs/language-plan.md` holds the planned locales, and `docs/backlog.md` holds future-tool proposals. Backlog items are not approved scope until the user picks one. Update these documents instead of adding duplicate plans or per-tool handoff files.
 
 ## Product rules
 
@@ -37,7 +37,7 @@ Do not create folders, interfaces, services, or API clients for hypothetical fut
   - `src/layouts/` — `BaseLayout.astro` (document, `<head>`, SEO) and `ToolLayout.astro` (tool page shell)
   - `src/components/` — static UI (`layout/`, `ui/`, `tool/`)
   - `src/config/` — `site.ts` and `tools.ts`, the single source of truth for site and tool metadata
-  - `src/lib/image/` — browser-side processing functions. Create it when the first tool is implemented, not before.
+  - `src/lib/image/` — browser-side validation, decoding, encoding and tool processing; already shared by the four tools.
 - Processing functions must not import React. UI components must not contain image-processing algorithms.
 - Prefer native browser APIs (File, Blob/Object URL, Canvas, `createImageBitmap`, Web Workers for heavy work). Add a WebAssembly codec or an image library only when native APIs cannot meet a functional or quality requirement, and say why.
 
@@ -63,6 +63,7 @@ Do not create folders, interfaces, services, or API clients for hypothetical fut
 - Modern minimal utility: it should feel like polished software, not an ad-heavy tools site.
 - Use the tokens in `src/styles/global.css` (`canvas`, `surface`, `ink`, `muted`, `line`, `accent`, `accent-soft`). Do not hardcode new colors in components.
 - Geist typography, moderate radii, subtle borders, minimal shadows, restrained accent color.
+- Tool identity uses the custom SVG family in `src/assets/tool-icons/` via `ToolIcon.astro`: folded image corner, navy frame, cobalt action. Keep symbols consistent and recognizable; do not replace them with generic arrow icons or decorate tool cards with folded corners.
 - Keep visible copy concise: tools first on Home, short task summaries, and one primary next action. Put longer guidance and file metadata explanations in native details disclosures; keep validation, output sizes, unsupported-format messages and enlargement warnings visible.
 - No gradients, hero illustrations, decorative elements, or unnecessary animation. Light theme only for now.
 - Accessibility is required: semantic HTML, one `h1` per page with a correct heading order, visible focus states, keyboard access, responsive from mobile up.

@@ -2,7 +2,7 @@
 
 Imagefold hướng đến người dùng toàn cầu, với tiếng Anh làm bản gốc và các bản dịch đầy đủ cho những thị trường ưu tiên. Triển khai theo từng đợt để giữ giao diện dễ dùng, nội dung đúng và chi phí bảo trì phù hợp với một dự án nhỏ.
 
-**Trạng thái:** kế hoạch, chưa triển khai. Site hiện chỉ có tiếng Anh. Chỉ bắt đầu thực hiện khi người dùng yêu cầu; không thay đổi thứ tự bốn công cụ trong `mvp-plan.md`.
+**Trạng thái:** kế hoạch, chưa triển khai. Site hiện chỉ có tiếng Anh. Chỉ bắt đầu thực hiện khi người dùng yêu cầu; không thay đổi thứ tự bốn công cụ trong [master plan](master-plan.md).
 
 ## 1. Ngôn ngữ và thứ tự ưu tiên
 
@@ -33,7 +33,7 @@ Tiếng Trung phồn thể, Ba Lan, Hà Lan và Thái là ứng viên xem xét s
 ## 2. Thời điểm triển khai
 
 1. **Trong các phase công cụ:** tiếp tục làm công cụ bằng tiếng Anh theo kế hoạch MVP. Giữ logic xử lý ảnh độc lập với câu chữ giao diện; không tạo trước hệ thống i18n chỉ để phục vụ tương lai.
-2. **Khi được yêu cầu bắt đầu đa ngôn ngữ, sớm nhất sau Compressor chạy thật:** tạo nền tảng locale, chuyển nội dung tiếng Anh vào từ điển và làm tiếng Việt để kiểm chứng toàn bộ luồng chọn ảnh → lỗi → xử lý → xem trước → tải về.
+2. **Khi được yêu cầu bắt đầu đa ngôn ngữ (bốn tool MVP hiện đã chạy local):** tạo nền tảng locale, chuyển nội dung tiếng Anh vào từ điển và làm tiếng Việt để kiểm chứng toàn bộ luồng chọn ảnh → lỗi → xử lý → xem trước → tải về.
 3. **Sau khi bản thử nghiệm đạt tiêu chí:** thêm từng ngôn ngữ ưu tiên 1. Dịch cùng phạm vi trang và công cụ đã hoạt động; không mở rộng số công cụ.
 4. **Sau khi có dữ liệu sử dụng và tìm kiếm:** chọn từng ngôn ngữ ưu tiên 2. Tiếng Ả Rập chỉ phát hành sau một lượt kiểm tra riêng về RTL.
 
@@ -105,6 +105,6 @@ Chi tiết liên kết qua lại, self-reference và `x-default` theo [tài li�
 
 ## 8. Căn cứ chọn thị trường và đánh giá lại
 
-[W3Techs](https://w3techs.com/technologies/overview/content_language) cho thấy tiếng Anh, Tây Ban Nha, Đức, Nhật, Pháp và Bồ Đào Nha thuộc nhóm ngôn ngữ nội dung web phổ biến tại thời điểm lập kế hoạch (13/11/2026). Đây là tín hiệu tham khảo về hệ sinh thái web, không đo nhu cầu công cụ ảnh hay số người dùng theo ngôn ngữ.
+Thứ tự locale là giả thuyết sản phẩm, chưa được kiểm chứng bằng nhu cầu hoặc doanh thu của Imagefold. [W3Techs](https://w3techs.com/technologies/overview/content_language) là nguồn tham khảo để rà lại khi chọn đợt; độ phổ biến nội dung web không đo trực tiếp nhu cầu công cụ ảnh.
 
-Tiếng Việt được chọn để kiểm chứng chất lượng trước, còn các ngôn ngữ ưu tiên 2 là hướng mở rộng thị trường. Trước khi thực hiện từng đợt, rà lại nhu cầu từ khoá cho bốn tác vụ, dữ liệu Search Console nếu đã có và người có thể kiểm tra bản dịch. Chưa cam kết tỷ lệ bao phủ người dùng toàn cầu hay doanh thu theo ngôn ngữ.
+Tiếng Việt giúp chủ dự án kiểm chứng chất lượng trước. Trước mỗi đợt tiếp theo, kiểm tra từ khóa cho bốn tác vụ, Search Console nếu đã có, và người có thể rà bản dịch. Không cam kết tỷ lệ bao phủ người dùng toàn cầu hoặc doanh thu theo ngôn ngữ.

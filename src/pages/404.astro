@@ -3,23 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" noindex>
-  <div class="page-container py-24 text-center">
-    <p class="text-muted text-sm font-medium">404</p>
-    <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Page not found</h1>
-    <p class="text-muted mt-3 leading-relaxed">The page you are looking for does not exist.</p>
-    <p class="mt-8 flex justify-center gap-3 text-sm font-medium">
-      <a
-        href="/"
-        class="bg-accent text-surface hover:bg-accent-strong inline-flex min-h-11 items-center rounded-lg px-4 transition-colors"
-      >
-        Go home
-      </a>
-      <a
-        href="/tools/"
-        class="border-line bg-surface hover:border-accent inline-flex min-h-11 items-center rounded-lg border px-4 transition-colors"
-      >
-        All tools
-      </a>
-    </p>
+  <div class="page-container py-20 sm:py-28">
+    <div class="max-w-xl">
+      <p class="text-muted font-mono text-xs tracking-wide uppercase">Error 404</p>
+      <h1 class="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Page not found</h1>
+      <p class="text-muted mt-4 leading-7">The page you are looking for does not exist.</p>
+      <p class="mt-8 flex flex-wrap gap-3 text-sm font-medium">
+        <a
+          href="/"
+          class="bg-ink text-surface hover:bg-accent inline-flex min-h-11 items-center rounded-lg px-5 transition-colors"
+        >
+          Go home
+        </a>
+        <a
+          href="/tools/"
+          class="border-line bg-surface hover:border-ink inline-flex min-h-11 items-center rounded-lg border px-5 transition-colors"
+        >
+          All tools
+        </a>
+      </p>
+    </div>
   </div>
 </BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
 
 import logo from '../../public/logo.png';
@@ -34,7 +35,7 @@ const favicon = await getImage({ src: logo, width: 64, height: 64, format: 'png'
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/png" sizes="64x64" href={favicon.src} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#fafaf8" />
+    <meta name="theme-color" content="#f7f8fa" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

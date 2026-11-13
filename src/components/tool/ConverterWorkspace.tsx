@@ -183,193 +183,210 @@ export default function ConverterWorkspace() {
       onFiles={(files) => void selectFiles(files)}
       onReset={reset}
     >
-      {selected && (
-        <div className="grid md:grid-cols-[1.2fr_1fr]">
-          <div className="order-2 min-w-0 border-t border-line p-5 sm:p-6 md:order-1 md:border-t-0 md:border-r">
-            <ImagePreview
-              key={result?.previewUrl ?? selected.url}
-              original={selected.url}
-              compressed={result?.previewUrl ?? null}
-              width={selected.width}
-              height={selected.height}
-              resultLabel="Converted"
-            />
-          </div>
-          <div className="order-1 min-w-0 p-5 sm:p-6 md:order-2">
-            <h3 className="text-base font-semibold">Conversion settings</h3>
-            <fieldset className="mt-5" disabled={!!busy} aria-describedby={`${formatId}-help`}>
-              <legend className="text-sm font-medium">Convert to</legend>
-              <div className="mt-3 grid grid-cols-3 gap-2">
-                {formats.map((item) => {
-                  const isOriginal = item.format === selected.format;
-                  const unavailable = !supported?.includes(item.format);
-                  return (
-                    <label
-                      key={item.format}
-                      className={`relative flex min-h-16 min-w-0 flex-col items-center justify-center rounded-xl border px-1 py-3 text-sm ${isOriginal || unavailable ? 'cursor-not-allowed border-line text-muted' : 'cursor-pointer border-line hover:border-accent'} ${format === item.format ? 'border-accent bg-accent-soft text-accent' : ''}`}
-                    >
+      {(imageActions, imageInfo) => (
+        <>
+          {selected && (
+            <div className="grid md:grid-cols-[1.2fr_1fr]">
+              <div className="min-w-0 border-b border-line p-5 sm:p-6 md:border-r md:border-b-0">
+                <ImagePreview
+                  key={result?.previewUrl ?? selected.url}
+                  actions={imageActions}
+                  info={imageInfo}
+                  original={selected.url}
+                  compressed={result?.previewUrl ?? null}
+                  width={selected.width}
+                  height={selected.height}
+                  resultLabel="Converted"
+                />
+              </div>
+              <div className="min-w-0 p-5 sm:p-6">
+                <h3 className="text-sm font-semibold">Conversion settings</h3>
+                <fieldset className="mt-5" disabled={!!busy} aria-describedby={`${formatId}-help`}>
+                  <legend className="text-sm font-medium">Convert to</legend>
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    {formats.map((item) => {
+                      const isOriginal = item.format === selected.format;
+                      const unavailable = !supported?.includes(item.format);
+                      return (
+                        <label
+                          key={item.format}
+                          className={`relative flex min-h-16 min-w-0 flex-col items-center justify-center rounded-lg border px-1 py-3 text-sm transition-colors ${format === item.format ? 'border-ink bg-ink text-surface' : isOriginal || unavailable ? 'cursor-not-allowed border-line text-muted' : 'cursor-pointer border-line hover:border-ink'}`}
+                        >
+                          <input
+                            type="radio"
+                            name={formatId}
+                            value={item.format}
+                            aria-label={formatLabel(item.format)}
+                            checked={format === item.format}
+                            disabled={isOriginal || unavailable}
+                            className="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+                            onChange={() => {
+                              setFormat(item.format);
+                              changeSettings();
+                            }}
+                          />
+                          <span
+                            className="pointer-events-none absolute inset-0 rounded-lg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
+                            aria-hidden="true"
+                          />
+                          <span className="pointer-events-none font-semibold">
+                            {formatLabel(item.format)}
+                          </span>
+                          <span className="pointer-events-none mt-1 font-mono text-[11px]">
+                            {isOriginal
+                              ? 'Original'
+                              : unavailable
+                                ? supported
+                                  ? 'Unavailable'
+                                  : 'Checking…'
+                                : ''}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  <p id={`${formatId}-help`} className="mt-3 text-xs leading-6 text-muted">
+                    {formats.find((item) => item.format === format)?.description}.
+                  </p>
+                </fieldset>
+                {supported && !supported.includes('image/webp') && (
+                  <p className="mt-2 text-xs leading-6 text-muted">
+                    This browser cannot create WebP. Use JPG or PNG, or try another browser.
+                  </p>
+                )}
+                {format === 'image/jpeg' && (
+                  <div className="mt-5">
+                    <label htmlFor={backgroundId} className="text-sm font-medium">
+                      JPG background
+                    </label>
+                    <div className="mt-3 flex items-center gap-3">
                       <input
-                        type="radio"
-                        name={formatId}
-                        value={item.format}
-                        aria-label={formatLabel(item.format)}
-                        checked={format === item.format}
-                        disabled={isOriginal || unavailable}
-                        className="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
-                        onChange={() => {
-                          setFormat(item.format);
+                        id={backgroundId}
+                        name="background"
+                        type="color"
+                        value={background}
+                        disabled={!!busy}
+                        className="h-11 w-14 cursor-pointer rounded-lg border border-line bg-surface p-1"
+                        onChange={(event) => {
+                          setBackground(event.target.value);
                           changeSettings();
                         }}
                       />
-                      <span
-                        className="pointer-events-none absolute inset-0 rounded-xl peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
-                        aria-hidden="true"
-                      />
-                      <span className="pointer-events-none font-semibold">
-                        {formatLabel(item.format)}
-                      </span>
-                      <span className="pointer-events-none mt-1 text-[11px]">
-                        {isOriginal
-                          ? 'Original'
-                          : unavailable
-                            ? supported
-                              ? 'Unavailable'
-                              : 'Checking…'
-                            : ''}
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-              <p id={`${formatId}-help`} className="mt-3 text-xs leading-6 text-muted">
-                {formats.find((item) => item.format === format)?.description}.
-              </p>
-            </fieldset>
-            {supported && !supported.includes('image/webp') && (
-              <p className="mt-2 text-xs leading-6 text-muted">
-                This browser cannot create WebP. Use JPG or PNG, or try another browser.
-              </p>
-            )}
-            {format === 'image/jpeg' && (
-              <div className="mt-5">
-                <label htmlFor={backgroundId} className="text-sm font-medium">
-                  JPG background
-                </label>
-                <div className="mt-3 flex items-center gap-3">
-                  <input
-                    id={backgroundId}
-                    name="background"
-                    type="color"
-                    value={background}
-                    disabled={!!busy}
-                    className="h-11 w-14 cursor-pointer rounded-lg border border-line bg-surface p-1"
-                    onChange={(event) => {
-                      setBackground(event.target.value);
-                      changeSettings();
-                    }}
-                  />
-                  <output htmlFor={backgroundId} className="text-sm uppercase tabular-nums">
-                    {background}
-                  </output>
-                </div>
-                <p className="mt-2 text-xs leading-6 text-muted">
-                  Replaces transparency. Default: white.
-                </p>
-              </div>
-            )}
-            {format !== 'image/png' ? (
-              <div className="mt-5">
-                <div className="flex justify-between gap-3">
-                  <label htmlFor={qualityId} className="text-sm font-medium">
-                    Quality
-                  </label>
-                  <output htmlFor={qualityId} className="text-sm font-semibold text-accent">
-                    {quality}%
-                  </output>
-                </div>
-                <input
-                  id={qualityId}
-                  name="quality"
-                  type="range"
-                  min="10"
-                  max="100"
-                  step="1"
-                  value={quality}
-                  disabled={!!busy}
-                  aria-describedby={`${qualityId}-help`}
-                  className="my-2 block min-h-11 w-full cursor-pointer accent-accent"
-                  onChange={(event) => {
-                    setQuality(Number(event.target.value));
-                    changeSettings();
-                  }}
-                />
-                <p id={`${qualityId}-help`} className="text-xs leading-6 text-muted">
-                  Lower quality can reduce size and detail.
-                </p>
-              </div>
-            ) : (
-              <p className="mt-5 rounded-xl bg-canvas p-4 text-sm leading-6 text-muted">
-                Lossless with transparency. File size may increase.
-              </p>
-            )}
-            {!result && (
-              <button
-                type="button"
-                className={`${primaryButton} mt-5 w-full`}
-                disabled={!!busy || !supported?.includes(format)}
-                onClick={() => void convert()}
-              >
-                {busy === 'converting' ? 'Converting…' : `Convert to ${formatLabel(format)}`}
-              </button>
-            )}
-            {result && (
-              <div className="mt-6 border-t border-line pt-5">
-                <dl className="grid grid-cols-2 gap-3 text-sm">
-                  <div>
-                    <dt className="text-xs text-muted">
-                      Original · {formatLabel(selected.format)}
-                    </dt>
-                    <dd className="mt-1 font-semibold">{formatBytes(selected.file.size)}</dd>
+                      <output htmlFor={backgroundId} className="text-sm uppercase tabular-nums">
+                        {background}
+                      </output>
+                    </div>
+                    <p className="mt-2 text-xs leading-6 text-muted">
+                      Replaces transparency. Default: white.
+                    </p>
                   </div>
-                  <div>
-                    <dt className="text-xs text-muted">Converted · {formatLabel(result.format)}</dt>
-                    <dd className="mt-1 font-semibold">{formatBytes(result.size)}</dd>
+                )}
+                {format !== 'image/png' ? (
+                  <div className="mt-5">
+                    <div className="flex justify-between gap-3">
+                      <label htmlFor={qualityId} className="text-sm font-medium">
+                        Quality
+                      </label>
+                      <output
+                        htmlFor={qualityId}
+                        className="font-mono text-sm font-medium text-ink tabular-nums"
+                      >
+                        {quality}%
+                      </output>
+                    </div>
+                    <input
+                      id={qualityId}
+                      name="quality"
+                      type="range"
+                      min="10"
+                      max="100"
+                      step="1"
+                      value={quality}
+                      disabled={!!busy}
+                      aria-describedby={`${qualityId}-help`}
+                      className="my-2 block min-h-11 w-full cursor-pointer accent-accent"
+                      onChange={(event) => {
+                        setQuality(Number(event.target.value));
+                        changeSettings();
+                      }}
+                    />
+                    <p id={`${qualityId}-help`} className="text-xs leading-6 text-muted">
+                      Lower quality can reduce size and detail.
+                    </p>
                   </div>
-                </dl>
-                <p className="mt-4 rounded-xl bg-accent-soft p-3 text-sm leading-6">
-                  {formatLabel(selected.format)} → {formatLabel(result.format)}. Dimensions
-                  unchanged.
-                  {result.size > selected.file.size ? ' This format made a larger file.' : ''}
-                </p>
-                <a
-                  ref={downloadLink}
-                  href={result.url}
-                  download={convertedFilename(selected.file.name, result.format)}
-                  className={`${primaryButton} mt-4 w-full`}
-                >
-                  Download {formatLabel(result.format)}
-                </a>
-                <FileDetails>
-                  Re-encoding removes EXIF metadata, including GPS. Color profiles may change.
-                </FileDetails>
+                ) : (
+                  <p className="mt-5 rounded-xl bg-canvas p-4 text-sm leading-6 text-muted">
+                    Lossless with transparency. File size may increase.
+                  </p>
+                )}
+                {!result && (
+                  <button
+                    type="button"
+                    className={`${primaryButton} mt-5 w-full`}
+                    disabled={!!busy || !supported?.includes(format)}
+                    onClick={() => void convert()}
+                  >
+                    {busy === 'converting' ? 'Converting…' : `Convert to ${formatLabel(format)}`}
+                  </button>
+                )}
+                {result && (
+                  <div className="mt-6 border-t border-line pt-5">
+                    <dl className="grid grid-cols-2 gap-3 text-sm">
+                      <div>
+                        <dt className="text-xs text-muted">
+                          Original · {formatLabel(selected.format)}
+                        </dt>
+                        <dd className="mt-1 font-mono font-medium tabular-nums">
+                          {formatBytes(selected.file.size)}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-xs text-muted">
+                          Converted · {formatLabel(result.format)}
+                        </dt>
+                        <dd className="mt-1 font-mono font-medium tabular-nums">
+                          {formatBytes(result.size)}
+                        </dd>
+                      </div>
+                    </dl>
+                    <p className="mt-4 rounded-xl bg-accent-soft p-3 text-sm leading-6">
+                      {formatLabel(selected.format)} → {formatLabel(result.format)}. Dimensions
+                      unchanged.
+                      {result.size > selected.file.size ? ' This format made a larger file.' : ''}
+                    </p>
+                    <a
+                      ref={downloadLink}
+                      href={result.url}
+                      download={convertedFilename(selected.file.name, result.format)}
+                      className={`${primaryButton} mt-4 w-full`}
+                    >
+                      Download {formatLabel(result.format)}
+                    </a>
+                    <FileDetails>
+                      Re-encoding removes EXIF metadata, including GPS. Color profiles may change.
+                    </FileDetails>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        </div>
-      )}
-      <p
-        role="status"
-        aria-label="Conversion status"
-        aria-live="polite"
-        aria-atomic="true"
-        className={busy ? 'border-t border-line px-5 py-4 text-sm text-muted sm:px-6' : 'sr-only'}
-      >
-        {status}
-      </p>
-      {error && (
-        <div role="alert" className="border-t border-line px-5 py-4 text-sm leading-6 sm:px-6">
-          <strong className="font-semibold">Couldn’t finish.</strong> {error}
-        </div>
+            </div>
+          )}
+          <p
+            role="status"
+            aria-label="Conversion status"
+            aria-live="polite"
+            aria-atomic="true"
+            className={
+              busy ? 'border-t border-line px-5 py-4 text-sm text-muted sm:px-6' : 'sr-only'
+            }
+          >
+            {status}
+          </p>
+          {error && (
+            <div role="alert" className="border-t border-line px-5 py-4 text-sm leading-6 sm:px-6">
+              <strong className="font-semibold">Couldn’t finish.</strong> {error}
+            </div>
+          )}
+        </>
       )}
     </ImageFileWorkspace>
   );

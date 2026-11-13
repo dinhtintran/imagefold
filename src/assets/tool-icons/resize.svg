@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Imagefold · Resize image</title>
+  <path d="M8 16V8h23m9 11v21H29" stroke="var(--color-ink, #111a2e)" stroke-width="2" stroke-dasharray="3 4"/>
+  <path d="M7 23h15l6 6v12H7V23Z" fill="var(--color-accent-soft, #e7ecfc)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M22 23v6h6" fill="var(--color-accent, #1f4fe0)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2"/>
+  <path d="m11 36 5-6 6 6" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="m25 21 17-17M33 4h9v9" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+</svg>

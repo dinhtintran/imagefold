@@ -2,26 +2,23 @@
 import ToolCard from '../../components/ui/ToolCard.astro';
 import { tools } from '../../config/tools';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-const orderedTools = [...tools].sort((a, b) => Number(b.isAvailable) - Number(a.isAvailable));
 ---
 
 <BaseLayout
   title="All Image Tools"
-  description="Compress, resize and convert JPG, PNG and WebP privately in your browser. Browse Imagefold’s available tools."
+  description="Compress, resize, crop and convert JPG, PNG and WebP privately in your browser. Browse Imagefold’s tools."
 >
-  <div class="page-container max-w-5xl pt-12 pb-16 sm:pt-16 sm:pb-24">
+  <div class="page-container pt-12 pb-16 sm:pt-16 sm:pb-24">
     <header class="mx-auto max-w-2xl text-center">
-      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">All tools</h1>
-      <p class="text-muted mt-4 leading-7">Pick a tool. Get it done.</p>
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">All image tools</h1>
+      <p class="text-muted mt-4 leading-7">Four simple tools. Your images stay on your device.</p>
     </header>
-    <ul class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4">
-      {orderedTools.map((tool) => (
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+      {tools.map((tool) => (
         <li class="grid">
           <ToolCard tool={tool} headingLevel="h2" />
         </li>
       ))}
     </ul>
-    <p class="text-muted mt-8 text-center text-sm">Free to use. Your images stay on your device.</p>
   </div>
 </BaseLayout>

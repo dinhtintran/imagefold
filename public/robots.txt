@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://imagefold.online/sitemap-index.xml
+Sitemap: https://imagefold.site/sitemap-index.xml

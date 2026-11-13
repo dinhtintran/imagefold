@@ -375,7 +375,7 @@ test('home status, sitemap and responsive layout reflect an available Resizer', 
 }, testInfo) => {
   await page.goto('/');
   await expect(page.getByRole('link', { name: /Resize image.*Available/ }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: /Crop image.*Coming soon/ }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Crop image.*Available/ }).first()).toBeVisible();
   await page.goto('/resize-image/');
   await expect(page.locator('meta[name=robots][content=noindex]')).toHaveCount(0);
   expect(await (await request.get('/sitemap-0.xml')).text()).toContain('/resize-image/');

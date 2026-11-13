@@ -2,18 +2,22 @@
 
 @theme {
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Mono is reserved for measurements: sizes, dimensions, formats and step numbers. */
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #fafaf8;
+  /* Quiet neutral surfaces; navy and cobalt come from the Imagefold logo. */
+  --color-canvas: #f7f8fa;
   --color-surface: #ffffff;
-  --color-ink: #18181b;
-  --color-muted: #5f5f67;
-  --color-line: #e6e6e1;
-  --color-accent: #3758f9;
-  --color-accent-strong: #2743d6;
-  --color-accent-soft: #eef1ff;
+  --color-ink: #111a2e;
+  --color-muted: #626b7d;
+  --color-line: #e4e7ed;
+  --color-line-strong: #cbd2de;
+  --color-accent: #1f4fe0;
+  --color-accent-strong: #163cb5;
+  --color-accent-soft: #e7ecfc;
 
-  /* Subtle accent shadow for the image comparison handle. */
-  --shadow-lift: 0 12px 28px -16px rgb(55 88 249 / 0.35);
+  /* Subtle shadow for the image comparison handle. */
+  --shadow-lift: 0 10px 24px -14px rgb(17 26 46 / 0.45);
 }
 
 @layer base {
@@ -34,16 +38,47 @@
     background: var(--color-accent-soft);
     color: var(--color-ink);
   }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 /* Shared horizontal bounds for header, main content, and footer. */
 @utility page-container {
   margin-inline: auto;
   width: 100%;
-  max-width: 74rem;
+  max-width: 72rem;
   padding-inline: 1.25rem;
 
   @media (width >= 40rem) {
     padding-inline: 2rem;
+  }
+}
+
+/* Light checkerboard behind previews so transparent pixels are visible. */
+@utility bg-checker {
+  background-color: var(--color-surface);
+  background-image: repeating-conic-gradient(var(--color-canvas) 0 25%, transparent 0 50%);
+  background-size: 16px 16px;
+}
+
+/* "+" marker on details summaries; rotates to "×" when open. */
+@utility disclosure {
+  &::after {
+    content: '+';
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 150ms ease;
+  }
+
+  details[open] > &::after {
+    transform: rotate(45deg);
   }
 }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Imagefold · Crop image</title>
+  <path d="M11 10h19l8 8v20H11V10Z" fill="var(--color-accent-soft, #e7ecfc)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M30 10v8h8" fill="var(--color-accent, #1f4fe0)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2"/>
+  <path d="m17 32 7-8 8 8" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M5 17h25v26M17 5v25h26" stroke="var(--color-accent, #1f4fe0)" stroke-width="3"/>
+</svg>

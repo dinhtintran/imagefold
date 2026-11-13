@@ -13,16 +13,16 @@ const { tool } = Astro.props;
   Shaped like the real workspace (drop area + one primary action) so the page
   does not shift when the tool ships. The button is disabled and says why.
 -->
-<div class="border-line bg-surface mx-auto max-w-4xl rounded-3xl border p-3 sm:p-4">
-  <div class="border-line bg-canvas flex min-h-72 flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center">
-    <span class="bg-accent-soft text-accent mb-6 flex size-14 items-center justify-center rounded-2xl [&_svg]:size-7">
-      <ToolIcon id={tool.id} />
+<div class="border-line bg-surface w-full rounded-xl border p-2 sm:p-3">
+  <div class="border-line-strong bg-canvas flex min-h-72 flex-col items-center justify-center rounded-lg border border-dashed px-6 py-12 text-center sm:min-h-96">
+    <span class="border-line text-muted mb-6 flex size-12 items-center justify-center rounded-lg border">
+      <ToolIcon id={tool.id} size={24} />
     </span>
     <button
       type="button"
       disabled
       aria-describedby="workspace-status"
-      class="bg-accent text-surface inline-flex min-h-14 cursor-not-allowed items-center justify-center rounded-xl px-8 text-lg font-semibold opacity-40"
+      class="bg-ink text-surface inline-flex min-h-14 cursor-not-allowed items-center justify-center rounded-lg px-8 text-base font-semibold opacity-40"
     >
       Select image
     </button>

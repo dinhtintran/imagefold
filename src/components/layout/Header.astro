@@ -6,36 +6,35 @@ import { site } from '../../config/site';
 import { tools } from '../../config/tools';
 
 const currentPath = Astro.url.pathname;
-// No display utility here: tool links add `hidden md:inline-flex`, and a base
-// `inline-flex` would override `hidden` and show them on phones.
+// No display utility here: tool links add `hidden md:flex`, and a base `flex`
+// would override `hidden` and show them on phones.
+// The active link gets an ink underline that sits on the header's bottom border.
 const linkClass =
-  'text-muted hover:text-ink hover:bg-canvas aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium transition-colors';
+  'text-muted hover:text-ink aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-ink)] h-16 items-center px-3 text-sm font-medium transition-colors';
 ---
 
-<header class="border-line bg-surface sticky top-0 z-10 border-b">
-  <div class="page-container flex min-h-16 items-center justify-between gap-4">
-    <a
-      href="/"
-      class="flex min-h-11 shrink-0 items-center gap-1.5 text-lg font-semibold tracking-tight"
-    >
-      <Image src={logo} alt="" width={32} height={32} loading="eager" />
-      {site.name}
+<header class="border-line bg-surface sticky top-0 z-20 border-b">
+  <div class="page-container flex h-16 items-center justify-between gap-4">
+    <a href="/" class="flex min-h-11 shrink-0 items-center gap-2 text-[1.0625rem] font-semibold">
+      <Image src={logo} alt="" width={28} height={28} loading="eager" class="-my-1" />
+      <span class="tracking-[-0.02em]">{site.name}</span>
     </a>
 
-    <nav aria-label="Main" class="flex items-center gap-1">
+    <nav aria-label="Main" class="flex items-center">
       {tools.map((tool) => (
         <a
           href={tool.path}
           aria-current={currentPath === tool.path ? 'page' : undefined}
-          class:list={[linkClass, 'hidden md:inline-flex']}
+          class:list={[linkClass, 'hidden md:flex']}
         >
           {tool.shortName}
         </a>
       ))}
+      <span class="bg-line mx-3 hidden h-5 w-px md:block" aria-hidden="true"></span>
       <a
         href="/tools/"
         aria-current={currentPath === '/tools/' ? 'page' : undefined}
-        class:list={[linkClass, 'ml-2 inline-flex border border-line']}
+        class:list={[linkClass, 'flex']}
       >
         All tools
       </a>

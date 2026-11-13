@@ -2,13 +2,24 @@
 
 Free, private image tools that run in your browser. **Every image, made simple.**
 
-Planned production URL: https://imagefold.online. The domain has not been purchased; current development and user testing are local.
+Production domain: https://imagefold.site (purchased). Cloudflare zone activation and the first production deployment are being verified.
 
 ## Status
 
-**Compressor, Converter and Resizer are available for local testing.** Home and All tools show **Available** for all three (`isAvailable: true`); their routes are indexable and included in the generated sitemap. Nothing has been deployed. Converter switches between still JPG, PNG and WebP with a browser-supported encoder, adjustable JPG/WebP quality, a JPG background color, full-resolution output and comparison previews. Resizer supports exact pixel dimensions, original aspect ratio locking, independent dimensions, quality settings and original-format downloads. Cropper remains Coming soon. Wait for the user to test Resizer before starting Cropper. See [Resizer checks](docs/resizer-testing.md), [Converter checks and user test steps](docs/converter-testing.md) and [Compressor verification](docs/compressor-testing.md). Physical iOS/Android checks remain pending.
+All four MVP tools — Compress, Convert, Resize and Crop — work locally and show **Available** on Home/All tools. They process one still JPG/PNG/WebP in the browser, without uploads. Physical-device UAT remains pending; deployment setup is tracked in the master plan.
 
-The interface keeps Home focused on tool selection. Tool pages use short summaries, a prominent image picker, and native expandable help/file details. After processing, Download becomes the primary action; changing a setting brings processing back.
+The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. Download is the primary result action. The four original SVG tool icons live in `src/assets/tool-icons/`.
+
+## Documentation
+
+| Document                               | Purpose                                                        |
+| -------------------------------------- | -------------------------------------------------------------- |
+| [Master plan](docs/master-plan.md)     | Current scope, decisions and the single MVP progress checklist |
+| [Testing](docs/testing.md)             | Commands, automated evidence and manual UAT                    |
+| [Language plan](docs/language-plan.md) | Planned global locales and rollout; not implemented            |
+| [Backlog](docs/backlog.md)             | Detailed future-tool checklists; not approved scope            |
+
+Start with the master plan. Agent workflow rules live in [AGENTS.md](AGENTS.md); `CLAUDE.md` imports it.
 
 ## Requirements
 
@@ -18,28 +29,30 @@ The interface keeps Home focused on tool selection. Tool pages use short summari
 ```sh
 nvm use
 pnpm install
+pnpm exec astro dev --background
+pnpm exec astro dev status
 ```
 
 ## Commands
 
 | Command             | What it does                                                       |
 | ------------------- | ------------------------------------------------------------------ |
-| `pnpm dev`          | Start the dev server at http://localhost:4321                      |
+| `pnpm dev`          | Start the dev server (default port 4321; see terminal URL)         |
 | `pnpm build`        | Build the static site into `dist/`                                 |
 | `pnpm preview`      | Serve the production build locally                                 |
 | `pnpm check`        | Type-check `.astro` and `.ts` files (`astro check`)                |
 | `pnpm lint`         | Run ESLint                                                         |
 | `pnpm format`       | Format everything with Prettier                                    |
 | `pnpm format:check` | Verify formatting without writing                                  |
-| `pnpm validate`     | Type check + lint + format check + build. Run before committing.   |
+| `pnpm validate`     | Type check + lint + format check + build. Run after changes.       |
 | `pnpm test:e2e`     | Run browser tests against a production build (`pnpm build` first). |
 | `pnpm deploy`       | Build and deploy to Cloudflare                                     |
 
 ## Architecture
 
 - **Static-first.** Astro prerenders every page at build time (`output: 'static'`). There is no server, adapter, database, or API.
-- **Zero JavaScript by default.** Static pages are plain HTML and CSS. Only Compressor, Converter and Resizer hydrate React; static pages do not load their interactive workspaces.
-- **Client-side processing.** Compressor, Converter and Resizer process images in the browser and never upload them. Shared validation, decoding and encoding live in `src/lib/image/image.ts`; tool-specific wrappers live in `compress.ts`, `convert.ts` and `resize.ts`, separate from React.
+- **Zero JavaScript by default.** Static pages are plain HTML and CSS. Only tool workspaces hydrate React; static pages do not load their interactive workspaces.
+- **Client-side processing.** All four tools process images in the browser and never upload them. Shared validation, decoding and encoding live in `src/lib/image/image.ts`; tool-specific wrappers live in `compress.ts`, `convert.ts`, `resize.ts` and `crop.ts`, separate from React.
 - **Central config.** `src/config/site.ts` and `src/config/tools.ts` drive navigation, tool cards, page metadata, and the sitemap filter. A tool's `isAvailable` flag controls its "Coming soon" badge, its `noindex` tag, and its sitemap entry.
 - **Styling.** Tailwind CSS v4 via the Vite plugin. Design tokens live in the `@theme` block of `src/styles/global.css`. The Geist font is self-hosted through Fontsource.
 
@@ -74,36 +87,43 @@ imagefold/
 | `/tools/`          | All tools                        | yes     |
 | `/compress-image/` | Compress image                   | yes     |
 | `/resize-image/`   | Resize image                     | yes     |
-| `/crop-image/`     | Crop image                       | not yet |
+| `/crop-image/`     | Crop image                       | yes     |
 | `/convert-image/`  | Convert image                    | yes     |
 | `404.html`         | Not found (served by Cloudflare) | no      |
 
 ## Deployment
 
-The site deploys to **Cloudflare Workers Static Assets**. `wrangler.jsonc` defines an assets-only Worker that serves `dist/`, with `404.html` for unknown paths.
+The site uses **Cloudflare Workers Static Assets**, Worker `imagefold`, account `b44d488e5898f241c3923ad02ddf779a`. `wrangler.jsonc` serves `dist/` and binds the custom domain `imagefold.site`; there is no SSR/backend. Canonical URLs and sitemap derive from `src/config/site.ts`; `public/robots.txt` uses the same production domain.
 
-First time:
+### GitHub Actions
+
+[CI and deploy](.github/workflows/ci.yml) runs for pushes and PRs targeting `main`/`develop`, plus manual dispatch:
+
+1. Install the pinned pnpm version and Node from `.nvmrc`, using the frozen lockfile.
+2. Run `pnpm validate`, then E2E on Chromium, Firefox and WebKit.
+3. Dry-run the Wrangler configuration.
+4. Deploy only on `main` push or manual dispatch on `main`, after every check passes. `develop` and PRs never deploy production.
+
+Actions have read-only repository permissions. Production runs are serialized; outdated non-production runs can be cancelled. The deployment uses the repository's locked Wrangler version. Tests do not receive Cloudflare credentials.
+
+Required [repository Actions secrets](https://github.com/dinhtintran/imagefold/settings/secrets/actions):
+
+| Secret                  | Value                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------- |
+| `CLOUDFLARE_ACCOUNT_ID` | `b44d488e5898f241c3923ad02ddf779a`                                                                |
+| `CLOUDFLARE_API_TOKEN`  | Cloudflare **Edit Cloudflare Workers** token scoped to this account and the `imagefold.site` zone |
+
+Create the API token in the Cloudflare dashboard and enter it directly into GitHub Secrets; never commit it. Local `wrangler login` uses OAuth and does not configure GitHub authentication. See [Cloudflare's GitHub Actions guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/).
+
+The zone must be active before binding the custom domain. Cloudflare assigned `diva.ns.cloudflare.com` and `robert.ns.cloudflare.com`; set these at the registrar if not already set. Zone status was pending when setup began. Wrangler manages the domain's Worker binding and certificate; verify activation before declaring the custom domain live. See [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+
+### Manual deploy and rollback
 
 ```sh
 pnpm exec wrangler login
+pnpm validate
+pnpm exec wrangler deploy --dry-run
+pnpm exec wrangler deploy
 ```
 
-Deploy:
-
-```sh
-pnpm deploy
-```
-
-To check the upload without publishing: `pnpm build && pnpm exec wrangler deploy --dry-run`.
-
-### Custom domain
-
-Once the `imagefold.online` zone is active in the Cloudflare account, uncomment the `routes` entry in `wrangler.jsonc` and deploy again. The canonical URLs, sitemap, and `robots.txt` already point to `https://imagefold.online`; if the domain changes, update `src/config/site.ts` and `public/robots.txt`.
-
-## Roadmap
-
-The tools are implemented one at a time: compressor, converter, resizer, cropper. See [the MVP plan](docs/mvp-plan.md) and `AGENTS.md` for scope and workflow rules.
-
-Track completed foundation work, unfinished tool tasks, dependencies, and release criteria in [the master roadmap checklist](docs/master-plan.md#3-lộ-trình-chi-tiết-và-checklist-tiến-độ). Post-MVP tools remain an unapproved backlog until explicitly selected.
-
-Global language rollout is documented in [the language plan](docs/language-plan.md). English remains the default; additional locales are planned in stages and have not been implemented.
+Manual deployment is for an explicitly requested release. To roll back an unhealthy release, inspect `pnpm exec wrangler deployments list` and use `pnpm exec wrangler rollback <version-id>` (or the Worker dashboard). Then revert/fix the bad commit on `main` so the next push does not reintroduce it. Verify Home, tool processing/download, headers, canonical, robots/sitemap and 404 after each release.

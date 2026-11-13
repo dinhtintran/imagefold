@@ -1,33 +1,29 @@
 ---
+import compress from '../../assets/tool-icons/compress.svg?raw';
+import resize from '../../assets/tool-icons/resize.svg?raw';
+import crop from '../../assets/tool-icons/crop.svg?raw';
+import convert from '../../assets/tool-icons/convert.svg?raw';
 import type { ToolId } from '../../config/tools';
 
 interface Props {
   id: ToolId;
+  size?: number;
 }
-
-// 24×24 stroke paths, one entry per line segment.
-const iconPaths: Record<ToolId, string[]> = {
-  compress: ['M4 14h6v6', 'M20 10h-6V4', 'M14 10l7-7', 'M3 21l7-7'],
-  resize: ['M15 3h6v6', 'M9 21H3v-6', 'M21 3l-7 7', 'M3 21l7-7'],
-  crop: ['M6 2v14a2 2 0 0 0 2 2h14', 'M18 22V8a2 2 0 0 0-2-2H2'],
-  convert: ['M8 3 4 7l4 4', 'M4 7h16', 'M16 21l4-4-4-4', 'M20 17H4'],
-};
-
-const { id } = Astro.props;
+const { id, size = 20 } = Astro.props;
+const icons: Record<ToolId, string> = { compress, resize, crop, convert };
 ---
 
-<svg
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.75"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+<span
+  class="tool-icon inline-flex shrink-0"
+  style={{ width: `${size}px`, height: `${size}px` }}
   aria-hidden="true"
 >
-  {iconPaths[id].map((path) => (
-    <path d={path} />
-  ))}
-</svg>
+  <Fragment set:html={icons[id]} />
+</span>
+<style>
+  .tool-icon :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

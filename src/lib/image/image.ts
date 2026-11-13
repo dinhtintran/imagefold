@@ -202,6 +202,7 @@ export async function encodeImage(
   quality: number,
   background = '#ffffff',
   size: { width: number; height: number } = image,
+  source = { x: 0, y: 0, width: image.width, height: image.height },
 ): Promise<EncodedImage> {
   if (!Number.isFinite(quality) || quality < 1 || quality > 100) {
     throw new ImageProcessingError('Choose a quality between 1 and 100.');
@@ -225,7 +226,17 @@ export async function encodeImage(
     }
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = 'high';
-    context.drawImage(image.bitmap, 0, 0, width, height);
+    context.drawImage(
+      image.bitmap,
+      source.x,
+      source.y,
+      source.width,
+      source.height,
+      0,
+      0,
+      width,
+      height,
+    );
     const blob = await new Promise<Blob | null>((resolve) => {
       canvas.toBlob(resolve, format, format === 'image/png' ? undefined : quality / 100);
     });

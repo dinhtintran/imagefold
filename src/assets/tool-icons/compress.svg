@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Imagefold · Compress image</title>
+  <path d="M11 7h19l8 8v25H11V7Z" fill="var(--color-accent-soft, #e7ecfc)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M30 7v8h8" fill="var(--color-accent, #1f4fe0)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2"/>
+  <circle cx="19" cy="21" r="2" fill="var(--color-ink, #111a2e)"/>
+  <path d="m16 33 7-8 5 5 3-3 3 6" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M2 27h11m-4-4 4 4-4 4m37-4H35m4-4-4 4 4 4" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+</svg>

@@ -88,7 +88,7 @@ export const tools: readonly Tool[] = [
       '1:1, 4:3, and 16:9 presets',
       'Preview before download',
     ],
-    isAvailable: false,
+    isAvailable: true,
   },
   {
     id: 'convert',

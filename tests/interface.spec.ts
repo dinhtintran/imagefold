@@ -12,13 +12,13 @@ test('compact home keeps real tool statuses visible on desktop and mobile', asyn
   await expect(cards).toHaveCount(4);
   expect(
     await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
-  ).toEqual(['/compress-image/', '/resize-image/', '/convert-image/', '/crop-image/']);
+  ).toEqual(['/compress-image/', '/resize-image/', '/crop-image/', '/convert-image/']);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
-    await expect(page.getByRole('link', { name: /Crop image.*Coming soon/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Crop image.*Available/ })).toBeVisible();
     if (width !== 320)
       await page.screenshot({ path: testInfo.outputPath(`home-${width}.png`), fullPage: true });
   }
@@ -70,5 +70,70 @@ for (const tool of ['compress', 'convert', 'resize']) {
     await details.locator('summary').click();
     await expect(details).toContainText('EXIF');
     await expect(details.locator('p')).toBeVisible();
+  });
+}
+
+for (const tool of ['compress', 'convert', 'resize', 'crop']) {
+  test(`${tool} keeps image actions compact, keyboard accessible and separate from image gestures`, async ({
+    page,
+  }, testInfo) => {
+    await page.goto(`/${tool}-image/`);
+    await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+    const image = await fixture(page);
+    image.name = 'IMG_0130-a-long-image-name-that-should-not-push-the-tool-out-of-view.jpg';
+    await page.locator('input[type=file]').setInputFiles(image);
+    const actions = page.getByRole('group', { name: 'Image actions', exact: true });
+    await expect(actions).toBeVisible();
+    await expect(actions.locator('button')).toHaveCount(2);
+    const change = actions.getByRole('button', { name: 'Change image', exact: true });
+    const reset = actions.getByRole('button', { name: 'Reset', exact: true });
+    for (const width of [1280, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await change.scrollIntoViewIfNeeded();
+      const frame = await actions.locator('..').boundingBox();
+      const bounds = await actions.boundingBox();
+      expect(frame).not.toBeNull();
+      expect(bounds).not.toBeNull();
+      expect(bounds!.x).toBeGreaterThanOrEqual(frame!.x);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(frame!.x + frame!.width);
+      expect(bounds!.y).toBeGreaterThanOrEqual(frame!.y);
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(frame!.y + frame!.height);
+      const source = page.getByRole('group', { name: 'Source image', exact: true });
+      await expect(source).toHaveCount(1);
+      await expect(source.getByText(image.name, { exact: true })).toHaveAttribute(
+        'title',
+        image.name,
+      );
+      await expect(source).toContainText('JPG · 640 × 480 px');
+      const sourceBounds = await source.boundingBox();
+      expect(sourceBounds!.y).toBeGreaterThanOrEqual(frame!.y + frame!.height);
+      if (width < 768) {
+        const settings = await page.getByRole('heading', { name: /settings$/ }).boundingBox();
+        expect(settings!.y).toBeGreaterThan(frame!.y + frame!.height);
+      }
+      expect(await change.evaluate((button) => button.clientWidth)).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+    }
+    await change.focus();
+    await expect(change.locator('span')).toHaveCSS('opacity', '1');
+    const slider = page.getByRole('slider', { name: 'Image comparison', exact: true });
+    const position = (await slider.count()) ? await slider.getAttribute('aria-valuenow') : null;
+    const chooserEvent = page.waitForEvent('filechooser');
+    await page.keyboard.press('Enter');
+    const chooser = await chooserEvent;
+    if (position !== null) await expect(slider).toHaveAttribute('aria-valuenow', position);
+    await chooser.setFiles(image);
+    await expect(actions).toBeVisible();
+    await reset.focus();
+    await expect(reset.locator('span')).toHaveCSS('opacity', '1');
+    await page.screenshot({
+      path: testInfo.outputPath(`${tool}-image-actions-mobile.png`),
+      fullPage: true,
+    });
+    await page.keyboard.press('Enter');
+    await expect(actions).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeFocused();
   });
 }

@@ -1,0 +1,222 @@
+import {
+  useRef,
+  useId,
+  useEffect,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
+import { adjustCrop, type CropRect, type CropRatio, type CropHandle } from '../../lib/image/crop';
+
+interface Props {
+  actions: ReactNode;
+  info: ReactNode;
+  url: string;
+  width: number;
+  height: number;
+  crop: CropRect;
+  ratio: CropRatio;
+  disabled: boolean;
+  onChange: (crop: CropRect) => void;
+}
+const handles: { handle: CropHandle; label: string; left: string; top: string; cursor: string }[] =
+  [
+    { handle: 'nw', label: 'top left', left: '0%', top: '0%', cursor: 'nwse-resize' },
+    { handle: 'n', label: 'top', left: '50%', top: '0%', cursor: 'ns-resize' },
+    { handle: 'ne', label: 'top right', left: '100%', top: '0%', cursor: 'nesw-resize' },
+    { handle: 'e', label: 'right', left: '100%', top: '50%', cursor: 'ew-resize' },
+    { handle: 'se', label: 'bottom right', left: '100%', top: '100%', cursor: 'nwse-resize' },
+    { handle: 's', label: 'bottom', left: '50%', top: '100%', cursor: 'ns-resize' },
+    { handle: 'sw', label: 'bottom left', left: '0%', top: '100%', cursor: 'nesw-resize' },
+    { handle: 'w', label: 'left', left: '0%', top: '50%', cursor: 'ew-resize' },
+  ];
+export default function CropSelection({
+  actions,
+  info,
+  url,
+  width,
+  height,
+  crop,
+  ratio,
+  disabled,
+  onChange,
+}: Props) {
+  const board = useRef<HTMLDivElement>(null);
+  const drag = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    crop: CropRect;
+    handle: CropHandle;
+    scaleX: number;
+    scaleY: number;
+  } | null>(null);
+  const helpId = useId();
+  useEffect(() => {
+    const cancel = () => {
+      drag.current = null;
+    };
+    window.addEventListener('resize', cancel);
+    return () => window.removeEventListener('resize', cancel);
+  }, []);
+
+  function begin(event: PointerEvent<HTMLButtonElement>, handle: CropHandle) {
+    if (disabled || event.button !== 0 || !event.isPrimary) return;
+    const bounds = board.current?.getBoundingClientRect();
+    if (!bounds?.width || !bounds.height) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.currentTarget.focus({ preventScroll: true });
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      crop,
+      handle,
+      scaleX: width / bounds.width,
+      scaleY: height / bounds.height,
+    };
+  }
+  function move(event: PointerEvent<HTMLButtonElement>) {
+    const current = drag.current;
+    if (!current || current.id !== event.pointerId || disabled) return;
+    onChange(
+      adjustCrop(
+        current.crop,
+        current.handle,
+        (event.clientX - current.x) * current.scaleX,
+        (event.clientY - current.y) * current.scaleY,
+        { width, height },
+        ratio,
+      ),
+    );
+  }
+  function end(event: PointerEvent<HTMLButtonElement>) {
+    if (drag.current?.id !== event.pointerId) return;
+    drag.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId))
+      event.currentTarget.releasePointerCapture(event.pointerId);
+  }
+  function keyboard(event: KeyboardEvent<HTMLButtonElement>, handle: CropHandle) {
+    const step = event.shiftKey ? 10 : 1;
+    const delta =
+      event.key === 'ArrowLeft'
+        ? [-step, 0]
+        : event.key === 'ArrowRight'
+          ? [step, 0]
+          : event.key === 'ArrowUp'
+            ? [0, -step]
+            : event.key === 'ArrowDown'
+              ? [0, step]
+              : null;
+    if (!delta || disabled) return;
+    event.preventDefault();
+    onChange(adjustCrop(crop, handle, delta[0]!, delta[1]!, { width, height }, ratio));
+  }
+  return (
+    <figure>
+      <h3 className="mb-2 text-sm font-semibold">Select your crop</h3>
+      <div className="relative flex min-h-64 items-center justify-center overflow-hidden rounded-lg border border-line bg-checker p-6 pt-20">
+        {actions}
+        <div
+          ref={board}
+          role="group"
+          aria-label="Crop selection"
+          className="relative shrink-0 select-none"
+          style={{
+            width: `min(100%, ${(420 * width) / height}px)`,
+            aspectRatio: `${width} / ${height}`,
+          }}
+        >
+          <img
+            src={url}
+            alt="Original image preview"
+            width={width}
+            height={height}
+            draggable={false}
+            className="block size-full"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-ink/45"
+            style={{
+              clipPath: `polygon(0% 0%, 0% 100%, ${(100 * crop.x) / width}% 100%, ${(100 * crop.x) / width}% ${(100 * crop.y) / height}%, ${(100 * (crop.x + crop.width)) / width}% ${(100 * crop.y) / height}%, ${(100 * (crop.x + crop.width)) / width}% ${(100 * (crop.y + crop.height)) / height}%, ${(100 * crop.x) / width}% ${(100 * (crop.y + crop.height)) / height}%, ${(100 * crop.x) / width}% 100%, 100% 100%, 100% 0%)`,
+            }}
+          />
+          <div
+            className="absolute border-2 border-surface outline-1 outline-accent"
+            style={{
+              left: `${(crop.x / width) * 100}%`,
+              top: `${(crop.y / height) * 100}%`,
+              width: `${(crop.width / width) * 100}%`,
+              height: `${(crop.height / height) * 100}%`,
+            }}
+          >
+            <button
+              type="button"
+              aria-label="Move crop"
+              aria-describedby={helpId}
+              disabled={disabled}
+              className="absolute inset-0 size-full cursor-move touch-none focus-visible:outline-2 focus-visible:outline-accent"
+              onPointerDown={(e) => begin(e, 'move')}
+              onPointerMove={move}
+              onPointerUp={end}
+              onPointerCancel={end}
+              onLostPointerCapture={() => {
+                drag.current = null;
+              }}
+              onKeyDown={(e) => keyboard(e, 'move')}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-1/3 border-t border-surface/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-2/3 border-t border-surface/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-1/3 border-l border-surface/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-2/3 border-l border-surface/60"
+              />
+            </button>
+            {handles.map((item) => (
+              <button
+                key={item.handle}
+                type="button"
+                aria-label={`Resize ${item.label}`}
+                aria-describedby={helpId}
+                disabled={disabled}
+                className="absolute flex size-11 -translate-x-1/2 -translate-y-1/2 touch-none items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-accent"
+                style={{ left: item.left, top: item.top, cursor: item.cursor }}
+                onPointerDown={(e) => begin(e, item.handle)}
+                onPointerMove={move}
+                onPointerUp={end}
+                onPointerCancel={end}
+                onLostPointerCapture={() => {
+                  drag.current = null;
+                }}
+                onKeyDown={(e) => keyboard(e, item.handle)}
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-3 rounded-sm border border-accent bg-surface"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <figcaption className="mt-3">
+        {info}
+        <p id={helpId} className="mt-1 text-xs leading-5 text-muted">
+          Drag to crop · Arrow keys: 1 px · Shift: 10 px
+        </p>
+      </figcaption>
+    </figure>
+  );
+}

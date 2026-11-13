@@ -299,13 +299,9 @@ test('home and tool directory show availability; converter fits mobile and deskt
 }, testInfo) => {
   for (const route of ['/', '/tools/']) {
     await page.goto(route);
-    for (const name of ['Compress image', 'Convert image', 'Resize image'])
+    for (const name of ['Compress image', 'Convert image', 'Resize image', 'Crop image'])
       await expect(
         page.getByRole('link', { name: new RegExp(name + '.*Available') }).first(),
-      ).toBeVisible();
-    for (const name of ['Crop image'])
-      await expect(
-        page.getByRole('link', { name: new RegExp(name + '.*Coming soon') }).first(),
       ).toBeVisible();
   }
   await page.goto('/convert-image/');

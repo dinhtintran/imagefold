@@ -255,7 +255,11 @@ test('reset and selecting the same file again work; stale asynchronous results c
   await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeFocused();
   await page.locator('input[type=file]').setInputFiles({ ...file, name: 'second.jpg' });
   await expect(page.getByRole('link', { name: 'Download compressed image' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'second.jpg', exact: true })).toBeVisible();
+  await expect(
+    page
+      .getByRole('group', { name: 'Source image', exact: true })
+      .getByText('second.jpg', { exact: true }),
+  ).toBeVisible();
   expect((await downloadImage(page, 'Download compressed image')).name).toBe(
     'second-compressed.jpg',
   );
@@ -297,7 +301,7 @@ test('layout fits 320px, desktop and 200% equivalent zoom; page has no runtime e
   expect(errors).toEqual([]);
 });
 
-test('all routes remain readable and other tools stay unavailable', async ({ page }) => {
+test('all routes remain readable and tool workspaces are available', async ({ page }) => {
   for (const route of [
     '/',
     '/tools/',
@@ -310,9 +314,9 @@ test('all routes remain readable and other tools stay unavailable', async ({ pag
     const response = await page.goto(route);
     expect([200, 304]).toContain(response?.status());
     await expect(page.locator('h1')).toHaveCount(1);
-    if (['/crop-image/'].includes(route)) {
-      await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
-      await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeDisabled();
+    if (route.endsWith('-image/')) {
+      await expect(page.locator('meta[name=robots][content=noindex]')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
     }
   }
 });
@@ -405,7 +409,7 @@ test('available tools are indexed and included in the sitemap', async ({ page, r
   expect(content).toContain('/compress-image/');
   expect(content).toContain('/convert-image/');
   expect(content).toContain('/resize-image/');
-  expect(content).not.toContain('/crop-image/');
+  expect(content).toContain('/crop-image/');
 });
 
 test('local high-resolution photo compresses at original dimensions', async ({ page }) => {
