@@ -1,0 +1,53 @@
+---
+import ResizerWorkspace from '../components/tool/ResizerWorkspace';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+
+<ToolLayout tool={getTool('resize')}>
+  <ResizerWorkspace client:load />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">
+      Enable JavaScript to resize images in your browser. Your images are never uploaded.
+    </p>
+  </noscript>
+  <section slot="details" aria-labelledby="resize-help" class="mx-auto max-w-4xl pt-3">
+    <h2 id="resize-help" class="text-base font-semibold tracking-tight">
+      Before you resize
+    </h2>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      <div>
+        <dt class="font-semibold">How does the aspect ratio lock work?</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          Enter a width or height in pixels. With the lock on, the other dimension follows the
+          original ratio, rounded to the nearest whole pixel. Unlock it to set both independently; a
+          different ratio stretches the image.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">Will a larger image look sharper?</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          Enlarging adds pixels, but cannot restore missing detail. Shrinking usually works best.
+          Check the fitted preview and open your download at full size to judge the result.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">Which format will I download?</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          Your original JPG, PNG or WebP format is kept. PNG and WebP keep transparency. JPG and
+          WebP use adjustable quality; file size may increase. If your browser cannot encode your
+          format, the tool shows an error rather than changing it.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">What are the limits?</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          One still JPG, PNG or WebP up to 25 MB. Input and output are limited to 64 megapixels and
+          16,383 pixels per side. Animated images and 16-bit PNG are not supported. Large images may
+          exceed device memory. Resizing applies the original orientation and removes EXIF metadata
+          including GPS; color profiles may change.
+        </dd>
+      </div>
+    </dl>
+  </section>
+</ToolLayout>

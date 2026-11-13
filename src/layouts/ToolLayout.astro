@@ -1,0 +1,146 @@
+---
+import WorkspacePlaceholder from '../components/tool/WorkspacePlaceholder.astro';
+import ToolIcon from '../components/ui/ToolIcon.astro';
+import { tools, type Tool } from '../config/tools';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+const hasWorkspace = Astro.slots.has('default');
+const otherTools = tools.filter((item) => item.id !== tool.id);
+const trustPoints = ['On your device', 'No uploads', 'Free to use'];
+---
+
+<BaseLayout title={tool.name} description={tool.description} noindex={!tool.isAvailable}>
+  <!-- Phones do not show the tool links in the header, so switch tools here. -->
+  <div class="border-line bg-surface border-b md:hidden">
+    <nav aria-label="Image tools" class="page-container">
+      <ul class="grid grid-cols-4 gap-1 py-2 sm:flex sm:gap-2">
+        {tools.map((item) => (
+          <li>
+            <a
+              href={item.path}
+              aria-current={item.id === tool.id ? 'page' : undefined}
+              class="text-muted hover:text-ink hover:bg-canvas aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent flex min-h-11 items-center justify-center gap-2 rounded-lg px-1 text-xs font-medium transition-colors sm:px-4 sm:text-sm"
+            >
+              <span aria-hidden="true" class="hidden sm:block">
+                <ToolIcon id={item.id} />
+              </span>
+              {item.shortName}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="page-container pt-8 pb-12 sm:pt-10 sm:pb-16">
+    <!-- Short header so the workspace stays above the fold. -->
+    <header class="mx-auto max-w-2xl text-center">
+      {!tool.isAvailable && (
+        <p class="text-accent bg-accent-soft mb-4 inline-block rounded-md px-2.5 py-1 text-xs font-medium">
+          {hasWorkspace ? 'Ready for testing' : 'Coming soon'}
+        </p>
+      )}
+      <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{tool.name}</h1>
+      <p class="text-muted mt-3 text-base leading-7 text-pretty">{tool.summary}</p>
+    </header>
+
+    <section aria-label="Workspace" class="mt-8">
+      <!-- A page passes its interactive tool here once it exists. -->
+      <slot>
+        <WorkspacePlaceholder tool={tool} />
+      </slot>
+      <ul
+        aria-label="Good to know"
+        class="text-muted mt-4 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm"
+      >
+        {trustPoints.map((point) => (
+          <li class="inline-flex items-center gap-2">
+            <svg
+              class="text-accent size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 5 5 9-10" />
+            </svg>
+            {point}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="border-line mx-auto mt-8 max-w-4xl border-t">
+      <details class="border-line border-b">
+        <summary class="text-muted hover:text-ink min-h-12 cursor-pointer py-4 text-sm font-medium">
+          {hasWorkspace ? 'How to use' : 'How it will work'}
+        </summary>
+        <ol class="grid gap-5 pt-1 pb-6 sm:grid-cols-3">
+          {tool.steps.map((step, index) => (
+            <li>
+              <h2 class="text-sm font-semibold">
+                {index + 1}. {step.title}
+              </h2>
+              <p class="text-muted mt-1 text-sm leading-6">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </details>
+      {Astro.slots.has('details') && (
+        <details class="border-line border-b">
+          <summary class="text-muted hover:text-ink min-h-12 cursor-pointer py-4 text-sm font-medium">
+            Tips &amp; limits
+          </summary>
+          <div class="pb-6">
+            <slot name="details" />
+          </div>
+        </details>
+      )}
+    </div>
+
+    {!tool.isAvailable && !hasWorkspace && (
+      <section
+        aria-labelledby="planned-heading"
+        class="mx-auto mt-14 grid max-w-4xl gap-5 sm:grid-cols-[1fr_1.4fr] sm:gap-8"
+      >
+        <h2 id="planned-heading" class="text-2xl font-semibold tracking-tight">
+          What’s planned
+        </h2>
+        <ul class="space-y-3">
+          {tool.plannedFeatures.map((feature) => (
+            <li class="text-muted flex items-start gap-3 text-sm leading-6">
+              <span aria-hidden="true" class="text-accent">
+                —
+              </span>
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav
+      aria-label="Other image tools"
+      class="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2"
+    >
+      {otherTools.map((item) => (
+        <a
+          href={item.path}
+          class="text-muted hover:text-accent inline-flex min-h-11 items-center gap-2 text-sm"
+        >
+          <ToolIcon id={item.id} />
+          {item.shortName}
+          {!item.isAvailable && <span class="text-xs">· Soon</span>}
+        </a>
+      ))}
+    </nav>
+  </div>
+</BaseLayout>

@@ -1,0 +1,5 @@
+dist/
+.astro/
+.wrangler/
+.claude/
+pnpm-lock.yaml

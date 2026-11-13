@@ -1,0 +1,36 @@
+---
+import type { Tool } from '../../config/tools';
+import ToolIcon from '../ui/ToolIcon.astro';
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+---
+
+<!--
+  Shaped like the real workspace (drop area + one primary action) so the page
+  does not shift when the tool ships. The button is disabled and says why.
+-->
+<div class="border-line bg-surface mx-auto max-w-4xl rounded-3xl border p-3 sm:p-4">
+  <div class="border-line bg-canvas flex min-h-72 flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center">
+    <span class="bg-accent-soft text-accent mb-6 flex size-14 items-center justify-center rounded-2xl [&_svg]:size-7">
+      <ToolIcon id={tool.id} />
+    </span>
+    <button
+      type="button"
+      disabled
+      aria-describedby="workspace-status"
+      class="bg-accent text-surface inline-flex min-h-14 cursor-not-allowed items-center justify-center rounded-xl px-8 text-lg font-semibold opacity-40"
+    >
+      Select image
+    </button>
+    <p id="workspace-status" class="mt-5 max-w-sm text-sm leading-6">
+      <strong class="font-semibold">Not available yet.</strong>{' '}
+      <span class="text-muted">
+        This tool is still being built, so you can’t select or process images here.
+      </span>
+    </p>
+  </div>
+</div>

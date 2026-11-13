@@ -1,0 +1,84 @@
+# Imagefold — Agent Instructions
+
+Imagefold (https://imagefold.online) is a free, privacy-focused image toolkit. Tagline: "Every image, made simple."
+Read this file before changing anything. `README.md` covers commands and deployment.
+
+**Priority order when goals conflict: Simplicity → Correctness → Maintainability → Performance → Extensibility.**
+
+## Current stage
+
+- **Compressor, Converter and Resizer are implemented and available.** All three have `isAvailable: true`; Home and All tools show Available. Cropper remains a placeholder with Coming soon, noindex and no sitemap entry.
+- **Current handoff:** let the user test Resizer locally, then wait for their next instruction. Do not start Cropper automatically. Remaining physical-device checks are documented separately from functional availability. A domain purchase is not required for local development; do not deploy unless requested.
+- `docs/master-plan.md` is a long-term backlog of possible tools. Nothing in it is approved scope until the user picks it.
+
+## Product rules
+
+- The MVP is four tools: Image Compressor, Image Resizer, Image Cropper, Image Format Converter (JPG, PNG, WebP only).
+- Images are processed in the browser. Never upload a user's image to a server.
+- No accounts, no ads, no popups, no forced redirects.
+- Never ship fake behavior: no simulated processing, no fake downloads, no dead links, no invented contact details or placeholder pages added to fill space.
+- Quality over quantity. Do not add tools or pages to make the product look more complete.
+- Compressor uses Download to preserve the compressed file. Copy is optional for future tools only when it serves their purpose; do not add it automatically.
+
+## Out of scope — do not build or scaffold
+
+Authentication, dashboards, databases, backend image processing, cloud storage, AI features (background removal, upscaling), an advanced editor, batch processing or ZIP export, saved presets, payments, ad systems, a CMS, a public API, state-management libraries, HEIC/GIF/SVG/PDF/AVIF conversion.
+
+Do not create folders, interfaces, services, or API clients for hypothetical future features.
+
+## Stack and architecture
+
+- Astro (static output) + TypeScript strict + Tailwind CSS v4 + pnpm. Node version is pinned in `.nvmrc`.
+- Hosting is Cloudflare Workers Static Assets (`wrangler.jsonc` serves `dist/`). Do not enable SSR or add the Cloudflare adapter unless real server functionality is introduced.
+- Every page is prerendered. The site is not a React SPA.
+- React is only for interactive tool workspaces. Hydrate it only where interaction needs it (`client:load` / `client:visible` on the tool island). Header, footer, cards, and page content stay as `.astro` components with zero client JavaScript.
+- Keep these concerns separate:
+  - `src/pages/` — routes and per-page SEO metadata
+  - `src/layouts/` — `BaseLayout.astro` (document, `<head>`, SEO) and `ToolLayout.astro` (tool page shell)
+  - `src/components/` — static UI (`layout/`, `ui/`, `tool/`)
+  - `src/config/` — `site.ts` and `tools.ts`, the single source of truth for site and tool metadata
+  - `src/lib/image/` — browser-side processing functions. Create it when the first tool is implemented, not before.
+- Processing functions must not import React. UI components must not contain image-processing algorithms.
+- Prefer native browser APIs (File, Blob/Object URL, Canvas, `createImageBitmap`, Web Workers for heavy work). Add a WebAssembly codec or an image library only when native APIs cannot meet a functional or quality requirement, and say why.
+
+## Shipping a tool
+
+1. Build the processing functions in `src/lib/image/` and the React workspace component.
+2. Pass the workspace into the tool page: `<ToolLayout tool={...}><Workspace client:load /></ToolLayout>`. The layout's default slot replaces the placeholder.
+3. Set `isAvailable: true` for that tool in `src/config/tools.ts`. This one flag removes the "Coming soon" badge and the `noindex` tag and adds the page to the sitemap. Never flip it for a tool that does not work.
+4. Extract shared pieces (file drop, validation, preview, download, reset) only once a second tool actually needs them.
+
+## Code rules
+
+- Simple, readable code with descriptive names and focused functions. A little plain code beats a clever abstraction.
+- No `any` without a documented reason. Handle errors explicitly.
+- Comments explain non-obvious decisions, never obvious code.
+- Extract shared logic only when it is genuinely shared. No premature abstraction, no unnecessary custom hooks, no generic component frameworks.
+- Do not introduce: repository/service patterns, DI containers, state-management libraries, event buses, a monorepo, or multiple packages.
+- Add a dependency only when it is clearly needed; remove unused code, imports, and packages.
+- Configuration with several consumers lives in `src/config/`.
+
+## Design rules
+
+- Modern minimal utility: it should feel like polished software, not an ad-heavy tools site.
+- Use the tokens in `src/styles/global.css` (`canvas`, `surface`, `ink`, `muted`, `line`, `accent`, `accent-soft`). Do not hardcode new colors in components.
+- Geist typography, moderate radii, subtle borders, minimal shadows, restrained accent color.
+- Keep visible copy concise: tools first on Home, short task summaries, and one primary next action. Put longer guidance and file metadata explanations in native details disclosures; keep validation, output sizes, unsupported-format messages and enlargement warnings visible.
+- No gradients, hero illustrations, decorative elements, or unnecessary animation. Light theme only for now.
+- Accessibility is required: semantic HTML, one `h1` per page with a correct heading order, visible focus states, keyboard access, responsive from mobile up.
+
+## SEO rules
+
+- Every page gets a unique title and description through `BaseLayout`. Canonical URL and Open Graph tags are generated there.
+- Unfinished pages stay `noindex` and out of the sitemap. Do not publish thin or keyword-stuffed pages.
+- All routes use a trailing slash (`trailingSlash: 'always'`). Write internal links that way.
+
+## Workflow
+
+- Use pnpm only. Keep `pnpm-lock.yaml` as the single lockfile.
+- After any change, run `pnpm validate` (type check, lint, format check, production build). All four must pass before the work is called done.
+- Run `pnpm format` before finishing.
+- For the dev server use `pnpm exec astro dev --background`; manage it with `astro dev status`, `astro dev logs`, and `astro dev stop`.
+- Do not deploy (`pnpm deploy`) or commit unless the user asks.
+- This is a small single-package project. Work on it directly; do not set up agent swarms or extra tooling for it.
+- When a task is finished, stop and report what changed, the validation results, and any known limitations.

@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+
+import logo from '../../../public/logo.png';
+import { site } from '../../config/site';
+import { tools } from '../../config/tools';
+
+const currentPath = Astro.url.pathname;
+// No display utility here: tool links add `hidden md:inline-flex`, and a base
+// `inline-flex` would override `hidden` and show them on phones.
+const linkClass =
+  'text-muted hover:text-ink hover:bg-canvas aria-[current=page]:bg-accent-soft aria-[current=page]:text-accent min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium transition-colors';
+---
+
+<header class="border-line bg-surface sticky top-0 z-10 border-b">
+  <div class="page-container flex min-h-16 items-center justify-between gap-4">
+    <a
+      href="/"
+      class="flex min-h-11 shrink-0 items-center gap-1.5 text-lg font-semibold tracking-tight"
+    >
+      <Image src={logo} alt="" width={32} height={32} loading="eager" />
+      {site.name}
+    </a>
+
+    <nav aria-label="Main" class="flex items-center gap-1">
+      {tools.map((tool) => (
+        <a
+          href={tool.path}
+          aria-current={currentPath === tool.path ? 'page' : undefined}
+          class:list={[linkClass, 'hidden md:inline-flex']}
+        >
+          {tool.shortName}
+        </a>
+      ))}
+      <a
+        href="/tools/"
+        aria-current={currentPath === '/tools/' ? 'page' : undefined}
+        class:list={[linkClass, 'ml-2 inline-flex border border-line']}
+      >
+        All tools
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,38 @@
+---
+import ToolCard from '../components/ui/ToolCard.astro';
+import { site } from '../config/site';
+import { tools } from '../config/tools';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const orderedTools = [...tools].sort((a, b) => Number(b.isAvailable) - Number(a.isAvailable));
+---
+
+<BaseLayout>
+  <div class="page-container max-w-5xl pb-16 sm:pb-24">
+    <header class="mx-auto max-w-2xl pt-14 pb-10 text-center sm:pt-20 sm:pb-12">
+      <h1 class="text-4xl leading-tight font-semibold tracking-[-0.04em] text-balance sm:text-5xl">
+        {site.tagline}
+      </h1>
+      <p class="text-muted mt-4 text-base leading-7 sm:text-lg">
+        Simple image tools. Right in your browser.
+      </p>
+    </header>
+    <section aria-labelledby="tools-heading">
+      <h2 id="tools-heading" class="sr-only">
+        Image tools
+      </h2>
+      <ul class="grid gap-3 sm:grid-cols-2 sm:gap-4">
+        {orderedTools.map((tool) => (
+          <li class="grid">
+            <ToolCard tool={tool} />
+          </li>
+        ))}
+      </ul>
+    </section>
+    <p class="text-muted mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+      <span>Free to use</span>
+      <span>No uploads</span>
+      <span>No sign-up</span>
+    </p>
+  </div>
+</BaseLayout>

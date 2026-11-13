@@ -1,0 +1,29 @@
+// @ts-check
+import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'astro/config';
+
+import { site } from './src/config/site.ts';
+import { tools } from './src/config/tools.ts';
+
+const unavailableToolUrls = tools
+  .filter((tool) => !tool.isAvailable)
+  .map((tool) => site.url + tool.path);
+
+// https://astro.build/config
+export default defineConfig({
+  site: site.url,
+  output: 'static',
+  trailingSlash: 'always',
+  integrations: [
+    react(),
+    sitemap({
+      // Placeholder tool pages are noindex, so keep them out of the sitemap too.
+      filter: (page) => !unavailableToolUrls.includes(page),
+    }),
+  ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

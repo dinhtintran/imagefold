@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #fafaf8;
+  --color-surface: #ffffff;
+  --color-ink: #18181b;
+  --color-muted: #5f5f67;
+  --color-line: #e6e6e1;
+  --color-accent: #3758f9;
+  --color-accent-strong: #2743d6;
+  --color-accent-soft: #eef1ff;
+
+  /* Subtle accent shadow for the image comparison handle. */
+  --shadow-lift: 0 12px 28px -16px rgb(55 88 249 / 0.35);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+}
+
+/* Shared horizontal bounds for header, main content, and footer. */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 74rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}

@@ -1,0 +1,41 @@
+---
+import { site } from '../../config/site';
+import { tools } from '../../config/tools';
+
+const year = new Date().getFullYear();
+const linkClass =
+  'hover:text-accent inline-flex min-h-11 items-center rounded-sm transition-colors';
+---
+
+<footer class="border-line bg-surface border-t">
+  <div class="page-container text-muted flex flex-col gap-5 py-7 text-sm lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <a
+        href="/"
+        class="text-ink inline-flex min-h-11 items-center text-base font-semibold tracking-tight"
+      >
+        {site.name}
+      </a>
+      <p class="text-xs">
+        © {year} {site.name}. {site.tagline}
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="flex flex-wrap gap-x-5 gap-y-1">
+        {tools.map((tool) => (
+          <li>
+            <a href={tool.path} class={linkClass}>
+              {tool.shortName}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/tools/" class={linkClass}>
+            All tools
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>
