@@ -134,6 +134,6 @@ Manual deployment is for an explicitly requested release. To roll back an unheal
 
 ## Analytics
 
-Google Tag Manager container `GTM-PMVNKN4H` is configured in `src/config/site.ts` and loaded by `BaseLayout` only on `imagefold.site`, keeping localhost and other preview hosts out of analytics. The public container currently includes GA4 destination `G-38ZYR59W1W`. Use Tag Manager to manage the Google tag; do not add a second gtag.js installation. This code change has not yet been deployed.
+Google Tag Manager container `GTM-PMVNKN4H` is configured in `src/config/site.ts` and loaded by `BaseLayout` only on `imagefold.site`, keeping localhost and other preview hosts out of analytics. The public container currently includes GA4 destination `G-38ZYR59W1W`. Use Tag Manager to manage the Google tag; do not add a second gtag.js installation. Deployed on 14 November 2026 from commit `286658e`; the production browser check observed GA4 collection requests for this destination. Reports inside the owner’s GA4 account remain unverified.
 
 The browser check confirmed a GA4 collection request from the build under a simulated production hostname, intercepted before submission. This does not verify reporting in the owner's GA4 account. Custom tool/download events remain unimplemented. Keep Privacy Policy current when changing tags.

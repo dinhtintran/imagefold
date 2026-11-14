@@ -8,6 +8,14 @@ Hướng dẫn chung cho bốn công cụ, gộp từ các file `*-testing.md` c
 
 Live HTTP kiểm chứng sáu route indexable trả 200 và canonical đúng; favicon `/favicon.png` là PNG 96×96, apple-touch-icon là PNG 180×180; title mới và `WebSite` JSON-LD chỉ có trên Home. Robots và hai sitemap trả 200. Không xác nhận Google đã recrawl hoặc đã hiển thị favicon/sitelinks. Không thay thế UAT thiết bị thật.
 
+## Phát hành trang thông tin, logo và GTM — 14/11/2026
+
+- Commit `286658e`, [CI develop](https://github.com/dinhtintran/imagefold/actions/runs/43607183453): Chromium 67 đạt/1 bỏ qua, Firefox và WebKit mỗi engine 66 đạt/2 bỏ qua; tổng 199 đạt, 5 bỏ qua theo cấu hình, không lỗi. Local `pnpm validate` đạt.
+- CI main cùng commit bị gián đoạn tại WebKit và kẹt Complete job; gửi cancel/force-cancel. Sau khi đủ ba engine trên develop đạt, deploy trực tiếp theo yêu cầu người dùng. Cloudflare version `5bff305d-7f04-47e4-9627-ae7c16b6a76d`. Không ghi CI main auto-deploy thành công.
+- Live Home/About/Privacy/Contact trả 200, canonical và footer ba nhóm đúng ở 390/1440 px; Contact mailto đúng email được cung cấp, sitemap chứa ba route mới. Favicon 96×96 có alpha, không có pixel nền trắng đục. Header có PNG 1×/2×/3×.
+- Smoke production bốn tool đều xử lý/tải file thật đúng định dạng và pixel; compressor giảm dung lượng; không ghi nhận upload ảnh hoặc lỗi JavaScript.
+- Live GTM tạo request GA4 tới `G-38ZYR59W1W`; localhost không nạp GTM. Kiểm tra trình duyệt chặn request analytics, gồm endpoint dự phòng `www.google.com/g/collect`, để hạn chế traffic test vào báo cáo. Không xác minh dashboard GA4 hoặc custom conversion.
+
 ## Chạy kiểm thử
 
 Node 24 (`nvm use`), pnpm và browser binary Playwright:

@@ -15,7 +15,7 @@
 | Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                              |
 | Công cụ sau MVP                              | Chưa được chọn; xem [backlog](backlog.md)                                                |
 
-**Yêu cầu hiện tại:** lập kế hoạch SEO và marketing 30 ngày; chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
+**Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
 ## Cập nhật hiển thị tìm kiếm — 14/11/2026
 
@@ -32,14 +32,15 @@ Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nh
 - [x] Đã triển khai local `/about/` và `/privacy/`, metadata riêng, footer và sitemap; nội dung khớp bốn tool, xử lý trên thiết bị và Cloudflare analytics.
 - [x] Đã triển khai local `/contact/` với email công khai do chủ dự án cung cấp: `cvtrandinhtin@gmail.com`; liên kết mailto thật, footer, sitemap và hướng dẫn báo lỗi. Privacy giải thích riêng dữ liệu người dùng tự gửi qua email. Không có form gửi hoặc backend.
 - [x] Chủ dự án cung cấp email và yêu cầu commit/deploy các thay đổi. Terms chưa được yêu cầu trong lượt này.
-- [ ] Xác minh ba trang trên production sau CI/CD.
+- [x] Đã deploy commit `286658e` ngày 14/11; live `/about/`, `/privacy/`, `/contact/` trả 200, có metadata/canonical/sitemap và link footer đúng; kiểm tra 390/1440 px đạt.
 
-## Google Tag Manager — triển khai local 14/11/2026
+## Google Tag Manager — phát hành 14/11/2026
 
 - [x] Gắn container `GTM-PMVNKN4H` trong BaseLayout theo [snippet mới của Google](https://support.google.com/tagmanager/answer/14847097), chỉ nạp khi hostname là `imagefold.site`; không nạp trên localhost/dev/preview hostname khác.
 - [x] Container công khai trả HTTP 200 và chứa tag `G-38ZYR59W1W`. Privacy cập nhật Google Tag Manager/Analytics và cookies; không gắn thêm gtag.js riêng tránh trùng.
 - [x] Browser check bản build: localhost không nạp GTM; mô phỏng hostname production nạp container thật và tạo request GA4 tới `G-38ZYR59W1W`, không lỗi JS. Request thu thập bị chặn trước khi gửi trong kiểm thử.
-- [ ] Commit/deploy và kiểm tra live; chưa có bằng chứng dữ liệu trong báo cáo GA4, chưa triển khai custom event cho tool/Download. Có container không đồng nghĩa đo đủ funnel.
+- [x] Commit `286658e` đã deploy trực tiếp sau khi [CI develop cùng commit](https://github.com/dinhtintran/imagefold/actions/runs/43607183453) đạt đủ Chromium/Firefox/WebKit (199 đạt, 5 bỏ qua). [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43607185321) bị kẹt ở WebKit Complete job sau khi bước test bị hủy; đã gửi cancel/force-cancel, không ghi main pipeline thành công. Cloudflare version `5bff305d-7f04-47e4-9627-ae7c16b6a76d`; live GTM gọi đúng GA4.
+- [ ] Xác minh dữ liệu trong báo cáo GA4; chưa triển khai custom event cho tool/Download. Có container không đồng nghĩa đo đủ funnel.
 
 ## Tra cứu và cách cập nhật
 
