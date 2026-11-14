@@ -98,6 +98,12 @@ Probe Chromium native touch qua CDP tại 390 px: kéo thực sự thay vị tr�
 - [ ] Người dùng test chữ/logo thực tế, PNG trong suốt, file lớn và thao tác trên điện thoại thật.
 - [ ] Commit/deploy khi người dùng yêu cầu.
 
+## Release CI — sửa menu xoay sau kiểm chứng Linux, 15/11/2026
+
+Lượt main `43631101745`, commit `29d7368`: Chromium và Firefox đạt; WebKit Linux có một lỗi trong ca menu xoay của Resizer (`boundingBox` thành null sau khi vừa thấy popover). Deploy bị chặn đúng thiết kế; chưa đưa bản này lên production.
+
+Tái hiện trên WebKit local: mở menu rồi gửi scroll notification khi anchor không đổi (`x=223, y=389, 44×44`) vẫn làm menu đóng. Listener trước đây đóng với mọi scroll/resize, bao gồm notification focus/layout đến muộn. Sửa để chỉ dismiss khi anchor hoặc viewport thực sự thay đổi; vẫn bỏ qua scroll bên trong menu. Listener được gắn từ lúc mount, kiểm tra trạng thái native `:popover-open`, tránh bỏ lỡ scroll ngay sau mở khi sự kiện toggle của browser chưa tới React. Bổ sung vào ca keyboard/popover cho cả bốn tool: notification không đổi geometry giữ menu mở, scroll thật và viewport resize thật đóng menu. Không thêm sleep hoặc retry để che lỗi.
+
 ## Chạy kiểm thử
 
 Node 24 (`nvm use`), pnpm và browser binary Playwright:

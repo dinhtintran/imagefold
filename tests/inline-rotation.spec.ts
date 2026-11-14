@@ -140,12 +140,27 @@ for (const tool of tools) {
     await button.focus();
     await page.keyboard.press('Enter');
     await expect(panel).toBeVisible();
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event('scroll'));
+      window.dispatchEvent(new Event('resize'));
+    });
+    await expect(panel).toBeVisible();
     const box = await panel.boundingBox();
+    expect(box).not.toBeNull();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(320);
     await page.keyboard.press('Escape');
     await expect(panel).not.toBeVisible();
     await expect(button).toBeFocused();
+    await button.click();
+    await expect(panel).toBeVisible();
+    await page.evaluate(() => window.scrollBy(0, 60));
+    await expect(panel).not.toBeVisible();
+    await button.click();
+    await expect(panel).toBeVisible();
+    await page.setViewportSize({ width: 340, height: 800 });
+    await expect(panel).not.toBeVisible();
+    await page.setViewportSize({ width: 320, height: 800 });
     await button.click();
     await page.getByRole('heading', { level: 1 }).click();
     await expect(panel).not.toBeVisible();

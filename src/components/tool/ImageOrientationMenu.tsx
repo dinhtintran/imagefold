@@ -16,12 +16,25 @@ export default function ImageOrientationMenu({
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const openingGeometry = useRef({ top: 0, left: 0, width: 0, height: 0 });
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState({ top: 0, left: 0 });
   useEffect(() => {
-    if (!open) return;
     const dismiss = (event: Event) => {
+      if (!panel.current?.matches(':popover-open')) return;
       if (event.target instanceof Node && panel.current?.contains(event.target)) return;
+      const bounds = button.current?.getBoundingClientRect();
+      const initial = openingGeometry.current;
+      // Focus can queue scroll/resize notifications that arrive after opening.
+      // Only dismiss when the anchor or viewport has actually moved.
+      if (
+        bounds &&
+        Math.abs(bounds.top - initial.top) < 0.5 &&
+        Math.abs(bounds.left - initial.left) < 0.5 &&
+        window.innerWidth === initial.width &&
+        window.innerHeight === initial.height
+      )
+        return;
       if (panel.current?.matches(':popover-open')) panel.current.hidePopover();
     };
     window.addEventListener('scroll', dismiss, true);
@@ -30,7 +43,7 @@ export default function ImageOrientationMenu({
       window.removeEventListener('scroll', dismiss, true);
       window.removeEventListener('resize', dismiss);
     };
-  }, [open]);
+  }, []);
   function choose(next: Rotation) {
     panel.current?.hidePopover();
     button.current?.focus({ preventScroll: true });
@@ -47,6 +60,12 @@ export default function ImageOrientationMenu({
         className="group relative flex size-11 items-center justify-center rounded-md text-muted hover:bg-accent-soft hover:text-accent disabled:cursor-wait disabled:opacity-40"
         onClick={() => {
           const bounds = button.current!.getBoundingClientRect();
+          openingGeometry.current = {
+            top: bounds.top,
+            left: bounds.left,
+            width: window.innerWidth,
+            height: window.innerHeight,
+          };
           setPosition({
             top: Math.max(8, Math.min(window.innerHeight - 280, bounds.bottom + 8)),
             left: Math.max(8, Math.min(window.innerWidth - 232, bounds.right - 224)),
