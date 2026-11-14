@@ -1,3 +1,4 @@
+import { loadOrientedImage, originalRotation, type Rotation } from '../../lib/image/rotate';
 import { useEffect, useId, useRef, useState } from 'react';
 import ImageFileWorkspace, { primaryButton } from './ImageFileWorkspace';
 import CropSelection from './CropSelection';
@@ -48,6 +49,7 @@ export default function CropperWorkspace() {
     urls: Set<string>;
     resultUrls: Set<string>;
   }>({ image: null, urls: new Set(), resultUrls: new Set() });
+  const [orientation, setOrientation] = useState<Rotation>(originalRotation);
   const [selected, setSelected] = useState<SelectedImage | null>(null);
   const [rect, setRect] = useState<CropRect>(emptyRect);
   const [draft, setDraft] = useState<CropDraft>(cropDraft(emptyRect));
@@ -83,6 +85,7 @@ export default function CropperWorkspace() {
     for (const url of resources.current.urls) URL.revokeObjectURL(url);
     resources.current.urls.clear();
     clearResult();
+    setOrientation(originalRotation);
     setSelected(null);
     setRect(emptyRect);
     setDraft(cropDraft(emptyRect));
@@ -165,6 +168,38 @@ export default function CropperWorkspace() {
         ?.focus({ preventScroll: true }),
     );
   }
+  async function rotateInput(next: Rotation) {
+    if (!selected || busy) return;
+    const request = ++operation.current;
+    clearResult();
+    setError('');
+    setBusy('reading');
+    try {
+      const image = await loadOrientedImage(selected.file, next);
+      if (request !== operation.current) {
+        image.bitmap.close();
+        return;
+      }
+      const url = URL.createObjectURL(image.preview ?? selected.file);
+      resources.current.image?.bitmap.close();
+      for (const oldUrl of resources.current.urls) URL.revokeObjectURL(oldUrl);
+      resources.current.urls.clear();
+      resources.current.urls.add(url);
+      resources.current.image = image;
+      setSelected({ ...selected, url, width: image.width, height: image.height });
+      setOrientation(next);
+      updateRect(centeredCrop(image, ratio));
+    } catch (cause) {
+      if (request === operation.current)
+        setError(
+          cause instanceof ImageProcessingError
+            ? cause.message
+            : 'The image could not be rotated. Try again or choose a smaller image.',
+        );
+    } finally {
+      if (request === operation.current) setBusy(null);
+    }
+  }
   async function applyCrop() {
     const image = resources.current.image;
     if (!image || !selected || busy || validation) return;
@@ -213,6 +248,12 @@ export default function CropperWorkspace() {
       reading={busy === 'reading'}
       onFiles={(files) => void selectFiles(files)}
       onReset={reset}
+      orientation={{
+        value: orientation,
+        onChange: (next) => void rotateInput(next),
+        disabled: !!busy,
+        notice: 'Orientation adjusted · crop reset.',
+      }}
     >
       {(imageActions, imageInfo) => (
         <>

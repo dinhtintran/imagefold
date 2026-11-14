@@ -7,7 +7,7 @@ interface Props {
   compressed: string | null;
   width: number;
   height: number;
-  resultLabel?: 'Compressed' | 'Converted';
+  resultLabel?: 'Compressed' | 'Converted' | 'Processed';
 }
 
 export default function ImagePreview({

@@ -171,7 +171,7 @@ export async function inspectImage(file: File): Promise<ImageHeader> {
   return header;
 }
 
-export async function loadImage(file: File): Promise<LoadedImage> {
+export async function loadImage(file: File, withPreview = true): Promise<LoadedImage> {
   const header = await inspectImage(file);
   if (typeof createImageBitmap !== 'function') {
     throw new ImageProcessingError(
@@ -188,7 +188,7 @@ export async function loadImage(file: File): Promise<LoadedImage> {
   }
   try {
     checkDimensions(bitmap.width, bitmap.height);
-    const preview = await createPreview(bitmap, bitmap.width, bitmap.height);
+    const preview = withPreview ? await createPreview(bitmap, bitmap.width, bitmap.height) : null;
     return { format: header.format, width: bitmap.width, height: bitmap.height, bitmap, preview };
   } catch (error) {
     bitmap.close();
@@ -203,6 +203,12 @@ export async function encodeImage(
   background = '#ffffff',
   size: { width: number; height: number } = image,
   source = { x: 0, y: 0, width: image.width, height: image.height },
+  drawTransform?: {
+    matrix: [number, number, number, number, number, number];
+    width: number;
+    height: number;
+  },
+  paint?: (context: CanvasRenderingContext2D) => void,
 ): Promise<EncodedImage> {
   if (!Number.isFinite(quality) || quality < 1 || quality > 100) {
     throw new ImageProcessingError('Choose a quality between 1 and 100.');
@@ -226,6 +232,7 @@ export async function encodeImage(
     }
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = 'high';
+    if (drawTransform) context.setTransform(...drawTransform.matrix);
     context.drawImage(
       image.bitmap,
       source.x,
@@ -234,9 +241,13 @@ export async function encodeImage(
       source.height,
       0,
       0,
-      width,
-      height,
+      drawTransform?.width ?? width,
+      drawTransform?.height ?? height,
     );
+    if (paint) {
+      context.resetTransform();
+      paint(context);
+    }
     const blob = await new Promise<Blob | null>((resolve) => {
       canvas.toBlob(resolve, format, format === 'image/png' ? undefined : quality / 100);
     });
@@ -273,14 +284,15 @@ export async function encodeImage(
   }
 }
 
-async function createPreview(
+export async function createPreview(
   source: CanvasImageSource,
   width: number,
   height: number,
+  force = false,
 ): Promise<Blob | null> {
-  if (width * height <= LARGE_IMAGE_PIXELS) return null;
+  if (!force && width * height <= LARGE_IMAGE_PIXELS) return null;
   const canvas = document.createElement('canvas');
-  const scale = PREVIEW_EDGE / Math.max(width, height);
+  const scale = Math.min(1, PREVIEW_EDGE / Math.max(width, height));
   canvas.width = Math.max(1, Math.round(width * scale));
   canvas.height = Math.max(1, Math.round(height * scale));
   try {

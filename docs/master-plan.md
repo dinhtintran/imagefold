@@ -1,21 +1,29 @@
 # Master Plan — Imagefold
 
-Đối chiếu mã nguồn và kết quả làm việc ngày **13/11/2026**. Đây là nơi duy nhất theo dõi phạm vi đang làm và tiến độ tổng thể.
+Đối chiếu mã nguồn và kết quả làm việc đến ngày **15/11/2026**. Đây là nơi duy nhất theo dõi phạm vi đang làm và tiến độ tổng thể.
 
 ## Hiện trạng và bước tiếp theo
 
-| Hạng mục                                     | Trạng thái                                                                               |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Nền tảng Astro static                        | Đã có                                                                                    |
-| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                         |
-| Index và sitemap                             | Cả bốn route có trong bản build; không đồng nghĩa đã xuất hiện trên Google               |
-| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt |
-| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                  |
-| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công              |
-| Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                              |
-| Công cụ sau MVP                              | Chưa được chọn; xem [backlog](backlog.md)                                                |
+| Hạng mục                                     | Trạng thái                                                                                                            |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Nền tảng Astro static                        | Đã có                                                                                                                 |
+| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                                                      |
+| Index và sitemap                             | 11 URL indexable trong build (thêm Rotate và Watermark), production hiện có 9; không đồng nghĩa Google đã index       |
+| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt                              |
+| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                                               |
+| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công                                           |
+| Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                                                           |
+| Công cụ sau MVP                              | D2-03 Rotate/Flip và D2-16 Watermark đã triển khai local; chờ người dùng test, chưa deploy; xem [backlog](backlog.md) |
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
+
+## Phát hành Rotate, Watermark và SEO — 15/11/2026
+
+- [x] Chủ dự án yêu cầu commit và deploy toàn bộ thay đổi hiện có: SEO/sharing, Rotate/Flip, shortcut xoay trong bốn tool MVP và Watermark.
+- [x] Trước phát hành: hồi quy local 340 đạt / 5 bỏ qua theo cấu hình / 0 lỗi, đủ Chromium/Firefox/WebKit; `pnpm validate` đạt. Bản cuối chờ ảnh nguồn render trước kiểm tra pixel chữ, test chữ đạt cả ba engine.
+- [ ] GitHub CI cùng commit đạt và deploy Cloudflare.
+- [ ] Kiểm tra production: sáu tool Available, xử lý/download thật, canonical/schema, OG, robots/sitemap, 404 và không lỗi JS.
+- [ ] Người dùng test UX/chất lượng và điện thoại thật; lệnh deploy không thay cho xác nhận UAT.
 
 ## Cập nhật hiển thị tìm kiếm — 14/11/2026
 
@@ -41,6 +49,43 @@ Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nh
 - [x] Browser check bản build: localhost không nạp GTM; mô phỏng hostname production nạp container thật và tạo request GA4 tới `G-38ZYR59W1W`, không lỗi JS. Request thu thập bị chặn trước khi gửi trong kiểm thử.
 - [x] Commit `286658e` đã deploy trực tiếp sau khi [CI develop cùng commit](https://github.com/dinhtintran/imagefold/actions/runs/43607183453) đạt đủ Chromium/Firefox/WebKit (199 đạt, 5 bỏ qua). [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43607185321) bị kẹt ở WebKit Complete job sau khi bước test bị hủy; đã gửi cancel/force-cancel, không ghi main pipeline thành công. Cloudflare version `5bff305d-7f04-47e4-9627-ae7c16b6a76d`; live GTM gọi đúng GA4.
 - [ ] Xác minh dữ liệu trong báo cáo GA4; chưa triển khai custom event cho tool/Download. Có container không đồng nghĩa đo đủ funnel.
+
+## Công cụ sau MVP — ghi nhận 14/11/2026
+
+- [x] Ghi mong muốn Beautiful Screenshot, mockup app kiểu Notes macOS và hai dạng progress (thẻ tiến độ + ảnh trước–sau/nhiều mốc) vào [backlog](backlog.md#ưu-tiên-tiếp-theo-và-ý-tưởng-chủ-dự-án--14112026). Đây là hoàn thành ghi chú, không phải triển khai công cụ.
+- [x] Chủ dự án yêu cầu ưu tiên công cụ iLoveIMG có ở đợt tới. Đã phân bổ toàn bộ mã backlog theo chặng 2A/2B/2C/2D, rồi nhóm sáng tạo và tiện ích chuyên biệt; bảng đầu backlog thay thứ tự cũ.
+- [x] Người dùng đã giao triển khai D2-03 Xoay/lật thành tool riêng trước khi tích hợp vào preview các tool khác.
+- [ ] Người dùng test Rotator local; Watermark đã được giao tiếp theo, không coi đây là xác nhận UAT. Không tự bắt đầu Meme/Resize %.
+
+## D2-03 — Rotate / Flip — triển khai local 14/11/2026
+
+- [x] `/rotate-image/` với xoay trái/phải 90°, xoay 180°, lật ngang/dọc theo trục ảnh đang thấy; tổ hợp thao tác giữ đúng thứ tự.
+- [x] Preview cập nhật ngay; reset thay đổi giữ ảnh, đổi ảnh/reset toàn bộ qua icon trên preview; file metadata dưới ảnh. Apply changes tạo file thật, sau đó Download là hành động chính; không thêm Copy.
+- [x] Dùng lại pipeline validation/decode/encode và bounded preview; JPG/PNG/WebP, 25 MiB / 64 MP / 16.383 px. EXIF orientation được áp trước thao tác; PNG giữ decoded pixel/alpha, JPEG/WebP re-encode có thể mất chi tiết hoặc tăng dung lượng. Không quảng bá lossless JPEG.
+- [x] Home/All tools/header/footer/related tools có Rotate Available trong source; sitemap và WebApplication schema tự nhận từ cấu hình. Tăng grid/nav để năm tool không tràn; thêm icon SVG cùng bộ. OG image nguồn được tạo lại với năm công cụ.
+- [x] Bộ test Rotator kiểm tra pixel bằng oracle độc lập, format/alpha, EXIF, thao tác huỷ nhau, đổi ảnh, lỗi, stale result, bàn phím/mobile và ảnh 20 MP. Bằng chứng/kết quả cuối tại [testing](testing.md).
+- [ ] Người dùng test chất lượng/UX và điện thoại thật tại local trước công cụ tiếp theo.
+- [ ] Commit/deploy (chưa được yêu cầu); production hiện vẫn có bốn công cụ MVP. Đã bổ sung menu xoay/lật input cho bốn tool cũ trên source, chưa deploy.
+
+## Xoay/lật input trong bốn tool MVP — local 14/11/2026
+
+- [x] Theo yêu cầu mới, thêm một icon Rotate trên preview Compressor/Converter/Resizer/Cropper. Menu native popover nhỏ có xoay trái/phải 90°, lật ngang/dọc và khôi phục hướng gốc; Escape, click ngoài hoặc cuộn/resize đóng menu. Tool Rotate riêng giữ nguyên.
+- [x] Luôn dựng working bitmap từ file gốc bằng Canvas, không encode JPEG/WebP trung gian; gộp nhiều thao tác theo đúng trục đang thấy. Đổi ảnh/reset huỷ thao tác cũ, giải phóng bitmap/URL và phục hồi orientation.
+- [x] Converter giữ format/nền/quality; Resizer giữ quality/lock và hoán đổi target width/height khi quay một phần tư vòng; Cropper bỏ output cũ, đặt lại crop hợp lệ theo ratio hiện có và huỷ drag cũ khi nguồn đổi.
+- [x] Compressor tự xử lý lại bằng quality hiện có. Khi đã xoay và encode không nhỏ hơn file gốc, vẫn cho tải file đúng hướng với thông báo thật, không gọi là giảm dung lượng và không rơi về raw file chưa xoay. Restore orientation khôi phục fallback byte-identical cũ.
+- [x] Nút Select image chỉ bật sau hydration để không bỏ qua lần chọn file rất sớm. Thêm test chặn tải chunk React để kiểm chứng trạng thái này.
+- [x] 16 test tích hợp mới kiểm tra download/pixel, giữ cài đặt, crop, fallback, keyboard/popover và races/resources; probe ảnh 20 MP trên Chromium giữ working bitmap full-resolution với preview ≤1.200 px. Kết quả regression cuối tại [testing](testing.md).
+- [ ] Chủ dự án thử UX/điện thoại thật; commit/deploy khi được yêu cầu. Không bắt đầu tool khác tự động.
+
+## D2-16 — Watermark — triển khai local 15/11/2026
+
+- [x] Người dùng giao công cụ tiếp theo. `/watermark-image/` thêm một lớp chữ hoặc logo JPG/PNG/WebP; preview kéo trực tiếp, bàn phím (1 px / Shift 10 px) và chín vị trí nhanh.
+- [x] Chỉnh kích thước/opacity; chữ có màu tùy chọn, Geist tải trước khi đo/vẽ, chữ dài tự thu để vừa ảnh. Glyph ngoài bộ font phụ thuộc fallback của thiết bị; lỗi tải font hiển thị rõ. Không có lớp lặp, nhiều layer hoặc batch.
+- [x] Preview ≤1.200 px và xuất full-resolution dùng chung geometry/draw với typography đặt rõ, tránh khác biệt CSS giữa canvas trên trang và canvas xuất. Native encode chỉ khi Apply, giữ format, alpha PNG/WebP và áp dụng validation chung cho cả ảnh/logo. Đổi cài đặt bỏ download cũ; reset/đổi ảnh loại kết quả stale và giải phóng tài nguyên.
+- [x] Home/All tools/header/footer/sitemap/schema có Watermark Available trong source, SVG cùng bộ; nav responsive cho sáu tool. Không thêm menu Rotate vào Watermark ở đợt này.
+- [x] `pnpm format` và `pnpm validate` đạt; hồi quy ba engine: 340 đạt, 5 bỏ qua theo cấu hình, 0 lỗi. Riêng Watermark 33/33 đạt; xem [testing](testing.md).
+- [ ] Chủ dự án thử chữ/logo thực tế và điện thoại thật.
+- [ ] Commit/deploy khi được yêu cầu. Không bắt đầu Meme tự động.
 
 ## Tra cứu và cách cập nhật
 
@@ -148,8 +193,9 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 
 - [ ] Người dùng duyệt bốn tool và UX; hoàn tất ma trận thiết bị thật trong [testing](testing.md).
 - [ ] Rà nội dung hướng dẫn/FAQ theo chức năng thật; không còn mô tả "sắp có" cho tool đã hoạt động.
-- [ ] Viết Privacy và Terms đúng cách xử lý dữ liệu, tạo route và link footer thật.
-- [ ] Bổ sung `og:image`, icon cần cho chia sẻ/thiết bị và kiểm tra hiển thị link.
+- [x] Privacy, About, Contact đã lên production theo yêu cầu; thông tin liên hệ thật và footer chia nhóm. Terms chưa được yêu cầu, không tự tạo.
+- [x] Source có `og:image` và X card, icon/favicon đã triển khai; browser audit bản build đạt.
+- [ ] Deploy ảnh OG/schema/robots mới rồi kiểm tra preview nền tảng chia sẻ.
 - [ ] Audit accessibility/zoom, Lighthouse, link/heading/metadata/canonical/noindex toàn site; lưu môi trường và kết quả.
 - [x] Bộ kiểm thử CI đủ ba engine đạt 199 pass, 5 skip có lý do; smoke test production bốn tool không ghi nhận upload ảnh.
 - [x] Người dùng đã mua `imagefold.site`; đồng bộ site config, canonical/sitemap, robots và Cloudflare custom-domain route.
@@ -159,7 +205,7 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 - [x] Theo yêu cầu, validate và deploy bản đầu lên `https://imagefold.site`; kiểm tra HTTPS, route, metadata và file tải của bốn tool. Đã xem screenshot desktop/mobile giả lập.
 - [x] Sitemap/robots production dùng đúng imagefold.site, liệt kê sáu URL hoạt động.
 - [x] Lập kế hoạch SEO/marketing 30 ngày với bản đồ route, checklist từng ngày và KPI tại phần dưới; đây là hoàn thành tài liệu, không phải hoàn thành các đầu việc trong kế hoạch.
-- [ ] Thiết lập/xác minh Search Console và gửi sitemap khi có quyền; chưa có bằng chứng tài khoản để tick.
+- [x] Chủ dự án xác nhận setup tài khoản/Search Console/sitemap ngày 14/11 hoàn tất; chưa có export số liệu để agent kiểm chứng báo cáo.
 - [ ] Chỉ đánh dấu **đã ra mắt MVP** khi các điều kiện phát hành trên đạt; Available local không thay cho bước này.
 
 ## Sau MVP và ngôn ngữ
@@ -245,12 +291,12 @@ Ngày 5 kiểm tra lại 20–30 biến thể truy vấn với country/device gh
 
 ### S05 — Route cần bổ sung và tiêu chí cụ thể
 
-**Tối đa 11 HTML route mới trong kế hoạch này**, cộng sáu route hiện tại thành tối đa 17 URL trong sitemap nếu tất cả đủ điều kiện. Đây là trần phạm vi, không phải chỉ tiêu phải đạt bằng cách phát hành trang mỏng. Robots/llms/ảnh OG không tính là HTML route trong tổng này. Các trang dưới đây đều **chưa được tạo**; checkbox thực thi nằm ở lịch ngày.
+**Tối đa 17 URL trong sitemap theo phạm vi hiện tại**: sáu route ban đầu, ba trang Privacy/About/Contact đã phát hành và tối đa tám route preset/guide còn lại. Contact thay Terms trong đợt trang thông tin theo yêu cầu chủ dự án; Terms chưa được duyệt triển khai. Đây là trần phạm vi, không phải chỉ tiêu phải đạt bằng cách phát hành trang mỏng. Robots/llms/ảnh OG không tính là HTML route trong tổng này. Ba trang thông tin đã có; preset/guide còn lại chưa tạo. Checkbox thực thi nằm ở lịch ngày.
 
 | Ưu tiên / ngày | Route dự kiến                                 | Nội dung/chức năng phải có trước khi publish                                                                                                                                               |
 | -------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | P0 / D03       | `/privacy/`                                   | Mô tả ảnh xử lý trên thiết bị, bộ nhớ tạm, metadata khi xuất và analytics/hosting thực tế; chủ dự án rà thông tin liên hệ/trách nhiệm, không tuyên bố “không thu dữ liệu gì” khi có beacon |
-| P0 / D03       | `/terms/`                                     | Điều kiện sử dụng thực tế của tool miễn phí, giới hạn format/bộ nhớ/chất lượng, quyền với ảnh và thông tin hỗ trợ thật; nội dung cần chủ dự án rà, không coi bản nháp là tư vấn pháp lý    |
+| P0 / D03       | `/contact/`                                   | Đã phát hành: email do chủ dự án cung cấp, mailto thật và hướng dẫn báo lỗi; không form giả.                                                                                               |
 | P0 / D03       | `/about/`                                     | Imagefold làm gì/cho ai, cách xử lý ảnh, bốn tool đang chạy, tên/kênh hỗ trợ thật được chủ dự án chọn; không bịa doanh nghiệp, địa chỉ, giải thưởng hay đánh giá                           |
 | P1 / D09       | `/png-to-jpg/`                                | Chỉ nhận PNG trên trang này; đầu ra JPG; nền trắng mặc định và đổi màu được; quality; preview và download; minh họa alpha trước/sau                                                        |
 | P1 / D10       | `/webp-to-png/`                               | Chỉ nhận WebP tĩnh; đầu ra PNG; giữ alpha khi có, giữ pixel đã orientation; ví dụ byte trước/sau và lưu ý dung lượng tăng                                                                  |
@@ -326,13 +372,13 @@ Theo [Google spam policies](https://developers.google.com/search/docs/essentials
 
 Mẫu scoreboard cập nhật D01/D07/D14/D21/D30 ngay trong mục này, hoặc liên kết export do chủ dự án cung cấp; không đưa dữ liệu tài khoản riêng/khóa API vào repo:
 
-| Mốc | URL live / index đã xác minh | GSC impressions / clicks | Visits + nguồn chính | Operations / click tải nếu đã đo | Phản hồi / lỗi chặn | Quyết định   |
-| --- | ---------------------------- | ------------------------ | -------------------- | -------------------------------- | ------------------- | ------------ |
-| D01 | Chờ dữ liệu                  | Chờ dữ liệu              | Chờ dữ liệu          | Chưa đo                          | Chờ dữ liệu         | Lấy baseline |
-| D07 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện       | Chưa thực hiện                   | Chưa thực hiện      | —            |
-| D14 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện       | Chưa thực hiện                   | Chưa thực hiện      | —            |
-| D21 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện       | Chưa thực hiện                   | Chưa thực hiện      | —            |
-| D30 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện       | Chưa thực hiện                   | Chưa thực hiện      | Chọn tháng 2 |
+| Mốc | URL live / index đã xác minh | GSC impressions / clicks | Visits + nguồn chính         | Operations / click tải nếu đã đo | Phản hồi / lỗi chặn | Quyết định                                      |
+| --- | ---------------------------- | ------------------------ | ---------------------------- | -------------------------------- | ------------------- | ----------------------------------------------- |
+| D01 | 9 live; index chờ dữ liệu    | Chờ dữ liệu              | Có dashboard; chưa có export | Chưa đo                          | Chưa có tổng hợp    | Setup xong theo chủ dự án; xem lại khoảng 16/11 |
+| D07 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện               | Chưa thực hiện                   | Chưa thực hiện      | —                                               |
+| D14 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện               | Chưa thực hiện                   | Chưa thực hiện      | —                                               |
+| D21 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện               | Chưa thực hiện                   | Chưa thực hiện      | —                                               |
+| D30 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện               | Chưa thực hiện                   | Chưa thực hiện      | Chọn tháng 2                                    |
 
 ### S08 — Phân phối, tài sản marketing và quy tắc kênh
 
@@ -363,25 +409,29 @@ Các bài đăng cụ thể để soạn (chủ dự án rà và đăng):
 
 ### S09 — Lịch thực hiện từng ngày
 
-Người thực hiện: **C** = Codex khi được giao việc; **U** = chủ dự án, giữ quyền tài khoản và các hành động xuất bản/giao tiếp bên ngoài. Thời lượng là tổng công việc chủ động dự kiến, không tính chờ crawl/duyệt nền tảng. Các checkbox mới đều chưa thực hiện; cập nhật cả checklist Phase 5 liên quan khi có bằng chứng, không coi việc viết plan là làm xong SEO.
+Người thực hiện: **C** = Codex khi được giao việc; **U** = chủ dự án, giữ quyền tài khoản và các hành động xuất bản/giao tiếp bên ngoài. Thời lượng là tổng công việc chủ động dự kiến, không tính chờ crawl/duyệt nền tảng. Checkbox thể hiện tiến độ hiện tại; phân biệt source/local, production và xác nhận tài khoản của chủ dự án. Không coi việc viết plan là làm xong SEO.
 
 #### D01 — 14/11 — Baseline và tài khoản — 2–3 giờ — U + C
 
-- [ ] U kiểm tra Domain property `imagefold.site` đã verified và sitemap index đã submit thành công; hoàn tất phần còn thiếu, kiểm tra/import Bing nếu chưa có. Ghi bằng chứng và giữ TXT xác minh.
-- [ ] U mở Cloudflare Web Analytics, xác nhận hostname/dữ liệu; chọn X hoặc LinkedIn làm kênh chính; cung cấp thông tin công khai/kênh hỗ trợ muốn dùng.
-- [ ] C/U ghi scoreboard baseline, URL đã index nếu biết, các dữ liệu chưa có và danh sách tài khoản/phần việc đang chờ. **Đạt khi:** có nguồn kiểm chứng, không đánh dấu số chưa đo là 0.
+- [x] Chủ dự án xác nhận phần setup hôm nay đã hoàn tất, gồm tài khoản/search engine/analytics đã trao đổi. Đây là xác nhận của chủ dự án; không phải agent có quyền xem dashboard hoặc đã đo được clicks/impressions.
+- [x] Có Cloudflare Analytics, GTM/GA4 đã được kiểm tra trên production và email hỗ trợ công khai thật.
+- [x] Ghi baseline: 9 URL live/sitemap, số URL Google index và impressions/clicks/visits chưa có export. Không ghi số chưa biết thành 0.
+- [ ] Kiểm tra lại báo cáo khoảng 16/11 theo dự kiến của chủ dự án; dữ liệu có thể vẫn chưa đủ để đánh giá SEO. Ghi thời gian/country/device và cửa sổ báo cáo khi lấy số liệu.
+- [ ] Xác nhận X hoặc LinkedIn làm kênh phân phối chính trước D05; chưa có lựa chọn cụ thể trong hội thoại.
 
-#### D02 — 15/11 — Crawl và metadata — 3 giờ — C, U cho DNS
+#### D02 — 15/11 — Crawl và metadata — thực hiện sớm 14/11 — C
 
-- [ ] Kiểm tra sáu URL hiện có: status, canonical, title, description, robots, sitemap, internal link và 404. Xác nhận lại HTTP 301 đã có; quyết định rõ www có phục vụ/redirect hay chỉ dùng apex.
-- [ ] Chuẩn bị title/description theo S04/S05; thêm OG image thật và schema mô tả site/tool hợp lệ, không rating hoặc search giả.
-- [ ] Kiểm tra render metadata, ảnh share, PageSpeed/Lighthouse lab và 320 px; chạy gate S06. **Đạt khi:** lưu vấn đề và cách xử lý; không gọi điểm Lighthouse là dữ liệu CWV thực tế.
+- [x] Audit bản build đủ 9 route indexable: 200, canonical sạch kể cả UTM, title/description riêng, robots/sitemap/internal links và 404/noindex; Home/tool có nội dung HTML khi tắt JavaScript. Không tràn ngang ở 320/1440 px.
+- [x] HTTP production trả 301 về HTTPS. Domain chính là `imagefold.site`; `www.imagefold.site` chưa có DNS. Giữ apex canonical; chưa thay DNS hoặc hứa www đang redirect.
+- [x] Tạo `/og-image.png` 1200×630 từ logo/icon thật, thêm metadata Open Graph và X large-image card toàn site; bổ sung WebApplication JSON-LD đúng chức năng cho bốn tool, không rating giả. Title bốn tool theo tác vụ tìm kiếm; mô tả Resizer/Cropper nêu đúng JPG/PNG/WebP và xử lý trên thiết bị.
+- [x] Robots bổ sung `Disallow: /cdn-cgi/` theo [Cloudflare](https://developers.cloudflare.com/fundamentals/reference/cdn-cgi-endpoint/), không chặn asset/favicon/ảnh share. Sitemap vẫn đủ 9 URL canonical; không thêm route mỏng.
+- [x] Lighthouse 13.6.0 mobile lab: Home và Compressor bản local đạt Performance/Accessibility/Best Practices/SEO 100/100/100/100. Home production hiện tại Performance 99; request analytics thu thập bị chặn khi đo, GTM vẫn tải. PageSpeed API trả 429 quota; không có kết quả PSI/CrUX mới để báo. Xem môi trường/giới hạn tại [testing](testing.md#seo-ngày-2--kiểm-chứng-14112026).
+- [ ] Commit/deploy phần OG/schema/robots và kiểm tra lại ảnh/link share trên production khi người dùng yêu cầu. Crawler mạng xã hội có thể cache ảnh cũ; kiểm tra metadata local không chứng minh nền tảng đã refresh cache.
 
-#### D03 — 16/11 — Ba trang trust — 3 giờ — U + C
+#### D03 — 16/11 — Ba trang trust — hoàn thành sớm 14/11 — U + C
 
-- [ ] U chốt thông tin liên hệ/tên công khai; rà cách mô tả Cloudflare analytics và việc xử lý ảnh; ghi phần chưa quyết định.
-- [ ] C soạn `/privacy/`, `/terms/`, `/about/` theo hành vi thật, U rà nội dung trước xuất bản; liên kết footer tới các trang đã có.
-- [ ] Xác minh các trang không placeholder, không claim dữ liệu/địa chỉ giả, metadata riêng và link thật. **Đạt khi:** U đã rà và gate đạt; nếu thiếu thông tin thì dời việc, chưa thêm link tới trang chưa phát hành.
+- [x] Chủ dự án cung cấp email công khai và yêu cầu làm About, Privacy Policy, Contact; ba trang đã deploy và kiểm chứng. Terms không được tự thêm.
+- [x] Nội dung mô tả đúng xử lý ảnh, hosting/analytics/email, không contact giả; metadata riêng, footer và sitemap thật. Bằng chứng tại mục Trang thông tin và testing.
 
 #### D04 — 17/11 — Đo sử dụng và test thiết bị — 3 giờ — U + C
 

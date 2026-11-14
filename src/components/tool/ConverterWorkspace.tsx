@@ -1,3 +1,4 @@
+import { loadOrientedImage, originalRotation, type Rotation } from '../../lib/image/rotate';
 import { useEffect, useId, useRef, useState } from 'react';
 import FileDetails from './FileDetails';
 import ImageFileWorkspace, { primaryButton } from './ImageFileWorkspace';
@@ -42,6 +43,7 @@ export default function ConverterWorkspace() {
     urls: Set<string>;
     resultUrls: Set<string>;
   }>({ image: null, urls: new Set(), resultUrls: new Set() });
+  const [orientation, setOrientation] = useState<Rotation>(originalRotation);
   const [selected, setSelected] = useState<SelectedImage | null>(null);
   const [result, setResult] = useState<ConversionResult | null>(null);
   const [format, setFormat] = useState<ImageFormat>('image/png');
@@ -91,6 +93,7 @@ export default function ConverterWorkspace() {
     for (const url of resources.current.urls) URL.revokeObjectURL(url);
     resources.current.urls.clear();
     clearResult();
+    setOrientation(originalRotation);
     setSelected(null);
     setBusy(null);
     setError('');
@@ -128,6 +131,37 @@ export default function ConverterWorkspace() {
           ? cause.message
           : 'This image could not be read. Try another image.',
       );
+    } finally {
+      if (request === operation.current) setBusy(null);
+    }
+  }
+  async function rotateInput(next: Rotation) {
+    if (!selected || busy) return;
+    const request = ++operation.current;
+    clearResult();
+    setError('');
+    setBusy('reading');
+    try {
+      const image = await loadOrientedImage(selected.file, next);
+      if (request !== operation.current) {
+        image.bitmap.close();
+        return;
+      }
+      const url = URL.createObjectURL(image.preview ?? selected.file);
+      resources.current.image?.bitmap.close();
+      for (const oldUrl of resources.current.urls) URL.revokeObjectURL(oldUrl);
+      resources.current.urls.clear();
+      resources.current.urls.add(url);
+      resources.current.image = image;
+      setSelected({ ...selected, url, width: image.width, height: image.height });
+      setOrientation(next);
+    } catch (cause) {
+      if (request === operation.current)
+        setError(
+          cause instanceof ImageProcessingError
+            ? cause.message
+            : 'The image could not be rotated. Try again or choose a smaller image.',
+        );
     } finally {
       if (request === operation.current) setBusy(null);
     }
@@ -182,6 +216,11 @@ export default function ConverterWorkspace() {
       reading={busy === 'reading'}
       onFiles={(files) => void selectFiles(files)}
       onReset={reset}
+      orientation={{
+        value: orientation,
+        onChange: (next) => void rotateInput(next),
+        disabled: !!busy,
+      }}
     >
       {(imageActions, imageInfo) => (
         <>

@@ -14,6 +14,13 @@ import {
   type LoadedImage,
 } from '../../lib/image/image';
 import { compressImage, compressedFilename } from '../../lib/image/compress';
+import {
+  loadOrientedImage,
+  originalRotation,
+  hasRotation,
+  rotatedFilename,
+  type Rotation,
+} from '../../lib/image/rotate';
 
 interface SelectedImage {
   file: File;
@@ -25,6 +32,7 @@ interface SelectedImage {
 }
 
 interface CompressionResult {
+  edited: boolean;
   url: string | null;
   previewUrl: string | null;
   size: number;
@@ -49,6 +57,7 @@ export default function CompressorWorkspace() {
     resultPreviewUrl: null,
   });
   const [selected, setSelected] = useState<SelectedImage | null>(null);
+  const [orientation, setOrientation] = useState<Rotation>(originalRotation);
   const [result, setResult] = useState<CompressionResult | null>(null);
   const [quality, setQuality] = useState(DEFAULT_QUALITY);
   const [busy, setBusy] = useState<'reading' | 'compressing' | null>(null);
@@ -89,6 +98,7 @@ export default function CompressorWorkspace() {
     resources.current.originalPreviewUrl = null;
     clearResult();
     setSelected(null);
+    setOrientation(originalRotation);
     setBusy(null);
     setError('');
     setQuality(DEFAULT_QUALITY);
@@ -99,6 +109,7 @@ export default function CompressorWorkspace() {
     file: File,
     chosenQuality: number,
     request: number,
+    edited = hasRotation(orientation),
   ) {
     setBusy('compressing');
     setError('');
@@ -107,14 +118,16 @@ export default function CompressorWorkspace() {
       const { blob, preview: previewBlob } = await compressImage(image, chosenQuality);
       if (request !== operation.current) return;
       const isSmaller = blob.size < file.size;
-      const url = isSmaller ? URL.createObjectURL(blob) : null;
+      const url = isSmaller || edited ? URL.createObjectURL(blob) : null;
       resources.current.resultUrl = url;
-      const previewUrl = isSmaller && previewBlob ? URL.createObjectURL(previewBlob) : null;
+      const previewUrl =
+        (isSmaller || edited) && previewBlob ? URL.createObjectURL(previewBlob) : null;
       resources.current.resultPreviewUrl = previewUrl;
       setResult({
+        edited,
         url,
         previewUrl: previewUrl ?? url,
-        size: isSmaller ? blob.size : file.size,
+        size: isSmaller || edited ? blob.size : file.size,
         savedPercent: isSmaller ? (1 - blob.size / file.size) * 100 : 0,
       });
     } catch (cause) {
@@ -157,7 +170,7 @@ export default function CompressorWorkspace() {
         height: image.height,
         format: image.format,
       });
-      await processImage(image, file, DEFAULT_QUALITY, request);
+      await processImage(image, file, DEFAULT_QUALITY, request, false);
     } catch (cause) {
       if (request !== operation.current) return;
       setBusy(null);
@@ -169,6 +182,44 @@ export default function CompressorWorkspace() {
     }
   }
 
+  async function rotateInput(next: Rotation) {
+    if (!selected || busy) return;
+    const request = ++operation.current;
+    clearResult();
+    setError('');
+    setBusy('reading');
+    try {
+      const image = await loadOrientedImage(selected.file, next);
+      if (request !== operation.current) {
+        image.bitmap.close();
+        return;
+      }
+      const previewUrl = image.preview ? URL.createObjectURL(image.preview) : null;
+      resources.current.image?.bitmap.close();
+      if (resources.current.originalPreviewUrl)
+        URL.revokeObjectURL(resources.current.originalPreviewUrl);
+      resources.current.image = image;
+      resources.current.originalPreviewUrl = previewUrl;
+      setSelected({
+        ...selected,
+        url: previewUrl ?? selected.originalUrl,
+        width: image.width,
+        height: image.height,
+      });
+      setOrientation(next);
+      await processImage(image, selected.file, quality, request, hasRotation(next));
+    } catch (cause) {
+      if (request === operation.current) {
+        setBusy(null);
+        setError(
+          cause instanceof ImageProcessingError
+            ? cause.message
+            : 'The image could not be rotated. Try another image.',
+        );
+      }
+    }
+  }
+
   const status =
     error && !busy
       ? ''
@@ -176,13 +227,15 @@ export default function CompressorWorkspace() {
         ? 'Reading your image…'
         : busy === 'compressing'
           ? 'Compressing on your device…'
-          : result?.url
-            ? `Compressed image ready. ${result.savedPercent < 1 ? 'Less than 1' : Math.floor(result.savedPercent)}% smaller.`
-            : result
-              ? 'No smaller file at this setting. Your original has been kept.'
-              : selected
-                ? 'Settings changed. Compress the image to see a new result.'
-                : '';
+          : result?.edited && result.savedPercent === 0
+            ? 'Rotated image ready. The file did not get smaller.'
+            : result?.url
+              ? `Compressed image ready. ${result.savedPercent < 1 ? 'Less than 1' : Math.floor(result.savedPercent)}% smaller.`
+              : result
+                ? 'No smaller file at this setting. Your original has been kept.'
+                : selected
+                  ? 'Settings changed. Compress the image to see a new result.'
+                  : '';
   const isPng = selected?.format === 'image/png';
 
   return (
@@ -198,6 +251,11 @@ export default function CompressorWorkspace() {
       reading={busy === 'reading'}
       onFiles={(files) => void selectFiles(files)}
       onReset={reset}
+      orientation={{
+        value: orientation,
+        onChange: (next) => void rotateInput(next),
+        disabled: !!busy,
+      }}
     >
       {(imageActions, imageInfo) => (
         <>
@@ -213,6 +271,9 @@ export default function CompressorWorkspace() {
                     compressed={result?.previewUrl ?? null}
                     width={selected.width}
                     height={selected.height}
+                    resultLabel={
+                      result?.edited && result.savedPercent === 0 ? 'Processed' : 'Compressed'
+                    }
                   />
                 </div>
                 <div className="min-w-0 p-5 sm:p-6">
@@ -285,7 +346,11 @@ export default function CompressorWorkspace() {
                     </div>
                     <div>
                       <dt className="text-xs text-muted">
-                        {result?.url ? 'Compressed' : 'Output'}
+                        {result?.edited && result.savedPercent === 0
+                          ? 'Rotated'
+                          : result?.url
+                            ? 'Compressed'
+                            : 'Output'}
                       </dt>
                       <dd className="mt-1 font-mono text-lg font-medium tabular-nums">
                         {result ? formatBytes(result.size) : '—'}
@@ -295,7 +360,12 @@ export default function CompressorWorkspace() {
                   {result && (
                     <div className="mt-5">
                       <p className="rounded-lg bg-accent-soft px-3 py-3 text-sm leading-6">
-                        {result.url ? (
+                        {result.edited && result.savedPercent === 0 ? (
+                          <>
+                            Rotation applied. The file did not get smaller. Download keeps your new
+                            orientation.
+                          </>
+                        ) : result.url ? (
                           <>
                             <strong className="font-semibold text-accent">
                               {result.savedPercent < 1
@@ -303,7 +373,7 @@ export default function CompressorWorkspace() {
                                 : Math.floor(result.savedPercent)}
                               % smaller.
                             </strong>{' '}
-                            Dimensions unchanged.
+                            {result.edited ? 'Full resolution kept.' : 'Dimensions unchanged.'}
                           </>
                         ) : (
                           <>
@@ -322,12 +392,18 @@ export default function CompressorWorkspace() {
                         className={`${result.url ? primaryButton : secondaryButton} mt-4 w-full`}
                         href={result.url ?? selected.originalUrl}
                         download={
-                          result.url
-                            ? compressedFilename(selected.file.name, selected.format)
-                            : selected.file.name
+                          result.edited && result.savedPercent === 0
+                            ? rotatedFilename(selected.file.name, selected.format)
+                            : result.url
+                              ? compressedFilename(selected.file.name, selected.format)
+                              : selected.file.name
                         }
                       >
-                        {result.url ? 'Download compressed image' : 'Download original'}
+                        {result.edited && result.savedPercent === 0
+                          ? 'Download rotated image'
+                          : result.url
+                            ? 'Download compressed image'
+                            : 'Download original'}
                       </a>
                       <FileDetails>
                         {result.url

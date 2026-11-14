@@ -6,9 +6,9 @@ Production: **https://imagefold.site** — deployed on Cloudflare Workers Static
 
 ## Status
 
-All four MVP tools — Compress, Convert, Resize and Crop — work locally and show **Available** on Home/All tools. They process one still JPG/PNG/WebP in the browser, without uploads. Physical-device UAT remains pending; deployment verification is tracked in the master plan.
+All four MVP tools — Compress, Convert, Resize and Crop — work locally and show **Available** on Home/All tools. They process one still JPG/PNG/WebP in the browser, without uploads. The additional Rotate/Flip tool is implemented locally at `/rotate-image/` and shows Available in the build; Watermark is also implemented locally at `/watermark-image/` with one text or logo, drag/keyboard positioning, size/color/opacity controls and full-resolution export. Neither new tool has been committed/deployed. Physical-device UAT remains pending; deployment verification is tracked in the master plan.
 
-The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. Download is the primary result action. The four original SVG tool icons live in `src/assets/tool-icons/`.
+The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu locally; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. These shortcuts have not been deployed. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
 
 ## Documentation
 
@@ -46,13 +46,13 @@ pnpm exec astro dev status
 | `pnpm format:check` | Verify formatting without writing                                  |
 | `pnpm validate`     | Type check + lint + format check + build. Run after changes.       |
 | `pnpm test:e2e`     | Run browser tests against a production build (`pnpm build` first). |
-| `pnpm deploy`       | Build and deploy to Cloudflare                                     |
+| `pnpm run deploy`   | Build and deploy to Cloudflare                                     |
 
 ## Architecture
 
 - **Static-first.** Astro prerenders every page at build time (`output: 'static'`). There is no server, adapter, database, or API.
 - **Static UI.** Only tool workspaces hydrate React; static pages do not load interactive workspaces. Google Tag Manager loads separately on the production hostname for analytics.
-- **Client-side processing.** All four tools process images in the browser and never upload them. Shared validation, decoding and encoding live in `src/lib/image/image.ts`; tool-specific wrappers live in `compress.ts`, `convert.ts`, `resize.ts` and `crop.ts`, separate from React.
+- **Client-side processing.** All tools process images in the browser and never upload them. Shared validation, decoding and encoding live in `src/lib/image/image.ts`; tool-specific wrappers live in `compress.ts`, `convert.ts`, `resize.ts`, `crop.ts`, `rotate.ts` and `watermark.ts`, separate from React.
 - **Central config.** `src/config/site.ts` and `src/config/tools.ts` drive navigation, tool cards, page metadata, and the sitemap filter. A tool's `isAvailable` flag controls its "Coming soon" badge, its `noindex` tag, and its sitemap entry.
 - **Styling.** Tailwind CSS v4 via the Vite plugin. Design tokens live in the `@theme` block of `src/styles/global.css`. The Geist font is self-hosted through Fontsource.
 
@@ -71,7 +71,7 @@ imagefold/
 │   ├── config/             # site.ts, tools.ts
 │   ├── lib/image/          # Browser-side image processing
 │   ├── layouts/            # BaseLayout.astro (head + SEO), ToolLayout.astro (tool page shell)
-│   ├── pages/              # index, tools/, four tool routes, 404
+│   ├── pages/              # index, tools/, six tool routes, information pages, 404
 │   └── styles/global.css   # Tailwind import + design tokens
 ├── astro.config.mjs
 ├── eslint.config.js
@@ -82,18 +82,22 @@ imagefold/
 
 ### Routes
 
-| Route              | Page                             | Indexed |
-| ------------------ | -------------------------------- | ------- |
-| `/`                | Homepage                         | yes     |
-| `/tools/`          | All tools                        | yes     |
-| `/compress-image/` | Compress image                   | yes     |
-| `/resize-image/`   | Resize image                     | yes     |
-| `/crop-image/`     | Crop image                       | yes     |
-| `/convert-image/`  | Convert image                    | yes     |
-| `/about/`          | About Imagefold                  | yes     |
-| `/privacy/`        | Privacy Policy                   | yes     |
-| `/contact/`        | Contact                          | yes     |
-| `404.html`         | Not found (served by Cloudflare) | no      |
+“Indexed” below means indexable in the current build, not confirmed Google indexing. Production has four tool routes until Rotate and Watermark are deployed.
+
+| Route               | Page                                         | Indexed |
+| ------------------- | -------------------------------------------- | ------- |
+| `/`                 | Homepage                                     | yes     |
+| `/tools/`           | All tools                                    | yes     |
+| `/compress-image/`  | Compress image                               | yes     |
+| `/resize-image/`    | Resize image                                 | yes     |
+| `/crop-image/`      | Crop image                                   | yes     |
+| `/convert-image/`   | Convert image                                | yes     |
+| `/watermark-image/` | Text or logo watermark (local, not deployed) | yes     |
+| `/rotate-image/`    | Rotate and flip (local, not deployed)        | yes     |
+| `/about/`           | About Imagefold                              | yes     |
+| `/privacy/`         | Privacy Policy                               | yes     |
+| `/contact/`         | Contact                                      | yes     |
+| `404.html`          | Not found (served by Cloudflare)             | no      |
 
 ## Deployment
 
@@ -137,3 +141,16 @@ Manual deployment is for an explicitly requested release. To roll back an unheal
 Google Tag Manager container `GTM-PMVNKN4H` is configured in `src/config/site.ts` and loaded by `BaseLayout` only on `imagefold.site`, keeping localhost and other preview hosts out of analytics. The public container currently includes GA4 destination `G-38ZYR59W1W`. Use Tag Manager to manage the Google tag; do not add a second gtag.js installation. Deployed on 14 November 2026 from commit `286658e`; the production browser check observed GA4 collection requests for this destination. Reports inside the owner’s GA4 account remain unverified.
 
 The browser check confirmed a GA4 collection request from the build under a simulated production hostname, intercepted before submission. This does not verify reporting in the owner's GA4 account. Custom tool/download events remain unimplemented. Keep Privacy Policy current when changing tags.
+
+## Search and sharing metadata
+
+`BaseLayout` supplies canonical URLs and Open Graph/X metadata, including the static 1200×630 image at `public/og-image.png`. The tool pages also describe their actual functionality with WebApplication JSON-LD; no invented ratings or reviews. These source changes await deployment.
+
+To regenerate the share image after a branding change, use Node 24 and the existing Playwright Chromium installation:
+
+```sh
+pnpm exec playwright install chromium
+node scripts/generate-social-image.mjs
+```
+
+The generator reads the brand mark, custom tool icons, Geist font and global color tokens. The PNG is committed as a static asset; the generator is not run during site builds or user visits. See [testing](docs/testing.md#seo-ngày-2--kiểm-chứng-14112026) for the SEO/mobile audit evidence and limits.

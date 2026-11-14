@@ -12,14 +12,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         {site.tagline}
       </h1>
       <p class="text-muted mx-auto mt-4 max-w-xl text-base leading-7 sm:text-lg">
-        Compress, resize, crop and convert. All on your device.
+        Compress, resize, crop, convert, rotate and watermark. All on your device.
       </p>
     </header>
     <section aria-labelledby="tools-heading">
       <h2 id="tools-heading" class="sr-only">
         Image tools
       </h2>
-      <ul class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+      <ul class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {tools.map((tool) => (
           <li class="grid">
             <ToolCard tool={tool} />

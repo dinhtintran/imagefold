@@ -1,4 +1,4 @@
-export type ToolId = 'compress' | 'resize' | 'crop' | 'convert';
+export type ToolId = 'compress' | 'resize' | 'crop' | 'convert' | 'rotate' | 'watermark';
 
 export interface ToolStep {
   title: string;
@@ -9,6 +9,7 @@ export interface Tool {
   id: ToolId;
   /** Task-style name, used as the page heading and card title. */
   name: string;
+  seoTitle: string;
   /** One-word label for compact navigation. */
   shortName: string;
   /** Route with leading and trailing slash. */
@@ -31,6 +32,7 @@ export const tools: readonly Tool[] = [
   {
     id: 'compress',
     name: 'Compress image',
+    seoTitle: 'Compress JPG, PNG & WebP Online',
     shortName: 'Compress',
     path: '/compress-image/',
     summary: 'Reduce file size. Keep the same dimensions.',
@@ -52,11 +54,12 @@ export const tools: readonly Tool[] = [
   {
     id: 'resize',
     name: 'Resize image',
+    seoTitle: 'Resize Images by Pixels Online',
     shortName: 'Resize',
     path: '/resize-image/',
     summary: 'Set the width and height in pixels.',
     description:
-      'Set a new width and height for any image, with the aspect ratio locked by default.',
+      'Resize JPG, PNG and WebP images to exact pixel dimensions in your browser. Keep the aspect ratio or set width and height independently. No uploads.',
     steps: [
       { title: 'Select an image', text: 'Choose a JPG, PNG, or WebP file from your device.' },
       { title: 'Enter a size', text: 'Type a width or height. The other side follows the ratio.' },
@@ -73,10 +76,12 @@ export const tools: readonly Tool[] = [
   {
     id: 'crop',
     name: 'Crop image',
+    seoTitle: 'Crop Images Online — Free & Private',
     shortName: 'Crop',
     path: '/crop-image/',
     summary: 'Keep just the part you need.',
-    description: 'Crop images freely or to common aspect ratios, with mouse and touch support.',
+    description:
+      'Crop JPG, PNG and WebP images online for free. Drag to crop freely or choose an aspect ratio, then download. Your images stay on your device.',
     steps: [
       { title: 'Select an image', text: 'Choose a JPG, PNG, or WebP file from your device.' },
       { title: 'Adjust the crop', text: 'Drag the area freely or pick 1:1, 4:3, or 16:9.' },
@@ -93,6 +98,7 @@ export const tools: readonly Tool[] = [
   {
     id: 'convert',
     name: 'Convert image',
+    seoTitle: 'Convert JPG, PNG & WebP Online',
     shortName: 'Convert',
     path: '/convert-image/',
     summary: 'Switch between JPG, PNG and WebP.',
@@ -107,6 +113,62 @@ export const tools: readonly Tool[] = [
       'Automatic detection of the original format',
       'Background color choice when converting transparent images to JPG',
       'Preview before download',
+    ],
+    isAvailable: true,
+  },
+  {
+    id: 'rotate',
+    name: 'Rotate image',
+    seoTitle: 'Rotate & Flip Images Online — Free & Private',
+    shortName: 'Rotate',
+    path: '/rotate-image/',
+    summary: 'Turn or mirror your image in a few clicks.',
+    description:
+      'Rotate JPG, PNG and WebP images by 90 or 180 degrees, or flip horizontally and vertically. Preview and download privately in your browser.',
+    steps: [
+      { title: 'Select an image', text: 'Choose one still JPG, PNG or WebP from your device.' },
+      {
+        title: 'Rotate or flip',
+        text: 'Turn left, right or upside down, or mirror the image. Preview updates immediately.',
+      },
+      {
+        title: 'Apply and download',
+        text: 'Apply your changes and save the full-resolution image in its original format.',
+      },
+    ],
+    plannedFeatures: [
+      'Quarter-turn rotation',
+      'Horizontal and vertical flips',
+      'Live preview and reset',
+      'Full-resolution download in the original format',
+    ],
+    isAvailable: true,
+  },
+  {
+    id: 'watermark',
+    name: 'Watermark image',
+    seoTitle: 'Add Text & Logo Watermarks Online — Free & Private',
+    shortName: 'Watermark',
+    path: '/watermark-image/',
+    summary: 'Add your text or logo. Make it yours.',
+    description:
+      'Add a text or logo watermark to JPG, PNG and WebP images. Adjust position, size and opacity, then download at full resolution. No uploads.',
+    steps: [
+      { title: 'Select an image', text: 'Choose one still JPG, PNG or WebP from your device.' },
+      {
+        title: 'Add your watermark',
+        text: 'Type your text or choose a logo. Drag to position it and adjust size and opacity.',
+      },
+      {
+        title: 'Apply and download',
+        text: 'Save the full-resolution image in its original format.',
+      },
+    ],
+    plannedFeatures: [
+      'One text or logo watermark',
+      'Drag and keyboard positioning',
+      'Size, color and opacity controls',
+      'Full-resolution download',
     ],
     isAvailable: true,
   },

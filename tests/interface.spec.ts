@@ -9,10 +9,17 @@ test('compact home keeps real tool statuses visible on desktop and mobile', asyn
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
   const cards = page.locator('section[aria-labelledby=tools-heading] a');
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(6);
   expect(
     await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
-  ).toEqual(['/compress-image/', '/resize-image/', '/crop-image/', '/convert-image/']);
+  ).toEqual([
+    '/compress-image/',
+    '/resize-image/',
+    '/crop-image/',
+    '/convert-image/',
+    '/rotate-image/',
+    '/watermark-image/',
+  ]);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -96,7 +103,7 @@ for (const tool of ['compress', 'convert', 'resize', 'crop']) {
     await expect(actions).toBeVisible();
     if (tool === 'compress')
       await expect(page.getByRole('link', { name: /^Download/ })).toBeFocused();
-    await expect(actions.locator('button')).toHaveCount(2);
+    await expect(actions.getByRole('button')).toHaveCount(3);
     const change = actions.getByRole('button', { name: 'Change image', exact: true });
     const reset = actions.getByRole('button', { name: 'Reset', exact: true });
     for (const width of [1280, 390, 320]) {
@@ -151,3 +158,24 @@ for (const tool of ['compress', 'convert', 'resize', 'crop']) {
     await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeFocused();
   });
 }
+
+test('file selection waits for hydration instead of silently losing the first image', async ({
+  page,
+}) => {
+  let release!: () => void;
+  const hydrated = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/ConverterWorkspace*.js', async (route) => {
+    await hydrated;
+    await route.continue();
+  });
+  await page.goto('/convert-image/', { waitUntil: 'commit' });
+  const select = page.getByRole('button', { name: 'Select image', exact: true });
+  await expect(select).toBeVisible();
+  await expect(select).toBeDisabled();
+  release();
+  await expect(select).toBeEnabled();
+  await page.locator('input[type=file]').setInputFiles(await fixture(page));
+  await expect(page.getByRole('button', { name: 'Convert to PNG', exact: true })).toBeEnabled();
+});

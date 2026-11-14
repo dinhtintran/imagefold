@@ -2,9 +2,50 @@
 
 Ý tưởng sau MVP, **chưa được duyệt triển khai**. Plan đang thực hiện và trạng thái bốn công cụ nằm ở [master plan](master-plan.md); đa ngôn ngữ nằm ở [language plan](language-plan.md).
 
-Giữ nguyên mã D2/D3/D4 để giao việc về sau. Checkbox trong tài liệu này là tiêu chí dự kiến, không phải cam kết sẽ làm. Chỉ bắt đầu từng mục khi người dùng chọn; mục ngoài `AGENTS.md` cần được duyệt mở rộng phạm vi trước. Hoàn thành một mục không tự khởi động mục tiếp theo.
+Giữ nguyên mã D2/D3/D4 để giao việc về sau. Các mã và nhóm chi tiết cũ là nhóm kỹ thuật; **bảng phân bổ thực thi mới dưới đây quyết định ưu tiên**, không suy thứ tự từ tiền tố mã. Checkbox trong tài liệu này là tiêu chí dự kiến, không phải cam kết sẽ làm. Chỉ bắt đầu từng mục khi người dùng chọn; mục ngoài `AGENTS.md` cần được duyệt mở rộng phạm vi trước. Hoàn thành một mục không tự khởi động mục tiếp theo.
 
-**Độ tin cậy:** bảng đối thủ và cột nhu cầu là ghi chú nghiên cứu cũ, chưa được xác minh lại trong lần gom docs này. Không dùng chúng như số liệu thị trường hoặc doanh thu. Phải kiểm chứng nhu cầu, khả năng trình duyệt và giấy phép trước khi chọn một mục.
+**Độ tin cậy:** bảng đối thủ và cột nhu cầu là ghi chú nghiên cứu cũ; riêng danh sách công cụ iLoveIMG được đối chiếu lại ngày 14/11/2026 tại bảng dưới. Không dùng chúng như số liệu thị trường hoặc doanh thu. Phải kiểm chứng nhu cầu, khả năng trình duyệt và giấy phép trước khi chọn một mục.
+
+## Ưu tiên tiếp theo và ý tưởng chủ dự án — 14/11/2026
+
+Bốn tool MVP đã hoàn thành; D2-03 Xoay/lật đã được giao và triển khai local, chờ người dùng test/chưa deploy. Các mục còn lại chưa bắt đầu. Chủ dự án yêu cầu ưu tiên các công cụ iLoveIMG có trong đợt kế tiếp. Thứ tự cũ (nén mục tiêu → resize % → xoay/lật → cắt tròn) được thay bằng:
+
+| Ưu tiên chuẩn bị | Công cụ               | Mã chi tiết | Phạm vi lượt đầu                                                     |
+| ---------------- | --------------------- | ----------- | -------------------------------------------------------------------- |
+| 1                | Xoay và lật ảnh       | D2-03       | Xoay 90°/180°/270°, lật ngang/dọc; một ảnh.                          |
+| 2                | Watermark             | D2-16       | Chữ hoặc logo, vị trí/kích thước/độ trong suốt.                      |
+| 3                | Meme Generator        | D3-38       | Ảnh của người dùng + caption; không lấy kho meme chưa có quyền dùng. |
+| 4                | Resize theo phần trăm | D2-02       | Thêm chế độ trong Resizer, không tạo tool trùng.                     |
+
+Không tự làm cả đợt: mỗi công cụ phải được giao việc → triển khai → kiểm thử → cập nhật Home/All tools → chủ dự án test → chờ lệnh tiếp. Người dùng đã giao D2-03; các mục còn lại mới được ưu tiên kế hoạch, chưa giao viết code. Một mode thêm vào tool cũ cập nhật tại tool đó; không tạo card mới chỉ để tăng số lượng.
+
+**Nhóm sáng tạo được chủ dự án yêu cầu ghi nhớ** — muốn có trên Imagefold, chưa duyệt bắt đầu triển khai:
+
+- [ ] **Beautiful Screenshot — D3-23:** làm đẹp ảnh chụp màn hình với nền, khoảng đệm, bo góc và bố cục xuất gọn; dùng lại mục đã có, không tạo backlog trùng.
+- [ ] **App Mockup Image — D3-47:** nhập nội dung để tạo ảnh mockup giao diện app, mẫu đầu theo hướng Notes trên macOS. Đây là công cụ tạo nội dung mới, khác với bọc một screenshot có sẵn.
+- [ ] **Progress Card — D3-48:** tạo thẻ tiến độ với thanh %, giá trị hiện tại/mục tiêu và nhãn.
+- [ ] **Progress / Before–After Image — D3-49:** tạo ảnh so sánh trước–sau hoặc nhiều mốc tiến trình. Chủ dự án đã xác nhận muốn **cả hai** loại progress; mục này xuất bố cục ảnh chia sẻ, khác D3-22 là công cụ xem/slider so sánh hai ảnh.
+
+Nhóm sáng tạo được xếp đợt thực thi 3, sau nhóm tương ứng iLoveIMG; chỉ đổi ưu tiên khi chủ dự án yêu cầu. Mã mục giữ nguyên để tra cứu. Không có nghiên cứu volume/KD hoặc cam kết traffic cho các ý tưởng mới; giới hạn bản đầu sẽ được chốt trước khi thực thi.
+
+## Phân bổ đợt thực thi — ưu tiên mới theo chủ dự án
+
+Bảng này thay thứ tự triển khai cũ; các phần Đợt 2/3/4 bên dưới giữ vai trò **kho đặc tả theo mã kỹ thuật**. Mỗi mã được phân bổ đúng một nhóm ở đây. Mã gate D2-19/D4-00 là đầu việc quyết định, không tính như công cụ đã làm. Các checkbox chi tiết vẫn giữ nguyên.
+
+| Đợt/chặng thực thi                                  | Mã thuộc đợt                                                                                                                                                                         | Mục tiêu và điều kiện                                                                                                                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2A — Công cụ cơ bản có ở iLoveIMG                   | D2-03, D2-16, D3-38, D2-02                                                                                                                                                           | Xoay/lật → watermark → meme → resize %. Đây là chặng chuẩn bị đầu tiên.                                                                                                     |
+| 2B — Định dạng / GIF / batch có ở iLoveIMG          | D3-01, D2-12, D2-13, D3-05, D3-33, D3-34, D2-19, D2-20                                                                                                                               | HEIC/SVG/GIF tĩnh/TIFF, tạo GIF và xử lý GIF; sau đó chốt batch/ZIP. Mỗi codec và nhiều file phải chốt giới hạn/bộ nhớ/giấy phép trước khi code; PSD/RAW vẫn chưa định làm. |
+| 2C — Editor và HTML-to-image                        | D3-50, D3-09, D3-10, D3-11, D3-12, D3-13, D3-14, D3-15, D3-51                                                                                                                        | Editor cơ bản/sticker dùng lại các engine; HTML/URL → ảnh đánh giá khả thi, không tự phá quy tắc không upload. Các mục xử lý phụ trợ không bắt buộc có trang riêng.         |
+| 2D — AI tương ứng iLoveIMG                          | D4-00, D4-01, D4-04, D4-05, D4-06                                                                                                                                                    | Xoá nền → làm mờ mặt/biển số → upscale, sau gate model/runtime trên thiết bị. Nếu chưa đạt benchmark thì dời riêng nhóm AI, không chặn phát hành các tool thường.           |
+| 3 — Nhóm sáng tạo riêng của Imagefold               | D3-23, D3-47, D3-48, D3-49, D3-18, D3-22, D2-04                                                                                                                                      | Beautiful Screenshot → App Mockup Notes → Progress Card → Progress Image; ghép/so sánh/bo góc là logic hỗ trợ có thể dùng lại.                                              |
+| 4A — Tiện ích ảnh bổ sung                           | D2-01, D2-05, D2-06, D2-07, D2-08, D2-09, D2-10, D2-11, D2-14, D2-15, D2-17, D2-18, D3-16, D3-17, D3-19, D3-20, D3-21, D3-24, D3-25, D3-26, D3-43, D3-44, D3-45, D3-46, D4-02, D4-03 | Nén mục tiêu, EXIF, mẫu kích thước, màu và các tiện ích khác; không còn tự đứng trước nhóm iLoveIMG.                                                                        |
+| 4B — Codec / lập trình viên / định dạng chuyên biệt | D3-02, D3-03, D3-04, D3-06, D3-07, D3-08, D3-27, D3-28, D3-29, D3-30, D3-31, D3-32, D3-35, D3-36, D3-37, D3-39, D3-40, D3-41, D3-42                                                  | Các codec, PDF, icon/dev và tiện ích chuyên biệt; chỉ chọn khi có nhu cầu và phạm vi được duyệt.                                                                            |
+
+**Giới hạn ưu tiên:** “có ở iLoveIMG” là lý do xếp trước, không phải cam kết hỗ trợ đủ mọi format, chất lượng, bulk, cloud hoặc AI ngay trong một bản. Các nhóm 2B/2C/2D phải qua quyết định kỹ thuật riêng; không tự thêm backend, cloud storage, editor nâng cao hoặc AI API. Nếu một mục bất khả thi thì ghi lý do và chuyển mục sẵn sàng tiếp theo, không thay bằng tính năng giả.
+
+- [x] Rà toàn bộ mã hiện có: mỗi mã có một đợt/chặng thực thi, không bỏ sót hoặc xếp hai nhóm.
+- [x] D2-03 đã được giao và triển khai local; chờ người dùng test. Watermark đã được giao tiếp theo, không thay cho xác nhận UAT.
 
 ## Tra cứu
 
@@ -13,6 +54,37 @@ Giữ nguyên mã D2/D3/D4 để giao việc về sau. Checkbox trong tài liệ
 - [Đợt 3: công cụ chuyên biệt](#đợt-3--công-cụ-chuyên-biệt-codec-và-nhiều-đầu-ra)
 - [Đợt 4: AI trên thiết bị](#đợt-4--ai-chạy-hoàn-toàn-trên-thiết-bị)
 - [Trang biến thể SEO](#4-trang-biến-thể-cho-seo)
+
+## Đối chiếu iLoveIMG — 14/11/2026
+
+Nguồn chính thức: [Home/danh sách công cụ](https://www.iloveimg.com/), [hướng dẫn](https://www.iloveimg.com/help/documentation), [chuyển sang JPG](https://www.iloveimg.com/convert-to-jpg), [Photo Editor](https://www.iloveimg.com/photo-editor), [HTML to Image](https://www.iloveimg.com/html-to-image). Kiểm tra danh mục và mô tả công khai, chưa benchmark kết quả hoặc thử toàn bộ tính năng trong workspace đối thủ. Không coi trang báo lỗi/đang tải trong HTML tĩnh là bằng chứng công cụ bị hỏng.
+
+**Kết luận cập nhật sau phân bổ:** cả 13 nhóm công cụ trong danh mục chính iLoveIMG đều có địa chỉ trong MVP/backlog: 11 nhóm đã có từ trước, Photo Editor bổ sung D3-50 và HTML/URL → ảnh bổ sung D3-51. Hai mục mới đang chuẩn bị/đánh giá, không phải đã hoạt động. Chưa đạt tương đương đầy đủ về tính năng, định dạng, batch hoặc chất lượng.
+
+| Công cụ iLoveIMG  | Mục tương ứng Imagefold            | Độ phủ thực tế / khoảng trống                                                                                                                         |
+| ----------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Compress IMAGE    | MVP Compressor; D3-03/04, D3-28/34 | Đã chạy JPG/PNG/WebP một ảnh. SVG/GIF và codec nâng cao là backlog, chưa ngang phạm vi đối thủ.                                                       |
+| Resize IMAGE      | MVP Resizer; D2-02, D2-20, D3-34   | Pixel đã chạy; phần trăm, batch và GIF còn tương lai.                                                                                                 |
+| Crop IMAGE        | MVP Cropper; D2-04, D2-20, D3-34   | Cắt một ảnh đã chạy; cắt hàng loạt/ảnh động chưa có.                                                                                                  |
+| Convert to JPG    | MVP Converter; D2-12/13, D3-01/05  | PNG/WebP → JPG đã chạy. SVG/GIF/HEIC/TIFF có đề xuất; PSD/RAW đang ghi không định làm.                                                                |
+| Convert from JPG  | MVP Converter; D3-33               | JPG → PNG/WebP đã chạy. JPG → GIF/chuỗi ảnh thành GIF chưa triển khai.                                                                                |
+| Rotate IMAGE      | D2-03                              | Đã triển khai local tool riêng và shortcut trong bốn tool MVP; chưa deploy. Batch phụ thuộc quyết định riêng.                                         |
+| Watermark IMAGE   | D2-16                              | Đã triển khai local chữ/logo một lớp; chờ UAT và commit/deploy.                                                                                       |
+| Meme generator    | D3-38                              | Đã có checklist, chưa triển khai.                                                                                                                     |
+| Upscale Image     | D4-06                              | Đã ghi AI trên thiết bị; cần benchmark/duyệt phạm vi, chưa có.                                                                                        |
+| Remove background | D4-01                              | Đã ghi AI trên thiết bị; D3-16 xoá theo màu là tác vụ khác, không được tính thay AI segmentation.                                                     |
+| Blur face         | D4-04/05; D3-13/14                 | Đã ghi tự phát hiện mặt/biển số và công cụ che thủ công riêng. Chưa triển khai.                                                                       |
+| Photo editor      | D3-09/10/11/12/13/15 và MVP        | Có ý tưởng chữ/viền/filter/chỉnh màu riêng lẻ; chưa có editor tích hợp, thêm sticker hoặc thao tác layer. Không tương đương chỉ vì có nhiều tool nhỏ. |
+| HTML to IMAGE     | D3-51 — đánh giá khả thi           | Đã bổ sung D3-51/chặng 2C; chưa triển khai. URL/HTML → ảnh khác Beautiful Screenshot và mockup Notes, cần kiểm chứng khả thi theo kiến trúc.          |
+
+**Các khoảng trống đã được ghi nhận, chưa trở thành lệnh triển khai:**
+
+- [ ] HTML/URL → ảnh: đánh giá giải pháp xử lý và bảo mật, định dạng đầu ra, khả năng giữ nguyên nguyên tắc không upload; không tự thêm dịch vụ chụp web/backend. Đã phân bổ D3-51 vào chặng 2C để đánh giá; phải chốt phạm vi trước khi triển khai.
+- [ ] Photo Editor/sticker: quyết định có làm editor cơ bản và bộ sticker có quyền dùng hay giữ từng tool riêng. Editor nâng cao vẫn ngoài phạm vi `AGENTS.md`; không tự dựng layer/cọ vẽ để chạy theo parity.
+- [ ] Định dạng: PSD/RAW hiện chủ động không làm; HEIC/TIFF/SVG/GIF và codec nâng cao mới là backlog. Không quảng bá Converter hỗ trợ chúng ở hiện tại.
+- [ ] Batch/ZIP: đã có D2-19/20, nhưng chưa duyệt mở rộng. Google Drive/Dropbox, tài khoản, cloud storage và public API không phải công cụ ảnh mới; các hạng mục này vẫn ngoài phạm vi Imagefold hiện tại.
+
+Không cần sao chép toàn bộ iLoveIMG để chọn tool tiếp theo. Nhóm Beautiful Screenshot/App Mockup/Progress do chủ dự án yêu cầu giữ thành hướng sản phẩm riêng; không đánh dấu chúng là tương đương HTML-to-image hoặc Photo Editor của đối thủ.
 
 ## 1. Các web lớn đang có gì
 
@@ -46,7 +118,7 @@ Giữ nguyên mã D2/D3/D4 để giao việc về sau. Checkbox trong tài liệ
 - **AI trên máy:** chạy mô hình ngay trong trình duyệt; phải tải mô hình hàng chục MB và chậm trên máy yếu.
 - **Server:** cần GPU hoặc backend, đi ngược nguyên tắc không upload.
 
-**Cột Đợt:** 1 = MVP, 2 = mở rộng pipeline sau MVP, 3 = công cụ chuyên biệt / codec / nhiều đầu ra (không phải mục nào cũng cần thư viện), 4 = AI trên máy, "Không" = không định làm. Đây là nhóm ưu tiên đề xuất; thứ tự, phụ thuộc và checklist nằm ở mục 3.
+**Cột Đợt trong danh mục cũ:** 1 = MVP, 2 = pipeline, 3 = chuyên biệt, 4 = AI, "Không" = chưa định làm. Đây là nhãn nhóm kỹ thuật theo mã cũ, không phải thứ tự thực thi mới. Ưu tiên và đợt triển khai xem bảng phân bổ ở đầu file; checklist chi tiết giữ tại mục 3.
 
 ### 2.1 Tối ưu và kích thước
 
@@ -233,7 +305,7 @@ Phụ thuộc D1-01 đến D1-04 tham chiếu các công cụ đã triển khai 
 
 ### Đợt 2 — Mở rộng trên pipeline đã có
 
-**Trạng thái:** toàn bộ chưa triển khai và chưa được chọn. Thứ tự dưới đây ưu tiên dùng lại pipeline, sau đó metadata, đầu ra mới và batch. Phân nhóm là thứ tự đề xuất, không phải lệnh triển khai tất cả.
+**Nhóm đặc tả kỹ thuật.** D2-03 đã triển khai local; các mục khác chưa triển khai. Thứ tự thực thi xem bảng phân bổ mới ở đầu file; không dùng vị trí các mục dưới đây để suy ưu tiên. Mã D2 giữ nguyên để không mất liên kết/lịch sử.
 
 #### 2A — Nâng cấp nén và hình học
 
@@ -255,11 +327,12 @@ Phụ thuộc Resizer; bổ sung chế độ trong workspace hiện có trước
 
 ##### D2-03 — Xoay và lật
 
-Phụ thuộc pipeline; bản đầu xoay 90°/180°/270°, lật ngang/dọc, không xoay góc tuỳ ý.
+Đã được giao triển khai thành công cụ riêng `/rotate-image/` ngày 14/11. Source local hoạt động và Available; chưa commit/deploy. Theo yêu cầu tiếp theo, source đã có menu Rotate/Flip input trong cả bốn tool MVP; chưa commit/deploy.
 
-- [ ] Làm preview và thao tác có thể reset; xoay/lật sau khi đã xử lý hướng EXIF.
-- [ ] Xuất ảnh hoán đổi width/height đúng với góc 90°/270°; không cắt mép hoặc thêm nền ngoài ý muốn.
-- [ ] Hoàn thành khi thử các tổ hợp và reset cho kết quả đúng, alpha còn nguyên khi phù hợp và pass checklist chung.
+- [x] Preview trực tiếp, xoay 90°/180°/270°, lật ngang/dọc theo trục đang hiển thị; reset thay đổi và đổi ảnh/reset toàn bộ.
+- [x] Decode áp EXIF trước thao tác; encode full-resolution, hoán đổi width/height đúng, không cắt mép, giữ PNG/WebP alpha và format khi encoder hỗ trợ.
+- [x] Test pixel/orientation/tổ hợp/reset/error/race/ảnh lớn và browser automated; không upload, dọn Object URL/bitmap khi thay/reset/unmount.
+- [ ] Chủ dự án test UX/chất lượng và thiết bị thật; xem testing cho bằng chứng hiện có. Đợi lệnh commit/deploy hoặc công cụ tiếp theo.
 
 ##### D2-04 — Cắt tròn và bo góc
 
@@ -367,11 +440,11 @@ Phụ thuộc validation; xử lý dữ liệu cục bộ, bản đầu chỉ JP
 
 ##### D2-16 — Watermark chữ hoặc logo
 
-Phụ thuộc pipeline và thao tác toạ độ; logo đầu vào chỉ JPG/PNG/WebP trong bản đầu.
+Đã được giao tiếp và triển khai local `/watermark-image/` ngày 15/11; chờ UAT và commit/deploy. Logo đầu vào chỉ JPG/PNG/WebP trong bản đầu.
 
-- [ ] Thêm một lớp chữ hoặc logo, chọn vị trí/kích thước/độ mờ; chỉnh bằng chuột, touch và bàn phím; reset được.
-- [ ] Xuất đúng vị trí ở ảnh gốc, xử lý logo alpha và thiếu glyph/font; chưa làm layer editor hoặc watermark hàng loạt.
-- [ ] Hoàn thành khi file xuất khớp preview ở nhiều độ phân giải và pass checklist chung.
+- [x] Thêm một lớp chữ hoặc logo, chọn vị trí/kích thước/độ mờ; chỉnh bằng chuột, touch và bàn phím; reset được.
+- [x] Xuất đúng vị trí ở ảnh gốc, xử lý logo alpha và thiếu glyph/font; chưa làm layer editor hoặc watermark hàng loạt.
+- [x] File xuất khớp preview ở nhiều độ phân giải; 33/33 Watermark và hồi quy 340 đạt/5 skip. UAT thiết bị thật và commit/deploy còn chờ.
 
 ##### D2-17 — Đóng dấu ngày giờ
 
@@ -572,9 +645,9 @@ Phụ thuộc D3-18 và Cropper; chỉ một bộ bố cục nhỏ, không layou
 - [ ] Chỉ thêm chế độ pixel diff khi đã chốt cùng kích thước/hệ quy chiếu và ngưỡng sai khác; không đánh đồng ảnh khác màu do decode với chỉnh sửa nội dung.
 - [ ] Hoàn thành khi slider không đổi ảnh gốc, phần diff khớp mẫu biết trước nếu có và pass các mục checklist chung phù hợp với công cụ xem không có encode.
 
-##### D3-23 — Làm đẹp screenshot
+##### D3-23 — Beautiful Screenshot / Làm đẹp screenshot
 
-Phụ thuộc D3-10 và D2-04; giới hạn nền phẳng, lề và bo góc theo design rules hiện tại.
+Chủ dự án nhắc lại yêu cầu muốn có ngày 14/11. Dùng lại xử lý ảnh, bo góc và nền đã được kiểm chứng; D3-10/D2-04 là nguồn logic có thể tái sử dụng, không bắt buộc phải phát hành hai tool đó trước. Bản đầu giới hạn nền phẳng, lề và bo góc theo design rules hiện tại.
 
 - [ ] Chọn nền, padding, bo góc và kích thước đầu ra; chưa thêm template thiết bị hay thư viện hình trang trí.
 - [ ] Giữ screenshot sắc nét, preview đúng alpha và tính cả phần lề vào trần pixel.
@@ -768,6 +841,55 @@ Phụ thuộc D2-17; không tự bật camera khi vào trang.
 
 - [ ] Các công cụ được chọn đạt bộ file mẫu và checklist riêng; công cụ chưa đủ chất lượng giữ trong backlog.
 - [ ] Lưu đánh giá giấy phép, dung lượng tải, thời gian xử lý và bộ nhớ của dependency mới; kiểm tra không làm nặng homepage/công cụ khác.
+
+#### 3J — Mockup app và ảnh tiến độ do chủ dự án đề xuất
+
+##### D3-47 — App Mockup Image
+
+Được ghi nhận ngày 14/11; bản đầu nhắm mockup cửa sổ Notes trên macOS. Cần chốt mẫu cụ thể trước triển khai; không làm trình chỉnh sửa đa năng hoặc dựng ứng dụng Notes thực.
+
+- [ ] Nhập tiêu đề và nội dung; chọn một bộ mẫu nhỏ với font/nền/lề nhất quán, preview cập nhật theo nội dung.
+- [ ] Chốt các phần giao diện có thể chỉnh (tiêu đề cửa sổ, ngày nếu người dùng nhập, chế độ sáng/tối); không tự tạo nội dung hoặc thời gian người dùng chưa chọn. Bản đầu ưu tiên một mẫu Notes trước khi mở thêm app.
+- [ ] Xuất PNG ở kích thước chọn trong giới hạn bộ nhớ; render chữ Unicode/tiếng Việt, xuống dòng, nội dung dài và font đã tải đúng. Không cắt mất nội dung âm thầm.
+- [ ] Chốt tiêu chí khi triển khai: file khớp preview, không upload dữ liệu nhập, không thực thi HTML/script từ văn bản, điều khiển dùng được trên mobile/bàn phím và pass checklist chung.
+
+##### D3-48 — Progress Card / Thẻ tiến độ
+
+Chủ dự án xác nhận muốn có cả thẻ tiến độ và ảnh trước–sau; mục này dành riêng cho số liệu/thanh tiến độ.
+
+- [ ] Nhập tên mục tiêu, giá trị hiện tại, tổng mục tiêu và đơn vị; có thể nhập trực tiếp % theo chế độ rõ ràng, không để hai nguồn giá trị mâu thuẫn.
+- [ ] Chốt cách tính/làm tròn %, xử lý mục tiêu 0, số âm và vượt 100%; preview thể hiện đúng số liệu, không giả tiến trình đang chạy.
+- [ ] Chọn bố cục gọn, màu và kích thước xuất; PNG thật, chữ không tràn, thanh và nhãn khớp dữ liệu. Chưa thêm đồng bộ dữ liệu, lịch sử hoặc dashboard.
+- [ ] Hoàn thành khi các mốc 0/50/100% và trường hợp lỗi cho kết quả đúng, không upload nội dung, dùng được trên mobile/bàn phím và pass checklist chung.
+
+##### D3-49 — Progress Image / Ảnh tiến trình trước–sau
+
+Xuất một ảnh tĩnh để chia sẻ: hai ảnh Before/After hoặc nhiều mốc có thứ tự. Khác D3-22 là slider/xem so sánh; không tự mở phạm vi batch/ZIP của D2-20.
+
+- [ ] Chốt giới hạn nhỏ số mốc trước triển khai; chọn ảnh, thứ tự và nhãn/ngày do người dùng nhập cho từng mốc. Đây là ghép vào một ảnh đầu ra, không xử lý hàng loạt nhiều file đầu ra.
+- [ ] Chọn bố cục ngang/dọc hoặc lưới nhỏ; quy tắc fit/crop nhất quán, không kéo méo ảnh và cho biết vùng bị cắt.
+- [ ] Tính tổng kích thước canvas và bộ nhớ trước decode/xuất; giữ toàn bộ xử lý trong trình duyệt, quản lý/release ảnh khi thay hoặc xoá mốc.
+- [ ] Hoàn thành khi thứ tự/nhãn/fit và pixel file tải khớp preview với ảnh khác tỉ lệ; mobile, bàn phím và checklist chung đạt. Không tạo mốc hay trạng thái tiến trình thay người dùng.
+
+#### 3K — Bổ sung khoảng trống đối chiếu iLoveIMG
+
+##### D3-50 — Photo Editor cơ bản và sticker
+
+Được đưa vào đợt thực thi 2C để chuẩn bị sau các tool đơn. Chỉ editor cơ bản; editor nâng cao/layer/cọ vẽ vẫn ngoài phạm vi. Phải chốt phạm vi cụ thể trước triển khai.
+
+- [ ] Chọn bộ thao tác nhỏ: crop/resize/rotate hiện có, text, nền/viền và một số filter; tái sử dụng logic xử lý, không cần phát hành tất cả tool phụ thuộc thành trang riêng trước.
+- [ ] Bổ sung sticker từ bộ tài nguyên có quyền phân phối hoặc ảnh do người dùng chọn; hỗ trợ vị trí/kích thước/xoá và thứ tự hiển thị hữu hạn. Không tự thêm kho ảnh cloud, template trả phí hoặc quản lý layer nâng cao.
+- [ ] Chốt preview, reset/undo trong phiên và cách flatten thành một ảnh; thử font Unicode, alpha, nội dung dài và trần bộ nhớ.
+- [ ] Chỉ hoàn thành khi file xuất khớp preview, không upload, mobile/bàn phím đạt và pass checklist chung. Không quảng bá tương đương toàn bộ editor iLoveIMG khi chưa kiểm chứng.
+
+##### D3-51 — HTML / URL to Image — đánh giá khả thi trước
+
+Đợt thực thi 2C ưu tiên đóng khoảng trống này, nhưng chưa hứa triển khai được URL website bất kỳ trong kiến trúc thuần browser. Khác Beautiful Screenshot (ảnh đầu vào) và App Mockup (mẫu giao diện).
+
+- [ ] Tách hai yêu cầu: render HTML do người dùng cung cấp và chụp website từ URL. Xác định rõ phần khả thi trong trình duyệt, hạn chế tài nguyên ngoài và pixel đầu ra.
+- [ ] Đánh giá sandbox, script/tài nguyên bên ngoài, font/ảnh, CORS và khả năng xuất; không cho HTML truy cập dữ liệu ảnh của tool hoặc nguồn gốc trang chính.
+- [ ] Nếu URL bất kỳ đòi backend/dịch vụ ngoài, ghi blocked theo kiến trúc và trình quyết định sản phẩm; không upload ảnh/code hoặc âm thầm thêm server. Có thể phát hành phạm vi HTML giới hạn chỉ khi được chọn và ghi rõ khác biệt.
+- [ ] Chỉ lên Home/Available khi có luồng nhập → preview → tải file thật và giới hạn đã test. Chưa làm được thì giữ pending, không dựng trang placeholder.
 
 ### Đợt 4 — AI chạy hoàn toàn trên thiết bị
 

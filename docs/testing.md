@@ -1,6 +1,6 @@
 # Kiểm thử — Imagefold
 
-Hướng dẫn chung cho bốn công cụ, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
+Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
 ## Kiểm chứng phát hành SEO — 14/11/2026
 
@@ -15,6 +15,88 @@ Live HTTP kiểm chứng sáu route indexable trả 200 và canonical đúng; fa
 - Live Home/About/Privacy/Contact trả 200, canonical và footer ba nhóm đúng ở 390/1440 px; Contact mailto đúng email được cung cấp, sitemap chứa ba route mới. Favicon 96×96 có alpha, không có pixel nền trắng đục. Header có PNG 1×/2×/3×.
 - Smoke production bốn tool đều xử lý/tải file thật đúng định dạng và pixel; compressor giảm dung lượng; không ghi nhận upload ảnh hoặc lỗi JavaScript.
 - Live GTM tạo request GA4 tới `G-38ZYR59W1W`; localhost không nạp GTM. Kiểm tra trình duyệt chặn request analytics, gồm endpoint dự phòng `www.google.com/g/collect`, để hạn chế traffic test vào báo cáo. Không xác minh dashboard GA4 hoặc custom conversion.
+
+## SEO ngày 2 — kiểm chứng 14/11/2026
+
+Source mới chưa commit/deploy. Browser audit production build local tại `127.0.0.1:4335`: 9 trang indexable ở 320/1440 px đều có title/description riêng, một H1, canonical sạch, OG/X metadata với ảnh PNG 1200×630 (46.615 byte), không noindex/overflow/link nội bộ hỏng. Home chỉ có WebSite schema; bốn tool có WebApplication đúng URL, miễn phí và không rating giả; trang thông tin không gắn schema app. Schema mô tả nội dung, **chưa đủ điều kiện Google Software App rich result khi không có review/rating thật**. Kiểm tra JSON parse được không thay cho Google Rich Results Test.
+
+404 trả 404 và noindex; query UTM không đi vào canonical; sitemap đủ 9 URL; robots cho crawl nội dung/assets và disallow `/cdn-cgi/`. Tool HTML/hướng dẫn vẫn đọc được khi tắt JavaScript; tool islands hydrate bình thường khi bật. Live HTTP 301 về HTTPS; www chưa resolve DNS, chỉ apex đang phục vụ.
+
+**Lighthouse 13.6.0, Chromium 158, macOS ARM, mobile simulation**: viewport 412×823 DPR 1.75, RTT 150 ms, throughput 1.638,4 Kbps, CPU slowdown ×4. Mỗi trang một lượt đo, ngày 14/11 giờ Việt Nam. Đây là lab, không phải CWV/CrUX hoặc số liệu ranking; automated accessibility không thay kiểm thử người dùng/thiết bị thật.
+
+| Trang / môi trường                   | Performance | Accessibility    | Best Practices   | SEO              | LCP   | TBT    | CLS   |
+| ------------------------------------ | ----------- | ---------------- | ---------------- | ---------------- | ----- | ------ | ----- |
+| Home / build local                   | 100         | 100              | 100              | 100              | 0,8 s | 0 ms   | 0,001 |
+| Compressor / build local             | 100         | 100              | 100              | 100              | 0,8 s | 0 ms   | 0     |
+| Home / production trước thay đổi này | 99          | Chưa đo lượt này | Chưa đo lượt này | Chưa đo lượt này | 0,9 s | 110 ms | 0     |
+
+Local không tải GTM do hostname guard. Lượt production tải GTM nhưng chặn collection endpoints Google Analytics, Google fallback và Cloudflare RUM để hạn chế ghi traffic test, nên không tương đương toàn bộ traffic thực. Không có runtime error/run warning. Không sửa tool algorithms trong lượt này.
+
+PageSpeed Insights API trả HTTP 429 (quota), không có điểm PSI hoặc field data mới. HTML/JSON báo cáo lưu tạm ngoài repo: `/private/tmp/imagefold-day2-home-final.report.*`, `imagefold-day2-compress-final.report.*`, `imagefold-day2-live-home.report.*`; có thể mất khi dọn thư mục tạm. Số liệu chính được lưu trong bảng trên.
+
+Lệnh tái kiểm tra (cài Chrome hoặc trỏ `CHROME_PATH` tới Chromium hiện có):
+
+```sh
+pnpm build
+pnpm exec astro preview --host 127.0.0.1 --port 4335
+pnpm dlx lighthouse@13.6.0 http://127.0.0.1:4335/ --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless" --output=html --output-path=/tmp/imagefold-lighthouse.html
+```
+
+Ảnh OG là asset tĩnh, không thêm route hoặc runtime để tạo ảnh. Sau deploy cần xác nhận URL ảnh tuyệt đối trả 200 và dùng công cụ kiểm tra chia sẻ của nền tảng nếu cache cũ. Google/social crawler có thể chọn cách hiển thị khác; không bảo đảm preview hoặc rich result xuất hiện.
+
+## Rotator D2-03 — 14/11/2026, local
+
+Tool `/rotate-image/` được người dùng giao triển khai riêng; sau đó được yêu cầu tích hợp menu input vào bốn tool cũ; tất cả vẫn chưa commit/deploy. 19 test mới tại `tests/rotator.spec.ts` kiểm tra:
+
+- 11 tổ hợp xoay/lật bằng oracle pixel-index độc lập; so toàn bộ pixel PNG có alpha với file tải, xác minh thứ tự lật rồi xoay và xoay rồi lật, preview đúng kích thước.
+- JPEG/WebP: đúng format/MIME/đuôi và pixel, chất lượng mặc định 90%, đổi quality loại kết quả cũ; encoder WebP không hỗ trợ báo lỗi thật, không trả PNG trá hình.
+- EXIF orientation áp trước rotate; EXIF không còn ở JPEG tải xuống. Bốn lần xoay, lật hai lần và tổ hợp tương đương identity không encode ảnh vô ích.
+- Reset changes giữ ảnh; đổi file xoá transform/result; từ chối nhiều file; lỗi đầu vào hồi phục; reset khi encode không làm kết quả cũ xuất hiện.
+- Bàn phím/focus và 320 px; ảnh PNG 20 MP có preview ≤1.200 px trong khi file xuất 4.000×5.000 px thật. Không request upload khi xử lý.
+
+Chromium chạy riêng 19/19 đạt. Full regression Chromium/Firefox/WebKit: **256 đạt, 5 bỏ qua, 0 lỗi** trong 7,4 phút (261 case). Riêng Rotator 19/19 mỗi engine, tổng 57/57 đạt; Chromium toàn suite 86 đạt/1 bỏ qua, Firefox và WebKit mỗi engine 85 đạt/2 bỏ qua. Ba skip do thiếu private photo fixture và hai skip native touch chỉ chạy trên Chromium; không bỏ qua lỗi của Rotator. Browser probe Chromium trên dev xác nhận thay ảnh/reset thu hồi toàn bộ Object URL và đóng cả hai bitmap nguồn. Đã xem screenshot workspace 390/1280 px và kiểm tra không overflow ở 320/768/1440 px. Screenshot dev có Astro toolbar; toolbar không có trên production build.
+
+Native JPEG/WebP re-encode có thể mất chi tiết và file lớn hơn; đây không phải lossless JPEG rotation. PNG bảo toàn pixel đã decode; profile màu có thể thay đổi. Physical-device Safari iOS/Android UAT và người dùng duyệt UX còn chờ. Không dùng desktop/mobile viewport thay cho kết quả thiết bị thật.
+
+Lệnh chạy riêng: `pnpm test:e2e tests/rotator.spec.ts` (build trước). Kiểm tra toàn bộ suite vì `encodeImage` dùng chung được thêm phép biến đổi Canvas; các lời gọi cũ giữ mặc định như trước.
+
+## Menu xoay/lật input — local 14/11/2026
+
+16 test mới tại `tests/inline-rotation.spec.ts` (mỗi engine):
+
+- Cả bốn tool xoay rồi lật, xuất file thật đúng pixel/quadrant/alpha và kích thước. Resizer xác nhận kích thước làm việc mới và file resize thật; không request upload.
+- Popover 320 px không bị cắt bởi preview, mở bằng bàn phím, Escape trả focus, click ngoài đóng; restore về đúng kích thước gốc.
+- Converter giữ format/nền/quality; Resizer giữ lock/quality/target và đổi trục đúng; Cropper bỏ result cũ và tái tạo crop hợp lệ giữ preset ratio.
+- Compressor được ép nhánh encode lớn hơn nguồn trong test: download vẫn đúng hướng, thông báo không giảm kích thước; restore trả raw original khớp byte, không giả file compressed.
+- Thay input lúc xoay huỷ kết quả stale, reset dọn Object URL/bitmap. Helper đóng bitmap trung gian và canvas trong cả nhánh thành công/lỗi.
+
+Trace regression đã phát hiện lần chọn file đầu có thể xảy ra trước hydration (Astro island còn `ssr`); sửa Select image disabled tới khi React effect mount. Test mới trong `interface.spec.ts` giữ chunk Converter chưa tải, xác nhận nút disabled, sau release mới enabled và chọn ảnh hoạt động. Không dùng retry để che lỗi.
+
+Probe Chromium với ảnh PNG 20 MP: xoay input 5.000×4.000 thành working image 4.000×5.000, preview 960×1.200; resize/download 2.000×2.500 đúng pixel. Không encode JPEG/WebP trung gian; ảnh nguồn gốc được dùng lại cho mỗi tổ hợp, tránh suy giảm chất lượng tích luỹ.
+
+Menu là native HTML popover trên browser hiện đại; screenshot menu dùng viewport thay vì full-page vì full-page capture có thể gây resize và đóng popover theo thiết kế. Đã xem menu 390 px. Physical-device UAT còn chờ. **Full regression cuối:** 307 đạt, 5 bỏ qua, 0 lỗi (312 case, 8,6 phút). Chromium 103 đạt/1 bỏ qua; Firefox và WebKit mỗi engine 102 đạt/2 bỏ qua. Riêng tích hợp 16×3 = 48 test đạt; hydration test đạt cả ba engine. Các skip vẫn là ba private photo fixture và hai native touch không áp dụng cho Firefox/WebKit. Probe riêng màu nền JPG `#12ab34` sau rotate cũng đạt ba engine: file 60×80, pixel nền sai số ≤1 mỗi kênh RGB.
+
+`pnpm format`, `pnpm validate` và kiểm tra bản build cuối đạt; source chưa commit/deploy. Các thay đổi copy trong Tips & limits được kiểm tra ở build cuối, không thay đổi thuật toán đã chạy regression.
+
+## Watermark D2-16 — 15/11/2026, local
+
+`/watermark-image/` được giao tiếp sau Rotate; chưa commit/deploy. 11 test mới tại `tests/watermark.spec.ts` chạy ba engine:
+
+- Văn bản tiếng Việt thật được bake vào PNG; đối chiếu toàn bộ pixel với canvas preview ở ảnh 600×400 và xác minh vùng ngoài watermark không đổi. Preview composite được vẽ trên canvas off-DOM để tránh typography CSS kế thừa khác nhau giữa các engine.
+- Logo có vùng alpha và opacity 50%: pixel nền giữ nguyên ngoài logo/trong phần trong suốt, vùng logo được blend đúng. Logo giữ aspect ratio; chín vị trí và chữ dài không tràn.
+- JPG/PNG/WebP giữ format và dimensions; browser không có WebP encoder báo lỗi thật bằng fixture WebP độc lập, không nhận PNG fallback từ fixture generator là WebP.
+- Chuột/bàn phím ở viewport 320 px, thay cài đặt bỏ link tải cũ, input trống/logo hỏng có thể hồi phục. Font tải lỗi được báo và không có download giả.
+- 20 MP: canvas preview 1.200×960, file thật 5.000×4.000; đối chiếu bounding box watermark sau downsample output với preview (sai số ≤2 px).
+- Reset giữa encode, đổi ảnh trong lúc decode logo, bỏ stale result và thu hồi Object URL sau reset.
+
+**Hồi quy bản cuối:** 345 case, **340 đạt, 5 bỏ qua, 0 lỗi** trong 10,5 phút. Chromium 114 đạt/1 bỏ qua; Firefox và WebKit mỗi engine 113 đạt/2 bỏ qua. Riêng Watermark **33/33 đạt**, bao gồm geometry ảnh 20 MP và thông báo lỗi font cuối. Các skip vẫn là ba private-photo fixture và hai native-touch test chỉ áp dụng Chromium, không bỏ qua lỗi Watermark. `pnpm format` / `pnpm validate` đạt; không có dependency mới.
+
+Audit production build local đủ 11 trang indexable: HTTP 200, một H1, canonical đúng, không noindex, sitemap có route, không lỗi JS và nav không overflow. Home/All tools có sáu tool Available. Source vẫn chưa commit/deploy; production chưa có Watermark.
+
+Probe Chromium native touch qua CDP tại 390 px: kéo thực sự thay vị trí, không cuộn thay cho kéo. Không có horizontal overflow tại 320/390/768/1024/1440 px. Đã xem ảnh chụp workspace desktop/mobile và OG sáu công cụ. Probe không thay cho Safari iOS/Android trên thiết bị thật.
+
+- [ ] Người dùng test chữ/logo thực tế, PNG trong suốt, file lớn và thao tác trên điện thoại thật.
+- [ ] Commit/deploy khi người dùng yêu cầu.
 
 ## Chạy kiểm thử
 

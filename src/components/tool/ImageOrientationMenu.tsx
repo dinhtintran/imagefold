@@ -1,0 +1,116 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import { hasRotation, originalRotation, turnImage, type Rotation } from '../../lib/image/rotate';
+
+export interface ImageOrientationControl {
+  value: Rotation;
+  onChange: (rotation: Rotation) => void;
+  disabled: boolean;
+  notice?: string;
+}
+
+export default function ImageOrientationMenu({
+  value,
+  onChange,
+  disabled,
+}: ImageOrientationControl) {
+  const id = useId();
+  const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState({ top: 0, left: 0 });
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && panel.current?.contains(event.target)) return;
+      if (panel.current?.matches(':popover-open')) panel.current.hidePopover();
+    };
+    window.addEventListener('scroll', dismiss, true);
+    window.addEventListener('resize', dismiss);
+    return () => {
+      window.removeEventListener('scroll', dismiss, true);
+      window.removeEventListener('resize', dismiss);
+    };
+  }, [open]);
+  function choose(next: Rotation) {
+    panel.current?.hidePopover();
+    button.current?.focus({ preventScroll: true });
+    onChange(next);
+  }
+  return (
+    <>
+      <button
+        ref={button}
+        type="button"
+        aria-label="Rotate image"
+        popoverTarget={id}
+        disabled={disabled}
+        className="group relative flex size-11 items-center justify-center rounded-md text-muted hover:bg-accent-soft hover:text-accent disabled:cursor-wait disabled:opacity-40"
+        onClick={() => {
+          const bounds = button.current!.getBoundingClientRect();
+          setPosition({
+            top: Math.max(8, Math.min(window.innerHeight - 280, bounds.bottom + 8)),
+            left: Math.max(8, Math.min(window.innerWidth - 232, bounds.right - 224)),
+          });
+        }}
+      >
+        <svg
+          className="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 10a9 9 0 1 0-2 8m2-14v6h-6" />
+        </svg>
+        <span
+          aria-hidden="true"
+          className={`${open ? 'hidden' : ''} pointer-events-none absolute top-full right-0 mt-2 w-max rounded-md bg-ink px-2 py-1 text-xs font-medium text-surface opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100`}
+        >
+          Rotate & flip
+        </span>
+      </button>
+      <div
+        ref={panel}
+        id={id}
+        popover="auto"
+        role="group"
+        aria-label="Rotate and flip input"
+        onToggle={(event) => setOpen(event.newState === 'open')}
+        style={position}
+        className="fixed m-0 max-h-[calc(100dvh-16px)] w-56 overflow-y-auto rounded-xl border border-line bg-surface p-2 text-ink shadow-lift"
+      >
+        <p className="px-2 py-1 text-xs font-semibold text-muted">Rotate & flip input</p>
+        {[
+          { label: 'Rotate left 90°', action: () => choose(turnImage(value, -1)) },
+          { label: 'Rotate right 90°', action: () => choose(turnImage(value, 1)) },
+          {
+            label: 'Flip horizontally',
+            action: () => choose({ ...value, horizontal: !value.horizontal }),
+          },
+          {
+            label: 'Flip vertically',
+            action: () => choose({ ...value, vertical: !value.vertical }),
+          },
+          {
+            label: 'Restore orientation',
+            action: () => choose(originalRotation),
+            disabled: !hasRotation(value),
+          },
+        ].map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            disabled={disabled || item.disabled}
+            onClick={item.action}
+            className="flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm hover:bg-accent-soft focus-visible:bg-accent-soft disabled:opacity-40"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Imagefold · Rotate image</title>
+  <path d="M14 12h15l7 7v17H14V12Z" fill="var(--color-accent-soft, #e7ecfc)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M29 12v7h7" fill="var(--color-accent, #1f4fe0)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2"/>
+  <path d="m18 31 5-6 4 4 3-3 3 5" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M8 20A18 18 0 0 1 37 8M37 2v7h-7M40 28A18 18 0 0 1 11 40m0 6v-7h7" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+</svg>

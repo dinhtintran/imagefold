@@ -1,0 +1,52 @@
+---
+import RotatorWorkspace from '../components/tool/RotatorWorkspace';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+
+<ToolLayout tool={getTool('rotate')}>
+  <RotatorWorkspace client:load />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">
+      Enable JavaScript to rotate images in your browser. Your images are never uploaded.
+    </p>
+  </noscript>
+  <section slot="details" aria-labelledby="rotate-help" class="mx-auto max-w-4xl pt-3">
+    <h2 id="rotate-help" class="text-base font-semibold tracking-tight">
+      Before you rotate
+    </h2>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      <div>
+        <dt class="font-semibold">What can I change?</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          Turn left or right by 90°, turn 180°, or flip horizontally and vertically. Actions follow
+          the image you see. Reset changes restores the original orientation without removing your
+          image.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">Will the image be cropped?</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          No. A 90° or 270° rotation swaps width and height. The whole image is kept at full
+          resolution, including transparent pixels in PNG and WebP.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">Is rotation lossless?</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          PNG keeps its decoded pixels and transparency. JPG and WebP are re-encoded at your chosen
+          quality; they can lose detail and file size may increase. EXIF metadata including GPS is
+          removed, and color profiles may change.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">Which images are supported?</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          One still JPG, PNG or WebP up to 25 MB, 64 megapixels and 16,383 pixels per side. Animated
+          images and 16-bit PNG are not supported. The original EXIF orientation is applied before
+          your changes. WebP export depends on your browser's encoder.
+        </dd>
+      </div>
+    </dl>
+  </section>
+</ToolLayout>

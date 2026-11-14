@@ -1,3 +1,4 @@
+import { loadOrientedImage, originalRotation, type Rotation } from '../../lib/image/rotate';
 import { useEffect, useId, useRef, useState } from 'react';
 import FileDetails from './FileDetails';
 import ImageFileWorkspace, { primaryButton } from './ImageFileWorkspace';
@@ -46,6 +47,7 @@ export default function ResizerWorkspace() {
     urls: Set<string>;
     resultUrls: Set<string>;
   }>({ image: null, urls: new Set(), resultUrls: new Set() });
+  const [orientation, setOrientation] = useState<Rotation>(originalRotation);
   const [selected, setSelected] = useState<SelectedImage | null>(null);
   const [result, setResult] = useState<ResizeResult | null>(null);
   const [width, setWidth] = useState('');
@@ -83,6 +85,7 @@ export default function ResizerWorkspace() {
     for (const url of resources.current.urls) URL.revokeObjectURL(url);
     resources.current.urls.clear();
     clearResult();
+    setOrientation(originalRotation);
     setSelected(null);
     setBusy(null);
     setWidth('');
@@ -155,6 +158,42 @@ export default function ResizerWorkspace() {
   const enlarging =
     !!selected && !validation && (targetWidth! > selected.width || targetHeight! > selected.height);
 
+  async function rotateInput(next: Rotation) {
+    if (!selected || busy) return;
+    const request = ++operation.current;
+    clearResult();
+    setError('');
+    setBusy('reading');
+    try {
+      const image = await loadOrientedImage(selected.file, next);
+      if (request !== operation.current) {
+        image.bitmap.close();
+        return;
+      }
+      const url = URL.createObjectURL(image.preview ?? selected.file);
+      resources.current.image?.bitmap.close();
+      for (const oldUrl of resources.current.urls) URL.revokeObjectURL(oldUrl);
+      resources.current.urls.clear();
+      resources.current.urls.add(url);
+      resources.current.image = image;
+      setSelected({ ...selected, url, width: image.width, height: image.height });
+      setOrientation(next);
+      if ((next.turns - orientation.turns + 4) % 2) {
+        setWidth(height);
+        setHeight(width);
+        setLastEdited(lastEdited === 'width' ? 'height' : 'width');
+      }
+    } catch (cause) {
+      if (request === operation.current)
+        setError(
+          cause instanceof ImageProcessingError
+            ? cause.message
+            : 'The image could not be rotated. Try again or choose a smaller image.',
+        );
+    } finally {
+      if (request === operation.current) setBusy(null);
+    }
+  }
   async function resize() {
     const image = resources.current.image;
     if (!image || !selected || busy) return;
@@ -210,6 +249,11 @@ export default function ResizerWorkspace() {
       reading={busy === 'reading'}
       onFiles={(files) => void selectFiles(files)}
       onReset={reset}
+      orientation={{
+        value: orientation,
+        onChange: (next) => void rotateInput(next),
+        disabled: !!busy,
+      }}
     >
       {(imageActions, imageInfo) => (
         <>

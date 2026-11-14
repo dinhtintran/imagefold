@@ -3,6 +3,8 @@ import compress from '../../assets/tool-icons/compress.svg?raw';
 import resize from '../../assets/tool-icons/resize.svg?raw';
 import crop from '../../assets/tool-icons/crop.svg?raw';
 import convert from '../../assets/tool-icons/convert.svg?raw';
+import watermark from '../../assets/tool-icons/watermark.svg?raw';
+import rotate from '../../assets/tool-icons/rotate.svg?raw';
 import type { ToolId } from '../../config/tools';
 
 interface Props {
@@ -10,7 +12,7 @@ interface Props {
   size?: number;
 }
 const { id, size = 20 } = Astro.props;
-const icons: Record<ToolId, string> = { compress, resize, crop, convert };
+const icons: Record<ToolId, string> = { compress, resize, crop, convert, rotate, watermark };
 ---
 
 <span

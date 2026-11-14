@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Imagefold · Watermark image</title>
+  <path d="M9 7h21l8 8v25H9V7Z" fill="var(--color-accent-soft, #e7ecfc)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M30 7v8h8" fill="var(--color-accent, #1f4fe0)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2"/>
+  <path d="m13 32 6-7 5 5" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M29 29v-5a4 4 0 1 1 8 0v5l4 4v3H25v-3l4-4Z" fill="var(--color-surface, #ffffff)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+  <path d="M27 40h12" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+</svg>

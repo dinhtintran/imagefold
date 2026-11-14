@@ -53,6 +53,9 @@ export default function CropSelection({
   } | null>(null);
   const helpId = useId();
   useEffect(() => {
+    drag.current = null;
+  }, [url, width, height]);
+  useEffect(() => {
     const cancel = () => {
       drag.current = null;
     };

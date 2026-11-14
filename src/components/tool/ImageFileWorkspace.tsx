@@ -1,10 +1,13 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import ImageOrientationMenu, { type ImageOrientationControl } from './ImageOrientationMenu';
+import { hasRotation } from '../../lib/image/rotate';
 
 interface Props {
   selected: { name: string; details: string } | null;
   reading: boolean;
   onFiles: (files: File[]) => void;
   onReset: () => void;
+  orientation?: ImageOrientationControl;
   children: (imageActions: ReactNode, imageInfo: ReactNode) => ReactNode;
 }
 
@@ -18,15 +21,30 @@ export default function ImageFileWorkspace({
   reading,
   onFiles,
   onReset,
+  orientation,
   children,
 }: Props) {
   const input = useRef<HTMLInputElement>(null);
+  const workspace = useRef<HTMLDivElement>(null);
+  const previousOrientation = useRef(orientation?.value);
   const selectButton = useRef<HTMLButtonElement>(null);
   const dragDepth = useRef(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
+  useEffect(() => {
+    if (selected && previousOrientation.current !== orientation?.value)
+      requestAnimationFrame(() =>
+        workspace.current
+          ?.querySelector<HTMLButtonElement>('button[aria-label="Rotate image"]')
+          ?.focus({ preventScroll: true }),
+      );
+    previousOrientation.current = orientation?.value;
+  }, [orientation?.value, selected]);
 
   return (
     <div
+      ref={workspace}
       className={`w-full overflow-hidden rounded-xl border bg-surface transition-colors ${isDragging ? 'border-accent' : 'border-line'}`}
       onDragEnter={(event) => {
         if (!event.dataTransfer.types.includes('Files')) return;
@@ -72,7 +90,7 @@ export default function ImageFileWorkspace({
               type="button"
               className={`${primaryButton} min-h-14 gap-3 px-8 text-base`}
               onClick={() => input.current?.click()}
-              disabled={reading}
+              disabled={reading || !interactive}
             >
               <svg
                 className="size-5"
@@ -145,6 +163,7 @@ export default function ImageFileWorkspace({
               </span>
             </button>
           ))}
+          {orientation && <ImageOrientationMenu {...orientation} />}
         </div>,
         selected && (
           <div role="group" aria-label="Source image" className="min-w-0 text-xs leading-5">
@@ -152,6 +171,11 @@ export default function ImageFileWorkspace({
               {selected.name}
             </p>
             <p className="font-mono text-muted">{selected.details}</p>
+            {orientation && hasRotation(orientation.value) && (
+              <p className="mt-1 text-muted">
+                {orientation.notice ?? 'Orientation adjusted · file size refers to the original.'}
+              </p>
+            )}
           </div>
         ),
       )}

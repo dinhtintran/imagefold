@@ -20,7 +20,8 @@ import ToolLayout from '../layouts/ToolLayout.astro';
         <dt class="font-semibold">Will the image get smaller?</dt>
         <dd class="text-muted mt-2 text-sm leading-6">
           JPEG and WebP usually get smaller at lower quality. Already optimized images may not. We
-          only offer a compressed download when it is smaller than your original.
+          only offer a compressed download when it is smaller than your original. If you rotate or
+          flip first, a rotated download keeps your changes even when the file does not get smaller.
         </dd>
       </div>
       <div>
@@ -33,9 +34,10 @@ import ToolLayout from '../layouts/ToolLayout.astro';
       <div>
         <dt class="font-semibold">What changes in the download?</dt>
         <dd class="text-muted mt-2 text-sm leading-6">
-          Width and height stay the same. Lower JPEG or WebP quality can lose detail. Re-encoding
-          removes EXIF metadata, including GPS, and may change color profiles. A download labeled
-          “original” is the unchanged file and keeps its metadata.
+          Width and height stay the same unless you make a quarter-turn, which swaps them. Lower
+          JPEG or WebP quality can lose detail. Re-encoding removes EXIF metadata, including GPS,
+          and may change color profiles. A download labeled “original” is the unchanged file and
+          keeps its metadata.
         </dd>
       </div>
       <div>

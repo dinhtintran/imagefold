@@ -6,7 +6,7 @@ import { site } from '../../config/site';
 import { tools } from '../../config/tools';
 
 const currentPath = Astro.url.pathname;
-// No display utility here: tool links add `hidden md:flex`, and a base `flex`
+// No display utility here: tool links add `hidden lg:flex`, and a base `flex`
 // would override `hidden` and show them on phones.
 // The active link gets an ink underline that sits on the header's bottom border.
 const linkClass =
@@ -34,12 +34,12 @@ const linkClass =
         <a
           href={tool.path}
           aria-current={currentPath === tool.path ? 'page' : undefined}
-          class:list={[linkClass, 'hidden md:flex']}
+          class:list={[linkClass, 'hidden lg:flex']}
         >
           {tool.shortName}
         </a>
       ))}
-      <span class="bg-line mx-3 hidden h-5 w-px md:block" aria-hidden="true"></span>
+      <span class="bg-line mx-3 hidden h-5 w-px lg:block" aria-hidden="true"></span>
       <a
         href="/tools/"
         aria-current={currentPath === '/tools/' ? 'page' : undefined}

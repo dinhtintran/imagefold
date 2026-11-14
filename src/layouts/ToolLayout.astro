@@ -1,6 +1,7 @@
 ---
 import WorkspacePlaceholder from '../components/tool/WorkspacePlaceholder.astro';
 import ToolIcon from '../components/ui/ToolIcon.astro';
+import { site } from '../config/site';
 import { tools, type Tool } from '../config/tools';
 import BaseLayout from './BaseLayout.astro';
 
@@ -12,21 +13,39 @@ const { tool } = Astro.props;
 const hasWorkspace = Astro.slots.has('default');
 const otherTools = tools.filter((item) => item.id !== tool.id);
 const trustPoints = ['On your device', 'No uploads', 'Free to use'];
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: `${site.name} ${tool.name}`,
+  url: new URL(tool.path, site.url).href,
+  description: tool.description,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Any',
+  browserRequirements:
+    'Requires JavaScript and a modern browser. WebP export requires browser encoder support.',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: 0 },
+};
 const summaryClass =
   'disclosure text-ink hover:text-accent flex min-h-14 cursor-pointer items-center gap-3 text-sm font-medium';
 ---
 
-<BaseLayout title={tool.name} description={tool.description} noindex={!tool.isAvailable}>
+<BaseLayout
+  title={tool.seoTitle}
+  description={tool.description}
+  noindex={!tool.isAvailable}
+  structuredData={toolSchema}
+>
   <!-- Phones do not show the tool links in the header, so switch tools here. -->
-  <div class="border-line border-b md:hidden">
+  <div class="border-line border-b lg:hidden">
     <nav aria-label="Image tools" class="page-container py-2">
-      <ul class="border-line bg-surface grid grid-cols-4 gap-1 rounded-lg border p-1">
+      <ul class="border-line bg-surface grid grid-cols-3 sm:grid-cols-6 gap-1 rounded-lg border p-1">
         {tools.map((item) => (
           <li>
             <a
               href={item.path}
               aria-current={item.id === tool.id ? 'page' : undefined}
-              class="text-muted hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-surface flex min-h-10 items-center justify-center rounded-md px-1 text-xs font-medium transition-colors"
+              class="text-muted hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-surface flex min-h-11 items-center justify-center rounded-md px-1 text-xs font-medium transition-colors"
             >
               {item.shortName}
             </a>
@@ -89,6 +108,13 @@ const summaryClass =
             <summary class={summaryClass}>Tips &amp; limits</summary>
             <div class="pb-8">
               <slot name="details" />
+              {['compress', 'resize', 'crop', 'convert'].includes(tool.id) && (
+                <p class="text-muted mt-6 text-sm leading-6">
+                  Use the small Rotate icon on the preview to turn or flip the input before
+                  processing. Quarter-turns swap width and height; the Cropper resets its selection
+                  to fit. Restore orientation returns to the original input direction.
+                </p>
+              )}
             </div>
           </details>
         )}
