@@ -15,10 +15,20 @@
 | Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                              |
 | Công cụ sau MVP                              | Chưa được chọn; xem [backlog](backlog.md)                                                |
 
-**Yêu cầu hiện tại:** deploy Cloudflare và tự deploy từ GitHub `main` với domain `imagefold.site`. Domain đã active, bản đầu đã deploy thủ công và smoke test cả bốn tool trên site thật đạt. CI đã đạt cả ba browser và tự deploy thành công; `develop`/PR chỉ kiểm tra. UAT thiết bị thật và các hạng mục phát hành khác còn chờ. Quy trình ở [README](../README.md#deployment).
+**Yêu cầu hiện tại:** lập kế hoạch SEO và marketing 30 ngày; chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
+
+## Cập nhật hiển thị tìm kiếm — 14/11/2026
+
+- [x] Source: favicon PNG 96×96 tại URL cố định `/favicon.png`, tạo từ logo hiện có với khoảng trống được thu gọn; apple-touch-icon 180×180. Bỏ SVG favicon cũ không sử dụng.
+- [x] Source: `WebSite` JSON-LD chỉ trên Home khai báo tên Imagefold và URL canonical; title Home “Imagefold | Free Online Image Tools”, description nêu bốn chức năng, định dạng và xử lý trên thiết bị.
+- [ ] Commit/deploy thay đổi này: người dùng đã yêu cầu ngày 14/11; đang chuẩn bị phát hành, chưa xác nhận production.
+- [ ] Sau deploy: kiểm tra live favicon/JSON-LD, dùng GSC URL Inspection cho `https://imagefold.site/`, request indexing một lần rồi theo dõi Google recrawl. Google quyết định tên site, favicon, title/snippet và sitelinks; không có cấu hình bảo đảm hiển thị.
+
+Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nhật này ghi thay đổi source sau baseline, không đồng nghĩa đã lên production. Không thêm route mới để tạo sitelinks.
 
 ## Tra cứu và cách cập nhật
 
+- [SEO và marketing 30 ngày](#seo-và-marketing--kế-hoạch-30-ngày): route/keyword, lịch từng ngày, phân phối, KPI và gate phát hành.
 - [Kiểm thử và UAT](testing.md): lệnh chạy, phạm vi, kết quả và các ca cần thử tay.
 - [Ngôn ngữ](language-plan.md): thứ tự 15 locale, URL, SEO và tiêu chí phát hành từng bản dịch.
 - [Backlog](backlog.md): danh mục và checklist chi tiết đợt 2–4; chưa phải phạm vi được duyệt.
@@ -118,7 +128,7 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 
 ## Phase 5 / D1-05 — Hoàn thiện và ra mắt
 
-**Đã được yêu cầu phần domain/deploy/CI/CD.** Các hạng mục khác tiếp tục theo dõi riêng, không tự triển khai toàn bộ phase. Không cần hoàn thành i18n để phát hành tiếng Anh.
+**Đã triển khai domain/deploy/CI/CD; đã được yêu cầu lập kế hoạch SEO/marketing.** Các hạng mục triển khai khác tiếp tục theo dõi riêng, không tự triển khai toàn bộ phase. Không cần hoàn thành i18n để phát hành tiếng Anh.
 
 - [ ] Người dùng duyệt bốn tool và UX; hoàn tất ma trận thiết bị thật trong [testing](testing.md).
 - [ ] Rà nội dung hướng dẫn/FAQ theo chức năng thật; không còn mô tả "sắp có" cho tool đã hoạt động.
@@ -132,7 +142,8 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 - [x] Auto-deploy main thành công từ commit `5281109`: [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43401582539), cả ba job browser và deploy đều đạt.
 - [x] Theo yêu cầu, validate và deploy bản đầu lên `https://imagefold.site`; kiểm tra HTTPS, route, metadata và file tải của bốn tool. Đã xem screenshot desktop/mobile giả lập.
 - [x] Sitemap/robots production dùng đúng imagefold.site, liệt kê sáu URL hoạt động.
-- [ ] Thiết lập Search Console và gửi sitemap khi có quyền.
+- [x] Lập kế hoạch SEO/marketing 30 ngày với bản đồ route, checklist từng ngày và KPI tại phần dưới; đây là hoàn thành tài liệu, không phải hoàn thành các đầu việc trong kế hoạch.
+- [ ] Thiết lập/xác minh Search Console và gửi sitemap khi có quyền; chưa có bằng chứng tài khoản để tick.
 - [ ] Chỉ đánh dấu **đã ra mắt MVP** khi các điều kiện phát hành trên đạt; Available local không thay cho bước này.
 
 ## Sau MVP và ngôn ngữ
@@ -145,3 +156,386 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 | Ngôn ngữ                         | Yêu cầu riêng; làm Việt thử nghiệm trước, sau đó từng locale | [Language plan](language-plan.md)                                            |
 
 Các lựa chọn này chưa phải lệnh triển khai. Chi tiết tương lai chỉ giữ ở backlog/language plan; tiến độ MVP chỉ cập nhật ở tài liệu này.
+
+## SEO và marketing — kế hoạch 30 ngày
+
+**Lập ngày 13/11/2026. Lịch đề xuất: 14/11–13/12/2026, múi giờ Asia/Saigon.** Ngày 1 là ngày bắt đầu thực hiện; nếu bắt đầu muộn, dời cả lịch và giữ thứ tự phụ thuộc. Đây là kế hoạch được yêu cầu, **chưa phải lệnh triển khai route, bật tracking, đăng bài, gửi email hoặc deploy**. Trạng thái công việc mới được theo dõi bằng checkbox từng ngày ở dưới; không tạo một plan/tracker trùng ở file khác.
+
+### S01 — Mục tiêu, nguồn lực và cách hiểu “lên top”
+
+Mục tiêu tháng đầu: hoàn thiện nền tảng crawl/index, đáp ứng tốt một nhóm nhu cầu chuyển đổi ảnh cụ thể, có người dùng thật và dữ liệu để chọn việc tháng sau. Từ khóa rộng như `compress image` là hướng dài hạn; không hứa top 1/top 3 trong 30 ngày. Google lưu ý hiệu quả SEO thường cần nhiều tháng để thấy, và không ai bảo đảm hạng đầu: [hướng dẫn của Google](https://developers.google.com/search/docs/fundamentals/do-i-need-seo).
+
+Giả định thực hiện:
+
+- Một chủ dự án + Codex hỗ trợ khi được giao việc; khoảng **2–3 giờ/ngày**, tổng ngân sách thời gian khoảng 75–90 giờ. Lịch là công việc dự kiến, không phải deadline bắt buộc.
+- Ngân sách quảng cáo tháng đầu: **0**; dùng công cụ miễn phí và kênh do chủ dự án quản lý. Không cần mua Ahrefs/Semrush để bắt đầu; số volume/KD chưa đo thì để “chưa có dữ liệu”.
+- Thị trường đầu tiên: nội dung **tiếng Anh**, thử nhóm frontend developer, designer/freelancer cần xử lý một ảnh. Xem US/UK/Canada/Australia trong GSC như các phân khúc thử nghiệm, không mặc định đây là nguồn nhu cầu lớn nhất.
+- Chủ dự án cung cấp quyền GSC/Bing/analytics, quyết định tên công khai/kênh liên hệ, rà chính sách và tự đăng nội dung bên ngoài hoặc giao rõ từng hành động. Codex không tự nhắn người khác từ kế hoạch này.
+- Giữ bốn tool JPG/PNG/WebP hiện tại. Các trang chuyển đổi dùng lại engine đã có; không thêm backend, batch/ZIP, tài khoản, codec mới, CMS hoặc i18n trong tháng này. Đa ngôn ngữ theo [plan riêng](language-plan.md), được đánh giá lại ngày 30.
+- Cân nhắc thực thi sau khi người dùng yêu cầu. Mỗi đợt được triển khai phải qua tiêu chí phát hành; một ngày chưa đạt có thể dời việc ngày sau, không xuất bản cho đủ lịch.
+
+### S02 — Hiện trạng đã biết và dữ liệu cần lấy
+
+| Hạng mục                                    | Bằng chứng/trạng thái tại lúc lập kế hoạch                               | Việc tiếp theo                                                                           |
+| ------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Bốn tool thật, sáu URL indexable            | Đã kiểm tra code và production; sitemap có Home, All tools, bốn tool     | Dùng làm nền, không tạo lại                                                              |
+| HTTPS canonical và HTTP redirect            | Kiểm tra live 13/11: HTTP trả 301 về HTTPS                               | Theo dõi sau thay đổi; không ghi còn thiếu                                               |
+| Robots/sitemap                              | HTTP 200, robots cho crawl và trỏ sitemap index                          | Xác nhận submit thành công trong GSC/Bing                                                |
+| Cloudflare beacon                           | Lượt audit trước trong phiên 13/11 thấy script 200 và `/cdn-cgi/rum` 204 | Kiểm tra dashboard, hostname và khoảng thời gian; beacon không chứng minh số liệu đầy đủ |
+| GA4/custom event                            | Chưa có triển khai trong repo                                            | Chủ dự án chọn cách đo trước khi gắn                                                     |
+| Metadata/H1/HTML                            | Title, description, canonical, một H1; nội dung Astro prerender          | Cải thiện ý định tìm kiếm và nội dung của từng trang                                     |
+| JSON-LD, OG image, llms.txt                 | Chưa có trong code; llms.txt live trả 404 khi kiểm tra                   | Lập lịch bổ sung có kiểm chứng                                                           |
+| GSC/Bing, impressions, clicks, indexed URLs | Chưa có dữ liệu tài khoản được cung cấp                                  | Không coi thiếu dữ liệu là 0 lượt hoặc chưa được index                                   |
+| Nhu cầu từ khóa, doanh thu đối thủ          | Chưa có dữ liệu định lượng                                               | Không ghi volume/KD/doanh thu ước đoán thành sự thật                                     |
+| Thiết bị thật                               | UAT iOS/Android còn chờ                                                  | Test trước khi đẩy mạnh phân phối                                                        |
+
+### S03 — Nghiên cứu đối thủ và hướng cạnh tranh
+
+Khảo sát các trang công khai ngày 13/11/2026. Đây là phân tích trang và mẫu truy vấn, **không phải bảng thứ hạng Google theo quốc gia, báo cáo traffic hay doanh thu**. Chưa thử benchmark engine của đối thủ; không suy ra chất lượng tương đương hoặc hơn họ.
+
+| Trang tham khảo                                                | Điều quan sát được trên trang của họ                                  | Quyết định cho Imagefold                                                                                    |
+| -------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| [iLoveIMG Compressor](https://www.iloveimg.com/compress-image) | Tác vụ chính rõ, chọn ảnh ngay, điều hướng sang các công cụ liên quan | Tool ở trên; hướng dẫn ngắn ở dưới; tránh hero/nội dung làm đẩy workspace xuống                             |
+| [TinyPNG](https://tinypng.com/)                                | Định vị nén/chuyển ảnh, có hệ sinh thái tích hợp                      | Nêu đúng giới hạn PNG native của mình; chỉ so chất lượng khi đã đo thật                                     |
+| [Squoosh](https://squoosh.app/)                                | So sánh ảnh và xử lý local đã là lợi ích được quảng bá công khai      | “Không upload” không phải lợi thế độc quyền; cần UX ít bước và minh chứng riêng                             |
+| [CloudConvert PNG to JPG](https://cloudconvert.com/png-to-jpg) | Một URL phục vụ đúng cặp định dạng, kèm công cụ trên trang            | Trang biến thể phải chạy được đúng tác vụ, không chỉ đặt link về converter chung                            |
+| [Stayput WebP to PNG](https://stayput.dev/webp-to-png)         | Cũng quảng bá xử lý local và giải thích alpha/file lớn hơn            | Đi vào trường hợp dùng cụ thể, hướng dẫn và ví dụ có nguồn; không gọi privacy là thị trường chưa có đối thủ |
+
+**Định vị thử nghiệm:** “Simple image tools. Your files stay on your device.” Bằng chứng là luồng thật, vạch so sánh, file tải đúng và demo Network; không dùng lời hứa “an toàn tuyệt đối”, “nhỏ nhất thị trường”, “không mất chất lượng” cho JPEG/WebP lossy hoặc “offline” trước khi kiểm chứng chế độ offline.
+
+**Nhóm ưu tiên:** người có một ảnh cần đổi WebP để dùng trong ứng dụng khác; designer cần PNG→JPG với nền đúng; người cần giảm byte JPG giữ nguyên pixel. Đánh giá nhu cầu qua người dùng/GSC, thay vì mở rộng sang định dạng hoặc tính năng chưa hỗ trợ để đuổi theo từ khóa lớn.
+
+### S04 — Bản đồ từ khóa và trang đích
+
+Thứ tự là **giả thuyết sản phẩm theo mức khớp chức năng và truy vấn quan sát được**, không phải điểm độ khó tìm kiếm đã được đo. Mỗi ý định chính có một trang chủ sở hữu. Synonym JPG/JPEG dùng chung URL, không nhân bản trang.
+
+| Cụm truy vấn                                                                            | Trang chủ sở hữu                              | Vai trò/cách xử lý                                                                            |
+| --------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `free image tools`, `private image tools`, `Imagefold`                                  | `/`                                           | Brand và giới thiệu bộ tool; không cố nhét mọi từ khóa chuyển đổi vào title                   |
+| `all image tools`                                                                       | `/tools/`                                     | Danh mục bốn tool; không thêm danh mục rỗng                                                   |
+| `compress image`, `compress jpeg without uploading`, `reduce jpg size without resizing` | `/compress-image/`                            | Trang thực hiện tác vụ nén; không hứa mọi PNG đều nhỏ hơn                                     |
+| `resize image pixels`, `resize image without stretching`                                | `/resize-image/`                              | Nhập kích thước và khóa tỉ lệ; không hứa giữ độ nét khi phóng lớn                             |
+| `crop image online`, `crop image 1:1`                                                   | `/crop-image/`                                | Crop thật; giải thích preset ngay trong trang hiện tại                                        |
+| `image format converter`                                                                | `/convert-image/`                             | Trang tổng quát, chọn được các định dạng hỗ trợ                                               |
+| `png to jpg`, `png to jpeg white background`, `png to jpg no upload`                    | `/png-to-jpg/`                                | Ưu tiên 1: đổi thật, chọn nền, giải thích mất alpha                                           |
+| `webp to png`, `webp to png transparent`, `webp to png no upload`                       | `/webp-to-png/`                               | Ưu tiên 1: giữ alpha khi nguồn có alpha, báo PNG có thể lớn hơn                               |
+| `webp to jpg`, `webp to jpeg converter`                                                 | `/webp-to-jpg/`                               | Ưu tiên 2: tương thích JPG, chọn nền khi nguồn có alpha                                       |
+| `jpg to webp`, `jpeg to webp`                                                           | `/jpg-to-webp/`                               | Ưu tiên 2: codec browser; không bảo đảm nhỏ hơn ở mọi quality                                 |
+| `why png turns black when converted to jpg`                                             | `/guides/png-to-jpg-background/`              | Giải thích vấn đề nền và cách xử lý; CTA tới tool, không cạnh tranh cùng ý định “convert now” |
+| `image file size vs dimensions`, cách giảm byte nhưng giữ pixel                         | `/guides/reduce-photo-size-without-resizing/` | Bài giải thích có ví dụ đo thật; CTA Compressor                                               |
+| `webp vs jpg vs png`, `which image format to use`                                       | `/guides/webp-vs-jpg-vs-png/`                 | Chọn định dạng theo alpha/chữ/ảnh chụp, bảng ví dụ; CTA các cặp chuyển đổi                    |
+
+Ngày 5 kiểm tra lại 20–30 biến thể truy vấn với country/device ghi rõ. Mỗi cụm giữ: truy vấn, ý định, URL đang sở hữu, trang cạnh tranh quan sát được, đặc điểm khác biệt, ngày/nguồn và volume nếu thực sự có. Không cần tạo route cho từng biến thể câu chữ. GSC bắt đầu có dữ liệu thì bổ sung truy vấn thực tế và loại bỏ giả thuyết không khớp.
+
+### S05 — Route cần bổ sung và tiêu chí cụ thể
+
+**Tối đa 11 HTML route mới trong kế hoạch này**, cộng sáu route hiện tại thành tối đa 17 URL trong sitemap nếu tất cả đủ điều kiện. Đây là trần phạm vi, không phải chỉ tiêu phải đạt bằng cách phát hành trang mỏng. Robots/llms/ảnh OG không tính là HTML route trong tổng này. Các trang dưới đây đều **chưa được tạo**; checkbox thực thi nằm ở lịch ngày.
+
+| Ưu tiên / ngày | Route dự kiến                                 | Nội dung/chức năng phải có trước khi publish                                                                                                                                               |
+| -------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| P0 / D03       | `/privacy/`                                   | Mô tả ảnh xử lý trên thiết bị, bộ nhớ tạm, metadata khi xuất và analytics/hosting thực tế; chủ dự án rà thông tin liên hệ/trách nhiệm, không tuyên bố “không thu dữ liệu gì” khi có beacon |
+| P0 / D03       | `/terms/`                                     | Điều kiện sử dụng thực tế của tool miễn phí, giới hạn format/bộ nhớ/chất lượng, quyền với ảnh và thông tin hỗ trợ thật; nội dung cần chủ dự án rà, không coi bản nháp là tư vấn pháp lý    |
+| P0 / D03       | `/about/`                                     | Imagefold làm gì/cho ai, cách xử lý ảnh, bốn tool đang chạy, tên/kênh hỗ trợ thật được chủ dự án chọn; không bịa doanh nghiệp, địa chỉ, giải thưởng hay đánh giá                           |
+| P1 / D09       | `/png-to-jpg/`                                | Chỉ nhận PNG trên trang này; đầu ra JPG; nền trắng mặc định và đổi màu được; quality; preview và download; minh họa alpha trước/sau                                                        |
+| P1 / D10       | `/webp-to-png/`                               | Chỉ nhận WebP tĩnh; đầu ra PNG; giữ alpha khi có, giữ pixel đã orientation; ví dụ byte trước/sau và lưu ý dung lượng tăng                                                                  |
+| P1 / D11       | `/webp-to-jpg/`                               | Chỉ nhận WebP tĩnh; đầu ra JPG; quality và nền cho alpha; file tên/MIME đúng và hướng dẫn khả năng tương thích                                                                             |
+| P1 / D12       | `/jpg-to-webp/`                               | Nhận JPG/JPEG thực; đầu ra WebP khi có encoder; lỗi hỗ trợ rõ; quality, preview, byte trước/sau, không trả PNG trá hình                                                                    |
+| P2 / D13       | `/guides/png-to-jpg-background/`              | Giải thích alpha/JPG, ví dụ nền đen/trắng tự tạo, cách chọn nền ở Imagefold và link tool; không hứa JPG trong suốt                                                                         |
+| P2 / D17       | `/guides/reduce-photo-size-without-resizing/` | Phân biệt byte/pixel, thử chất lượng trên cùng ảnh mẫu, file thật và crop chi tiết; nói rõ PNG native và giới hạn 25 MiB/64 MP                                                             |
+| P2 / D19       | `/guides/`                                    | Chỉ publish khi ít nhất hai bài thật đã có; danh sách có tóm tắt, link hoạt động, metadata riêng; không tạo blog rỗng trước                                                                |
+| P2 / D22       | `/guides/webp-vs-jpg-vs-png/`                 | Bảng quyết định theo loại ảnh, alpha, kích thước và ví dụ; nêu khác biệt browser/codec; link tool/preset tương ứng                                                                         |
+
+**Các route chưa chọn trong tháng này:** `/jpg-to-png/`, `/png-to-webp/` chỉ xem xét tiếp khi có nhu cầu và đủ nội dung riêng. Không mở `/compress-jpg/` song song với trang nén hiện tại chỉ để nhắm synonym. Các route `100kb`, HEIC/AVIF/GIF/SVG/PDF, circle crop, remove background, passport/DPI, bulk và ZIP chờ chức năng/phạm vi được duyệt; không tạo landing page cho chúng.
+
+Gợi ý title đầu vào cho layout (layout đã tự nối `| Imagefold`, tránh nối hai lần):
+
+| Trang          | Title gợi ý                                   |
+| -------------- | --------------------------------------------- |
+| Home           | Free Image Tools, No Uploads                  |
+| Compressor     | Compress JPG, PNG & WebP Online               |
+| Resizer        | Resize Images by Pixels Online                |
+| Cropper        | Crop Images Online — Free & Private           |
+| Converter tổng | Convert JPG, PNG & WebP Online                |
+| PNG→JPG        | PNG to JPG Converter — Choose Your Background |
+| WebP→PNG       | WebP to PNG Converter — Keep Transparency     |
+| WebP→JPG       | WebP to JPG Converter — Free, No Upload       |
+| JPG→WebP       | JPG to WebP Converter — Free, No Upload       |
+
+Đây là bản nháp cần kiểm tra theo query/SERP và hiển thị mobile, không phải cam kết Google sẽ dùng đúng title. Mô tả meta phải nói đúng tác vụ/lợi ích/giới hạn; không dùng cùng một đoạn thay tên format cho tất cả trang.
+
+### S06 — Hợp đồng triển khai và chất lượng SEO
+
+**Preset phải hoạt động thật.** Hiện `ConverterWorkspace` không nhận preset; `selectFiles` còn tự đặt lại đích theo định dạng nguồn. Thêm riêng route Astro sẽ chưa đủ. Khi được yêu cầu triển khai:
+
+- Dùng lại `convertImage` và workspace hiện có; thêm prop preset nhỏ có kiểu `{ source: ImageFormat; target: ImageFormat }` cho bốn cặp thực sự dùng. Converter tổng giữ hành vi hiện tại; các trang preset giữ đích cố định và có link về converter tổng để đổi tác vụ.
+- Nguồn được kiểm tra bằng nội dung file, không chỉ extension; nhận JPG/JPEG là cùng format. Chọn sai nguồn báo lỗi trên trang và cung cấp link converter tổng; đóng bitmap/thu hồi URL của ảnh bị từ chối.
+- Đích đúng ngay từ đầu, sau chọn ảnh khác và sau reset; không bị nhánh `setFormat` hiện tại ghi đè. Nền/quality/alpha đúng format; báo không hỗ trợ encoder và không tự đổi định dạng.
+- Metadata và nội dung preset riêng ở page/config nhỏ khi có nhiều consumer thật; giữ bốn ToolId, không làm Home phình thành danh sách 8 “tool” trùng engine. Preset được truy cập từ Converter/related links; giữ bộ SVG hiện tại.
+- Nội dung chính và metadata do Astro prerender. Workspace vẫn React island; không tạo SPA, CMS, database hoặc một framework SEO tổng quát.
+- Mỗi route preset có ít nhất một ví dụ khác biệt, hướng dẫn ngắn và câu trả lời đúng vấn đề riêng. Không có chỉ tiêu số từ bắt buộc; tool vẫn ở đầu, bài giải thích dài nằm ở Guides hoặc disclosure.
+
+**Gate phát hành áp dụng cho mọi route mới/cập nhật:**
+
+1. HTTP 200 trên URL chuẩn HTTPS có trailing slash; title/description/H1/canonical riêng và đúng intent; một H1, link nội bộ thật, không orphan.
+2. Tool preset xuất file có chữ ký/MIME/đuôi/pixel/alpha/nền đúng; thử nguồn sai, EXIF, reset/đổi ảnh, encoder không hỗ trợ, keyboard và 320 px. Trang không chạy đúng intent chưa được phát hành/index.
+3. JSON-LD mô tả nội dung có thật, khớp phần hiển thị. Có thể dùng `WebSite` và `WebApplication`; breadcrumb có thật ở Guides. Không khai báo SearchAction khi không có search hoặc rating/review chưa tồn tại. Rich-result eligibility khác schema hợp lệ; xem [Google Software App](https://developers.google.com/search/docs/appearance/structured-data/software-app).
+4. OG image là tài nguyên thật, URL tuyệt đối tải được; ảnh minh họa có quyền sử dụng, alt đúng nội dung. `llms.txt` nếu thêm chỉ tóm tắt/link tới trang hoạt động; không sinh `llms-full.txt` trùng toàn site để chạy theo SEO. [Google AI features](https://developers.google.com/search/docs/appearance/ai-features) không đòi file AI đặc biệt.
+5. Thử thiết bị iOS/Android thật cho luồng được quảng bá, lỗi có thể phục hồi; ghi hạn chế. Chạy `pnpm format`, `pnpm validate` và E2E theo thay đổi; xem lại screenshot và smoke production khi deploy đã được yêu cầu.
+6. Chỉ thêm trang hoàn chỉnh vào sitemap; self-canonical, không canonical mọi preset về converter tổng. Nếu nội dung thực sự trùng một intent thì gộp/redirect, không nhân trang. Sitemap cập nhật qua build/deploy; không submit lại hàng ngày hoặc liên tục yêu cầu index.
+
+Theo [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies), cần tránh doorway/scaled-content/link spam. Dùng chung engine không thay cho nội dung và tác vụ riêng. Chất lượng trang và giá trị thực quan trọng hơn số URL: [people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+
+### S07 — Đo lường và mục tiêu tháng đầu
+
+**Phân biệt đầu ra kiểm soát được và kết quả kỳ vọng.** Các con số kỳ vọng dưới đây là giả thuyết để kiểm tra với nguồn lực trên, không phải dự báo traffic/doanh thu hay điều kiện để nói SEO đã thành công.
+
+| Nhóm               | Mục tiêu / cách đo                                                                                                | Baseline                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Kỹ thuật           | URL phát hành 200/canonical/sitemap đúng; không lỗi chặn xử lý ảnh; Pages/URL Inspection có trạng thái được lưu   | Sáu URL live; số đã index chưa được cung cấp    |
+| Sản phẩm/nội dung  | Hoàn thiện bốn trang tool gốc; tối đa bốn preset, ba trang trust, ba guide và một hub có nội dung thật            | Bốn tool gốc có thật; 11 route đề xuất chưa tạo |
+| Phân phối          | Ba demo gốc, khoảng sáu bài hữu ích trên kênh cá nhân, hai profile/listing đúng ngành, một lần launch có chuẩn bị | Chưa có bằng chứng chiến dịch                   |
+| Người dùng         | Tiếp cận 10 người phù hợp để mời test tự nguyện; cố gắng có ít nhất năm phản hồi cụ thể                           | Chưa đo                                         |
+| Traffic            | Mục tiêu thử nghiệm 100–300 visits từ kênh phù hợp trong 30 ngày; tách organic search/referral/social             | Chưa có dashboard export; không điền 0 giả      |
+| Search             | Theo dõi branded + các cụm long-tail có impressions/clicks; chọn tối đa ba cơ hội có dữ liệu để tối ưu tháng 2    | Không hứa top 10/head term trong tháng đầu      |
+| Chất lượng sử dụng | Nếu có event hợp lệ: hoàn thành tác vụ và click tải kết quả; kiểm tra lỗi theo tool/browser                       | Chưa có custom event                            |
+
+**Cách đo thực tế:**
+
+- GSC: query, page, country, device, clicks, impressions, CTR và average position. Average position không phải vị trí cố định của mọi người dùng. Đọc dữ liệu theo cùng phân khúc; không so CTR của query branded với non-branded hoặc hai vị trí khác nhau.
+- Cloudflare Web Analytics: visits/pageviews/referrer/country và hiệu năng khi dashboard thực sự có dữ liệu. Beacon phản hồi 204 không chứng minh từng lượt đều được tính. Cloudflare không ghi query strings theo [FAQ](https://developers.cloudflare.com/web-analytics/faq/); nếu chỉ dùng công cụ này, không báo có attribution UTM/conversion chưa đo được.
+- Nếu chủ dự án chọn GA4: cần Measurement ID, phạm vi dữ liệu/consent phù hợp và tag thực tế. Dùng `tool_start`, `tool_success`, `tool_error`, `result_download_click`; chỉ tham số tool/format/outcome/error code có kiểm soát. Không gửi ảnh, filename, EXIF, blob URL, nội dung lỗi chứa dữ liệu cá nhân hoặc ID gắn với ảnh.
+- Để ghép start/success/click, có thể dùng operation ID ngẫu nhiên chỉ trong bộ nhớ của lượt xử lý, không lưu ảnh/ID vào URL hoặc storage. Gửi mỗi sự kiện một lần cho cùng kết quả; Compressor trả gốc do không nhỏ hơn có outcome `unchanged`, không ghi nhận như giảm byte thành công.
+- `completion_rate = số operation có tool_success / số operation có tool_start`; `download_click_rate = số operation có click tải / số operation thành công`. Click tải không chứng minh người dùng đã lưu file trên hệ điều hành. Chỉ tính khi provider/event đã được kiểm chứng, có ghi giới hạn của dữ liệu quan sát được.
+- Gắn UTM cho link chiến dịch khi có công cụ đọc UTM: `utm_source` là kênh, `utm_medium` là social/community/referral, `utm_campaign=launch_30d`; không nhét keyword/ảnh/filename vào query. Canonical giữ URL sạch, sitemap không chứa UTM.
+
+Mẫu scoreboard cập nhật D01/D07/D14/D21/D30 ngay trong mục này, hoặc liên kết export do chủ dự án cung cấp; không đưa dữ liệu tài khoản riêng/khóa API vào repo:
+
+| Mốc | URL live / index đã xác minh | GSC impressions / clicks | Visits + nguồn chính | Operations / click tải nếu đã đo | Phản hồi / lỗi chặn | Quyết định   |
+| --- | ---------------------------- | ------------------------ | -------------------- | -------------------------------- | ------------------- | ------------ |
+| D01 | Chờ dữ liệu                  | Chờ dữ liệu              | Chờ dữ liệu          | Chưa đo                          | Chờ dữ liệu         | Lấy baseline |
+| D07 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện       | Chưa thực hiện                   | Chưa thực hiện      | —            |
+| D14 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện       | Chưa thực hiện                   | Chưa thực hiện      | —            |
+| D21 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện       | Chưa thực hiện                   | Chưa thực hiện      | —            |
+| D30 | Chưa thực hiện               | Chưa thực hiện           | Chưa thực hiện       | Chưa thực hiện                   | Chưa thực hiện      | Chọn tháng 2 |
+
+### S08 — Phân phối, tài sản marketing và quy tắc kênh
+
+**Kênh chính thử nghiệm:** tài khoản X cá nhân bằng tiếng Anh, ba demo video ngắn, một cộng đồng liên quan được chọn sau khi đọc rules. Nếu chủ dự án không dùng X, chọn LinkedIn cá nhân ngay D01 và giữ một kênh chính cả tháng; không chia sức cho mọi mạng. Có thể dành 15–20 phút/ngày từ D05 cho 1–2 câu trả lời hữu ích tại nơi người dùng đang hỏi đúng vấn đề.
+
+| Tài sản             | Nội dung cụ thể                                                                                                                                 | Đích và cách tái sử dụng                                                          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Demo A, 15–25 giây  | PNG tự tạo có alpha → JPG nền trắng/màu, cho thấy preview và file tải                                                                           | D09/D16; link `/png-to-jpg/`, chèn cùng ví dụ trong guide nền                     |
+| Demo B, 15–25 giây  | WebP alpha → PNG, xem pixel/alpha và byte thật; giải thích file có thể lớn hơn                                                                  | D10/D20; link `/webp-to-png/`                                                     |
+| Demo C, 15–25 giây  | JPG cùng kích thước, quality 80/50, vạch so sánh và byte thật                                                                                   | D17/D23; link Compressor hoặc guide tương ứng                                     |
+| Bộ mẫu có phép dùng | Hai ảnh chụp tự sở hữu/được cấp phép, hai ảnh alpha tự tạo, hai ảnh chữ/screenshot tự tạo; ghi nguồn, quyền dùng, browser, pixel, byte, quality | D05/D18/D22; không dùng `IMG_0130.jpg` hoặc ảnh người dùng riêng tư làm marketing |
+| Launch kit          | Logo thật, 2–3 screenshot, demo, mô tả tiếng Anh, first comment, danh sách giới hạn và trả lời câu hỏi                                          | D24–D26; chuẩn bị trước khi launch                                                |
+
+Các bài đăng cụ thể để soạn (chủ dự án rà và đăng):
+
+- Demo alpha: “PNG to JPG drops transparency. Here’s how to choose the background instead of getting an unexpected result.” Kèm demo A và link đúng tool, công khai mình là người làm Imagefold.
+- Mẹo byte/pixel: “A smaller file doesn’t have to mean a smaller picture.” Kèm số đo thật, format/quality/browser và giới hạn; không nêu % tiết kiệm chưa đo.
+- Gỡ hiểu lầm: JPG→PNG không phục hồi chi tiết đã mất; chuyển định dạng khác thay extension. Liên kết bài chọn format khi bài đó đã có.
+- Build note: giải thích một quyết định UX hoặc cách kiểm chứng không upload bằng Network, mời góp ý một thao tác cụ thể; không đăng lại cùng quảng cáo ở nhiều nhóm.
+
+**Community:** chọn tối đa hai nơi liên quan (ví dụ cộng đồng maker hoặc nhóm designer/dev), đọc rules/điều kiện tài khoản/self-promotion trước. Mục tiêu là giúp người có vấn đề thật; gắn link khi được phép và hữu ích. Disclosure vai trò founder. Không đăng hàng loạt, farm karma, mua vote hoặc kêu người khác upvote. Xem [Reddit spam policy](https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam).
+
+**Outreach:** chuẩn bị năm đề xuất cá nhân hóa cho tác giả danh sách tài nguyên/curator có chủ đề liên quan và kênh nhận đề xuất công khai. Chủ dự án gửi từng đề xuất nếu phù hợp; không scrape danh sách email hay tự gửi từ agent. Đề cập một lợi ích đúng nhu cầu, một URL hoạt động, demo thật và giới hạn; để người nhận tự quyết định. Không đặt quota backlink, trao đổi link hàng loạt hoặc trả tiền để lấy dofollow.
+
+**Directory:** tối đa hai listing có người dùng phù hợp và điều khoản đã đọc (ứng viên: [AlternativeTo](https://alternativeto.net/) và một danh mục tool được xác minh D20). Dùng thông tin đúng, không tự gán nhãn open-source khi chưa chọn license. Việc được duyệt hoặc nhận backlink không được bảo đảm; đo referral/feedback thay vì chỉ đếm link.
+
+**Launch:** mục tiêu D25 là Product Hunt nếu có tài khoản, gallery và sản phẩm sẵn sàng; tuân thủ [launch guide](https://help.producthunt.com/en/articles/17350772-launch-guide) và [quy định](https://www.producthunt.com/launch/how-product-hunt-works), không mua hunter/traffic hoặc yêu cầu upvote. Theo giờ trong dashboard và quy đổi về Asia/Saigon. Nếu chưa đủ điều kiện, thay D25 bằng buổi test có người dùng và bài demo trên kênh chính; không tạo landing page rỗng cho kịp launch. Show HN là phương án khác sau khi đánh giá độ phù hợp kỹ thuật và [guidelines](https://news.ycombinator.com/showhn.html), không tự launch đồng thời trên nhiều nơi.
+
+### S09 — Lịch thực hiện từng ngày
+
+Người thực hiện: **C** = Codex khi được giao việc; **U** = chủ dự án, giữ quyền tài khoản và các hành động xuất bản/giao tiếp bên ngoài. Thời lượng là tổng công việc chủ động dự kiến, không tính chờ crawl/duyệt nền tảng. Các checkbox mới đều chưa thực hiện; cập nhật cả checklist Phase 5 liên quan khi có bằng chứng, không coi việc viết plan là làm xong SEO.
+
+#### D01 — 14/11 — Baseline và tài khoản — 2–3 giờ — U + C
+
+- [ ] U kiểm tra Domain property `imagefold.site` đã verified và sitemap index đã submit thành công; hoàn tất phần còn thiếu, kiểm tra/import Bing nếu chưa có. Ghi bằng chứng và giữ TXT xác minh.
+- [ ] U mở Cloudflare Web Analytics, xác nhận hostname/dữ liệu; chọn X hoặc LinkedIn làm kênh chính; cung cấp thông tin công khai/kênh hỗ trợ muốn dùng.
+- [ ] C/U ghi scoreboard baseline, URL đã index nếu biết, các dữ liệu chưa có và danh sách tài khoản/phần việc đang chờ. **Đạt khi:** có nguồn kiểm chứng, không đánh dấu số chưa đo là 0.
+
+#### D02 — 15/11 — Crawl và metadata — 3 giờ — C, U cho DNS
+
+- [ ] Kiểm tra sáu URL hiện có: status, canonical, title, description, robots, sitemap, internal link và 404. Xác nhận lại HTTP 301 đã có; quyết định rõ www có phục vụ/redirect hay chỉ dùng apex.
+- [ ] Chuẩn bị title/description theo S04/S05; thêm OG image thật và schema mô tả site/tool hợp lệ, không rating hoặc search giả.
+- [ ] Kiểm tra render metadata, ảnh share, PageSpeed/Lighthouse lab và 320 px; chạy gate S06. **Đạt khi:** lưu vấn đề và cách xử lý; không gọi điểm Lighthouse là dữ liệu CWV thực tế.
+
+#### D03 — 16/11 — Ba trang trust — 3 giờ — U + C
+
+- [ ] U chốt thông tin liên hệ/tên công khai; rà cách mô tả Cloudflare analytics và việc xử lý ảnh; ghi phần chưa quyết định.
+- [ ] C soạn `/privacy/`, `/terms/`, `/about/` theo hành vi thật, U rà nội dung trước xuất bản; liên kết footer tới các trang đã có.
+- [ ] Xác minh các trang không placeholder, không claim dữ liệu/địa chỉ giả, metadata riêng và link thật. **Đạt khi:** U đã rà và gate đạt; nếu thiếu thông tin thì dời việc, chưa thêm link tới trang chưa phát hành.
+
+#### D04 — 17/11 — Đo sử dụng và test thiết bị — 3 giờ — U + C
+
+- [ ] U chọn giữ Cloudflare-only hay dùng thêm GA4; nếu GA4 thì cung cấp Measurement ID và chốt cách thu thập/consent phù hợp trước khi gắn tag/event S07.
+- [ ] Nếu triển khai event, kiểm tra start/success/error/click, dedupe, không có filename/ảnh và không tính click như file đã lưu; nếu chưa có thì ghi conversion “chưa đo”.
+- [ ] U/C thử luồng chọn → xử lý → tải trên iOS Safari và Android Chrome thật, ghi máy/browser/ảnh/lỗi. **Đạt khi:** có kết quả hoặc lỗi chặn được đưa lên ưu tiên trước quảng bá; analytics không chặn lịch viết nội dung.
+
+#### D05 — 18/11 — Khóa từ khóa và bộ mẫu — 2–3 giờ — C + U
+
+- [ ] Đối chiếu 20–30 truy vấn ở S04, ghi ngày/country/device và 3–5 trang quan sát được cho mỗi cụm chính; volume không có thì để trống có nhãn.
+- [ ] Chốt bốn cặp chuyển đổi, ý định guide, bộ sáu ảnh có quyền dùng; chọn tối đa hai cộng đồng và ghi rules/kênh nhận bài hiện hành.
+- [ ] C/U lưu quyết định ưu tiên và nguồn ngay trong S04/S03; chuẩn bị năm câu hỏi mời người dùng test. **Đạt khi:** mỗi query chỉ có một URL chủ sở hữu, mẫu ảnh được phép công khai.
+
+#### D06 — 19/11 — Làm mạnh bốn tool gốc — 3 giờ — C
+
+- [ ] Hoàn thiện nội dung riêng cho Compressor/Converter/Resizer/Cropper: cách dùng, giới hạn thực, lỗi phổ biến và các quyết định chất lượng/alpha/metadata.
+- [ ] Thêm ví dụ nhỏ có thật dưới tool/disclosure, giữ workspace và thao tác chính trước; related link theo bước tiếp theo hợp lý.
+- [ ] Kiểm tra nội dung SSR, keyboard, reflow, không trùng title và không làm tăng tải script trên trang không cần. **Đạt khi:** gate đạt, nội dung giúp sử dụng tool thay vì chỉ thêm keyword.
+
+#### D07 — 20/11 — Review tuần 1 và feedback sớm — 2 giờ — U + C
+
+- [ ] Cập nhật scoreboard, kiểm tra GSC/Bing có đọc được sitemap, xử lý lỗi fetch/canonical/noindex thật; không yêu cầu index lặp lại chỉ vì chưa có impression.
+- [ ] U mời 3–5 người phù hợp test tự nguyện qua kênh mình có quan hệ/được phép; hỏi về thao tác cụ thể và ghi phản hồi, không tự xem lời mời là phản hồi đã nhận.
+- [ ] Chốt lỗi chặn trước tuần 2. **Đạt khi:** không còn lỗi chức năng đã biết chặn nguồn traffic định quảng bá; nếu có thì dùng D08 để sửa, dời preset sau.
+
+#### D08 — 21/11 — Hỗ trợ preset converter — 3 giờ — C
+
+- [ ] Triển khai preset source/target nhỏ theo S06; xử lý nhánh `setFormat` sau chọn/reset, input sai và nguồn ảnh bị từ chối; không thay thuật toán codec.
+- [ ] Thử PNG→JPG, WebP→PNG/JPG, JPG→WebP, converter tổng không hồi quy; quality/background/unsupported encoder vẫn đúng.
+- [ ] Bổ sung E2E preset, chạy validate, review diff. **Đạt khi:** hợp đồng preset chạy thật trước khi thêm route, không dựng bốn trang rỗng để chờ engine.
+
+#### D09 — 22/11 — PNG→JPG và demo A — 3 giờ — C + U
+
+- [ ] Hoàn thiện `/png-to-jpg/`: tác vụ tại chỗ, trắng/màu nền, ví dụ alpha, FAQ riêng, metadata và CTA đúng.
+- [ ] Qua gate, liên kết từ Converter; kiểm tra download pixel/MIME/nền và source sai; sitemap chỉ cập nhật khi publish thật.
+- [ ] U chuẩn bị/đăng demo A trên kênh chính khi trang sẵn sàng, công khai vai trò maker. **Đạt khi:** bài đăng dẫn tới đúng tác vụ và có số đo/ví dụ thật.
+
+#### D10 — 23/11 — WebP→PNG và demo B — 3 giờ — C + U
+
+- [ ] Hoàn thiện `/webp-to-png/` với sample alpha, thông báo PNG có thể lớn hơn, hướng dẫn tương thích; tránh claim phục hồi chất lượng đã mất.
+- [ ] Test PNG signature/alpha/pixel và file lớn hơn, reset và nguồn sai; related link về converter và cặp JPG khi cần file ảnh không alpha.
+- [ ] Quay demo B, chuẩn bị caption riêng. **Đạt khi:** route qua gate và ví dụ đo đúng, không đăng lại cùng một quảng cáo của D09.
+
+#### D11 — 24/11 — WebP→JPG — 3 giờ — C
+
+- [ ] Hoàn thiện `/webp-to-jpg/`, ví dụ ảnh chụp và ảnh alpha với nền chọn được; quality và preview đúng.
+- [ ] Test tên/đuôi/MIME, nền, source sai/reset; kết nối internal link khi người dùng cần tương thích JPG.
+- [ ] Publish theo gate khi đã được giao đợt triển khai. **Đạt khi:** trang có giá trị riêng theo tác vụ, không chỉ thay tên format trên nội dung D10.
+
+#### D12 — 25/11 — JPG→WebP — 3 giờ — C
+
+- [ ] Hoàn thiện `/jpg-to-webp/`, nhận cả JPEG/JPG đúng header; giải thích browser encode và quality thực tế.
+- [ ] Test có/không encoder, kết quả lớn hơn, ảnh EXIF và reset; không tự đổi đích hoặc giả file WebP.
+- [ ] Hoàn tất link điều hướng preset gọn trong Converter. **Đạt khi:** bốn preset được kiểm chứng, Home vẫn trình bày bốn tool chính.
+
+#### D13 — 26/11 — Guide về nền PNG/JPG — 3 giờ — C + U
+
+- [ ] Viết `/guides/png-to-jpg-background/` trả lời vấn đề nền, dùng ảnh alpha tự tạo và hướng dẫn làm thật ở `/png-to-jpg/`.
+- [ ] Thêm hình trước/sau, alt, tác giả/đơn vị chịu trách nhiệm và ngày rà soát thật theo thông tin U xác nhận; link tool ↔ guide.
+- [ ] Qua gate; U chia sẻ một mẹo hữu ích trên kênh chính. **Đạt khi:** giải quyết câu hỏi “vì sao/cách sửa”, không tái viết landing page giao dịch.
+
+#### D14 — 27/11 — Review tuần 2 — 2 giờ — U + C
+
+- [ ] Cập nhật scoreboard, xuất GSC theo page/query/country/device; kiểm tra URL mới đã được discover/index ra sao, không diễn giải sitemap Success là đã index.
+- [ ] Kiểm tra theo dõi event nếu có, xem người test có tới Download và lỗi gì; hỏi thêm tối đa 2–3 người phù hợp.
+- [ ] Chọn một nút thắt có bằng chứng (lỗi dùng, thiếu index, nội dung sai intent) và sửa trước mở thêm route. **Đạt khi:** có quyết định giữ/sửa/dời, không chỉ báo số trang đã tạo.
+
+#### D15 — 28/11 — Soft launch cộng đồng — 2–3 giờ — U
+
+- [ ] Kiểm tra lại rules của cộng đồng đã chọn; soạn một bài giới thiệu công khai vai trò, demo có ích và một câu hỏi UX cụ thể.
+- [ ] U đăng một nơi được phép; nếu không đủ điều kiện thì dùng kênh cá nhân, không tạo account phụ/lách rule; phản hồi bình luận bằng thông tin thật.
+- [ ] Ghi URL bài/kênh/referral và ít nhất một điều học được hoặc ghi rõ chưa có feedback. **Đạt khi:** có phân phối đúng ngữ cảnh, không lấy upvote làm bằng chứng xếp hạng SEO.
+
+#### D16 — 29/11 — Sửa từ phản hồi và minh chứng privacy — 3 giờ — C + U
+
+- [ ] Ưu tiên một đến hai lỗi UX/chức năng được người dùng xác nhận; chạy test đúng phạm vi sau sửa.
+- [ ] U đăng build note/demo alpha A với góc nhìn khác hoặc minh chứng Network: ảnh xử lý tại máy, phân biệt request analytics với upload ảnh.
+- [ ] Cập nhật FAQ từ câu hỏi thật; chỉ dùng quote/testimonial khi có phép và không đổi ý nghĩa. **Đạt khi:** thay đổi gắn với phản hồi cụ thể, không bịa phản hồi để làm social proof.
+
+#### D17 — 30/11 — Guide byte và pixel, demo C — 3 giờ — C + U
+
+- [ ] Viết `/guides/reduce-photo-size-without-resizing/` với cùng ảnh mẫu ở quality 80/50, kích thước pixel và số byte thật.
+- [ ] Giải thích PNG native, khác biệt resize/compress, khi không nhỏ hơn sẽ nhận bản gốc; link Compressor và Resizer đúng ngữ cảnh.
+- [ ] Quay demo C; kiểm tra nguồn mẫu/quyền dùng và gate. **Đạt khi:** không hứa giảm về 100 KB hoặc giữ chất lượng tuyệt đối.
+
+#### D18 — 01/12 — Bảng thử nghiệm và outreach có chọn lọc — 3 giờ — U + C
+
+- [ ] Tạo bảng sáu ảnh mẫu: input/output format, pixel, byte, quality, browser/version, ngày đo; crop chi tiết để xem bằng mắt. Quality 80 ở hai codec không được coi là chất lượng cảm nhận bằng nhau.
+- [ ] Chọn năm curator/tác giả danh sách phù hợp có kênh nhận đề xuất; soạn thông điệp cá nhân hóa và một demo liên quan.
+- [ ] U tự gửi khi phù hợp hoặc duyệt/giao rõ từng hành động; ghi trạng thái gửi/phản hồi riêng, không ghi chưa trả lời là từ chối. **Đạt khi:** không có số liệu bịa hoặc mass outreach.
+
+#### D19 — 02/12 — Guides hub và internal links — 2–3 giờ — C
+
+- [ ] Publish `/guides/` khi ít nhất hai guide hoàn chỉnh hoạt động; danh sách thật, mô tả ngắn, breadcrumb rõ.
+- [ ] Kiểm tra tool ↔ preset ↔ guide theo S04; trang mới cách Home tối đa khoảng ba lần bấm; thêm Guides vào nơi điều hướng phù hợp, giữ header gọn.
+- [ ] Crawl lại status/canonical/sitemap/ảnh/link. **Đạt khi:** không orphan, hub không rỗng và không có link tới guide chưa tạo.
+
+#### D20 — 03/12 — Listing đúng ngành và tái sử dụng demo — 2 giờ — U
+
+- [ ] Kiểm tra điều khoản của AlternativeTo và một directory liên quan trước khi gửi; chuẩn bị tên, mô tả, screenshot, format thật và URL chuẩn.
+- [ ] U tạo/gửi tối đa hai listing phù hợp; ghi URL hoặc trạng thái chờ duyệt, không mua backlink/danh hiệu.
+- [ ] Đăng demo B trên kênh chính và trả lời câu hỏi hữu ích. **Đạt khi:** hồ sơ chính xác, không gắn nhãn open-source hay rating khi chưa có cơ sở.
+
+#### D21 — 04/12 — Review tuần 3 và kiểm tra AI access — 2 giờ — U + C
+
+- [ ] Cập nhật scoreboard; xem trang nào có impressions, query đúng intent và kênh nào đem người thử thật; loại traffic bot/test nội bộ khi có cách lọc hợp lệ.
+- [ ] Kiểm tra robots và Cloudflare không chặn crawler tìm kiếm mong muốn; phân biệt OAI-SearchBot với GPTBot theo [OpenAI](https://developers.openai.com/api/docs/bots).
+- [ ] Có thể bổ sung `llms.txt` ngắn về bốn tool/trang đã có; đối chiếu nội dung, không hứa file này làm tăng thứ hạng. **Đạt khi:** không có quyền truy cập mâu thuẫn; không đếm truy cập bot là người dùng.
+
+#### D22 — 05/12 — Guide chọn định dạng — 3 giờ — C + U
+
+- [ ] Viết `/guides/webp-vs-jpg-vs-png/` dựa trên bộ mẫu D18: ảnh chụp/chữ/alpha, trade-off dung lượng/chất lượng/tương thích.
+- [ ] Đưa bảng số đo thật và giới hạn đo; link tới cặp converter đúng, cập nhật hub và related link từ tool.
+- [ ] Qua gate; U chia sẻ một kết luận có điều kiện từ bảng thử, không dùng “WebP luôn nhỏ nhất”. **Đạt khi:** bài hỗ trợ quyết định cụ thể và khác hai guide trước.
+
+#### D23 — 06/12 — Tối ưu UX và hiệu năng theo dữ liệu — 3 giờ — C
+
+- [ ] Xem phản hồi/analytics và Lighthouse lab theo từng route; tìm một vấn đề cụ thể về tải, thao tác, mobile hoặc lỗi, không tối ưu chỉ để đạt điểm 100.
+- [ ] Sửa phần có bằng chứng, giữ xử lý local và không tải workspace ở trang hướng dẫn/trust; kiểm tra keyboard/320 px và ảnh lớn trên thiết bị mục tiêu.
+- [ ] Validate/E2E và đo lại cùng điều kiện. **Đạt khi:** có before/after thật hoặc kết luận chưa cần đổi; không gắn tối ưu lab với hứa hẹn lên hạng.
+
+#### D24 — 07/12 — Chuẩn bị launch kit — 2–3 giờ — U + C
+
+- [ ] Chốt mô tả tiếng Anh, logo, 2–3 screenshot, demo, first comment và FAQ giới hạn; tài khoản nền tảng đáp ứng yêu cầu hiện hành.
+- [ ] Test luồng từ link bài đăng tới tool và tải file, kiểm tra site mobile; chuẩn bị UTM khi provider đọc được, thời gian theo Asia/Saigon.
+- [ ] U quyết định Product Hunt có phù hợp/sẵn sàng; nếu chưa thì chọn buổi user test thay thế D25. **Đạt khi:** không còn lỗi chặn, có thời gian trả lời người dùng, không lấy launch làm cớ phát hành tính năng giả.
+
+#### D25 — 08/12 — Launch hoặc buổi thử có hướng dẫn — tối đa 3 giờ chủ động — U
+
+- [ ] U xuất bản launch đã chuẩn bị khi đủ điều kiện, công khai vai trò và hướng dẫn thử một tác vụ; không nhờ mua vote/hunter hoặc gửi hàng loạt.
+- [ ] Chia thời gian thành vài lượt trả lời bình luận; ghi câu hỏi, lỗi và traffic theo nguồn. Nếu không launch, dùng thời gian cho 3–5 lượt test có chủ đích.
+- [ ] Ghi kết quả thực, kể cả không có tăng traffic. **Đạt khi:** có tương tác/quan sát sử dụng để học, không coi vị trí Product Hunt là thứ hạng Google.
+
+#### D26 — 09/12 — Theo dõi sau launch — 2–3 giờ — U + C
+
+- [ ] Phản hồi người đã hỏi, tái hiện lỗi được báo, ưu tiên lỗi mất ảnh/sai file/lỗi mobile; không mở rộng tool để chạy theo mọi yêu cầu mới.
+- [ ] Nếu người dùng đồng ý, lưu câu phản hồi đúng ngữ cảnh; nếu không có sự cho phép thì chỉ dùng vấn đề tổng hợp không định danh.
+- [ ] Rà các link/UTM và analytics để tránh đếm bot hoặc số click như người dùng hoàn thành. **Đạt khi:** không tồn lỗi chặn đã biết; feedback có hướng xử lý.
+
+#### D27 — 10/12 — Theo dõi outreach và một case thực tế — 2 giờ — U + C
+
+- [ ] U xem năm đề xuất D18, chỉ follow-up một lần với người/kênh phù hợp và chưa từ chối; không chase backlink hoặc thay email để tiếp tục gửi.
+- [ ] Viết một bài ngắn trên kênh chính từ case/benchmark đã có phép dùng: vấn đề, thao tác, kết quả và giới hạn; không tạo route blog mới chỉ vì có một post.
+- [ ] Ghi mention/listing/referral thật và câu hỏi sản phẩm. **Đạt khi:** có nguồn kiểm chứng, kể cả kết quả là chưa được duyệt/chưa nhận phản hồi.
+
+#### D28 — 11/12 — Một thử nghiệm SEO có dữ liệu — 2–3 giờ — C + U
+
+- [ ] Chọn một URL/query có impressions đủ để quan sát; ví dụ ngưỡng làm việc khoảng 200 impressions cùng phân khúc, không coi đó là bảo đảm ý nghĩa thống kê. Kiểm tra intent/canonical trước title.
+- [ ] Nếu có cơ sở, đổi một yếu tố như title hoặc câu trả lời đầu trang, ghi ngày và giả thuyết; nếu mẫu quá ít thì tiếp tục thu thập/feedback, không gọi đây là A/B test.
+- [ ] Không đổi slug tùy tiện hoặc sửa đồng thời mọi trang. **Đạt khi:** có giả thuyết và mốc so sánh, không kết luận hiệu quả SEO chỉ từ 1–2 ngày sau sửa.
+
+#### D29 — 12/12 — Audit tổng và xử lý trùng intent — 3 giờ — C
+
+- [ ] Rà toàn bộ URL đã phát hành: canonical, sitemap, robots, status, noindex, metadata, schema, OG, link/ảnh và preset sau reset; không lấy tổng 17 làm chỉ tiêu ép publish.
+- [ ] Xem GSC có chọn canonical khác, trang bị discover/crawl nhưng chưa index hay hai URL cạnh tranh cùng query; xác minh chất lượng/intent, gộp/301 chỉ khi thực sự trùng.
+- [ ] Validate, E2E theo thay đổi, kiểm tra production khi deploy được yêu cầu. **Đạt khi:** có danh sách issue ưu tiên và bằng chứng, không đổi canonical để che vấn đề nội dung mỏng.
+
+#### D30 — 13/12 — Tổng kết và chọn tháng 2 — 2–3 giờ — U + C
+
+- [ ] Cập nhật scoreboard; so hai cửa sổ bảy ngày đầy đủ cùng phân khúc khi có dữ liệu, bỏ ngày chưa cập nhật đủ. Tách organic/social/referral, branded/non-branded; không suy ra quan hệ nhân quả từ launch hoặc một lần đổi title.
+- [ ] Xếp tối đa ba cơ hội tiếp theo: cải thiện trang đang có tín hiệu, thêm một cặp chuyển đổi có nhu cầu thật, hoặc xem xét một locale trong plan ngôn ngữ; chưa tự triển khai tool/i18n ngoài phạm vi.
+- [ ] Chốt giữ/dừng/thử tiếp các kênh, điều chỉnh nguồn lực tháng sau. **Đạt khi:** có dữ liệu/feedback hoặc ghi rõ còn thiếu; không tổng kết “đã lên top” khi chưa có bằng chứng country/device/query.
+
+### S10 — Điều chỉnh lịch và tiêu chí kết thúc
+
+- Nếu chỉ có dưới khoảng 60 giờ: ưu tiên nền tảng/trust + hai preset `/png-to-jpg/`, `/webp-to-png/` + hai guide đầu. Hai preset còn lại, guide thứ ba và launch lớn dời sang tháng sau; hub chỉ có khi đủ bài thật. Giữ 2–3 giờ/tuần để xem dữ liệu và nghe người dùng.
+- Nếu D07 còn lỗi chặn hoặc chưa test được điện thoại: dành ngày preset đầu tiên để sửa/test, dời route/launch; không kéo traffic vào một luồng hỏng đã biết.
+- Nếu D14 chưa có impressions: kiểm tra ownership/sitemap/status/canonical, URL Inspection và khả năng crawler truy cập. Không nhân thêm hàng chục trang, mua link hoặc yêu cầu index liên tục để “kích” site.
+- Nếu có impressions nhưng ít click: xem query/country/device/vị trí và intent; chỉ sửa title/snippet khi có giả thuyết rõ. Nếu traffic có nhưng ít thao tác: xem UX/lỗi/khớp thông điệp trước khi viết thêm bài.
+- Nếu dữ liệu không đủ hoặc dashboard/event chưa hoạt động: ưu tiên sửa đo lường và dùng test người thật; không điền metric ước đoán. Việc thêm analytics không đồng nghĩa đã đo được toàn bộ funnel.
+- Tháng đầu hoàn thành khi các việc được chọn đã có bằng chứng, các lỗi chặn được xử lý/ghi lại, công cụ đúng quảng bá và có quyết định tháng 2. Top 1/top 3, số backlink, việc được duyệt listing/launch và doanh thu không phải kết quả được bảo đảm.
+
+**Nguồn và giới hạn nghiên cứu:** nguồn Google/đối thủ/nền tảng được dẫn ngay ở phần liên quan; chính sách phải kiểm tra lại vào ngày đăng. Không có export GSC, Keyword Planner hoặc analytics riêng của Imagefold; kế hoạch từ khóa/KPI là giả thuyết cần kiểm chứng. Chỉ lập kế hoạch và cập nhật docs trong lượt này; chưa tạo route, tracking hoặc gửi/xuất bản nội dung marketing.

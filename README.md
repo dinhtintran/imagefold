@@ -12,14 +12,14 @@ The workspace puts the image first, with small change/reset icons on the preview
 
 ## Documentation
 
-| Document                               | Purpose                                                        |
-| -------------------------------------- | -------------------------------------------------------------- |
-| [Master plan](docs/master-plan.md)     | Current scope, decisions and the single MVP progress checklist |
-| [Testing](docs/testing.md)             | Commands, automated evidence and manual UAT                    |
-| [Language plan](docs/language-plan.md) | Planned global locales and rollout; not implemented            |
-| [Backlog](docs/backlog.md)             | Detailed future-tool checklists; not approved scope            |
+| Document                               | Purpose                                                             |
+| -------------------------------------- | ------------------------------------------------------------------- |
+| [Master plan](docs/master-plan.md)     | Current scope, MVP checklist and detailed 30-day SEO/marketing plan |
+| [Testing](docs/testing.md)             | Commands, automated evidence and manual UAT                         |
+| [Language plan](docs/language-plan.md) | Planned global locales and rollout; not implemented                 |
+| [Backlog](docs/backlog.md)             | Detailed future-tool checklists; not approved scope                 |
 
-Start with the master plan. Agent workflow rules live in [AGENTS.md](AGENTS.md); `CLAUDE.md` imports it.
+Start with the master plan; its [30-day SEO/marketing section](docs/master-plan.md#seo-và-marketing--kế-hoạch-30-ngày) covers proposed routes, daily tasks, distribution and measurement. Agent workflow rules live in [AGENTS.md](AGENTS.md); `CLAUDE.md` imports it.
 
 ## Requirements
 
@@ -60,7 +60,8 @@ pnpm exec astro dev status
 imagefold/
 ├── public/
 │   ├── _headers            # Cloudflare response headers (security, asset caching)
-│   ├── favicon.svg
+│   ├── favicon.png         # stable 96px brand favicon
+│   ├── apple-touch-icon.png
 │   └── robots.txt
 ├── src/
 │   ├── components/

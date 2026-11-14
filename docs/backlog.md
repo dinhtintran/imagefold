@@ -840,7 +840,7 @@ Các mục này không dùng checkbox “chưa làm” vì đó không phải l�
 
 ## 4. Trang biến thể cho SEO
 
-Người dùng hiếm khi tìm "image converter"; họ tìm "png to jpg" hoặc "compress image to 100kb". Một công cụ có thể phục vụ nhiều trang đích, mỗi trang mở sẵn đúng thiết lập người dùng cần.
+Một số truy vấn đi theo cặp định dạng hoặc tác vụ cụ thể. Thứ tự tháng đầu, route và tiêu chí được theo dõi tại [kế hoạch SEO/marketing 30 ngày](master-plan.md#seo-và-marketing--kế-hoạch-30-ngày); các ví dụ dưới đây vẫn là backlog dài hạn, không phải lệnh tạo toàn bộ. Bản đồ từ khóa trong master plan không dựa trên volume/KD đã đo. Một trang chỉ tồn tại khi công cụ tại chỗ thực hiện được đúng điều trang đó hứa.
 
 | Công cụ gốc      | Trang biến thể                                                                                  |
 | ---------------- | ----------------------------------------------------------------------------------------------- |
