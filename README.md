@@ -6,9 +6,9 @@ Production: **https://imagefold.site** — deployed on Cloudflare Workers Static
 
 ## Status
 
-All four MVP tools — Compress, Convert, Resize and Crop — work locally and show **Available** on Home/All tools. They process one still JPG/PNG/WebP in the browser, without uploads. The additional Rotate/Flip tool is implemented locally at `/rotate-image/` and shows Available in the build; Watermark is also implemented locally at `/watermark-image/` with one text or logo, drag/keyboard positioning, size/color/opacity controls and full-resolution export. Neither new tool has been committed/deployed. Physical-device UAT remains pending; deployment verification is tracked in the master plan.
+Six tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip and Watermark. They process one still JPG/PNG/WebP in the browser, without uploads. Watermark supports one text or logo overlay with drag/keyboard positioning, size/color/opacity controls and full-resolution export. Release `7ea8032` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43632491168) and verified on 15 November 2026. Physical-device UAT remains pending; deployment evidence is tracked in the master plan.
 
-The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu locally; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. These shortcuts have not been deployed. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
+The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
 
 ## Documentation
 
@@ -82,22 +82,22 @@ imagefold/
 
 ### Routes
 
-“Indexed” below means indexable in the current build, not confirmed Google indexing. Production has four tool routes until Rotate and Watermark are deployed.
+“Indexed” below means indexable in the current build, not confirmed Google indexing. Production has six tool routes and 11 indexable URLs.
 
-| Route               | Page                                         | Indexed |
-| ------------------- | -------------------------------------------- | ------- |
-| `/`                 | Homepage                                     | yes     |
-| `/tools/`           | All tools                                    | yes     |
-| `/compress-image/`  | Compress image                               | yes     |
-| `/resize-image/`    | Resize image                                 | yes     |
-| `/crop-image/`      | Crop image                                   | yes     |
-| `/convert-image/`   | Convert image                                | yes     |
-| `/watermark-image/` | Text or logo watermark (local, not deployed) | yes     |
-| `/rotate-image/`    | Rotate and flip (local, not deployed)        | yes     |
-| `/about/`           | About Imagefold                              | yes     |
-| `/privacy/`         | Privacy Policy                               | yes     |
-| `/contact/`         | Contact                                      | yes     |
-| `404.html`          | Not found (served by Cloudflare)             | no      |
+| Route               | Page                             | Indexed |
+| ------------------- | -------------------------------- | ------- |
+| `/`                 | Homepage                         | yes     |
+| `/tools/`           | All tools                        | yes     |
+| `/compress-image/`  | Compress image                   | yes     |
+| `/resize-image/`    | Resize image                     | yes     |
+| `/crop-image/`      | Crop image                       | yes     |
+| `/convert-image/`   | Convert image                    | yes     |
+| `/watermark-image/` | Text or logo watermark           | yes     |
+| `/rotate-image/`    | Rotate and flip                  | yes     |
+| `/about/`           | About Imagefold                  | yes     |
+| `/privacy/`         | Privacy Policy                   | yes     |
+| `/contact/`         | Contact                          | yes     |
+| `404.html`          | Not found (served by Cloudflare) | no      |
 
 ## Deployment
 
@@ -144,7 +144,7 @@ The browser check confirmed a GA4 collection request from the build under a simu
 
 ## Search and sharing metadata
 
-`BaseLayout` supplies canonical URLs and Open Graph/X metadata, including the static 1200×630 image at `public/og-image.png`. The tool pages also describe their actual functionality with WebApplication JSON-LD; no invented ratings or reviews. These source changes await deployment.
+`BaseLayout` supplies canonical URLs and Open Graph/X metadata, including the static 1200×630 image at `public/og-image.png`. The tool pages also describe their actual functionality with WebApplication JSON-LD; no invented ratings or reviews. These changes were deployed and verified in the 15 November release; social platform cache refresh remains outside this verification.
 
 To regenerate the share image after a branding change, use Node 24 and the existing Playwright Chromium installation:
 

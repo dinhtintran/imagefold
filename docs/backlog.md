@@ -8,7 +8,7 @@ Giữ nguyên mã D2/D3/D4 để giao việc về sau. Các mã và nhóm chi ti
 
 ## Ưu tiên tiếp theo và ý tưởng chủ dự án — 14/11/2026
 
-Bốn tool MVP đã hoàn thành; D2-03 Xoay/lật đã được giao và triển khai local, chờ người dùng test/chưa deploy. Các mục còn lại chưa bắt đầu. Chủ dự án yêu cầu ưu tiên các công cụ iLoveIMG có trong đợt kế tiếp. Thứ tự cũ (nén mục tiêu → resize % → xoay/lật → cắt tròn) được thay bằng:
+Bốn tool MVP đã hoàn thành; D2-03 Xoay/lật và D2-16 Watermark đã triển khai, deploy ngày 15/11; UAT còn chờ. Các công cụ khác chưa bắt đầu. Chủ dự án yêu cầu ưu tiên các công cụ iLoveIMG có trong đợt kế tiếp. Thứ tự cũ (nén mục tiêu → resize % → xoay/lật → cắt tròn) được thay bằng:
 
 | Ưu tiên chuẩn bị | Công cụ               | Mã chi tiết | Phạm vi lượt đầu                                                     |
 | ---------------- | --------------------- | ----------- | -------------------------------------------------------------------- |
@@ -68,8 +68,8 @@ Nguồn chính thức: [Home/danh sách công cụ](https://www.iloveimg.com/), 
 | Crop IMAGE        | MVP Cropper; D2-04, D2-20, D3-34   | Cắt một ảnh đã chạy; cắt hàng loạt/ảnh động chưa có.                                                                                                  |
 | Convert to JPG    | MVP Converter; D2-12/13, D3-01/05  | PNG/WebP → JPG đã chạy. SVG/GIF/HEIC/TIFF có đề xuất; PSD/RAW đang ghi không định làm.                                                                |
 | Convert from JPG  | MVP Converter; D3-33               | JPG → PNG/WebP đã chạy. JPG → GIF/chuỗi ảnh thành GIF chưa triển khai.                                                                                |
-| Rotate IMAGE      | D2-03                              | Đã triển khai local tool riêng và shortcut trong bốn tool MVP; chưa deploy. Batch phụ thuộc quyết định riêng.                                         |
-| Watermark IMAGE   | D2-16                              | Đã triển khai local chữ/logo một lớp; chờ UAT và commit/deploy.                                                                                       |
+| Rotate IMAGE      | D2-03                              | Đã deploy tool riêng và shortcut trong bốn tool MVP ngày 15/11; UAT còn chờ. Batch phụ thuộc quyết định riêng.                                        |
+| Watermark IMAGE   | D2-16                              | Đã deploy chữ/logo một lớp ngày 15/11; UAT còn chờ.                                                                                                   |
 | Meme generator    | D3-38                              | Đã có checklist, chưa triển khai.                                                                                                                     |
 | Upscale Image     | D4-06                              | Đã ghi AI trên thiết bị; cần benchmark/duyệt phạm vi, chưa có.                                                                                        |
 | Remove background | D4-01                              | Đã ghi AI trên thiết bị; D3-16 xoá theo màu là tác vụ khác, không được tính thay AI segmentation.                                                     |
@@ -305,7 +305,7 @@ Phụ thuộc D1-01 đến D1-04 tham chiếu các công cụ đã triển khai 
 
 ### Đợt 2 — Mở rộng trên pipeline đã có
 
-**Nhóm đặc tả kỹ thuật.** D2-03 đã triển khai local; các mục khác chưa triển khai. Thứ tự thực thi xem bảng phân bổ mới ở đầu file; không dùng vị trí các mục dưới đây để suy ưu tiên. Mã D2 giữ nguyên để không mất liên kết/lịch sử.
+**Nhóm đặc tả kỹ thuật.** D2-03 và D2-16 đã deploy; các công cụ khác chưa triển khai. Thứ tự thực thi xem bảng phân bổ mới ở đầu file; không dùng vị trí các mục dưới đây để suy ưu tiên. Mã D2 giữ nguyên để không mất liên kết/lịch sử.
 
 #### 2A — Nâng cấp nén và hình học
 
@@ -327,7 +327,7 @@ Phụ thuộc Resizer; bổ sung chế độ trong workspace hiện có trước
 
 ##### D2-03 — Xoay và lật
 
-Đã được giao triển khai thành công cụ riêng `/rotate-image/` ngày 14/11. Source local hoạt động và Available; chưa commit/deploy. Theo yêu cầu tiếp theo, source đã có menu Rotate/Flip input trong cả bốn tool MVP; chưa commit/deploy.
+Đã được giao triển khai thành công cụ riêng `/rotate-image/` ngày 14/11. Tool và menu Rotate/Flip input trong cả bốn tool MVP đã deploy qua CI ngày 15/11, release `7ea8032`; UAT còn chờ.
 
 - [x] Preview trực tiếp, xoay 90°/180°/270°, lật ngang/dọc theo trục đang hiển thị; reset thay đổi và đổi ảnh/reset toàn bộ.
 - [x] Decode áp EXIF trước thao tác; encode full-resolution, hoán đổi width/height đúng, không cắt mép, giữ PNG/WebP alpha và format khi encoder hỗ trợ.
@@ -440,11 +440,11 @@ Phụ thuộc validation; xử lý dữ liệu cục bộ, bản đầu chỉ JP
 
 ##### D2-16 — Watermark chữ hoặc logo
 
-Đã được giao tiếp và triển khai local `/watermark-image/` ngày 15/11; chờ UAT và commit/deploy. Logo đầu vào chỉ JPG/PNG/WebP trong bản đầu.
+Đã triển khai và deploy `/watermark-image/` qua CI ngày 15/11, release `7ea8032`; UAT còn chờ. Logo đầu vào chỉ JPG/PNG/WebP trong bản đầu.
 
 - [x] Thêm một lớp chữ hoặc logo, chọn vị trí/kích thước/độ mờ; chỉnh bằng chuột, touch và bàn phím; reset được.
 - [x] Xuất đúng vị trí ở ảnh gốc, xử lý logo alpha và thiếu glyph/font; chưa làm layer editor hoặc watermark hàng loạt.
-- [x] File xuất khớp preview ở nhiều độ phân giải; 33/33 Watermark và hồi quy 340 đạt/5 skip. UAT thiết bị thật và commit/deploy còn chờ.
+- [x] File xuất khớp preview ở nhiều độ phân giải; 33/33 Watermark và hồi quy 340 đạt/5 skip. Đã deploy 15/11; UAT thiết bị thật còn chờ.
 
 ##### D2-17 — Đóng dấu ngày giờ
 

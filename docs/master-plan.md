@@ -4,16 +4,16 @@
 
 ## Hiện trạng và bước tiếp theo
 
-| Hạng mục                                     | Trạng thái                                                                                                            |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Nền tảng Astro static                        | Đã có                                                                                                                 |
-| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                                                      |
-| Index và sitemap                             | 11 URL indexable trong build (thêm Rotate và Watermark), production hiện có 9; không đồng nghĩa Google đã index       |
-| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt                              |
-| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                                               |
-| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công                                           |
-| Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                                                           |
-| Công cụ sau MVP                              | D2-03 Rotate/Flip và D2-16 Watermark đã triển khai local; chờ người dùng test, chưa deploy; xem [backlog](backlog.md) |
+| Hạng mục                                     | Trạng thái                                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Nền tảng Astro static                        | Đã có                                                                                                   |
+| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                                        |
+| Index và sitemap                             | 11 URL indexable trong build và production (thêm Rotate và Watermark); không đồng nghĩa Google đã index |
+| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt                |
+| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                                 |
+| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công                             |
+| Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                                             |
+| Công cụ sau MVP                              | D2-03 Rotate/Flip và D2-16 Watermark đã deploy 15/11; chờ UAT; xem [backlog](backlog.md)                |
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
@@ -21,8 +21,8 @@
 
 - [x] Chủ dự án yêu cầu commit và deploy toàn bộ thay đổi hiện có: SEO/sharing, Rotate/Flip, shortcut xoay trong bốn tool MVP và Watermark.
 - [x] Trước phát hành: hồi quy local 340 đạt / 5 bỏ qua theo cấu hình / 0 lỗi, đủ Chromium/Firefox/WebKit; `pnpm validate` đạt. Bản cuối chờ ảnh nguồn render trước kiểm tra pixel chữ, test chữ đạt cả ba engine.
-- [ ] GitHub CI cùng commit đạt và deploy Cloudflare.
-- [ ] Kiểm tra production: sáu tool Available, xử lý/download thật, canonical/schema, OG, robots/sitemap, 404 và không lỗi JS.
+- [x] [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43632491168) commit `7ea8032` đạt: Chromium 114/1 skip, Firefox và WebKit mỗi engine 113/2 skip; tổng 340 đạt, 5 skip, không lỗi. Auto-deploy Cloudflare version `c1a0bba9-32e8-4893-8a9b-fd49ff87b9d0`. Lượt `29d7368` bị chặn bởi lỗi menu WebKit; đã sửa listener và bổ sung regression, không bypass CI.
+- [x] Production: 11 route 200/canonical đúng, JSON-LD parse được và OG image tuyệt đối; Home có sáu tool Available. Sáu download thật đúng format/dimensions, shortcut rotate Converter và pixel chữ Watermark đúng; robots/sitemaps/OG 200, sitemap đủ 11 URL, route lạ 404. Không upload ảnh hoặc lỗi JS; 320/1440 px không overflow. Chi tiết [testing](testing.md).
 - [ ] Người dùng test UX/chất lượng và điện thoại thật; lệnh deploy không thay cho xác nhận UAT.
 
 ## Cập nhật hiển thị tìm kiếm — 14/11/2026
@@ -65,7 +65,7 @@ Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nh
 - [x] Home/All tools/header/footer/related tools có Rotate Available trong source; sitemap và WebApplication schema tự nhận từ cấu hình. Tăng grid/nav để năm tool không tràn; thêm icon SVG cùng bộ. OG image nguồn được tạo lại với năm công cụ.
 - [x] Bộ test Rotator kiểm tra pixel bằng oracle độc lập, format/alpha, EXIF, thao tác huỷ nhau, đổi ảnh, lỗi, stale result, bàn phím/mobile và ảnh 20 MP. Bằng chứng/kết quả cuối tại [testing](testing.md).
 - [ ] Người dùng test chất lượng/UX và điện thoại thật tại local trước công cụ tiếp theo.
-- [ ] Commit/deploy (chưa được yêu cầu); production hiện vẫn có bốn công cụ MVP. Đã bổ sung menu xoay/lật input cho bốn tool cũ trên source, chưa deploy.
+- [x] Rotate và menu xoay/lật input đã commit/deploy qua CI ngày 15/11; xem mục phát hành phía trên.
 
 ## Xoay/lật input trong bốn tool MVP — local 14/11/2026
 
@@ -75,7 +75,7 @@ Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nh
 - [x] Compressor tự xử lý lại bằng quality hiện có. Khi đã xoay và encode không nhỏ hơn file gốc, vẫn cho tải file đúng hướng với thông báo thật, không gọi là giảm dung lượng và không rơi về raw file chưa xoay. Restore orientation khôi phục fallback byte-identical cũ.
 - [x] Nút Select image chỉ bật sau hydration để không bỏ qua lần chọn file rất sớm. Thêm test chặn tải chunk React để kiểm chứng trạng thái này.
 - [x] 16 test tích hợp mới kiểm tra download/pixel, giữ cài đặt, crop, fallback, keyboard/popover và races/resources; probe ảnh 20 MP trên Chromium giữ working bitmap full-resolution với preview ≤1.200 px. Kết quả regression cuối tại [testing](testing.md).
-- [ ] Chủ dự án thử UX/điện thoại thật; commit/deploy khi được yêu cầu. Không bắt đầu tool khác tự động.
+- [x] Menu input đã deploy 15/11; CI và live check đạt. Chủ dự án thử UX/điện thoại thật còn chờ; không bắt đầu tool khác tự động.
 
 ## D2-16 — Watermark — triển khai local 15/11/2026
 
@@ -85,7 +85,7 @@ Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nh
 - [x] Home/All tools/header/footer/sitemap/schema có Watermark Available trong source, SVG cùng bộ; nav responsive cho sáu tool. Không thêm menu Rotate vào Watermark ở đợt này.
 - [x] `pnpm format` và `pnpm validate` đạt; hồi quy ba engine: 340 đạt, 5 bỏ qua theo cấu hình, 0 lỗi. Riêng Watermark 33/33 đạt; xem [testing](testing.md).
 - [ ] Chủ dự án thử chữ/logo thực tế và điện thoại thật.
-- [ ] Commit/deploy khi được yêu cầu. Không bắt đầu Meme tự động.
+- [x] Watermark đã commit/deploy và live check đạt 15/11. Không bắt đầu Meme tự động.
 
 ## Tra cứu và cách cập nhật
 
@@ -426,7 +426,7 @@ Người thực hiện: **C** = Codex khi được giao việc; **U** = chủ d�
 - [x] Tạo `/og-image.png` 1200×630 từ logo/icon thật, thêm metadata Open Graph và X large-image card toàn site; bổ sung WebApplication JSON-LD đúng chức năng cho bốn tool, không rating giả. Title bốn tool theo tác vụ tìm kiếm; mô tả Resizer/Cropper nêu đúng JPG/PNG/WebP và xử lý trên thiết bị.
 - [x] Robots bổ sung `Disallow: /cdn-cgi/` theo [Cloudflare](https://developers.cloudflare.com/fundamentals/reference/cdn-cgi-endpoint/), không chặn asset/favicon/ảnh share. Sitemap vẫn đủ 9 URL canonical; không thêm route mỏng.
 - [x] Lighthouse 13.6.0 mobile lab: Home và Compressor bản local đạt Performance/Accessibility/Best Practices/SEO 100/100/100/100. Home production hiện tại Performance 99; request analytics thu thập bị chặn khi đo, GTM vẫn tải. PageSpeed API trả 429 quota; không có kết quả PSI/CrUX mới để báo. Xem môi trường/giới hạn tại [testing](testing.md#seo-ngày-2--kiểm-chứng-14112026).
-- [ ] Commit/deploy phần OG/schema/robots và kiểm tra lại ảnh/link share trên production khi người dùng yêu cầu. Crawler mạng xã hội có thể cache ảnh cũ; kiểm tra metadata local không chứng minh nền tảng đã refresh cache.
+- [x] OG/schema/robots đã deploy và kiểm tra trên production 15/11 (release `7ea8032`); ảnh share trả 200. Crawler mạng xã hội có thể cache ảnh cũ; chưa xác nhận các nền tảng đã refresh cache.
 
 #### D03 — 16/11 — Ba trang trust — hoàn thành sớm 14/11 — U + C
 

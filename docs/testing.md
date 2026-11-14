@@ -2,6 +2,15 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Release Rotate, Watermark và SEO — production 15/11/2026
+
+- Commit ứng dụng `7ea8032`, [CI main thành công](https://github.com/dinhtintran/imagefold/actions/runs/43632491168): Chromium 114 đạt / 1 skip, Firefox và WebKit mỗi engine 113 đạt / 2 skip. Tổng **340 đạt, 5 skip, 0 lỗi**. Validate/build và dry-run Cloudflare đều đạt; Deploy production thành công tự động.
+- Cloudflare version **`c1a0bba9-32e8-4893-8a9b-fd49ff87b9d0`**. Source gồm SEO/sharing, Rotate/Flip, input Rotate bốn tool cũ và Watermark. Lượt `29d7368` không deploy do WebKit phát hiện menu đóng sớm; đã sửa geometry guard và lifecycle listener, không retry/bỏ qua lỗi. Regression menu bổ sung đạt 12/12 local trước CI đầy đủ.
+- Live browser check 11 trang indexable: HTTP 200, một H1, canonical production đúng, không noindex, OG image tuyệt đối đúng URL, JSON-LD parse hợp lệ. Home có sáu tool Available. Robots, hai sitemap và OG PNG trả 200, sitemap đủ 11 URL và hai tool mới; route không có thật trả 404.
+- Sáu download thật trên production: Compress JPG 320×240 (48.824 byte, nhỏ hơn input), Convert PNG 240×320 sau inline rotate (259.124 byte), Resize JPG 160×120 (12.676 byte), Crop PNG 100×80 (22.856 byte), Rotate PNG 240×320 (241.161 byte), Watermark PNG 320×240 (217.915 byte). Đã decode, kiểm tra magic bytes/dimensions và pixel chữ Watermark khác source thật; không chỉ kiểm tra link tồn tại.
+- Không ghi nhận request upload ảnh hoặc lỗi JavaScript. Watermark không overflow tại 320/1440 px. Requests thu thập GA/Cloudflare RUM bị chặn trước khi gửi trong browser check; không xác minh dashboard analytics. Không xác nhận Google đã recrawl, social cache đã refresh hoặc rich result xuất hiện.
+- Người dùng kiểm tra UX/chất lượng và Safari iOS/Android trên thiết bị thật vẫn **chưa hoàn thành**. Các mục local bên dưới là bằng chứng trước phát hành, không phải trạng thái production hiện tại.
+
 ## Kiểm chứng phát hành SEO — 14/11/2026
 
 [Pipeline main](https://github.com/dinhtintran/imagefold/actions/runs/43546034775), commit `ab5f4f6`: Chromium 67 đạt/1 bỏ qua, Firefox và WebKit mỗi engine 66 đạt/2 bỏ qua. Tổng 199 đạt, 5 bỏ qua theo cấu hình fixture/touch hiện có, không lỗi. Validate và dry-run Cloudflare đều đạt; deploy version `d295e3f4-99d7-4637-9b84-bf4538e131e7` thành công.
@@ -96,7 +105,7 @@ Audit production build local đủ 11 trang indexable: HTTP 200, một H1, canon
 Probe Chromium native touch qua CDP tại 390 px: kéo thực sự thay vị trí, không cuộn thay cho kéo. Không có horizontal overflow tại 320/390/768/1024/1440 px. Đã xem ảnh chụp workspace desktop/mobile và OG sáu công cụ. Probe không thay cho Safari iOS/Android trên thiết bị thật.
 
 - [ ] Người dùng test chữ/logo thực tế, PNG trong suốt, file lớn và thao tác trên điện thoại thật.
-- [ ] Commit/deploy khi người dùng yêu cầu.
+- [x] Đã commit/deploy qua CI và kiểm chứng production 15/11; xem bằng chứng phát hành phía trên.
 
 ## Release CI — sửa menu xoay sau kiểm chứng Linux, 15/11/2026
 
