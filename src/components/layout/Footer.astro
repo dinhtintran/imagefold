@@ -3,27 +3,71 @@ import { site } from '../../config/site';
 import { tools } from '../../config/tools';
 
 const year = new Date().getFullYear();
-const linkClass = 'hover:text-ink inline-flex min-h-11 items-center transition-colors';
+const linkClass =
+  'text-muted hover:text-ink inline-flex min-h-11 items-center text-sm transition-colors';
 ---
 
 <footer class="border-line bg-surface border-t">
-  <div class="page-container text-muted flex flex-col items-start justify-between gap-3 py-6 text-xs sm:flex-row sm:items-center">
-    <p>{`© ${year} ${site.name}. ${site.tagline}`}</p>
-    <nav aria-label="Footer">
-      <ul class="flex flex-wrap gap-x-5 gap-y-1">
-        {tools.map((tool) => (
-          <li>
-            <a href={tool.path} class={linkClass}>
-              {tool.shortName}
-            </a>
-          </li>
-        ))}
-        <li>
-          <a href="/tools/" class={linkClass}>
-            All tools
-          </a>
-        </li>
-      </ul>
-    </nav>
+  <div class="page-container">
+    <div class="grid gap-8 py-9 sm:py-12 lg:grid-cols-5 lg:gap-12">
+      <div class="lg:col-span-2">
+        <a href="/" class="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight">
+          {site.name}
+        </a>
+        <p class="text-muted mt-1 text-sm leading-6">{site.tagline}</p>
+      </div>
+      <nav
+        aria-label="Footer"
+        class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:col-span-3"
+      >
+        <div class="row-span-2 sm:row-span-1">
+          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">Tools</h2>
+          <ul>
+            {tools.map((tool) => (
+              <li>
+                <a href={tool.path} class={linkClass}>
+                  {tool.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="/tools/" class={linkClass}>
+                All tools
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">Imagefold</h2>
+          <ul>
+            <li>
+              <a href="/about/" class={linkClass}>
+                About
+              </a>
+            </li>
+            <li>
+              <a href="/contact/" class={linkClass}>
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">Legal</h2>
+          <ul>
+            <li>
+              <a href="/privacy/" class={linkClass}>
+                Privacy Policy
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="border-line border-t py-5">
+      <p class="text-muted text-xs">
+        © {year} {site.name}
+      </p>
+    </div>
   </div>
 </footer>

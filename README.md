@@ -51,7 +51,7 @@ pnpm exec astro dev status
 ## Architecture
 
 - **Static-first.** Astro prerenders every page at build time (`output: 'static'`). There is no server, adapter, database, or API.
-- **Zero JavaScript by default.** Static pages are plain HTML and CSS. Only tool workspaces hydrate React; static pages do not load their interactive workspaces.
+- **Static UI.** Only tool workspaces hydrate React; static pages do not load interactive workspaces. Google Tag Manager loads separately on the production hostname for analytics.
 - **Client-side processing.** All four tools process images in the browser and never upload them. Shared validation, decoding and encoding live in `src/lib/image/image.ts`; tool-specific wrappers live in `compress.ts`, `convert.ts`, `resize.ts` and `crop.ts`, separate from React.
 - **Central config.** `src/config/site.ts` and `src/config/tools.ts` drive navigation, tool cards, page metadata, and the sitemap filter. A tool's `isAvailable` flag controls its "Coming soon" badge, its `noindex` tag, and its sitemap entry.
 - **Styling.** Tailwind CSS v4 via the Vite plugin. Design tokens live in the `@theme` block of `src/styles/global.css`. The Geist font is self-hosted through Fontsource.
@@ -90,6 +90,9 @@ imagefold/
 | `/resize-image/`   | Resize image                     | yes     |
 | `/crop-image/`     | Crop image                       | yes     |
 | `/convert-image/`  | Convert image                    | yes     |
+| `/about/`          | About Imagefold                  | yes     |
+| `/privacy/`        | Privacy Policy                   | yes     |
+| `/contact/`        | Contact                          | yes     |
 | `404.html`         | Not found (served by Cloudflare) | no      |
 
 ## Deployment
@@ -128,3 +131,9 @@ pnpm exec wrangler deploy
 ```
 
 Manual deployment is for an explicitly requested release. To roll back an unhealthy release, inspect `pnpm exec wrangler deployments list` and use `pnpm exec wrangler rollback <version-id>` (or the Worker dashboard). Then revert/fix the bad commit on `main` so the next push does not reintroduce it. Verify Home, tool processing/download, headers, canonical, robots/sitemap and 404 after each release.
+
+## Analytics
+
+Google Tag Manager container `GTM-PMVNKN4H` is configured in `src/config/site.ts` and loaded by `BaseLayout` only on `imagefold.site`, keeping localhost and other preview hosts out of analytics. The public container currently includes GA4 destination `G-38ZYR59W1W`. Use Tag Manager to manage the Google tag; do not add a second gtag.js installation. This code change has not yet been deployed.
+
+The browser check confirmed a GA4 collection request from the build under a simulated production hostname, intercepted before submission. This does not verify reporting in the owner's GA4 account. Custom tool/download events remain unimplemented. Keep Privacy Policy current when changing tags.

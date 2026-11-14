@@ -27,6 +27,20 @@
 
 Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nhật này ghi thay đổi và bằng chứng production sau baseline. Không thêm route mới để tạo sitelinks.
 
+## Trang thông tin — 14/11/2026
+
+- [x] Đã triển khai local `/about/` và `/privacy/`, metadata riêng, footer và sitemap; nội dung khớp bốn tool, xử lý trên thiết bị và Cloudflare analytics.
+- [x] Đã triển khai local `/contact/` với email công khai do chủ dự án cung cấp: `cvtrandinhtin@gmail.com`; liên kết mailto thật, footer, sitemap và hướng dẫn báo lỗi. Privacy giải thích riêng dữ liệu người dùng tự gửi qua email. Không có form gửi hoặc backend.
+- [x] Chủ dự án cung cấp email và yêu cầu commit/deploy các thay đổi. Terms chưa được yêu cầu trong lượt này.
+- [ ] Xác minh ba trang trên production sau CI/CD.
+
+## Google Tag Manager — triển khai local 14/11/2026
+
+- [x] Gắn container `GTM-PMVNKN4H` trong BaseLayout theo [snippet mới của Google](https://support.google.com/tagmanager/answer/14847097), chỉ nạp khi hostname là `imagefold.site`; không nạp trên localhost/dev/preview hostname khác.
+- [x] Container công khai trả HTTP 200 và chứa tag `G-38ZYR59W1W`. Privacy cập nhật Google Tag Manager/Analytics và cookies; không gắn thêm gtag.js riêng tránh trùng.
+- [x] Browser check bản build: localhost không nạp GTM; mô phỏng hostname production nạp container thật và tạo request GA4 tới `G-38ZYR59W1W`, không lỗi JS. Request thu thập bị chặn trước khi gửi trong kiểm thử.
+- [ ] Commit/deploy và kiểm tra live; chưa có bằng chứng dữ liệu trong báo cáo GA4, chưa triển khai custom event cho tool/Download. Có container không đồng nghĩa đo đủ funnel.
+
 ## Tra cứu và cách cập nhật
 
 - [SEO và marketing 30 ngày](#seo-và-marketing--kế-hoạch-30-ngày): route/keyword, lịch từng ngày, phân phối, KPI và gate phát hành.

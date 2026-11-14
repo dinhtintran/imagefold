@@ -1,0 +1,42 @@
+---
+import { site } from '../config/site';
+import InfoLayout from '../layouts/InfoLayout.astro';
+---
+
+<InfoLayout
+  title="Contact"
+  description="Contact Imagefold with a question, bug report, tool suggestion or privacy request. Email cvtrandinhtin@gmail.com."
+  summary="A question, an idea or something not working? Get in touch."
+>
+  <section>
+    <h2>Email Imagefold</h2>
+    <p>
+      <a class="inline-flex min-h-11 items-center font-medium" href={`mailto:${site.contactEmail}`}>
+        {site.contactEmail}
+      </a>
+    </p>
+    <p>
+      Use this address for support, feedback and privacy questions. The link opens your email app;
+      you can also copy the address into your email service.
+    </p>
+  </section>
+  <section>
+    <h2>Reporting a problem</h2>
+    <p>
+      Tell us which tool you used, what you expected and what happened. Your browser, device, image
+      format and approximate file size can help us reproduce the issue.
+    </p>
+    <p>
+      You do not need to send your original image. Please leave out private photos, passwords and
+      other sensitive information. If a screenshot helps, remove any personal details first.
+    </p>
+  </section>
+  <section>
+    <h2>Privacy questions</h2>
+    <p>
+      Read our <a href="/privacy/">Privacy Policy</a> for how Imagefold processes images and website
+      traffic. For a question or request about your data, email the address above with the relevant
+      details.
+    </p>
+  </section>
+</InfoLayout>

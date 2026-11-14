@@ -31,6 +31,27 @@ const websiteSchema = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script
+      is:inline
+      define:vars={{
+        containerId: site.googleTagManagerId,
+        productionHost: new URL(site.url).hostname,
+      }}
+    >
+      if (window.location.hostname === productionHost) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          // Preserve the arguments object expected by Google's installation snippet.
+          // eslint-disable-next-line prefer-rest-params
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        const tagScript = document.createElement('script');
+        tagScript.async = true;
+        tagScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + containerId;
+        document.head.appendChild(tagScript);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
