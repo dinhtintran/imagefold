@@ -2,6 +2,12 @@
 
 Hướng dẫn chung cho bốn công cụ, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Kiểm chứng phát hành SEO — 14/11/2026
+
+[Pipeline main](https://github.com/dinhtintran/imagefold/actions/runs/43546034775), commit `ab5f4f6`: Chromium 67 đạt/1 bỏ qua, Firefox và WebKit mỗi engine 66 đạt/2 bỏ qua. Tổng 199 đạt, 5 bỏ qua theo cấu hình fixture/touch hiện có, không lỗi. Validate và dry-run Cloudflare đều đạt; deploy version `d295e3f4-99d7-4637-9b84-bf4538e131e7` thành công.
+
+Live HTTP kiểm chứng sáu route indexable trả 200 và canonical đúng; favicon `/favicon.png` là PNG 96×96, apple-touch-icon là PNG 180×180; title mới và `WebSite` JSON-LD chỉ có trên Home. Robots và hai sitemap trả 200. Không xác nhận Google đã recrawl hoặc đã hiển thị favicon/sitelinks. Không thay thế UAT thiết bị thật.
+
 ## Chạy kiểm thử
 
 Node 24 (`nvm use`), pnpm và browser binary Playwright:

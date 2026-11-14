@@ -21,10 +21,11 @@
 
 - [x] Source: favicon PNG 96×96 tại URL cố định `/favicon.png`, tạo từ logo hiện có với khoảng trống được thu gọn; apple-touch-icon 180×180. Bỏ SVG favicon cũ không sử dụng.
 - [x] Source: `WebSite` JSON-LD chỉ trên Home khai báo tên Imagefold và URL canonical; title Home “Imagefold | Free Online Image Tools”, description nêu bốn chức năng, định dạng và xử lý trên thiết bị.
-- [ ] Commit/deploy thay đổi này: người dùng đã yêu cầu ngày 14/11; đang chuẩn bị phát hành, chưa xác nhận production.
-- [ ] Sau deploy: kiểm tra live favicon/JSON-LD, dùng GSC URL Inspection cho `https://imagefold.site/`, request indexing một lần rồi theo dõi Google recrawl. Google quyết định tên site, favicon, title/snippet và sitelinks; không có cấu hình bảo đảm hiển thị.
+- [x] Commit `ab5f4f6` đã lên `main`/`develop` và deploy ngày 14/11 qua [CI production](https://github.com/dinhtintran/imagefold/actions/runs/43546034775). Cloudflare version `d295e3f4-99d7-4637-9b84-bf4538e131e7`; 199 test đạt, 5 bỏ qua theo cấu hình, không lỗi.
+- [x] Kiểm tra live: sáu trang trả 200, canonical đúng, favicon PNG cố định 96×96, apple-touch-icon 180×180, Home có title mới và JSON-LD hợp lệ; robots/sitemap trả 200. Google cập nhật SERP còn chờ.
+- [ ] Chủ dự án dùng GSC URL Inspection cho `https://imagefold.site/`, request indexing một lần rồi theo dõi Google recrawl. Google quyết định tên site, favicon, title/snippet và sitelinks; không có cấu hình bảo đảm hiển thị.
 
-Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nhật này ghi thay đổi source sau baseline, không đồng nghĩa đã lên production. Không thêm route mới để tạo sitelinks.
+Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nhật này ghi thay đổi và bằng chứng production sau baseline. Không thêm route mới để tạo sitelinks.
 
 ## Tra cứu và cách cập nhật
 
