@@ -1,6 +1,6 @@
 # Master Plan — Imagefold
 
-Đối chiếu mã nguồn và kết quả làm việc đến ngày **15/11/2026**. Đây là nơi duy nhất theo dõi phạm vi đang làm và tiến độ tổng thể.
+Đối chiếu mã nguồn và kết quả làm việc đến ngày **16/11/2026**. Đây là nơi duy nhất theo dõi phạm vi đang làm và tiến độ tổng thể.
 
 ## Hiện trạng và bước tiếp theo
 
@@ -8,19 +8,27 @@
 | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Nền tảng Astro static                        | Đã có                                                                                    |
 | Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                         |
-| Index và sitemap                             | Production: 22 URL; build local: 24 URL Anh/Pháp. Không đồng nghĩa Google đã index       |
+| Index và sitemap                             | Production/build: 24 URL Anh/Pháp. Không đồng nghĩa Google đã index                      |
 | UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt |
 | Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                  |
 | Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công              |
-| Ngôn ngữ                                     | English + Français đã deploy, đủ 11 trang và sáu tool mỗi bản; bộ chọn ở footer          |
-| Công cụ sau MVP                              | Rotate/Flip và Watermark đã deploy; Meme xong local; chờ UAT; xem [backlog](backlog.md)  |
+| Ngôn ngữ                                     | English + Français đã deploy, đủ 12 trang và bảy tool mỗi bản; bộ chọn ở footer          |
+| Công cụ sau MVP                              | Rotate/Flip, Watermark và Meme đã deploy; chờ UAT; xem [backlog](backlog.md)             |
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
+
+## Phát hành Meme Generator và footer — production 16/11/2026
+
+- [x] Chủ dự án yêu cầu commit/deploy. Commit `1ae7ca1` đã lên `main` và `develop`; production deploy qua [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43740777134), không bỏ qua gate trình duyệt.
+- [x] CI đầy đủ: Chromium 194 đạt/1 skip, Firefox và WebKit mỗi engine 193 đạt/2 skip; tổng **580 đạt, 5 skip, 0 lỗi**. Cả 138 ca Meme/bố cục đều đạt, không skip/retry. Năm skip là ảnh riêng không có fixture trong CI và native-touch CDP chỉ chạy Chromium.
+- [x] Cloudflare Worker `imagefold`, version `f3400f5e-5509-475b-a8fb-ce068a0bc396`. Site có bảy tool Available, 30 template, vùng chữ theo từng meme và footer Facebook gọn; EN/FR cùng hoạt động.
+- [x] Kiểm tra live: 24 trang, canonical/H1/lang/hreflang; 24 URL sitemap; robots/llms/favicon/OG; 60 file template/thumbnail. Tám download thật đúng kích thước, footer guard giữ caption khi huỷ đổi tiếng, 404 EN/FR đúng status/ngôn ngữ/noindex; không lỗi JS hoặc upload ảnh. Chi tiết tại [testing](testing.md).
+- [ ] User UAT/thiết bị thật và native-speaker review tiếp tục theo phản hồi. Deploy không thay cho xác nhận UAT; không tự làm Resize %.
 
 ## Liên kết Facebook — 15/11/2026, local
 
 - [x] Footer thêm Facebook dạng icon ở hàng cuối cạnh bản quyền, cùng hàng bộ chọn ngôn ngữ có viền gọn theo ảnh tham khảo; URL page do chủ dự án cung cấp (`61596413108868`), dùng chung EN/FR. Mở tab mới để giữ phiên sửa ảnh; nhãn hỗ trợ tiếp cận dịch đúng locale.
-- [ ] Commit/deploy khi được yêu cầu.
+- [x] Đã commit/deploy `1ae7ca1` ngày 16/11; xem bằng chứng phát hành bên trên.
 
 ## Bố cục chữ theo từng meme — 15/11/2026, local
 
@@ -29,7 +37,8 @@
 - [x] Ô nhập có tên/đánh số EN/FR; focus đánh dấu đúng vùng trong preview, không in khung/số vào file. Tự tìm cỡ chữ lớn nhất vừa mỗi vùng, giữ từ thường nguyên vẹn; hỗ trợ góc nghiêng trên nút/tờ giấy/bảng, màu nền/chữ/viền phù hợp từng vùng. Không mở editor kéo thả/layer.
 - [x] Đổi mẫu áp đúng số ô/style, giữ caption theo thứ tự vùng còn có; không giữ vùng ẩn làm nút Create bật sai. Ảnh tự chọn trở lại hai caption; reset xoá phiên. Preview và file dùng cùng phép dựng hình.
 - [x] QA: 138/138 ca Meme/bố cục đạt trên Chromium/Firefox/WebKit, không skip; pixel chỉ đổi đúng vùng, PNG khớp preview, đổi 5→1 vùng/ảnh riêng/reset và mixed case đạt. Bằng chứng ở testing.
-- [ ] User UAT/thiết bị thật và commit/deploy vẫn chờ lệnh riêng.
+- [ ] User UAT/thiết bị thật còn chờ.
+- [x] Đã commit/deploy `1ae7ca1` ngày 16/11; xem bằng chứng phát hành bên trên.
 
 ## Meme Generator — 15/11/2026, local
 
@@ -40,7 +49,7 @@
 - [x] Home/All tools/footer có tool Available và icon SVG cùng bộ. Header desktop gom ba tool phụ trong popover native; mobile cuộn ngang danh sách tool. EN/FR có canonical/hreflang/schema, sitemap local 24 URL và llms/OG cập nhật.
 - [x] QA: `pnpm validate` và 129/129 regression chọn lọc đạt trên Chromium/Firefox/WebKit, không skip. Bao gồm 42 ca Meme, pixel preview/output, ảnh 20 MP, lỗi/recovery, navigation/SEO và sáu tool cũ. Sau thêm gallery 30 mẫu, riêng Meme đạt 51/51 trên ba engine; bằng chứng ở [testing](testing.md).
 - [ ] Chủ dự án test local và thiết bị thật; native-speaker review tiếng Pháp theo phản hồi.
-- [ ] Commit/deploy khi được yêu cầu. Production vẫn là sáu tool/22 URL ở release bên dưới; không tự làm tiếp Resize %.
+- [x] Đã commit/deploy `1ae7ca1` ngày 16/11; production nay bảy tool/24 URL. Release sáu tool/22 URL bên dưới là lịch sử. Không tự làm tiếp Resize %.
 
 ## Tiếng Pháp toàn site — production 15/11/2026
 

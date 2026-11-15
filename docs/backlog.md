@@ -8,14 +8,14 @@ Giữ nguyên mã D2/D3/D4 để giao việc về sau. Các mã và nhóm chi ti
 
 ## Ưu tiên tiếp theo và ý tưởng chủ dự án — 14/11/2026
 
-Bốn tool MVP đã hoàn thành; D2-03 Xoay/lật và D2-16 Watermark đã triển khai, deploy ngày 15/11; UAT còn chờ. Meme D3-38 được giao sau đó và đã triển khai local EN/FR, chưa deploy; Resize % và các công cụ khác chưa bắt đầu. Chủ dự án yêu cầu ưu tiên các công cụ iLoveIMG có trong đợt kế tiếp. Thứ tự cũ (nén mục tiêu → resize % → xoay/lật → cắt tròn) được thay bằng:
+Bốn tool MVP đã hoàn thành; D2-03 Xoay/lật và D2-16 Watermark đã triển khai, deploy ngày 15/11; UAT còn chờ. Meme D3-38 được giao sau đó và đã deploy EN/FR ngày 16/11; Resize % và các công cụ khác chưa bắt đầu. Chủ dự án yêu cầu ưu tiên các công cụ iLoveIMG có trong đợt kế tiếp. Thứ tự cũ (nén mục tiêu → resize % → xoay/lật → cắt tròn) được thay bằng:
 
-| Ưu tiên chuẩn bị | Công cụ               | Mã chi tiết | Phạm vi lượt đầu                                                          |
-| ---------------- | --------------------- | ----------- | ------------------------------------------------------------------------- |
-| 1                | Xoay và lật ảnh       | D2-03       | Xoay 90°/180°/270°, lật ngang/dọc; một ảnh.                               |
-| 2                | Watermark             | D2-16       | Chữ hoặc logo, vị trí/kích thước/độ trong suốt.                           |
-| 3                | Meme Generator        | D3-38       | Đã triển khai local: ảnh người dùng + caption + 30 template, có tìm kiếm. |
-| 4                | Resize theo phần trăm | D2-02       | Thêm chế độ trong Resizer, không tạo tool trùng.                          |
+| Ưu tiên chuẩn bị | Công cụ               | Mã chi tiết | Phạm vi lượt đầu                                             |
+| ---------------- | --------------------- | ----------- | ------------------------------------------------------------ |
+| 1                | Xoay và lật ảnh       | D2-03       | Xoay 90°/180°/270°, lật ngang/dọc; một ảnh.                  |
+| 2                | Watermark             | D2-16       | Chữ hoặc logo, vị trí/kích thước/độ trong suốt.              |
+| 3                | Meme Generator        | D3-38       | Đã deploy 16/11: caption theo vùng, 30 template và tìm kiếm. |
+| 4                | Resize theo phần trăm | D2-02       | Thêm chế độ trong Resizer, không tạo tool trùng.             |
 
 Không tự làm cả đợt: mỗi công cụ phải được giao việc → triển khai → kiểm thử → cập nhật Home/All tools → chủ dự án test → chờ lệnh tiếp. Người dùng đã giao D2-03, D2-16 và D3-38; D2-02 vẫn chỉ là kế hoạch, chưa giao viết code. Một mode thêm vào tool cũ cập nhật tại tool đó; không tạo card mới chỉ để tăng số lượng.
 
@@ -70,7 +70,7 @@ Nguồn chính thức: [Home/danh sách công cụ](https://www.iloveimg.com/), 
 | Convert from JPG  | MVP Converter; D3-33               | JPG → PNG/WebP đã chạy. JPG → GIF/chuỗi ảnh thành GIF chưa triển khai.                                                                                |
 | Rotate IMAGE      | D2-03                              | Đã deploy tool riêng và shortcut trong bốn tool MVP ngày 15/11; UAT còn chờ. Batch phụ thuộc quyết định riêng.                                        |
 | Watermark IMAGE   | D2-16                              | Đã deploy chữ/logo một lớp ngày 15/11; UAT còn chờ.                                                                                                   |
-| Meme generator    | D3-38                              | Đã triển khai local EN/FR; chờ user UAT và lệnh commit/deploy.                                                                                        |
+| Meme generator    | D3-38                              | Đã deploy EN/FR ngày 16/11; chờ user UAT.                                                                                                             |
 | Upscale Image     | D4-06                              | Đã ghi AI trên thiết bị; cần benchmark/duyệt phạm vi, chưa có.                                                                                        |
 | Remove background | D4-01                              | Đã ghi AI trên thiết bị; D3-16 xoá theo màu là tác vụ khác, không được tính thay AI segmentation.                                                     |
 | Blur face         | D4-04/05; D3-13/14                 | Đã ghi tự phát hiện mặt/biển số và công cụ che thủ công riêng. Chưa triển khai.                                                                       |
@@ -771,13 +771,14 @@ Phụ thuộc decode/encode animation; cần duyệt WebP động, không dùng 
 
 ##### D3-38 — Tạo meme
 
-Đã được chủ dự án giao ngày 15/11/2026, triển khai local; không cần xây D3-09/editor trước. Caption theo vùng cố định của từng template dùng Canvas riêng, không mở rộng sang multilayer editor.
+Đã được chủ dự án giao ngày 15/11/2026, deploy ngày 16/11/2026; không cần xây D3-09/editor trước. Caption theo vùng cố định của từng template dùng Canvas riêng, không mở rộng sang multilayer editor.
 
 - [x] 1–5 vùng chữ đúng từng template; ảnh người dùng có chữ trên/dưới hoặc dải trắng; hai font, cỡ/màu/viền/in hoa, tự xuống dòng và thu chữ riêng cho từng vùng template. Mỗi ô tối đa 240 ký tự.
 - [x] Ảnh người dùng hoặc 30 template: 26 meme chủ dự án yêu cầu và bốn artwork public domain, lưu trong `public/meme-templates/`; thumbnail nhẹ, tải ảnh đầy đủ chỉ khi chọn. Chuyển template giữ caption, không liên hệ nguồn ngoài.
 - [x] EN/FR đầy đủ, Home/All tools Available, icon riêng, sitemap local; xuất JPG/PNG/WebP đúng encoder ở độ phân giải gốc, PNG alpha giữ nguyên ngoài vùng chữ/dải trắng.
 - [x] QA tự động: `pnpm validate` và 129/129 regression chọn lọc trên Chromium/Firefox/WebKit, gồm 42 ca Meme; xem testing.
-- [ ] User UAT và commit/deploy theo lệnh riêng.
+- [ ] User UAT.
+- [x] Đã commit/deploy `1ae7ca1` ngày 16/11: CI 580 đạt/5 skip/0 lỗi, live 24 trang/60 asset/8 download thật đạt; xem testing.
 
 **Nghiên cứu 15/11/2026:** tham khảo [iLoveIMG Meme Generator](https://www.iloveimg.com/meme-generator) về ảnh riêng/template và chữ trong/ngoài ảnh; giữ UX Imagefold gọn, một ảnh và các caption theo vùng. Đã xem [KYM tuần 13/11](https://trending.knowyourmeme.com/editorials/meme-review/the-weekly-meme-roundup-jensen-huang-embassy-of-finland-bicep-heart-and-more) và [bình chọn tháng 10/2026](https://knowyourmeme.com/editorials/poll/see-the-winner-of-october-2026s-meme-of-the-month): nhiều trend là video/reaction, không biến chúng thành kho ảnh tĩnh hoặc tuyên bố template hiện tại đang trending. Người dùng có thể tự nhập ảnh meme mới.
 

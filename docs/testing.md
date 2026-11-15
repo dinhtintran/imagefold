@@ -2,6 +2,15 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Phát hành Meme và footer — production 16/11/2026
+
+- Commit ứng dụng `1ae7ca1`, [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43740777134) thành công: Chromium **194 đạt / 1 skip**, Firefox và WebKit mỗi engine **193 đạt / 2 skip**; tổng **580 đạt, 5 skip, 0 lỗi**. Không retry hoặc bypass. Các ca mới Meme/bố cục đều đạt đủ 138; skip gồm 3 ca ảnh cá nhân cần `IMAGEFOLD_TEST_PHOTO` và 2 ca CDP touch chỉ dành cho Chromium, đã có trước thay đổi này.
+- Cloudflare deploy thành công, Worker `imagefold`, version `f3400f5e-5509-475b-a8fb-ce068a0bc396`; cả `main`/`develop` đã nhận commit. Bản khỏe trước là `bd233bd`, Cloudflare version `2aadd005-daf5-4d9e-ac3a-68cabe1929fd`; giữ làm mốc rollback nếu cần.
+- Live browser/API request trên `https://imagefold.site`: **24 URL indexable** trả 200, một H1, canonical đúng, lang đúng và đủ EN/FR/x-default. Sitemap có 24 URL; robots, llms, favicon và cả hai OG trả 200. URL lỗi EN/FR trả 404/noindex và HTML đúng ngôn ngữ.
+- **60 asset** của 30 template trả 200, đúng MIME và JPEG header. Home EN/FR có đủ bảy card; Facebook đúng page, icon SVG, mở tab mới; footer không tràn ngang ở 320 px.
+- **8 download thật** đã giải mã: Compressor JPG 600×400; Converter JPG 600×400; Resizer PNG 300×200; Cropper PNG 300×200; Rotate PNG 400×600; Watermark PNG 600×400; Meme Drake EN JPG 1200×1200; Meme Gru FR JPG 700×449. Ô nhập template lần lượt đúng 2/4; huỷ đổi tiếng giữ caption. Không lỗi JS hoặc request upload ảnh. Chặn telemetry trong browser kiểm tra để không gửi lượt test vào GA4; không suy diễn số analytics từ kiểm tra này.
+- `pnpm format`, `pnpm validate`, diff check đạt trước release; không thêm source thay đổi sau commit ứng dụng. Các mục local ngày 15/11 bên dưới là lịch sử triển khai, nay đã được phát hành; UAT/thiết bị thật và đánh giá bản ngữ vẫn cần người dùng xác nhận.
+
 ## Vị trí chữ riêng cho từng meme — local 15/11/2026
 
 - [x] Đối chiếu ảnh gốc 26 mẫu; render contact sheet có caption thật cho cả 26, xem lại toàn bộ. Sau lượt đầu, sửa fitter để không cắt ngang từ thường hoặc co quá nhỏ, và giữ mixed case ở Mocking SpongeBob. Cấu hình/số vùng trong backlog D3-38; bốn artwork cũ giữ kiểu cổ điển.
@@ -10,7 +19,7 @@ Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp 
 - `meme-layouts.spec.ts`: 26 ca theo mẫu, mỗi ca nhập lần lượt mọi vùng và kiểm tra từng pixel thay đổi nằm trong đúng vùng đó (kể cả chữ nghiêng); số ô đúng và focus guide khớp index. Kiểm tra label Pháp, đổi 5→1 vùng, không dùng caption bị ẩn để bật Create, đổi màu thật, chuyển sang ảnh riêng/reset, mixed case và từ dài/có dấu. Fixture PNG từ Drake được đổi cỡ 600×600 trong test để so khớp toàn bộ RGBA preview/file, và chứng minh nửa trái không đổi; export JPG Drake gốc 1200×1200 vẫn có ở test gallery cũ.
 - Kiểm tra pixel chạy ngay trong browser, chỉ trả số sai lệch; không giảm độ phủ pixel. Lượt harness đầu truyền mảng RGBA lớn qua protocol chậm (Drake gần 30 giây), đã dừng chủ động và thay bằng so sánh trong browser; không tăng timeout/retry/skip. Lượt Chromium trước sửa fitter đạt 45/45; lượt cuối có thêm mixed-case/long-caption nên là 46 ca/engine.
 - Hướng dẫn/description/schema text/Home/llms đã đổi theo vùng chữ, không còn nói mọi template dùng top/bottom. Khung/số đánh dấu là DOM-only, không xuất vào file. Ảnh và caption của người dùng không bị tải lên server.
-- [ ] User UAT, bàn phím/mobile/thiết bị thật; chưa commit/deploy. Các kết quả gallery đời trước bên dưới là lịch sử, không thay cho lượt mới.
+- [ ] User UAT, bàn phím/mobile/thiết bị thật; đã commit/deploy 16/11, xem mục phát hành phía trên. Các kết quả gallery đời trước bên dưới là lịch sử, không thay cho lượt mới.
 
 ## Thư viện Meme mở rộng — local 15/11/2026
 
@@ -19,7 +28,7 @@ Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp 
 - [x] `pnpm test:e2e tests/meme.spec.ts`: **51/51 đạt, 0 skip, 0 lỗi** (2,7 phút), mỗi engine Chromium/Firefox/WebKit 17 ca. Sau chỉnh chiều cao thumbnail responsive, chạy lại riêng 9 ca asset/search/layout EN/FR trên cả ba engine: **9/9 đạt**. Sửa câu đếm Pháp để không dùng số ít với danh từ số nhiều, rồi validate/build cuối đạt.
 - Kiểm tra mới: 26 tên trong danh sách, 52 asset JPEG giải mã đúng MIME/header/kích thước; search hoa thường/apostrophe cong, zero-result recovery, đổi template giữ caption, xuất Drake JPG 1200×1200, thumbnail contain và không tràn ở 320 px. Các ca xử lý ảnh/lỗi/SEO Meme cũ vẫn chạy.
 - Sau đó đã có yêu cầu và triển khai vùng chữ theo từng template ở mục trên; giới hạn hai caption ở thời điểm lượt gallery này đã được thay thế. Các con số QA phía dưới là lượt trước khi mở rộng gallery.
-- [ ] User UAT; chưa commit/deploy.
+- [ ] User UAT; đã commit/deploy 16/11, xem mục phát hành phía trên.
 
 ## Meme Generator — local 15/11/2026
 
@@ -39,7 +48,7 @@ pnpm test:e2e tests/meme.spec.ts tests/interface.spec.ts tests/seo-content.spec.
 - Lượt đầu phát hiện trạng thái preview cũ trong khoảng giữa React render và effect: đã theo dõi image/settings đã vẽ để `aria-busy` không báo ready sớm. Font lỗi có retry thật, không làm mất caption. Audit accessibility sửa label cỡ chữ/quality: `<output>` nằm trong label làm slider mất tên, đã liên kết `htmlFor`/`id` rõ ràng. Assertion noscript chuyển sang phần tử con vì Playwright bỏ text của chính `<noscript>`; nội dung có thật trong HTML không JS.
 - Fixture `tests/fixtures/meme-source.webp`: WebP thật 320×240 tạo từ Canvas (màu phẳng, không ảnh người dùng), để kiểm tra đúng lỗi native WebP encoder khi engine chỉ hỗ trợ decode. Fixture 20 MP/ảnh cao được tạo trong test bằng Canvas, không lưu thêm ảnh lớn vào repo.
 - [ ] User UAT: nhập caption thật, test bàn phím/mobile/emoji trên máy đang dùng; xác nhận chất lượng và UX.
-- [ ] Commit/deploy/live check chỉ khi được yêu cầu; không suy diễn kết quả local thành production hoặc thiết bị thật. Đây là regression chọn lọc, chưa chạy lại toàn bộ suite cũ.
+- [x] Chủ dự án đã yêu cầu và commit/deploy/live check hoàn tất 16/11; xem mục phát hành phía trên. Kiểm tra thiết bị thật vẫn riêng. Đây là regression chọn lọc, chưa chạy lại toàn bộ suite cũ.
 
 ## Phát hành tiếng Pháp — production 15/11/2026
 

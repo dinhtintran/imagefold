@@ -1,14 +1,19 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
+## Bổ sung đã phát hành — 16/11/2026
+
+Meme Generator, 30 template/vùng chữ riêng và footer Facebook gọn đã lên production EN/FR, release `1ae7ca1` qua [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43740777134). Hiện có **12 trang mỗi locale / 24 URL indexable và bảy tool mỗi bản**. CI 580 đạt/5 skip/0 lỗi; live 24 trang, 60 asset và tám download thật đạt, footer language guard giữ caption. UAT thiết bị thật/native-speaker review còn chờ; bằng chứng đầy đủ tại testing. Mục ngày 15/11 bên dưới giữ lịch sử triển khai local và release tiếng Pháp sáu tool trước đó.
+
 ## Bổ sung Meme Generator — 15/11/2026, local
 
 - [x] Hai route `/meme-generator/` và `/fr/meme-generator/` dùng chung workspace/processing. Dịch label, placeholder, template, hướng dẫn, lỗi, trạng thái, accessibility và SEO; tên tác giả/nguồn và tên file người dùng giữ nguyên.
-- [x] Footer đổi sang route tương ứng, guard giữ ảnh/caption khi huỷ; không lưu ảnh hoặc tự chuyển ngôn ngữ. Home/About/All tools có bảy tool ở build local; production vẫn sáu tool.
+- [x] Footer đổi sang route tương ứng, guard giữ ảnh/caption khi huỷ; không lưu ảnh hoặc tự chuyển ngôn ngữ. Home/About/All tools có bảy tool; production đã phát hành 16/11.
 - [x] Bổ sung nhãn 1–5 vùng chữ theo từng meme, placeholder/hướng dẫn và highlight theo focus; cập nhật metadata/guide để không còn mô tả mọi template là hai caption. Mocking SpongeBob giữ mixed case theo mặc định. Lượt kiểm tra vùng chữ đạt 138/138 trên ba engine, gồm luồng nhãn Pháp/5→1 vùng/đổi ảnh.
 - [x] Bổ sung 26 meme theo yêu cầu (tổng 30); search/count/empty state dịch EN/FR. Giữ nguyên 26 tên meme chuẩn như tên riêng, allowlist i18n từng key có chủ đích, không bỏ kiểm tra bản dịch khác. Gallery mới qua 51/51 ca Meme trên ba engine.
-- [x] Canonical/hreflang/schema hai chiều, hai OG có bảy icon, llms thêm link EN/FR; sitemap local 24 URL so với 22 URL production.
+- [x] Canonical/hreflang/schema hai chiều, hai OG có bảy icon, llms thêm link EN/FR; sitemap nay 24 URL trên production; bản 22 URL là release ngày 15/11.
 - [x] 129/129 regression chọn lọc đạt trên ba engine, gồm Meme EN/FR; chi tiết tại testing.
-- [ ] User UAT/native-speaker review và commit/deploy còn chờ. Các con số 22 URL/sáu tool trong phần phát hành dưới đây là bằng chứng release trước.
+- [ ] User UAT/native-speaker review còn chờ.
+- [x] Commit/deploy đã hoàn tất 16/11. Các con số 22 URL/sáu tool trong phần phát hành dưới đây là bằng chứng release trước.
 
 **Cập nhật 15/11/2026.** Chủ dự án yêu cầu tiếng Pháp là bản dịch đầu tiên, đầy đủ toàn site, với bộ chọn ngôn ngữ ở footer học cách tổ chức của iLoveIMG. Quyết định này thay thứ tự thử nghiệm tiếng Việt trong kế hoạch cũ.
 

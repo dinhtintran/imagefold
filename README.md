@@ -2,13 +2,13 @@
 
 Free, private image tools that run in your browser. **Every image, made simple.**
 
-Production: **https://imagefold.site** — deployed on Cloudflare Workers Static Assets on 13 November 2026.
+Production: **https://imagefold.site** — Cloudflare Workers Static Assets; latest release verified on 16 November 2026.
 
 ## Status
 
-Six tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip and Watermark. They process one still JPG/PNG/WebP in the browser, without uploads. Watermark supports one text or logo overlay with drag/keyboard positioning, size/color/opacity controls and full-resolution export. English and French are live, including all six tools. Release `bd233bd` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43685828144) and verified on 15 November 2026. Physical-device UAT remains pending; deployment evidence is tracked in the master plan.
+Seven tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip, Watermark and Meme Generator. English and French are live, with 12 indexable pages per language. Release `1ae7ca1` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43740777134) and verified on 16 November 2026. Full CI: 580 passed, 5 conditional skips; live checks: 24 pages, 60 template assets and eight real image downloads. Physical-device UAT remains pending.
 
-**Local addition awaiting user review:** Meme Generator at `/meme-generator/` and `/fr/meme-generator/`, with template-specific caption areas, top/bottom or white-bar layouts for your own images, and 30 locally served templates (26 user-requested memes plus four public-domain artworks), template search and original-resolution export. Home/All tools mark it Available in this build; production remains the six-tool release above until explicitly deployed.
+Meme Generator at `/meme-generator/` and `/fr/meme-generator/` includes 30 locally served templates (26 requested memes plus four public-domain artworks), search, caption areas matched to each template and full-resolution export. User uploads retain classic top/bottom or white-bar layouts. The footer groups the language selector, Facebook icon and copyright into a compact row. Deployment evidence is tracked in the master plan and testing docs.
 
 The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
 
@@ -91,7 +91,7 @@ imagefold/
 
 ### Routes
 
-“Indexed” below means indexable in the current build, not confirmed Google indexing. The local build has 12 English URLs and 12 French equivalents under `/fr/`, plus localized noindex 404 pages. Seven tools are available locally in both languages; production currently has six.
+“Indexed” below means indexable in the current build, not confirmed Google indexing. The local build has 12 English URLs and 12 French equivalents under `/fr/`, plus localized noindex 404 pages. Seven tools are available in both languages on production.
 
 | Route               | Page                             | Indexed |
 | ------------------- | -------------------------------- | ------- |
@@ -103,7 +103,7 @@ imagefold/
 | `/convert-image/`   | Convert image                    | yes     |
 | `/watermark-image/` | Text or logo watermark           | yes     |
 | `/rotate-image/`    | Rotate and flip                  | yes     |
-| `/meme-generator/`  | Meme generator (local)           | yes     |
+| `/meme-generator/`  | Meme generator                   | yes     |
 | `/about/`           | About Imagefold                  | yes     |
 | `/privacy/`         | Privacy Policy                   | yes     |
 | `/contact/`         | Contact                          | yes     |
