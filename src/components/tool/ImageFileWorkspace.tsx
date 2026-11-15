@@ -44,9 +44,20 @@ export default function ImageFileWorkspace({
     if (!restoreOrientationFocus.current || reading || orientation?.disabled) return;
     const frame = requestAnimationFrame(() => {
       restoreOrientationFocus.current = false;
-      workspace.current
-        ?.querySelector<HTMLButtonElement>('button[data-input-rotation]')
-        ?.focus({ preventScroll: true });
+      const trigger = workspace.current?.querySelector<HTMLButtonElement>(
+        'button[data-input-rotation]',
+      );
+      const active = document.activeElement;
+      // Respect someone already typing or opening another control after the rotation.
+      // Compressor may have focused its automatic download while finishing this operation.
+      if (
+        active &&
+        active !== document.body &&
+        active !== trigger &&
+        !(active instanceof HTMLAnchorElement && active.hasAttribute('download'))
+      )
+        return;
+      trigger?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [orientation?.value, orientation?.disabled, selected, reading]);

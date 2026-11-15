@@ -318,3 +318,39 @@ test('compressor never falls back to an unrotated file when rotation increases b
   const original = await downloadImage(page, 'Download original');
   expect(original.bytes).toEqual(file.buffer);
 });
+
+test('late rotation focus does not interrupt entering resize dimensions', async ({ page }) => {
+  await openTool(page, 'resize');
+  await page.locator('input[type=file]').setInputFiles(await palette(page));
+  await sourceReady(page, 'resize');
+  await page.evaluate(() => {
+    const nativeFrame = window.requestAnimationFrame.bind(window);
+    const state = window as Window & { releaseRotationFocus?: () => void };
+    window.requestAnimationFrame = (callback) => {
+      // Hold just the app's focus restoration, leaving rendering and Playwright frames live.
+      if (callback.toString().includes('data-input-rotation')) {
+        state.releaseRotationFocus = () => callback(performance.now());
+        return nativeFrame(() => {});
+      }
+      return nativeFrame(callback);
+    };
+  });
+  await chooseOrientation(page, 'Rotate right 90°');
+  await page.waitForFunction(
+    () =>
+      typeof (window as Window & { releaseRotationFocus?: () => void }).releaseRotationFocus ===
+      'function',
+  );
+  const width = page.getByRole('textbox', { name: 'Width', exact: true });
+  await width.focus();
+  await page.evaluate(() =>
+    (window as Window & { releaseRotationFocus?: () => void }).releaseRotationFocus?.(),
+  );
+  await expect(width).toBeFocused();
+  await width.fill('30');
+  await expect(width).toHaveValue('30');
+  await expect(page.getByRole('textbox', { name: 'Height', exact: true })).toHaveValue('40');
+  await page.getByRole('button', { name: 'Resize image', exact: true }).click();
+  const output = await downloadImage(page, 'Download resized image');
+  expect(await corners(page, output.bytes)).toMatchObject({ width: 30, height: 40 });
+});

@@ -2,6 +2,12 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Phát hành tiếng Pháp — đang triển khai 15/11/2026
+
+Commit `36b265c` đã đẩy lên main/develop theo yêu cầu. [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43684640698) có Chromium/Firefox đạt; WebKit bị runner shutdown, deploy chưa chạy. [CI develop](https://github.com/dinhtintran/imagefold/actions/runs/43684640712) phát hiện một race focus trong Resizer: sau xoay/lật liên tiếp, RAF trả focus có thể chạy giữa focus và nhập width, giữ nguyên kích thước và làm Resize disabled. Trace xác nhận hai thao tác menu đã hoàn tất; không phải lỗi xử lý pixel.
+
+Đã thêm guard tôn trọng control người dùng vừa chuyển sang, vẫn cho Compressor trả focus sau download tự động. Regression giữ riêng RAF trả focus, focus vào Width trước khi nhả callback và kiểm chứng nhập 30×40 rồi tải ảnh thật. Không tăng timeout/retry hoặc skip. Chờ kết quả CI bản sửa trước khi deploy.
+
 ## Tiếng Pháp toàn site — 15/11/2026, local chưa deploy
 
 Phạm vi: English + Français cho 11 trang mỗi bản và sáu workspace, cùng 404 Pháp. Bản production vẫn là release EN `7ea8032`; chưa commit/deploy phần i18n.
