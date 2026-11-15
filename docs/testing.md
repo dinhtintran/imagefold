@@ -2,11 +2,20 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
-## Phát hành tiếng Pháp — đang triển khai 15/11/2026
+## Phát hành tiếng Pháp — production 15/11/2026
 
 Commit `36b265c` đã đẩy lên main/develop theo yêu cầu. [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43684640698) có Chromium/Firefox đạt; WebKit bị runner shutdown, deploy chưa chạy. [CI develop](https://github.com/dinhtintran/imagefold/actions/runs/43684640712) phát hiện một race focus trong Resizer: sau xoay/lật liên tiếp, RAF trả focus có thể chạy giữa focus và nhập width, giữ nguyên kích thước và làm Resize disabled. Trace xác nhận hai thao tác menu đã hoàn tất; không phải lỗi xử lý pixel.
 
-Đã thêm guard tôn trọng control người dùng vừa chuyển sang, vẫn cho Compressor trả focus sau download tự động. Regression giữ riêng RAF trả focus, focus vào Width trước khi nhả callback và kiểm chứng nhập 30×40 rồi tải ảnh thật. Không tăng timeout/retry hoặc skip. Chờ kết quả CI bản sửa trước khi deploy.
+Đã thêm guard tôn trọng control người dùng vừa chuyển sang, vẫn cho Compressor trả focus sau download tự động. Regression giữ riêng RAF trả focus, focus vào Width trước khi nhả callback và kiểm chứng nhập 30×40 rồi tải ảnh thật. Không tăng timeout/retry hoặc skip. Bản sửa `bd233bd` đã qua validate và 93/93 regression local, sau đó qua toàn bộ CI và deploy như dưới đây.
+
+### Kết quả phát hành đã xác minh
+
+- [CI main thành công](https://github.com/dinhtintran/imagefold/actions/runs/43685828144), commit `bd233bd`: Chromium **148 đạt / 1 skip**, Firefox và WebKit mỗi engine **147 đạt / 2 skip**. Tổng **442 đạt, 5 skip, 0 lỗi**; không retry test hoặc bỏ qua ca dịch/focus. Skip do fixture ảnh riêng và CDP touch như trước. Validate/build và dry-run Cloudflare đạt; deploy tự động sau ba job.
+- Cloudflare version **`2aadd005-daf5-4d9e-ac3a-68cabe1929fd`**, custom domain `imagefold.site`. Không deploy hai lượt `36b265c` bị chặn ở trên.
+- Browser live: 11 EN + 11 FR đều HTTP 200, một H1, không noindex, canonical riêng, đủ en/fr/x-default reciprocal và ảnh OG đúng locale. Sitemap có 22 URL. Robots, llms, sitemap index và OG FR trả 200. URL lỗi EN/FR trả 404 và HTML đúng ngôn ngữ/noindex.
+- **12 download thật**, kết quả EN và FR cùng MIME/dimensions/bytes: Compress JPG 320×240 / 48.824 byte; Convert JPG 320×240 / 63.221 byte; Resize PNG 160×120 / 54.618 byte; Crop PNG 100×80 / 22.856 byte; Rotate PNG 240×320 / 241.161 byte; Watermark PNG 320×240 / 217.925 byte. Filename theo locale đúng; Watermark có 979 pixel thay đổi so với source ở cả hai bản. Đã decode file thực và kiểm magic bytes, không chỉ kiểm link.
+- Footer live: cancel đổi ngôn ngữ giữ ảnh nguồn, confirm sang đúng trang EN và bắt đầu phiên mới; mobile Home FR 390 px không overflow. Không runtime error/request upload. Chặn GTM/GA/Cloudflare RUM collection trong browser smoke; không xác minh dashboard analytics.
+- Evidence tạm: `/private/tmp/imagefold-french-live-results.json`, screenshot `/private/tmp/imagefold-french-live-mobile.png`. Thiết bị thật, biên tập viên bản ngữ và Google recrawl/indexing vẫn chưa xác minh.
 
 ## Tiếng Pháp toàn site — 15/11/2026, local chưa deploy
 

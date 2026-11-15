@@ -4,20 +4,20 @@
 
 ## Hiện trạng và bước tiếp theo
 
-| Hạng mục                                     | Trạng thái                                                                                        |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Nền tảng Astro static                        | Đã có                                                                                             |
-| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                                  |
-| Index và sitemap                             | Production: 11 URL; build local Anh/Pháp: 22 URL. Không đồng nghĩa Google đã index                |
-| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt          |
-| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                           |
-| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công                       |
-| Ngôn ngữ                                     | Production vẫn EN; bản FR toàn site + sáu tool và bộ chọn footer đã triển khai local, đã QA local |
-| Công cụ sau MVP                              | D2-03 Rotate/Flip và D2-16 Watermark đã deploy 15/11; chờ UAT; xem [backlog](backlog.md)          |
+| Hạng mục                                     | Trạng thái                                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Nền tảng Astro static                        | Đã có                                                                                    |
+| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                         |
+| Index và sitemap                             | Production/build: 22 URL Anh/Pháp. Không đồng nghĩa Google đã index                      |
+| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt |
+| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                  |
+| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công              |
+| Ngôn ngữ                                     | English + Français đã deploy, đủ 11 trang và sáu tool mỗi bản; bộ chọn ở footer          |
+| Công cụ sau MVP                              | D2-03 Rotate/Flip và D2-16 Watermark đã deploy 15/11; chờ UAT; xem [backlog](backlog.md) |
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
-## Tiếng Pháp toàn site — 15/11/2026, local chưa phát hành
+## Tiếng Pháp toàn site — production 15/11/2026
 
 - [x] Chủ dự án yêu cầu triển khai tiếng Pháp, giữ English và chuyển ngôn ngữ ở footer.
 - [x] 11 trang Pháp tương ứng, sáu workspace dùng chung; nội dung, hướng dẫn, legal, thông báo, số/dung lượng, tên file tải xuống, accessibility và metadata được dịch. Ảnh và logo vẫn chỉ được xử lý trong browser.
@@ -25,7 +25,8 @@
 - [x] Canonical riêng, hreflang EN/FR/x-default, JSON-LD theo locale, ảnh OG Pháp, llms liên kết hai ngôn ngữ và sitemap 22 URL. Wrangler local trả 404 Pháp/Anh đúng prefix, không SSR.
 - [x] QA cuối: `pnpm validate` và 138/138 regression đạt trên Chromium/Firefox/WebKit, không skip; Lighthouse FR Home SEO/Accessibility 100. Bằng chứng và giới hạn lượt kiểm tra rộng ở [testing](testing.md).
 - [ ] Chủ dự án test local; thiết bị thật/native-speaker review theo phản hồi thực tế.
-- [ ] Chủ dự án đã yêu cầu commit/deploy bản Pháp; đang phát hành qua CI main và chờ kiểm tra production. Google recrawl/indexing theo dõi sau phát hành.
+- [x] Đã commit/deploy `bd233bd`: [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43685828144) 442 đạt / 5 skip / 0 lỗi, Cloudflare version `2aadd005-daf5-4d9e-ac3a-68cabe1929fd`. Live: 22 URL, 12 download thật EN/FR, footer guard và 404 đúng locale; không lỗi JS/upload. Hai lượt đầu bị CI chặn; race focus đã sửa và có regression, không bypass.
+- [ ] Theo dõi Google recrawl/indexing và phản hồi thiết bị thật/bản ngữ.
 
 ## Phát hành Rotate, Watermark và SEO — 15/11/2026
 
@@ -237,12 +238,12 @@ D1-01 → D1-02 → D1-03 → D1-04 đã triển khai theo yêu cầu từng l�
 
 ## Sau MVP và ngôn ngữ
 
-| Luồng                            | Điều kiện bắt đầu                                            | Tài liệu                                                                     |
-| -------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Đợt 2: mở rộng pipeline          | Chọn từng tool, xác minh nhu cầu/phạm vi                     | [Backlog đợt 2](backlog.md#đợt-2--mở-rộng-trên-pipeline-đã-có)               |
-| Đợt 3: codec/công cụ chuyên biệt | Phụ thuộc đã chạy, đánh giá kỹ thuật và giấy phép            | [Backlog đợt 3](backlog.md#đợt-3--công-cụ-chuyên-biệt-codec-và-nhiều-đầu-ra) |
-| Đợt 4: AI trên thiết bị          | Duyệt mở rộng, benchmark và giấy phép model                  | [Backlog đợt 4](backlog.md#đợt-4--ai-chạy-hoàn-toàn-trên-thiết-bị)           |
-| Ngôn ngữ                         | Yêu cầu riêng; làm Việt thử nghiệm trước, sau đó từng locale | [Language plan](language-plan.md)                                            |
+| Luồng                            | Điều kiện bắt đầu                                                   | Tài liệu                                                                     |
+| -------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Đợt 2: mở rộng pipeline          | Chọn từng tool, xác minh nhu cầu/phạm vi                            | [Backlog đợt 2](backlog.md#đợt-2--mở-rộng-trên-pipeline-đã-có)               |
+| Đợt 3: codec/công cụ chuyên biệt | Phụ thuộc đã chạy, đánh giá kỹ thuật và giấy phép                   | [Backlog đợt 3](backlog.md#đợt-3--công-cụ-chuyên-biệt-codec-và-nhiều-đầu-ra) |
+| Đợt 4: AI trên thiết bị          | Duyệt mở rộng, benchmark và giấy phép model                         | [Backlog đợt 4](backlog.md#đợt-4--ai-chạy-hoàn-toàn-trên-thiết-bị)           |
+| Ngôn ngữ                         | English + Français đã live; locale tiếp theo chờ dữ liệu và yêu cầu | [Language plan](language-plan.md)                                            |
 
 Các lựa chọn này chưa phải lệnh triển khai. Chi tiết tương lai chỉ giữ ở backlog/language plan; tiến độ MVP chỉ cập nhật ở tài liệu này.
 

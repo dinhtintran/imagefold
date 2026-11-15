@@ -2,7 +2,7 @@
 
 **Cập nhật 15/11/2026.** Chủ dự án yêu cầu tiếng Pháp là bản dịch đầu tiên, đầy đủ toàn site, với bộ chọn ngôn ngữ ở footer học cách tổ chức của iLoveIMG. Quyết định này thay thứ tự thử nghiệm tiếng Việt trong kế hoạch cũ.
 
-**Trạng thái:** English + Français đã triển khai và QA trên local; chưa commit/deploy bản Pháp. Site production vẫn tiếng Anh. Phạm vi hiện tại là English + Français cho sáu tool đã hoạt động, không thêm tool mới. [Master plan](master-plan.md) theo dõi tiến độ tổng thể; [testing](testing.md) giữ bằng chứng kiểm thử sau triển khai.
+**Trạng thái:** English + Français đã triển khai và deploy production ngày 15/11/2026, commit `bd233bd`. CI đầy đủ 442 đạt / 5 skip / 0 lỗi; live 22 trang và 12 download thật đạt. [Master plan](master-plan.md) theo dõi phát hành; [testing](testing.md) giữ bằng chứng và giới hạn. Thiết bị thật, đánh giá bản ngữ và Google indexing tiếp tục theo dõi riêng.
 
 ## 1. Kết quả phải đạt
 
@@ -50,7 +50,7 @@ Các ngoại lệ có chủ đích: thương hiệu Imagefold; nhãn ngôn ngữ
 | Contact     | `/contact/`         | `/fr/contact/`         | có    |
 | Not found   | `/404.html`         | asset `/fr/404.html`   | không |
 
-- [ ] Sau phát hành đủ hai bản: **22 URL indexable**; không đếm 404, asset, `llms.txt` hoặc ảnh OG vào số HTML indexable. Không tạo thêm `/en/` hoặc bản sao URL cho mỗi biến thể slug.
+- [x] Production đã phát hành đủ hai bản: **22 URL indexable**; không đếm 404, asset, `llms.txt` hoặc ảnh OG vào số HTML indexable. Không tạo thêm `/en/` hoặc bản sao URL cho mỗi biến thể slug.
 - [x] Header/logo/footer, card, breadcrumb, related tools, link trong bài/FAQ/Privacy/Contact và nút về Home của 404 đều giữ locale hiện tại.
 - [x] English `/resize-image/` ↔ Français `/fr/resize-image/`, không đưa về homepage khi đã có trang tương ứng. Giữ fragment có đích tương ứng; bỏ hash không tồn tại. Giữ năm query `utm_source/medium/campaign/content/term` đã có; bỏ query khác; không tạo query chứa file/ảnh/text watermark hoặc dùng query làm state xử lý ảnh.
 - [x] Wrangler local: `/fr/trang-khong-ton-tai/` trả **404 thật**, nội dung Pháp, link về `/fr/` và `/fr/tools/`; URL lỗi ngoài prefix Pháp dùng 404 Anh. Không trả homepage 200 hoặc redirect mọi lỗi về Home.
@@ -197,9 +197,9 @@ Các chặng chạy theo thứ tự phụ thuộc; chúng là một bản Pháp 
 | FR3 — UI tool Pháp      | Shared workspace/preview, sáu tool, toàn bộ success/error/empty/busy/reset/race/keyboard, số và file xuất         | Sáu tool tải file thật đúng pixel/dimensions/format; mọi lỗi trong matrix hiển thị Pháp, không ảnh hưởng EN   | [x]        |
 | FR4 — Footer + SEO      | Bộ chọn + guard mất phiên, link internal, canonical/alternate/schema, sitemap, 404 localized và llms              | Đổi tiếng giữ đúng trang; cancel giữ ảnh; 22 URLs; URL lỗi trả đúng 404 qua Wrangler                          | [x]        |
 | FR5 — QA đóng thiếu sót | Rà ngôn ngữ, code/message audit, browser matrix, viewport/zoom, Lighthouse, kiểm tra bundle                       | Gate mục 9 đạt, lỗi dịch/hành vi có fixture/regression và được sửa                                            | [x]        |
-| FR6 — Phát hành         | Ghi evidence testing/master plan, commit/deploy khi được yêu cầu, smoke EN/FR live                                | CI đạt, production đúng locale/asset/404/download và link switcher; theo dõi GSC riêng                        | [ ]        |
+| FR6 — Phát hành         | Ghi evidence testing/master plan, commit/deploy khi được yêu cầu, smoke EN/FR live                                | CI đạt, production đúng locale/asset/404/download và link switcher; theo dõi GSC riêng                        | [x]        |
 
-**Kết quả local 15/11:** 544 key, named parameters có kiểu; validate đạt; 138/138 regression cuối trên ba engine, không skip. Lượt QA rộng và helper/native Unicode được ghi minh bạch tại [testing](testing.md). Không có phát hành production Pháp hoặc xác nhận bản ngữ/thiết bị thật. Các mục matrix rộng bên dưới giữ mở nếu chưa force riêng đủ mọi nhánh ở cả hai locale.
+**Kết quả local 15/11:** 544 key, named parameters có kiểu; validate đạt; 138/138 regression cuối trên ba engine, không skip. Lượt QA rộng và helper/native Unicode được ghi minh bạch tại [testing](testing.md). Production Pháp đã xác minh theo testing; chưa có xác nhận bản ngữ/thiết bị thật. Các mục matrix rộng bên dưới giữ mở nếu chưa force riêng đủ mọi nhánh ở cả hai locale.
 
 **Điểm review:** sau FR1 kiểm chứng EN trước khi tiếp tục; sau FR3 chạy đủ sáu tool; sau FR5 cho chủ dự án test local. Không công bố tiếng Pháp ở footer production trước khi cả site Pháp hoàn chỉnh. Khi thêm ngôn ngữ kế tiếp, lặp FR0–FR6 theo chính cấu trúc này, không copy logic xử lý ảnh.
 
@@ -224,8 +224,8 @@ Mọi test chính chạy **Chromium / Firefox / WebKit × EN / FR × sáu tool**
 - [ ] Ảnh 20 MP vẫn preview bounded và xuất full resolution, số đo hiển thị locale đúng. Layout 320/390/768/1024/1440 px và zoom 200%/400% không cắt label, không che CTA; câu Pháp dài và tên file dài được xét riêng.
 - [ ] Accessibility: labels/legend/status/live region/alt/aria-valuetext bằng Pháp; Tab/Enter/Space/Escape/Shift+arrows hoạt động, focus quay lại đúng; không dùng icon/placeholder thay label. Screenreader accessible names được kiểm tra bằng browser, UAT reader/thiết bị thật ghi riêng.
 - [ ] Footer: đúng trang mọi EN↔FR pair, current item không reload, fresh direct `/fr/` giữ Pháp, no JS vẫn đổi được; có ảnh/busy thì confirm, cancel giữ file/result/settings; reset xong không còn confirm; mở tab mới không mất phiên tab cũ.
-- [ ] Sitemap/canonical/lang/dir/hreflang/schema/OG/content-type kiểm tra đủ 22 URL, không chỉ Home. Wrong route `/fr/...` qua Wrangler trả Pháp/404/noindex; không kiểm chứng bằng trang 404 preview 200.
-- [ ] Smoke production sau release: Home, sáu tool, Privacy/Contact, language pair, ảnh OG FR, file tải thật, 404, không upload/request filename; chặn analytics collection trong test để giảm dữ liệu giả. Không coi mobile viewport thay cho điện thoại thật.
+- [x] Sitemap/canonical/lang/dir/hreflang/schema/OG/content-type kiểm tra đủ 22 URL, không chỉ Home. Wrong route `/fr/...` qua Wrangler trả Pháp/404/noindex; không kiểm chứng bằng trang 404 preview 200.
+- [x] Smoke production sau release: Home, sáu tool, Privacy/Contact, language pair, ảnh OG FR, file tải thật, 404, không upload/request filename; chặn analytics collection trong test để giảm dữ liệu giả. Không coi mobile viewport thay cho điện thoại thật.
 
 ### Ghi nhận hoàn thành
 

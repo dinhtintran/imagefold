@@ -6,7 +6,7 @@ Production: **https://imagefold.site** — deployed on Cloudflare Workers Static
 
 ## Status
 
-Six tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip and Watermark. They process one still JPG/PNG/WebP in the browser, without uploads. Watermark supports one text or logo overlay with drag/keyboard positioning, size/color/opacity controls and full-resolution export. Release `7ea8032` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43632491168) and verified on 15 November 2026. Physical-device UAT remains pending; deployment evidence is tracked in the master plan.
+Six tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip and Watermark. They process one still JPG/PNG/WebP in the browser, without uploads. Watermark supports one text or logo overlay with drag/keyboard positioning, size/color/opacity controls and full-resolution export. English and French are live, including all six tools. Release `bd233bd` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43685828144) and verified on 15 November 2026. Physical-device UAT remains pending; deployment evidence is tracked in the master plan.
 
 The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
 
