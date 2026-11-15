@@ -64,13 +64,13 @@ const summaryClass =
   <!-- Phones do not show the tool links in the header, so switch tools here. -->
   <div class="border-line border-b lg:hidden">
     <nav aria-label={t('imageTools')} class="page-container py-2">
-      <ul class="border-line bg-surface grid grid-cols-3 sm:grid-cols-6 gap-1 rounded-lg border p-1">
+      <ul class="border-line bg-surface flex gap-1 overflow-x-auto rounded-lg border p-1">
         {tools.map((item) => (
-          <li>
+          <li class="shrink-0">
             <a
               href={item.path}
               aria-current={item.id === tool.id ? 'page' : undefined}
-              class="text-muted hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-surface flex min-h-11 items-center justify-center rounded-md px-1 text-xs font-medium transition-colors"
+              class="text-muted hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-surface flex min-h-11 items-center justify-center rounded-md px-3 text-xs font-medium transition-colors"
             >
               {item.shortName}
             </a>

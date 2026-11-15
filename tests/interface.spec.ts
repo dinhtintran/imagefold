@@ -9,7 +9,7 @@ test('compact home keeps real tool statuses visible on desktop and mobile', asyn
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
   const cards = page.locator('section[aria-labelledby=tools-heading] a');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   expect(
     await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
   ).toEqual([
@@ -19,6 +19,7 @@ test('compact home keeps real tool statuses visible on desktop and mobile', asyn
     '/convert-image/',
     '/rotate-image/',
     '/watermark-image/',
+    '/meme-generator/',
   ]);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });

@@ -1,7 +1,7 @@
 import { getTranslator } from '../i18n/server';
 import type { Locale } from './locales';
 import { localePath, routes } from './routes';
-export type ToolId = 'compress' | 'resize' | 'crop' | 'convert' | 'rotate' | 'watermark';
+export type ToolId = 'compress' | 'resize' | 'crop' | 'convert' | 'rotate' | 'watermark' | 'meme';
 
 export interface ToolStep {
   title: string;
@@ -169,6 +169,27 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('dragAndKeyboardPositioning'),
         t('sizeColorAndOpacityControls'),
         t('fullResolutionDownload'),
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'meme',
+      name: t('memeToolName'),
+      seoTitle: t('memeSeoTitle'),
+      shortName: t('memeShortName'),
+      path: routes.meme,
+      summary: t('memeSummary'),
+      description: t('memeDescription'),
+      steps: [
+        { title: t('memeStepChoose'), text: t('memeStepChooseText') },
+        { title: t('memeStepCaption'), text: t('memeStepCaptionText') },
+        { title: t('download'), text: t('memeStepDownloadText') },
+      ],
+      plannedFeatures: [
+        t('memeFeatureCaptions'),
+        t('memeFeatureLayouts'),
+        t('memeFeatureTemplates'),
+        t('memeFeaturePrivacy'),
       ],
       isAvailable: true,
     },

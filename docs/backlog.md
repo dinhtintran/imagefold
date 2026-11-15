@@ -1,6 +1,6 @@
 # Backlog — Imagefold
 
-Ý tưởng sau MVP, **chưa được duyệt triển khai**. Plan đang thực hiện và trạng thái bốn công cụ nằm ở [master plan](master-plan.md); đa ngôn ngữ nằm ở [language plan](language-plan.md).
+Kho ý tưởng sau MVP; **chỉ các mục được người dùng giao rõ ràng mới được triển khai**. Plan đang thực hiện và trạng thái bốn công cụ nằm ở [master plan](master-plan.md); đa ngôn ngữ nằm ở [language plan](language-plan.md).
 
 Giữ nguyên mã D2/D3/D4 để giao việc về sau. Các mã và nhóm chi tiết cũ là nhóm kỹ thuật; **bảng phân bổ thực thi mới dưới đây quyết định ưu tiên**, không suy thứ tự từ tiền tố mã. Checkbox trong tài liệu này là tiêu chí dự kiến, không phải cam kết sẽ làm. Chỉ bắt đầu từng mục khi người dùng chọn; mục ngoài `AGENTS.md` cần được duyệt mở rộng phạm vi trước. Hoàn thành một mục không tự khởi động mục tiếp theo.
 
@@ -8,16 +8,16 @@ Giữ nguyên mã D2/D3/D4 để giao việc về sau. Các mã và nhóm chi ti
 
 ## Ưu tiên tiếp theo và ý tưởng chủ dự án — 14/11/2026
 
-Bốn tool MVP đã hoàn thành; D2-03 Xoay/lật và D2-16 Watermark đã triển khai, deploy ngày 15/11; UAT còn chờ. Các công cụ khác chưa bắt đầu. Chủ dự án yêu cầu ưu tiên các công cụ iLoveIMG có trong đợt kế tiếp. Thứ tự cũ (nén mục tiêu → resize % → xoay/lật → cắt tròn) được thay bằng:
+Bốn tool MVP đã hoàn thành; D2-03 Xoay/lật và D2-16 Watermark đã triển khai, deploy ngày 15/11; UAT còn chờ. Meme D3-38 được giao sau đó và đã triển khai local EN/FR, chưa deploy; Resize % và các công cụ khác chưa bắt đầu. Chủ dự án yêu cầu ưu tiên các công cụ iLoveIMG có trong đợt kế tiếp. Thứ tự cũ (nén mục tiêu → resize % → xoay/lật → cắt tròn) được thay bằng:
 
-| Ưu tiên chuẩn bị | Công cụ               | Mã chi tiết | Phạm vi lượt đầu                                                     |
-| ---------------- | --------------------- | ----------- | -------------------------------------------------------------------- |
-| 1                | Xoay và lật ảnh       | D2-03       | Xoay 90°/180°/270°, lật ngang/dọc; một ảnh.                          |
-| 2                | Watermark             | D2-16       | Chữ hoặc logo, vị trí/kích thước/độ trong suốt.                      |
-| 3                | Meme Generator        | D3-38       | Ảnh của người dùng + caption; không lấy kho meme chưa có quyền dùng. |
-| 4                | Resize theo phần trăm | D2-02       | Thêm chế độ trong Resizer, không tạo tool trùng.                     |
+| Ưu tiên chuẩn bị | Công cụ               | Mã chi tiết | Phạm vi lượt đầu                                                          |
+| ---------------- | --------------------- | ----------- | ------------------------------------------------------------------------- |
+| 1                | Xoay và lật ảnh       | D2-03       | Xoay 90°/180°/270°, lật ngang/dọc; một ảnh.                               |
+| 2                | Watermark             | D2-16       | Chữ hoặc logo, vị trí/kích thước/độ trong suốt.                           |
+| 3                | Meme Generator        | D3-38       | Đã triển khai local: ảnh người dùng + caption + 30 template, có tìm kiếm. |
+| 4                | Resize theo phần trăm | D2-02       | Thêm chế độ trong Resizer, không tạo tool trùng.                          |
 
-Không tự làm cả đợt: mỗi công cụ phải được giao việc → triển khai → kiểm thử → cập nhật Home/All tools → chủ dự án test → chờ lệnh tiếp. Người dùng đã giao D2-03; các mục còn lại mới được ưu tiên kế hoạch, chưa giao viết code. Một mode thêm vào tool cũ cập nhật tại tool đó; không tạo card mới chỉ để tăng số lượng.
+Không tự làm cả đợt: mỗi công cụ phải được giao việc → triển khai → kiểm thử → cập nhật Home/All tools → chủ dự án test → chờ lệnh tiếp. Người dùng đã giao D2-03, D2-16 và D3-38; D2-02 vẫn chỉ là kế hoạch, chưa giao viết code. Một mode thêm vào tool cũ cập nhật tại tool đó; không tạo card mới chỉ để tăng số lượng.
 
 **Nhóm sáng tạo được chủ dự án yêu cầu ghi nhớ** — muốn có trên Imagefold, chưa duyệt bắt đầu triển khai:
 
@@ -70,7 +70,7 @@ Nguồn chính thức: [Home/danh sách công cụ](https://www.iloveimg.com/), 
 | Convert from JPG  | MVP Converter; D3-33               | JPG → PNG/WebP đã chạy. JPG → GIF/chuỗi ảnh thành GIF chưa triển khai.                                                                                |
 | Rotate IMAGE      | D2-03                              | Đã deploy tool riêng và shortcut trong bốn tool MVP ngày 15/11; UAT còn chờ. Batch phụ thuộc quyết định riêng.                                        |
 | Watermark IMAGE   | D2-16                              | Đã deploy chữ/logo một lớp ngày 15/11; UAT còn chờ.                                                                                                   |
-| Meme generator    | D3-38                              | Đã có checklist, chưa triển khai.                                                                                                                     |
+| Meme generator    | D3-38                              | Đã triển khai local EN/FR; chờ user UAT và lệnh commit/deploy.                                                                                        |
 | Upscale Image     | D4-06                              | Đã ghi AI trên thiết bị; cần benchmark/duyệt phạm vi, chưa có.                                                                                        |
 | Remove background | D4-01                              | Đã ghi AI trên thiết bị; D3-16 xoá theo màu là tác vụ khác, không được tính thay AI segmentation.                                                     |
 | Blur face         | D4-04/05; D3-13/14                 | Đã ghi tự phát hiện mặt/biển số và công cụ che thủ công riêng. Chưa triển khai.                                                                       |
@@ -771,11 +771,60 @@ Phụ thuộc decode/encode animation; cần duyệt WebP động, không dùng 
 
 ##### D3-38 — Tạo meme
 
-Phụ thuộc D3-09; dùng ảnh người dùng cung cấp, không dựng kho template cần bản quyền.
+Đã được chủ dự án giao ngày 15/11/2026, triển khai local; không cần xây D3-09/editor trước. Caption theo vùng cố định của từng template dùng Canvas riêng, không mở rộng sang multilayer editor.
 
-- [ ] Thêm chữ trên/dưới ảnh, cỡ chữ và viền chữ, tự xuống dòng trong vùng giới hạn.
-- [ ] Kiểm tra font, dấu tiếng Việt và preview ở ảnh gốc; xuất ảnh phẳng.
-- [ ] Hoàn thành khi chữ không bị cắt, file khớp preview và pass checklist chung.
+- [x] 1–5 vùng chữ đúng từng template; ảnh người dùng có chữ trên/dưới hoặc dải trắng; hai font, cỡ/màu/viền/in hoa, tự xuống dòng và thu chữ riêng cho từng vùng template. Mỗi ô tối đa 240 ký tự.
+- [x] Ảnh người dùng hoặc 30 template: 26 meme chủ dự án yêu cầu và bốn artwork public domain, lưu trong `public/meme-templates/`; thumbnail nhẹ, tải ảnh đầy đủ chỉ khi chọn. Chuyển template giữ caption, không liên hệ nguồn ngoài.
+- [x] EN/FR đầy đủ, Home/All tools Available, icon riêng, sitemap local; xuất JPG/PNG/WebP đúng encoder ở độ phân giải gốc, PNG alpha giữ nguyên ngoài vùng chữ/dải trắng.
+- [x] QA tự động: `pnpm validate` và 129/129 regression chọn lọc trên Chromium/Firefox/WebKit, gồm 42 ca Meme; xem testing.
+- [ ] User UAT và commit/deploy theo lệnh riêng.
+
+**Nghiên cứu 15/11/2026:** tham khảo [iLoveIMG Meme Generator](https://www.iloveimg.com/meme-generator) về ảnh riêng/template và chữ trong/ngoài ảnh; giữ UX Imagefold gọn, một ảnh và các caption theo vùng. Đã xem [KYM tuần 13/11](https://trending.knowyourmeme.com/editorials/meme-review/the-weekly-meme-roundup-jensen-huang-embassy-of-finland-bicep-heart-and-more) và [bình chọn tháng 10/2026](https://knowyourmeme.com/editorials/poll/see-the-winner-of-october-2026s-meme-of-the-month): nhiều trend là video/reaction, không biến chúng thành kho ảnh tĩnh hoặc tuyên bố template hiện tại đang trending. Người dùng có thể tự nhập ảnh meme mới.
+
+**Bổ sung theo danh sách chủ dự án 15/11:** đủ 26 mẫu, lấy tên/URL từ [Imgflip get_memes](https://api.imgflip.com/get_memes), pin JPG gốc vào repo và tạo thumbnail 250 px. Danh sách/tên/link nguồn từng mẫu ở `src/config/meme-templates.ts`; không cần API key hoặc runtime API. Giữ tên meme chuẩn cả EN/FR để tìm; ô search, đếm kết quả và empty state được dịch. Thumbnail hiển thị contain để không cắt panel, gallery cuộn tối đa 384 px. Đã bổ sung tọa độ/nhãn từng panel theo yêu cầu sau đó: 1–5 vùng/mẫu, bảng/bong bóng thoại có màu và góc riêng, focus đánh dấu vùng; ảnh riêng giữ hai caption. Không có trình sửa layer.
+
+**Vùng chữ đã đối chiếu trực tiếp với ảnh gốc (26/26):** tọa độ, góc và style nằm cùng metadata trong `src/config/meme-templates.ts`. Mỗi dòng là cấu hình thật, không suy từ `box_count` của API.
+
+| Mẫu                        | Số ô      | Vị trí / cách dùng                                   | Xong local |
+| -------------------------- | --------- | ---------------------------------------------------- | ---------- |
+| Drake Hotline Bling        | 2         | Hai khoảng trắng bên phải: từ chối / đồng ý          | [x]        |
+| Two Buttons                | 3         | Nhãn hai nút nghiêng và người đang chọn ở panel dưới | [x]        |
+| Distracted Boyfriend       | 3         | Cô gái áo đỏ, chàng trai, bạn gái                    | [x]        |
+| Bernie asking for support  | 1         | Câu nối dưới dòng in sẵn                             | [x]        |
+| UNO Draw 25                | 2         | Điều kiện trên lá bài, người cầm bài                 | [x]        |
+| Left Exit 12 Off Ramp      | 3         | Hai lựa chọn trên biển và nhãn xe                    | [x]        |
+| Gru’s Plan                 | 4         | Bốn bảng, theo thứ tự đọc                            | [x]        |
+| Epic Handshake             | 3         | Hai cánh tay và điểm chung ở giữa                    | [x]        |
+| Disaster Girl              | 2         | Caption đầu/cuối kiểu cổ điển                        | [x]        |
+| Running Away Balloon       | 5         | Người/bóng panel đầu; vật cản/người/bóng panel sau   | [x]        |
+| Sad Pablo Escobar          | 3         | Một caption trong mỗi cảnh chờ                       | [x]        |
+| X, X Everywhere            | 2         | Chủ đề đầu ảnh, câu kết cuối ảnh                     | [x]        |
+| Marked Safe From           | 1         | Khoảng trắng giữa dòng tiêu đề và Today              | [x]        |
+| Change My Mind             | 1         | Phần trắng nghiêng trên bảng, giữ câu in sẵn         | [x]        |
+| Y’all Got Any More Of That | 2         | Setup đầu, nội dung cần xin cuối ảnh                 | [x]        |
+| Woman Yelling at Cat       | 2         | Hai nửa dải trắng phía trên                          | [x]        |
+| Batman Slapping Robin      | 2         | Hai bong bóng thoại                                  | [x]        |
+| Mocking SpongeBob          | 2         | Caption đầu/cuối; không ép in hoa để giữ mixed case  | [x]        |
+| Ancient Aliens             | 2         | Setup đầu, punchline cuối ảnh                        | [x]        |
+| One Does Not Simply        | 2         | Setup đầu, hành động cuối ảnh                        | [x]        |
+| Is This a Pigeon           | 3         | Người quan sát, con bướm, câu hỏi ở dưới             | [x]        |
+| Oprah You Get A            | 2         | Setup đầu, kết luận cuối ảnh                         | [x]        |
+| Bike Fall                  | 3         | Chuẩn bị, tự gây lỗi, đổ lỗi trong ba panel          | [x]        |
+| They’re the Same Picture   | 2         | Hai tờ giấy nghiêng, giữ lời thoại in sẵn            | [x]        |
+| Expanding Brain            | 4         | Bốn ô trắng bên trái theo mức                        | [x]        |
+| Trophy If I Had One        | 2         | Một câu ở đáy mỗi panel                              | [x]        |
+| Bốn artwork Commons        | 2 mỗi mẫu | Giữ caption đầu/cuối và dải trắng tùy chọn           | [x]        |
+
+**Bốn artwork gốc:** metadata Commons xác nhận public domain; link/tác giả cũng hiển thị tại Tips & limits. Ảnh JPG 960 px + thumbnail 250 px được tải từ bản Commons, không dùng hotlink/runtime API.
+
+| Template         | Tác giả        | Nguồn                                                                                                                             |
+| ---------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| The knowing look | Joseph Ducreux | [Self-portrait as a mocker](https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Self-portrait_of_the_artist_as_a_mocker.jpg) |
+| The Scream       | Edvard Munch   | [The Scream](https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_Google_Art_Project.jpg)                          |
+| Space break      | NASA           | [Bruce McCandless II EVA 1984](https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg)                |
+| American Gothic  | Grant Wood     | [American Gothic](https://commons.wikimedia.org/wiki/File:Grant_Wood_-_American_Gothic.jpeg)                                      |
+
+Anton được self-host qua Fontsource (SIL OFL), chỉ import ở Meme workspace để font Classic nhất quán giữa máy không có Impact. Clean dùng Geist có sẵn; emoji/glyph khác vẫn phụ thuộc thiết bị. Không thêm thư viện ảnh, backend hay dịch vụ template.
 
 ##### D3-39 — Đọc QR từ ảnh
 

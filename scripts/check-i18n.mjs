@@ -6,7 +6,40 @@ const en = JSON.parse(fs.readFileSync('src/i18n/en.json', 'utf8'));
 const fr = JSON.parse(fs.readFileSync('src/i18n/fr.json', 'utf8'));
 const issues = [];
 // These words/product names have the same spelling in both languages.
-const identicalAllowed = new Set(['contact', 'logo', 'position', 'cloudflareWebAnalytics']);
+// Requested meme titles keep their established names in both locales for recognition/search.
+const identicalAllowed = new Set([
+  'contact',
+  'logo',
+  'position',
+  'cloudflareWebAnalytics',
+  'facebook',
+  'memeTemplateDrakeHotlineBling',
+  'memeTemplateTwoButtons',
+  'memeTemplateDistractedBoyfriend',
+  'memeTemplateBernieIAmOnceAgainAskingForYourSupport',
+  'memeTemplateUnoDraw25Cards',
+  'memeTemplateLeftExit12OffRamp',
+  'memeTemplateGruSPlan',
+  'memeTemplateEpicHandshake',
+  'memeTemplateDisasterGirl',
+  'memeTemplateRunningAwayBalloon',
+  'memeTemplateSadPabloEscobar',
+  'memeTemplateXXEverywhere',
+  'memeTemplateMarkedSafeFrom',
+  'memeTemplateChangeMyMind',
+  'memeTemplateYAllGotAnyMoreOfThat',
+  'memeTemplateWomanYellingAtCat',
+  'memeTemplateBatmanSlappingRobin',
+  'memeTemplateMockingSpongebob',
+  'memeTemplateAncientAliens',
+  'memeTemplateOneDoesNotSimply',
+  'memeTemplateIsThisAPigeon',
+  'memeTemplateOprahYouGetA',
+  'memeTemplateBikeFall',
+  'memeTemplateTheyReTheSamePicture',
+  'memeTemplateExpandingBrain',
+  'memeTemplateThisIsWhereIDPutMyTrophyIfIHadOne',
+]);
 const parameters = (s) =>
   [...s.matchAll(/\{(\w+)\}/g)]
     .map((m) => m[1])
@@ -19,7 +52,7 @@ for (const key of new Set([...Object.keys(en), ...Object.keys(fr)])) {
   else if (parameters(en[key]) !== parameters(fr[key])) issues.push(`Parameter mismatch: ${key}`);
 }
 const shared = ['ImageFileWorkspace', 'ImagePreview', 'ImageOrientationMenu', 'FileDetails'];
-const tools = ['Compressor', 'Converter', 'Resizer', 'Cropper', 'Rotator', 'Watermark'];
+const tools = ['Compressor', 'Converter', 'Resizer', 'Cropper', 'Rotator', 'Watermark', 'Meme'];
 function keysFor(name) {
   const file = `src/components/tool/${name}.tsx`;
   const source = fs.readFileSync(file, 'utf8');
@@ -105,6 +138,14 @@ const selections = Object.fromEntries(
           : name === 'Watermark'
             ? keysFor('WatermarkPreview')
             : []),
+        ...(name === 'Meme'
+          ? [
+              ...keysFor('MemePreview'),
+              ...Object.keys(en).filter(
+                (key) => key.startsWith('memeTemplate') || key.startsWith('memeRegion'),
+              ),
+            ]
+          : []),
         ...keysFor(name + 'Workspace'),
       ]),
     ].sort(),
@@ -153,5 +194,5 @@ if (issues.length) {
   process.exitCode = 1;
 } else
   console.log(
-    `i18n: ${Object.keys(en).length} matching EN/FR messages; six scoped tool dictionaries.`,
+    `i18n: ${Object.keys(en).length} matching EN/FR messages; ${tools.length} scoped tool dictionaries.`,
   );

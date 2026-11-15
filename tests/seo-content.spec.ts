@@ -16,7 +16,7 @@ test('home guidance is server-rendered and disclosures work without JavaScript',
       guide: document.getElementById('home-guide-heading')!.getBoundingClientRect().top,
     }));
     expect(positions.cards).toBeLessThan(positions.guide);
-    await expect(cards.locator('a')).toHaveCount(6);
+    await expect(cards.locator('a')).toHaveCount(7);
     await expect(guide).toContainText('Your browser reads the image');
     await expect(guide).toContainText('There is no target-size setting yet.');
     expect(await page.locator('astro-island').count()).toBe(0);

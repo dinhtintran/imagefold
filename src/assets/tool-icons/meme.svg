@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Imagefold · Meme generator</title>
+  <path d="M11 7h19l8 8v25H11V7Z" fill="var(--color-accent-soft, #e7ecfc)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M30 7v9h8" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M17 13h7M17 35h15" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M17 22h4m7 0h4m-14 5c2 6 11 6 13 0" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+</svg>

@@ -39,7 +39,7 @@ async function noEnglish(page: Page) {
   expect(leaks).toEqual([]);
 }
 
-test('all eleven French pages are complete in server HTML with reciprocal SEO and local navigation', async ({
+test('all French pages are complete in server HTML with reciprocal SEO and local navigation', async ({
   browser,
   request,
 }) => {
@@ -98,7 +98,7 @@ test('all eleven French pages are complete in server HTML with reciprocal SEO an
     }
     const xml = await (await request.get('/sitemap-0.xml')).text();
     const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locations).toHaveLength(22);
+    expect(locations).toHaveLength(24);
     for (const path of Object.values(routes)) {
       expect(locations).toContain(`https://imagefold.site${path}`);
       expect(locations).toContain(`https://imagefold.site/fr${path}`);

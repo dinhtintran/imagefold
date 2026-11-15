@@ -7,7 +7,7 @@ Read this file before changing anything. `README.md` covers commands and deploym
 
 ## Current stage
 
-- **Six tools are implemented and available on production:** the four MVP tools (Compressor, Converter, Resizer, Cropper), plus the user-authorized Rotate/Flip (`/rotate-image/`) and Watermark (`/watermark-image/`). The four original workspaces also have compact Rotate/Flip input menus. English + French are live; release `bd233bd` was deployed and verified on 15 November 2026; evidence is in the master plan and testing docs. Physical-device UAT and user quality/UX review remain pending. Do not start Meme or other backlog tools automatically.
+- **Six tools are implemented and available on production:** the four MVP tools (Compressor, Converter, Resizer, Cropper), plus the user-authorized Rotate/Flip (`/rotate-image/`) and Watermark (`/watermark-image/`). The four original workspaces also have compact Rotate/Flip input menus. English + French are live; release `bd233bd` was deployed and verified on 15 November 2026; evidence is in the master plan and testing docs. Physical-device UAT and user quality/UX review remain pending. Meme Generator was subsequently selected by the user and is implemented locally in EN/FR; it is not deployed yet. Do not start Resize % or other backlog items automatically.
 - **Current handoff:** production serves `https://imagefold.site` on Cloudflare Workers Static Assets. GitHub CI/CD is configured to deploy from `main` after all browser checks; `develop`/PRs run checks only. Deployment evidence is tracked in the master plan and testing docs. Physical-device UAT and other release tasks remain separate. Do not add backlog tools or unrelated Phase 5 work automatically. See README for credentials, DNS and deployment workflow.
 - `docs/master-plan.md` is the single source of truth for current MVP scope and progress. `docs/testing.md` holds verification/UAT, `docs/language-plan.md` holds the planned locales, and `docs/backlog.md` holds future-tool proposals. Backlog items are not approved scope until the user picks one. Update these documents instead of adding duplicate plans or per-tool handoff files.
 
@@ -18,6 +18,7 @@ Read this file before changing anything. `README.md` covers commands and deploym
 - No accounts, no ads, no popups, no forced redirects.
 - Never ship fake behavior: no simulated processing, no fake downloads, no dead links, no invented contact details or placeholder pages added to fill space.
 - Quality over quantity. Do not add tools or pages to make the product look more complete.
+- Meme catalog templates must define caption areas, labels and styles matched to the actual vendored image; never assume every meme is top/bottom. Preserve printed template phrases, keep normal words intact when fitting text, and verify each area. User uploads and the four artwork starters retain classic captions.
 - Compressor uses Download to preserve the compressed file. Copy is optional for future tools only when it serves their purpose; do not add it automatically.
 
 ## Out of scope — do not build or scaffold

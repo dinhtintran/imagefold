@@ -8,14 +8,39 @@
 | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Nền tảng Astro static                        | Đã có                                                                                    |
 | Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                         |
-| Index và sitemap                             | Production/build: 22 URL Anh/Pháp. Không đồng nghĩa Google đã index                      |
+| Index và sitemap                             | Production: 22 URL; build local: 24 URL Anh/Pháp. Không đồng nghĩa Google đã index       |
 | UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt |
 | Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                  |
 | Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công              |
 | Ngôn ngữ                                     | English + Français đã deploy, đủ 11 trang và sáu tool mỗi bản; bộ chọn ở footer          |
-| Công cụ sau MVP                              | D2-03 Rotate/Flip và D2-16 Watermark đã deploy 15/11; chờ UAT; xem [backlog](backlog.md) |
+| Công cụ sau MVP                              | Rotate/Flip và Watermark đã deploy; Meme xong local; chờ UAT; xem [backlog](backlog.md)  |
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
+
+## Liên kết Facebook — 15/11/2026, local
+
+- [x] Footer thêm Facebook dạng icon ở hàng cuối cạnh bản quyền, cùng hàng bộ chọn ngôn ngữ có viền gọn theo ảnh tham khảo; URL page do chủ dự án cung cấp (`61596413108868`), dùng chung EN/FR. Mở tab mới để giữ phiên sửa ảnh; nhãn hỗ trợ tiếp cận dịch đúng locale.
+- [ ] Commit/deploy khi được yêu cầu.
+
+## Bố cục chữ theo từng meme — 15/11/2026, local
+
+- [x] Chủ dự án yêu cầu kiểm tra từng mẫu thay cho áp chung Top/Bottom. Đã mở ảnh gốc của cả 26 meme và cấu hình vùng tọa độ theo đúng file đã lưu, không suy từ tên/template ID.
+- [x] Drake 2 ô bên phải; Two Buttons 3 vùng; Distracted Boyfriend 3 nhãn; Bernie 1 câu nối dưới dòng in sẵn; UNO 2 vùng; Exit 3 nhãn; Gru 4 bảng; Handshake 3 nhãn; Balloon 5 vùng; Sad Pablo 3 panel; Marked Safe 1 khoảng trắng; Change My Mind 1 bảng; Woman/Cat 2 ô header; Batman 2 bong bóng; Pigeon 3 nhãn; Bike Fall 3 panel; Same Picture 2 tờ giấy, giữ câu in sẵn; Brain 4 hàng; Trophy 2 panel. Bảy ảnh meme cổ điển giữ caption đầu/cuối phù hợp; Mocking SpongeBob mặc định giữ mixed case. Bốn artwork cũ và ảnh người dùng giữ chế độ cổ điển.
+- [x] Ô nhập có tên/đánh số EN/FR; focus đánh dấu đúng vùng trong preview, không in khung/số vào file. Tự tìm cỡ chữ lớn nhất vừa mỗi vùng, giữ từ thường nguyên vẹn; hỗ trợ góc nghiêng trên nút/tờ giấy/bảng, màu nền/chữ/viền phù hợp từng vùng. Không mở editor kéo thả/layer.
+- [x] Đổi mẫu áp đúng số ô/style, giữ caption theo thứ tự vùng còn có; không giữ vùng ẩn làm nút Create bật sai. Ảnh tự chọn trở lại hai caption; reset xoá phiên. Preview và file dùng cùng phép dựng hình.
+- [x] QA: 138/138 ca Meme/bố cục đạt trên Chromium/Firefox/WebKit, không skip; pixel chỉ đổi đúng vùng, PNG khớp preview, đổi 5→1 vùng/ảnh riêng/reset và mixed case đạt. Bằng chứng ở testing.
+- [ ] User UAT/thiết bị thật và commit/deploy vẫn chờ lệnh riêng.
+
+## Meme Generator — 15/11/2026, local
+
+- [x] Chủ dự án chọn D3-38 và yêu cầu tham khảo meme thị trường/iLoveIMG; đây là phạm vi đã được giao.
+- [x] `/meme-generator/` và `/fr/meme-generator/`: ảnh người dùng hoặc 30 template (26 meme được yêu cầu + bốn artwork cũ), 1–5 vùng chữ theo từng mẫu (240 ký tự/ô), hoặc trên/dưới cho ảnh tự chọn, tự xuống dòng/thu chữ, chữ theo panel/bảng/bong bóng thoại; ảnh riêng có chữ trên ảnh hoặc dải trắng; hai font, cỡ/màu/viền/in hoa và quality JPG/WebP.
+- [x] Xử lý trong browser, preview giới hạn 1.200 px và xuất đúng kích thước gốc (dải trắng tăng chiều cao). Giữ JPG/PNG/WebP; lỗi encoder/font/template có cách phục hồi, không tải file giả. Reset/đổi ảnh huỷ kết quả cũ; đổi template giữ caption.
+- [x] Template cục bộ, có link nguồn và tác giả khi xác định được trong Tips & limits; bốn artwork Commons là public domain, 26 meme thêm theo danh sách chủ dự án lấy từ Imgflip, không gán public domain cho chúng. Có tìm kiếm không phân biệt hoa/dấu và vùng cuộn để gallery gọn. Đây là starter templates, không quảng cáo là bảng xếp hạng meme đang hot. Nghiên cứu và nguồn ở [backlog D3-38](backlog.md#d3-38--tạo-meme).
+- [x] Home/All tools/footer có tool Available và icon SVG cùng bộ. Header desktop gom ba tool phụ trong popover native; mobile cuộn ngang danh sách tool. EN/FR có canonical/hreflang/schema, sitemap local 24 URL và llms/OG cập nhật.
+- [x] QA: `pnpm validate` và 129/129 regression chọn lọc đạt trên Chromium/Firefox/WebKit, không skip. Bao gồm 42 ca Meme, pixel preview/output, ảnh 20 MP, lỗi/recovery, navigation/SEO và sáu tool cũ. Sau thêm gallery 30 mẫu, riêng Meme đạt 51/51 trên ba engine; bằng chứng ở [testing](testing.md).
+- [ ] Chủ dự án test local và thiết bị thật; native-speaker review tiếng Pháp theo phản hồi.
+- [ ] Commit/deploy khi được yêu cầu. Production vẫn là sáu tool/22 URL ở release bên dưới; không tự làm tiếp Resize %.
 
 ## Tiếng Pháp toàn site — production 15/11/2026
 
@@ -83,7 +108,7 @@ Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nh
 - [x] Ghi mong muốn Beautiful Screenshot, mockup app kiểu Notes macOS và hai dạng progress (thẻ tiến độ + ảnh trước–sau/nhiều mốc) vào [backlog](backlog.md#ưu-tiên-tiếp-theo-và-ý-tưởng-chủ-dự-án--14112026). Đây là hoàn thành ghi chú, không phải triển khai công cụ.
 - [x] Chủ dự án yêu cầu ưu tiên công cụ iLoveIMG có ở đợt tới. Đã phân bổ toàn bộ mã backlog theo chặng 2A/2B/2C/2D, rồi nhóm sáng tạo và tiện ích chuyên biệt; bảng đầu backlog thay thứ tự cũ.
 - [x] Người dùng đã giao triển khai D2-03 Xoay/lật thành tool riêng trước khi tích hợp vào preview các tool khác.
-- [ ] Người dùng test Rotator local; Watermark đã được giao tiếp theo, không coi đây là xác nhận UAT. Không tự bắt đầu Meme/Resize %.
+- [ ] Người dùng test Rotator local; Watermark đã được giao tiếp theo, không coi đây là xác nhận UAT. Meme đã được giao và triển khai local ở mục bên trên; không tự bắt đầu Resize %.
 
 ## D2-03 — Rotate / Flip — triển khai local 14/11/2026
 
@@ -113,7 +138,7 @@ Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nh
 - [x] Home/All tools/header/footer/sitemap/schema có Watermark Available trong source, SVG cùng bộ; nav responsive cho sáu tool. Không thêm menu Rotate vào Watermark ở đợt này.
 - [x] `pnpm format` và `pnpm validate` đạt; hồi quy ba engine: 340 đạt, 5 bỏ qua theo cấu hình, 0 lỗi. Riêng Watermark 33/33 đạt; xem [testing](testing.md).
 - [ ] Chủ dự án thử chữ/logo thực tế và điện thoại thật.
-- [x] Watermark đã commit/deploy và live check đạt 15/11. Không bắt đầu Meme tự động.
+- [x] Watermark đã commit/deploy và live check đạt 15/11. Meme được chủ dự án giao sau đó; xem mục local bên trên.
 
 ## Tra cứu và cách cập nhật
 

@@ -2,6 +2,45 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Vị trí chữ riêng cho từng meme — local 15/11/2026
+
+- [x] Đối chiếu ảnh gốc 26 mẫu; render contact sheet có caption thật cho cả 26, xem lại toàn bộ. Sau lượt đầu, sửa fitter để không cắt ngang từ thường hoặc co quá nhỏ, và giữ mixed case ở Mocking SpongeBob. Cấu hình/số vùng trong backlog D3-38; bốn artwork cũ giữ kiểu cổ điển.
+- [x] `pnpm format` / `pnpm validate` đạt sau triển khai. Processing không import React/config/i18n; UI chỉ truyền caption/rect/style, không dựng thuật toán trong component.
+- [x] `pnpm test:e2e tests/meme-layouts.spec.ts tests/meme.spec.ts`: **138/138 đạt, 0 skip, 0 lỗi** (3,8 phút), mỗi engine Chromium/Firefox/WebKit 46 ca. Bao gồm 87 ca bố cục (29/engine) và 51 ca Meme cũ. Sau cùng chỉ chỉnh copy/guide để badge nằm ngoài chữ; kiểm tra SEO và luồng preset chọn lọc sau build cuối: **15/15 đạt**, không skip. Validate cuối đạt; đã xem desktop/mobile 320 px cho editor Pháp 5 ô, không tràn ngang.
+- `meme-layouts.spec.ts`: 26 ca theo mẫu, mỗi ca nhập lần lượt mọi vùng và kiểm tra từng pixel thay đổi nằm trong đúng vùng đó (kể cả chữ nghiêng); số ô đúng và focus guide khớp index. Kiểm tra label Pháp, đổi 5→1 vùng, không dùng caption bị ẩn để bật Create, đổi màu thật, chuyển sang ảnh riêng/reset, mixed case và từ dài/có dấu. Fixture PNG từ Drake được đổi cỡ 600×600 trong test để so khớp toàn bộ RGBA preview/file, và chứng minh nửa trái không đổi; export JPG Drake gốc 1200×1200 vẫn có ở test gallery cũ.
+- Kiểm tra pixel chạy ngay trong browser, chỉ trả số sai lệch; không giảm độ phủ pixel. Lượt harness đầu truyền mảng RGBA lớn qua protocol chậm (Drake gần 30 giây), đã dừng chủ động và thay bằng so sánh trong browser; không tăng timeout/retry/skip. Lượt Chromium trước sửa fitter đạt 45/45; lượt cuối có thêm mixed-case/long-caption nên là 46 ca/engine.
+- Hướng dẫn/description/schema text/Home/llms đã đổi theo vùng chữ, không còn nói mọi template dùng top/bottom. Khung/số đánh dấu là DOM-only, không xuất vào file. Ảnh và caption của người dùng không bị tải lên server.
+- [ ] User UAT, bàn phím/mobile/thiết bị thật; chưa commit/deploy. Các kết quả gallery đời trước bên dưới là lịch sử, không thay cho lượt mới.
+
+## Thư viện Meme mở rộng — local 15/11/2026
+
+- [x] Thêm đủ 26 mẫu theo danh sách chủ dự án; tổng 30. Đã kiểm tra contact sheet đúng template và giải mã toàn bộ JPEG gốc/thumbnail. Không cắt panel trong thumbnail, không dùng hotlink hoặc runtime API.
+- [x] `pnpm format` + `pnpm validate` đạt sau thay đổi. Search/count/no-result EN/FR, gallery cuộn giới hạn 384 px; tên meme chuẩn giữ nguyên cả hai locale.
+- [x] `pnpm test:e2e tests/meme.spec.ts`: **51/51 đạt, 0 skip, 0 lỗi** (2,7 phút), mỗi engine Chromium/Firefox/WebKit 17 ca. Sau chỉnh chiều cao thumbnail responsive, chạy lại riêng 9 ca asset/search/layout EN/FR trên cả ba engine: **9/9 đạt**. Sửa câu đếm Pháp để không dùng số ít với danh từ số nhiều, rồi validate/build cuối đạt.
+- Kiểm tra mới: 26 tên trong danh sách, 52 asset JPEG giải mã đúng MIME/header/kích thước; search hoa thường/apostrophe cong, zero-result recovery, đổi template giữ caption, xuất Drake JPG 1200×1200, thumbnail contain và không tràn ở 320 px. Các ca xử lý ảnh/lỗi/SEO Meme cũ vẫn chạy.
+- Sau đó đã có yêu cầu và triển khai vùng chữ theo từng template ở mục trên; giới hạn hai caption ở thời điểm lượt gallery này đã được thay thế. Các con số QA phía dưới là lượt trước khi mở rộng gallery.
+- [ ] User UAT; chưa commit/deploy.
+
+## Meme Generator — local 15/11/2026
+
+Phạm vi: tool mới EN/FR, template cục bộ, navigation/Home và metadata liên quan. Chưa commit/deploy; bằng chứng production bên dưới vẫn thuộc release sáu tool.
+
+```sh
+pnpm format
+pnpm validate
+pnpm test:e2e tests/meme.spec.ts tests/interface.spec.ts tests/seo-content.spec.ts tests/localization.spec.ts
+```
+
+- [x] `pnpm validate`: kiểm tra bản dịch, type check, lint, format và build đạt. Hai trang Meme mới làm sitemap local có 24 URL indexable (26 HTML gồm hai 404).
+- [x] Regression chọn lọc **129/129 đạt, 0 skip, 0 lỗi** (5,4 phút): mỗi engine Chromium/Firefox/WebKit 43 ca, trong đó 14 ca Meme (42 ca Meme tổng cộng). Không tăng timeout/retry hoặc bỏ qua ca lỗi. Sau kiểm tra, bổ sung semantic `role="img"` cho canvas preview và kiểm tra build cuối.
+- Meme có 14 ca/engine: PNG overlay EN/FR, so sánh toàn bộ RGBA preview/file xuất, dải trắng giữ nguyên từng pixel nguồn và alpha; JPEG/WebP đúng signature/MIME hoặc lỗi encoder rõ ràng; bốn template same-origin, lỗi fetch, selection race và reset về workspace trống; input không hợp lệ, caption rỗng/tiny image, từ dài/line break/dấu Việt/Pháp/emoji; style, encoder lỗi và reset khi save; font lỗi/retry; ảnh 20 MP; giới hạn chiều cao sau thêm dải trắng và phục hồi về overlay.
+- Navigation/SEO/locale: Home đủ bảy card Available, menu More tools native mở/Escape, không tràn ngang 320/390/768/1024/1440 px, footer guard EN/FR giữ caption khi huỷ, SSR không JS, breadcrumb/app schema/canonical/hreflang và sitemap. Các regression sáu workspace cũ tiếp tục tải ảnh thật, không upload ảnh.
+- Đã kiểm tra ảnh chụp empty/editor desktop và mobile EN/FR; hai ảnh OG mới đủ bảy icon. Preview có giới hạn 1.200 px, file xuất giữ full resolution; emoji/glyph phụ thuộc máy, không cam kết pixel-identical giữa các hệ điều hành. Test so sánh preview/output trong cùng engine.
+- Lượt đầu phát hiện trạng thái preview cũ trong khoảng giữa React render và effect: đã theo dõi image/settings đã vẽ để `aria-busy` không báo ready sớm. Font lỗi có retry thật, không làm mất caption. Audit accessibility sửa label cỡ chữ/quality: `<output>` nằm trong label làm slider mất tên, đã liên kết `htmlFor`/`id` rõ ràng. Assertion noscript chuyển sang phần tử con vì Playwright bỏ text của chính `<noscript>`; nội dung có thật trong HTML không JS.
+- Fixture `tests/fixtures/meme-source.webp`: WebP thật 320×240 tạo từ Canvas (màu phẳng, không ảnh người dùng), để kiểm tra đúng lỗi native WebP encoder khi engine chỉ hỗ trợ decode. Fixture 20 MP/ảnh cao được tạo trong test bằng Canvas, không lưu thêm ảnh lớn vào repo.
+- [ ] User UAT: nhập caption thật, test bàn phím/mobile/emoji trên máy đang dùng; xác nhận chất lượng và UX.
+- [ ] Commit/deploy/live check chỉ khi được yêu cầu; không suy diễn kết quả local thành production hoặc thiết bị thật. Đây là regression chọn lọc, chưa chạy lại toàn bộ suite cũ.
+
 ## Phát hành tiếng Pháp — production 15/11/2026
 
 Commit `36b265c` đã đẩy lên main/develop theo yêu cầu. [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43684640698) có Chromium/Firefox đạt; WebKit bị runner shutdown, deploy chưa chạy. [CI develop](https://github.com/dinhtintran/imagefold/actions/runs/43684640712) phát hiện một race focus trong Resizer: sau xoay/lật liên tiếp, RAF trả focus có thể chạy giữa focus và nhập width, giữ nguyên kích thước và làm Resize disabled. Trace xác nhận hai thao tác menu đã hoàn tất; không phải lỗi xử lý pixel.

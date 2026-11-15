@@ -4,6 +4,7 @@ export const site = {
   tagline: 'Every image, made simple.',
   homeTitle: 'Free Online Image Tools',
   contactEmail: 'cvtrandinhtin@gmail.com',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61596413108868',
   googleTagManagerId: 'GTM-PMVNKN4H',
   socialImage: {
     path: '/og-image.png',

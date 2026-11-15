@@ -56,5 +56,14 @@ export const imageErrorMessages = {
   your_device_could_not_display_this_image:
     'Your device could not display this image. Try a smaller image.',
   add_text_or_choose_a_logo_first: 'Add text or choose a logo first.',
+  meme_font_unavailable: 'The caption font could not load. Check your connection and try again.',
+  meme_invalid_settings: 'Choose valid meme settings and keep each caption within 240 characters.',
+  meme_output_exceeds_limits:
+    'This layout exceeds 64 megapixels or 16,383 pixels per side. Use on-image captions or a smaller image.',
+  meme_caption_too_long:
+    'These captions do not fit this image. Shorten the text or choose a larger image.',
+  meme_add_caption: 'Add a top or bottom caption first.',
+  meme_template_unavailable:
+    'This template could not be loaded. Try again or choose your own image.',
 } as const;
 export type ImageErrorCode = keyof typeof imageErrorMessages;

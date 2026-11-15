@@ -1,5 +1,15 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
+## Bổ sung Meme Generator — 15/11/2026, local
+
+- [x] Hai route `/meme-generator/` và `/fr/meme-generator/` dùng chung workspace/processing. Dịch label, placeholder, template, hướng dẫn, lỗi, trạng thái, accessibility và SEO; tên tác giả/nguồn và tên file người dùng giữ nguyên.
+- [x] Footer đổi sang route tương ứng, guard giữ ảnh/caption khi huỷ; không lưu ảnh hoặc tự chuyển ngôn ngữ. Home/About/All tools có bảy tool ở build local; production vẫn sáu tool.
+- [x] Bổ sung nhãn 1–5 vùng chữ theo từng meme, placeholder/hướng dẫn và highlight theo focus; cập nhật metadata/guide để không còn mô tả mọi template là hai caption. Mocking SpongeBob giữ mixed case theo mặc định. Lượt kiểm tra vùng chữ đạt 138/138 trên ba engine, gồm luồng nhãn Pháp/5→1 vùng/đổi ảnh.
+- [x] Bổ sung 26 meme theo yêu cầu (tổng 30); search/count/empty state dịch EN/FR. Giữ nguyên 26 tên meme chuẩn như tên riêng, allowlist i18n từng key có chủ đích, không bỏ kiểm tra bản dịch khác. Gallery mới qua 51/51 ca Meme trên ba engine.
+- [x] Canonical/hreflang/schema hai chiều, hai OG có bảy icon, llms thêm link EN/FR; sitemap local 24 URL so với 22 URL production.
+- [x] 129/129 regression chọn lọc đạt trên ba engine, gồm Meme EN/FR; chi tiết tại testing.
+- [ ] User UAT/native-speaker review và commit/deploy còn chờ. Các con số 22 URL/sáu tool trong phần phát hành dưới đây là bằng chứng release trước.
+
 **Cập nhật 15/11/2026.** Chủ dự án yêu cầu tiếng Pháp là bản dịch đầu tiên, đầy đủ toàn site, với bộ chọn ngôn ngữ ở footer học cách tổ chức của iLoveIMG. Quyết định này thay thứ tự thử nghiệm tiếng Việt trong kế hoạch cũ.
 
 **Trạng thái:** English + Français đã triển khai và deploy production ngày 15/11/2026, commit `bd233bd`. CI đầy đủ 442 đạt / 5 skip / 0 lỗi; live 22 trang và 12 download thật đạt. [Master plan](master-plan.md) theo dõi phát hành; [testing](testing.md) giữ bằng chứng và giới hạn. Thiết bị thật, đánh giá bản ngữ và Google indexing tiếp tục theo dõi riêng.

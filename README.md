@@ -8,6 +8,8 @@ Production: **https://imagefold.site** — deployed on Cloudflare Workers Static
 
 Six tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip and Watermark. They process one still JPG/PNG/WebP in the browser, without uploads. Watermark supports one text or logo overlay with drag/keyboard positioning, size/color/opacity controls and full-resolution export. English and French are live, including all six tools. Release `bd233bd` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43685828144) and verified on 15 November 2026. Physical-device UAT remains pending; deployment evidence is tracked in the master plan.
 
+**Local addition awaiting user review:** Meme Generator at `/meme-generator/` and `/fr/meme-generator/`, with template-specific caption areas, top/bottom or white-bar layouts for your own images, and 30 locally served templates (26 user-requested memes plus four public-domain artworks), template search and original-resolution export. Home/All tools mark it Available in this build; production remains the six-tool release above until explicitly deployed.
+
 The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
 
 ## Documentation
@@ -59,9 +61,9 @@ Shared Astro page views live in `src/views/`. `src/i18n/en.json` and `fr.json` c
 
 - **Static-first.** Astro prerenders every page at build time (`output: 'static'`). There is no server, adapter, database, or API.
 - **Static UI.** Only tool workspaces hydrate React; static pages do not load interactive workspaces. A small Astro footer script handles the language menu and protects unsaved local edits. Google Tag Manager loads separately on the production hostname for analytics.
-- **Client-side processing.** All tools process images in the browser and never upload them. Shared validation, decoding and encoding live in `src/lib/image/image.ts`; tool-specific wrappers live in `compress.ts`, `convert.ts`, `resize.ts`, `crop.ts`, `rotate.ts` and `watermark.ts`, separate from React.
+- **Client-side processing.** All tools process images in the browser and never upload them. Shared validation, decoding and encoding live in `src/lib/image/image.ts`; tool-specific wrappers live in `compress.ts`, `convert.ts`, `resize.ts`, `crop.ts`, `rotate.ts`, `watermark.ts` and `meme.ts`, separate from React.
 - **Central config.** `src/config/site.ts` and `src/config/tools.ts` drive navigation, tool cards, page metadata, and the sitemap filter. A tool's `isAvailable` flag controls its "Coming soon" badge, its `noindex` tag, and its sitemap entry.
-- **Styling.** Tailwind CSS v4 via the Vite plugin. Design tokens live in the `@theme` block of `src/styles/global.css`. The Geist font is self-hosted through Fontsource.
+- **Styling.** Tailwind CSS v4 via the Vite plugin. Design tokens live in the `@theme` block of `src/styles/global.css`. Geist is self-hosted through Fontsource. Meme’s Classic style adds self-hosted Anton (`@fontsource/anton`, SIL OFL), so results do not depend on Impact being installed; no image-processing dependency was added.
 
 ```
 imagefold/
@@ -78,7 +80,7 @@ imagefold/
 │   ├── config/             # site.ts, tools.ts
 │   ├── lib/image/          # Browser-side image processing
 │   ├── layouts/            # BaseLayout.astro (head + SEO), ToolLayout.astro (tool page shell)
-│   ├── pages/              # index, tools/, six tool routes, information pages, 404
+│   ├── pages/              # index, tools/, seven tool routes, information pages, 404
 │   └── styles/global.css   # Tailwind import + design tokens
 ├── astro.config.mjs
 ├── eslint.config.js
@@ -89,7 +91,7 @@ imagefold/
 
 ### Routes
 
-“Indexed” below means indexable in the current build, not confirmed Google indexing. The build has 11 English URLs and 11 French equivalents under `/fr/`, plus localized noindex 404 pages. Six tools are available in both languages.
+“Indexed” below means indexable in the current build, not confirmed Google indexing. The local build has 12 English URLs and 12 French equivalents under `/fr/`, plus localized noindex 404 pages. Seven tools are available locally in both languages; production currently has six.
 
 | Route               | Page                             | Indexed |
 | ------------------- | -------------------------------- | ------- |
@@ -101,6 +103,7 @@ imagefold/
 | `/convert-image/`   | Convert image                    | yes     |
 | `/watermark-image/` | Text or logo watermark           | yes     |
 | `/rotate-image/`    | Rotate and flip                  | yes     |
+| `/meme-generator/`  | Meme generator (local)           | yes     |
 | `/about/`           | About Imagefold                  | yes     |
 | `/privacy/`         | Privacy Policy                   | yes     |
 | `/contact/`         | Contact                          | yes     |

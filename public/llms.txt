@@ -1,6 +1,6 @@
 # Imagefold
 
-> Imagefold is a free image toolkit for compressing, resizing, cropping, converting, rotating and watermarking images in the browser. Every image, made simple.
+> Imagefold is a free image toolkit for compressing, resizing, cropping, converting, rotating, watermarking images and creating memes in the browser. Every image, made simple.
 
 Selected images and watermark logos are processed on the user's device, without uploading them to an image-processing server. No account is required. Website hosting and analytics are described in the Privacy Policy.
 
@@ -15,6 +15,8 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 - [Rotate image](https://imagefold.site/rotate-image/): Rotate by quarter turns or flip horizontally and vertically. JPG and WebP are re-encoded; this is not lossless JPEG rotation.
 - [Watermark image](https://imagefold.site/watermark-image/): Add one text or logo watermark, adjust position, size and opacity, and download at the original resolution.
 
+- [Meme generator](https://imagefold.site/meme-generator/): Caption 30 local templates with areas matching their panels, signs or speech bubbles. Your own images support top/bottom captions and white bars; private processing.
+
 ## Site information
 
 - [Home](https://imagefold.site/): Overview of Imagefold and available tools.
@@ -25,16 +27,17 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 
 ## Français
 
-La version française comprend les mêmes six outils, traités dans le navigateur sans téléversement.
+La version française comprend les mêmes sept outils, traités dans le navigateur sans téléversement.
 
 - [Accueil](https://imagefold.site/fr/): Outils d’image gratuits.
-- [Tous les outils](https://imagefold.site/fr/tools/): Les six outils disponibles.
+- [Tous les outils](https://imagefold.site/fr/tools/): Les sept outils disponibles.
 - [Compresser une image](https://imagefold.site/fr/compress-image/): Réduire la taille du fichier.
 - [Redimensionner une image](https://imagefold.site/fr/resize-image/): Modifier les dimensions en pixels.
 - [Recadrer une image](https://imagefold.site/fr/crop-image/): Conserver une partie de l’image.
 - [Convertir une image](https://imagefold.site/fr/convert-image/): JPG, PNG et WebP.
 - [Faire pivoter une image](https://imagefold.site/fr/rotate-image/): Rotation et symétrie.
 - [Ajouter un filigrane](https://imagefold.site/fr/watermark-image/): Texte ou logo.
+- [Générateur de mèmes](https://imagefold.site/fr/meme-generator/): 30 modèles avec zones de texte adaptées aux cases, panneaux et bulles ; légendes classiques pour vos propres images, traitement local.
 - [À propos](https://imagefold.site/fr/about/): Présentation d’Imagefold.
 - [Confidentialité](https://imagefold.site/fr/privacy/): Traitement des données et mesure d’audience.
 - [Contact](https://imagefold.site/fr/contact/): Assistance et questions de confidentialité.

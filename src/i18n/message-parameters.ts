@@ -11,4 +11,7 @@ export const messageParameters = {
   rotatedReady: ['height', 'width'],
   convertToFormat: ['format'],
   languageName: ['name'],
+  memeOutputDimensions: ['height', 'width'],
+  memeTemplateCount: ['count', 'total'],
+  memeRegionLabel: ['name', 'number'],
 } as const;

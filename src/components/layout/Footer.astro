@@ -77,11 +77,25 @@ const linkClass =
         </div>
       </nav>
     </div>
-    <div class="border-line flex flex-col items-start justify-between gap-3 border-t py-5 sm:flex-row sm:items-center">
+    <div class="border-line flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t py-3 sm:gap-x-3">
       <LanguageSelector />
-      <p class="text-muted text-xs">
-        © {year} {site.name}
-      </p>
+      <div class="ml-auto flex items-center gap-2 sm:gap-5">
+        <a
+          href={site.facebookUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t('facebookLinkLabel')}
+          title={t('facebook')}
+          class="text-muted hover:text-accent hover:bg-canvas inline-flex size-11 shrink-0 items-center justify-center rounded-md transition-colors"
+        >
+          <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.931-1.956 1.887v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z" />
+          </svg>
+        </a>
+        <p class="text-muted text-xs whitespace-nowrap">
+          © {year} {site.name}
+        </p>
+      </div>
     </div>
   </div>
 </footer>

@@ -38,7 +38,7 @@ const linkClass =
     </a>
 
     <nav aria-label={t('main')} class="flex items-center">
-      {tools.map((tool) => (
+      {tools.slice(0, 4).map((tool) => (
         <a
           href={tool.path}
           aria-current={currentPath === tool.path ? 'page' : undefined}
@@ -47,6 +47,44 @@ const linkClass =
           {tool.shortName}
         </a>
       ))}
+      <button
+        type="button"
+        popovertarget="header-more-tools"
+        aria-current={tools.slice(4).some((tool) => tool.path === currentPath) ? 'page' : undefined}
+        class:list={[linkClass, 'hidden cursor-pointer gap-1 lg:flex']}
+      >
+        {t('moreTools')}
+        <svg
+          aria-hidden="true"
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="m3 4 3 3 3-3" />
+        </svg>
+      </button>
+      <div
+        id="header-more-tools"
+        popover="auto"
+        class="border-line bg-surface fixed top-18 right-5 bottom-auto left-auto z-30 m-0 w-56 rounded-lg border p-1 shadow-lift sm:right-8 xl:right-[max(2rem,calc((100vw-72rem)/2+2rem))]"
+      >
+        <ul>
+          {tools.slice(4).map((tool) => (
+            <li>
+              <a
+                href={tool.path}
+                aria-current={currentPath === tool.path ? 'page' : undefined}
+                class="hover:bg-canvas aria-[current=page]:text-accent flex min-h-11 items-center rounded-md px-3 py-2 text-sm"
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
       <span class="bg-line mx-3 hidden h-5 w-px lg:block" aria-hidden="true"></span>
       <a
         href={localePath('/tools/', locale)}

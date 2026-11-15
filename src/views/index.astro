@@ -180,6 +180,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </dt>
             <dd class="text-muted mt-1">{t('placeOneLineOfTextOrALogo')}</dd>
           </div>
+          <div>
+            <dt class="font-semibold">
+              <a
+                class="hover:text-accent underline underline-offset-4"
+                href={localePath('/meme-generator/', locale)}
+              >
+                {t('memeHomeHeading')}
+              </a>
+            </dt>
+            <dd class="text-muted mt-1">{t('memeHomeDescription')}</dd>
+          </div>
         </dl>
       </details>
 
