@@ -173,7 +173,7 @@ test('rejects fake formats, empty files, corrupt JPEG and excessive bytes then r
       name: 'large.jpg',
       mimeType: 'image/jpeg',
       buffer: Buffer.alloc(25 * 1024 * 1024 + 1),
-      message: 'exceeds 25 MB',
+      message: 'exceeds 25 MiB',
     },
   ];
   for (const { message, ...file } of cases) {

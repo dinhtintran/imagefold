@@ -1,3 +1,4 @@
+import { useToolLocale } from '../../i18n/ToolLocale';
 import {
   useRef,
   useId,
@@ -19,17 +20,7 @@ interface Props {
   disabled: boolean;
   onChange: (crop: CropRect) => void;
 }
-const handles: { handle: CropHandle; label: string; left: string; top: string; cursor: string }[] =
-  [
-    { handle: 'nw', label: 'top left', left: '0%', top: '0%', cursor: 'nwse-resize' },
-    { handle: 'n', label: 'top', left: '50%', top: '0%', cursor: 'ns-resize' },
-    { handle: 'ne', label: 'top right', left: '100%', top: '0%', cursor: 'nesw-resize' },
-    { handle: 'e', label: 'right', left: '100%', top: '50%', cursor: 'ew-resize' },
-    { handle: 'se', label: 'bottom right', left: '100%', top: '100%', cursor: 'nwse-resize' },
-    { handle: 's', label: 'bottom', left: '50%', top: '100%', cursor: 'ns-resize' },
-    { handle: 'sw', label: 'bottom left', left: '0%', top: '100%', cursor: 'nesw-resize' },
-    { handle: 'w', label: 'left', left: '0%', top: '50%', cursor: 'ew-resize' },
-  ];
+
 export default function CropSelection({
   actions,
   info,
@@ -41,6 +32,23 @@ export default function CropSelection({
   disabled,
   onChange,
 }: Props) {
+  const { t } = useToolLocale();
+  const handles: {
+    handle: CropHandle;
+    label: string;
+    left: string;
+    top: string;
+    cursor: string;
+  }[] = [
+    { handle: 'nw', label: t('topLeft'), left: '0%', top: '0%', cursor: 'nwse-resize' },
+    { handle: 'n', label: t('top'), left: '50%', top: '0%', cursor: 'ns-resize' },
+    { handle: 'ne', label: t('topRight'), left: '100%', top: '0%', cursor: 'nesw-resize' },
+    { handle: 'e', label: t('right'), left: '100%', top: '50%', cursor: 'ew-resize' },
+    { handle: 'se', label: t('bottomRight'), left: '100%', top: '100%', cursor: 'nwse-resize' },
+    { handle: 's', label: t('bottom'), left: '50%', top: '100%', cursor: 'ns-resize' },
+    { handle: 'sw', label: t('bottomLeft'), left: '0%', top: '100%', cursor: 'nesw-resize' },
+    { handle: 'w', label: t('left'), left: '0%', top: '50%', cursor: 'ew-resize' },
+  ];
   const board = useRef<HTMLDivElement>(null);
   const drag = useRef<{
     id: number;
@@ -119,13 +127,13 @@ export default function CropSelection({
   }
   return (
     <figure>
-      <h3 className="mb-2 text-sm font-semibold">Select your crop</h3>
+      <h3 className="mb-2 text-sm font-semibold">{t('selectYourCrop')}</h3>
       <div className="relative flex min-h-64 items-center justify-center overflow-hidden rounded-lg border border-line bg-checker p-6 pt-20">
         {actions}
         <div
           ref={board}
           role="group"
-          aria-label="Crop selection"
+          aria-label={t('cropSelection')}
           className="relative shrink-0 select-none"
           style={{
             width: `min(100%, ${(420 * width) / height}px)`,
@@ -134,7 +142,7 @@ export default function CropSelection({
         >
           <img
             src={url}
-            alt="Original image preview"
+            alt={t('originalImagePreview')}
             width={width}
             height={height}
             draggable={false}
@@ -157,7 +165,8 @@ export default function CropSelection({
           >
             <button
               type="button"
-              aria-label="Move crop"
+              data-crop-move
+              aria-label={t('moveCrop')}
               aria-describedby={helpId}
               disabled={disabled}
               className="absolute inset-0 size-full cursor-move touch-none focus-visible:outline-2 focus-visible:outline-accent"
@@ -191,7 +200,7 @@ export default function CropSelection({
               <button
                 key={item.handle}
                 type="button"
-                aria-label={`Resize ${item.label}`}
+                aria-label={t('resizeHandle', { position: item.label })}
                 aria-describedby={helpId}
                 disabled={disabled}
                 className="absolute flex size-11 -translate-x-1/2 -translate-y-1/2 touch-none items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-accent"
@@ -217,7 +226,8 @@ export default function CropSelection({
       <figcaption className="mt-3">
         {info}
         <p id={helpId} className="mt-1 text-xs leading-5 text-muted">
-          Drag to crop · Arrow keys: 1 px · Shift: 10 px
+          {' '}
+          {t('dragToCropArrowKeys1PxShift')}{' '}
         </p>
       </figcaption>
     </figure>

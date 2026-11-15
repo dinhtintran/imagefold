@@ -27,9 +27,7 @@ export function cropDraft(crop: CropRect): CropDraft {
 }
 export function readCrop(draft: CropDraft, image: ImageSize): CropRect {
   if (Object.values(draft).some((v) => !/^\d+$/.test(v.trim()) || !Number.isSafeInteger(Number(v))))
-    throw new ImageProcessingError(
-      'Use whole pixels. X and Y can be 0; width and height must be positive.',
-    );
+    throw new ImageProcessingError('use_whole_pixels_x_and_y_can');
   const rect = {
     x: Number(draft.x),
     y: Number(draft.y),
@@ -37,16 +35,14 @@ export function readCrop(draft: CropDraft, image: ImageSize): CropRect {
     height: Number(draft.height),
   };
   if (rect.width < 1 || rect.height < 1)
-    throw new ImageProcessingError('Width and height must be at least 1 pixel.');
+    throw new ImageProcessingError('width_and_height_must_be_at_least');
   if (
     rect.x < 0 ||
     rect.y < 0 ||
     rect.x + rect.width > image.width ||
     rect.y + rect.height > image.height
   )
-    throw new ImageProcessingError(
-      'Keep the crop inside your image. Reduce its size or move X and Y.',
-    );
+    throw new ImageProcessingError('keep_the_crop_inside_your_image_reduce');
   return rect;
 }
 export function centeredCrop(image: ImageSize, ratio: CropRatio): CropRect {
@@ -141,8 +137,8 @@ export function cropImage(image: LoadedImage, crop: CropRect, quality: number) {
   const rect = readCrop(cropDraft(crop), image);
   return encodeImage(image, image.format, quality, undefined, rect, rect);
 }
-export function croppedFilename(name: string, format: ImageFormat): string {
+export function croppedFilename(name: string, format: ImageFormat, suffix = 'cropped'): string {
   const base = name.replace(/\.[^.]*$/, '') || 'image';
   const extension = format === 'image/jpeg' ? 'jpg' : format === 'image/png' ? 'png' : 'webp';
-  return `${base}-cropped.${extension}`;
+  return `${base}-${suffix}.${extension}`;
 }

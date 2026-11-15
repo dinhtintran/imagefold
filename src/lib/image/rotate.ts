@@ -26,7 +26,7 @@ export function turnImage(rotation: Rotation, turns: -1 | 1 | 2): Rotation {
 
 export function rotationGeometry(width: number, height: number, rotation: Rotation) {
   if (![0, 1, 2, 3].includes(rotation.turns))
-    throw new ImageProcessingError('Choose a valid rotation.');
+    throw new ImageProcessingError('choose_a_valid_rotation');
   const matrices: [number, number, number, number, number, number][] = [
     [1, 0, 0, 1, 0, 0],
     [0, 1, -1, 0, height, 0],
@@ -57,7 +57,7 @@ export function hasRotation(rotation: Rotation) {
 }
 
 export function rotateImage(image: LoadedImage, rotation: Rotation, quality: number) {
-  if (!hasRotation(rotation)) throw new ImageProcessingError('Rotate or flip your image first.');
+  if (!hasRotation(rotation)) throw new ImageProcessingError('rotate_or_flip_your_image_first');
   const { width, height, matrix } = rotationGeometry(image.width, image.height, rotation);
   return encodeImage(image, image.format, quality, undefined, { width, height }, undefined, {
     matrix,
@@ -66,10 +66,10 @@ export function rotateImage(image: LoadedImage, rotation: Rotation, quality: num
   });
 }
 
-export function rotatedFilename(name: string, format: ImageFormat) {
+export function rotatedFilename(name: string, format: ImageFormat, suffix = 'rotated') {
   const base = name.replace(/\.[^.]*$/, '') || 'image';
   const extension = format === 'image/jpeg' ? 'jpg' : format === 'image/png' ? 'png' : 'webp';
-  return `${base}-rotated.${extension}`;
+  return `${base}-${suffix}.${extension}`;
 }
 
 /** Rebuild the working pixels from the original file, without a lossy intermediate encode. */
@@ -83,10 +83,7 @@ export async function loadOrientedImage(file: File, rotation: Rotation): Promise
   let bitmap: ImageBitmap;
   try {
     const context = canvas.getContext('2d');
-    if (!context)
-      throw new ImageProcessingError(
-        'There is not enough memory to rotate this image. Try a smaller image.',
-      );
+    if (!context) throw new ImageProcessingError('there_is_not_enough_memory_to_rotate');
     context.setTransform(...matrix);
     context.drawImage(source.bitmap, 0, 0);
     bitmap = await createImageBitmap(canvas);

@@ -4,18 +4,28 @@
 
 ## Hiện trạng và bước tiếp theo
 
-| Hạng mục                                     | Trạng thái                                                                                              |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Nền tảng Astro static                        | Đã có                                                                                                   |
-| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                                        |
-| Index và sitemap                             | 11 URL indexable trong build và production (thêm Rotate và Watermark); không đồng nghĩa Google đã index |
-| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt                |
-| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                                 |
-| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công                             |
-| Ngôn ngữ                                     | Chỉ tiếng Anh; đã có kế hoạch, chưa có i18n                                                             |
-| Công cụ sau MVP                              | D2-03 Rotate/Flip và D2-16 Watermark đã deploy 15/11; chờ UAT; xem [backlog](backlog.md)                |
+| Hạng mục                                     | Trạng thái                                                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Nền tảng Astro static                        | Đã có                                                                                             |
+| Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                                  |
+| Index và sitemap                             | Production: 11 URL; build local Anh/Pháp: 22 URL. Không đồng nghĩa Google đã index                |
+| UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt          |
+| Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                           |
+| Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công                       |
+| Ngôn ngữ                                     | Production vẫn EN; bản FR toàn site + sáu tool và bộ chọn footer đã triển khai local, đã QA local |
+| Công cụ sau MVP                              | D2-03 Rotate/Flip và D2-16 Watermark đã deploy 15/11; chờ UAT; xem [backlog](backlog.md)          |
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
+
+## Tiếng Pháp toàn site — 15/11/2026, local chưa phát hành
+
+- [x] Chủ dự án yêu cầu triển khai tiếng Pháp, giữ English và chuyển ngôn ngữ ở footer.
+- [x] 11 trang Pháp tương ứng, sáu workspace dùng chung; nội dung, hướng dẫn, legal, thông báo, số/dung lượng, tên file tải xuống, accessibility và metadata được dịch. Ảnh và logo vẫn chỉ được xử lý trong browser.
+- [x] Footer đổi đúng trang, menu mở lên trên, Escape/click ngoài; xác nhận inline trước khi mất ảnh/chỉnh sửa, hủy giữ phiên hiện tại. Không cookie/ngôn ngữ tự chuyển.
+- [x] Canonical riêng, hreflang EN/FR/x-default, JSON-LD theo locale, ảnh OG Pháp, llms liên kết hai ngôn ngữ và sitemap 22 URL. Wrangler local trả 404 Pháp/Anh đúng prefix, không SSR.
+- [x] QA cuối: `pnpm validate` và 138/138 regression đạt trên Chromium/Firefox/WebKit, không skip; Lighthouse FR Home SEO/Accessibility 100. Bằng chứng và giới hạn lượt kiểm tra rộng ở [testing](testing.md).
+- [ ] Chủ dự án test local; thiết bị thật/native-speaker review theo phản hồi thực tế.
+- [ ] Chủ dự án đã yêu cầu commit/deploy bản Pháp; đang phát hành qua CI main và chờ kiểm tra production. Google recrawl/indexing theo dõi sau phát hành.
 
 ## Phát hành Rotate, Watermark và SEO — 15/11/2026
 
@@ -25,13 +35,30 @@
 - [x] Production: 11 route 200/canonical đúng, JSON-LD parse được và OG image tuyệt đối; Home có sáu tool Available. Sáu download thật đúng format/dimensions, shortcut rotate Converter và pixel chữ Watermark đúng; robots/sitemaps/OG 200, sitemap đủ 11 URL, route lạ 404. Không upload ảnh hoặc lỗi JS; 320/1440 px không overflow. Chi tiết [testing](testing.md).
 - [ ] Người dùng test UX/chất lượng và điện thoại thật; lệnh deploy không thay cho xác nhận UAT.
 
+## Tiếng Pháp đầu tiên — kế hoạch 15/11/2026
+
+- [x] Chủ dự án chọn Français là bản ngôn ngữ đầu tiên, thay thứ tự tiếng Việt thử nghiệm cũ; bộ chọn nằm ở hàng cuối footer, học cách tổ chức của iLoveIMG.
+- [x] Cập nhật [language plan](language-plan.md) từ phạm vi MVP cũ sang đủ 11 trang + 404, sáu tool, shared UI, errors/validation, accessibility, số/đơn vị/tên file, OG/llms/SEO và guard mất phiên khi đổi tiếng. Khảo sát source, footer đối thủ và giới hạn hosting đã ghi trong plan.
+- [ ] FR0–FR6: inventory, nền tảng/EN regression, nội dung Pháp, UI sáu tool, footer/SEO/404, QA và release. Checkbox chi tiết ở language plan; chưa có route/dictionary/bộ chọn Pháp được triển khai trong lượt lập kế hoạch này.
+- [ ] Chỉ đưa Français vào footer production sau khi cả bản dịch và QA hoàn chỉnh; commit/deploy khi được yêu cầu. UAT ngôn ngữ/thiết bị thật và Google indexing theo dõi riêng.
+
+## SEO nội dung Home, descriptions và breadcrumb — 15/11/2026, local
+
+- [x] Chủ dự án xác nhận đã làm mục 1 (GSC), giao tiếp mục 2: cải thiện trang hiện có. Không coi gửi yêu cầu index là Google đã index.
+- [x] Giữ hero/lưới sáu tool ở đầu Home. Thêm H2 mô tả “Free online image tools…”, phần chọn đúng tool, ba bước dùng, giải thích xử lý trên thiết bị và bốn FAQ. Nội dung dài ở native details; toàn bộ HTML render sẵn, không thêm React/JS cho Home. Hướng dẫn mới khoảng 661 từ; main HTML khoảng 753 từ, đếm theo khoảng trắng.
+- [x] Nội dung mô tả đúng chức năng/giới hạn: JPG/PNG/WebP tĩnh, một ảnh/lần, 25 MB/64 MP/16.383 px, WebP theo encoder, PNG có thể không nhỏ hơn, EXIF/GPS loại khỏi file xử lý nhưng fallback tải bản gốc giữ metadata. Không hứa nén đúng 100 KB hoặc bảo vệ bản quyền tuyệt đối.
+- [x] Description Compressor 151 ký tự, Converter 150 ký tự; cùng config cập nhật description/OG/X và app schema. Crop/Resize giữ mô tả đã đủ rõ.
+- [x] Sáu tool có breadcrumb nhìn thấy được Home → All image tools → tool hiện tại; schema `BreadcrumbList` khớp nhãn, thứ tự và URL absolute/trailing slash. Giữ `WebApplication` trong cùng JSON-LD graph. Không thêm FAQ rich-result markup vì Google đã ngừng feature này từ 7/5/2026 ([nguồn](https://developers.google.com/search/updates)).
+- [x] `pnpm format` / `pnpm validate` đạt; 27 test chọn lọc Chromium/Firefox/WebKit đạt, gồm SSR không JS, bàn phím/disclosures, breadcrumb/schema/meta và responsive/menu xoay. Lighthouse local Home SEO 100, Accessibility 100; đây là lab, không chứng minh ranking/indexing.
+- [ ] Chủ dự án xem giao diện/nội dung local; commit/deploy khi được yêu cầu. Source mới chưa lên production.
+
 ## Cập nhật hiển thị tìm kiếm — 14/11/2026
 
 - [x] Source: favicon PNG 96×96 tại URL cố định `/favicon.png`, tạo từ logo hiện có với khoảng trống được thu gọn; apple-touch-icon 180×180. Bỏ SVG favicon cũ không sử dụng.
 - [x] Source: `WebSite` JSON-LD chỉ trên Home khai báo tên Imagefold và URL canonical; title Home “Imagefold | Free Online Image Tools”, description nêu bốn chức năng, định dạng và xử lý trên thiết bị.
 - [x] Commit `ab5f4f6` đã lên `main`/`develop` và deploy ngày 14/11 qua [CI production](https://github.com/dinhtintran/imagefold/actions/runs/43546034775). Cloudflare version `d295e3f4-99d7-4637-9b84-bf4538e131e7`; 199 test đạt, 5 bỏ qua theo cấu hình, không lỗi.
 - [x] Kiểm tra live: sáu trang trả 200, canonical đúng, favicon PNG cố định 96×96, apple-touch-icon 180×180, Home có title mới và JSON-LD hợp lệ; robots/sitemap trả 200. Google cập nhật SERP còn chờ.
-- [ ] Chủ dự án dùng GSC URL Inspection cho `https://imagefold.site/`, request indexing một lần rồi theo dõi Google recrawl. Google quyết định tên site, favicon, title/snippet và sitelinks; không có cấu hình bảo đảm hiển thị.
+- [x] Chủ dự án xác nhận ngày 15/11 đã làm mục GSC: submit sitemap và Request Indexing theo trao đổi. Đây là xác nhận thao tác của chủ dự án; agent chưa có quyền xem dashboard và chưa xác minh số URL đã index. Tiếp tục theo dõi recrawl; Google quyết định tên site, favicon, title/snippet và sitelinks.
 
 Baseline S02 dưới đây là ảnh chụp hiện trạng 13/11; mục cập nhật này ghi thay đổi và bằng chứng production sau baseline. Không thêm route mới để tạo sitelinks.
 
@@ -539,7 +566,7 @@ Người thực hiện: **C** = Codex khi được giao việc; **U** = chủ d�
 
 - [ ] Cập nhật scoreboard; xem trang nào có impressions, query đúng intent và kênh nào đem người thử thật; loại traffic bot/test nội bộ khi có cách lọc hợp lệ.
 - [ ] Kiểm tra robots và Cloudflare không chặn crawler tìm kiếm mong muốn; phân biệt OAI-SearchBot với GPTBot theo [OpenAI](https://developers.openai.com/api/docs/bots).
-- [ ] Có thể bổ sung `llms.txt` ngắn về bốn tool/trang đã có; đối chiếu nội dung, không hứa file này làm tăng thứ hạng. **Đạt khi:** không có quyền truy cập mâu thuẫn; không đếm truy cập bot là người dùng.
+- [x] Theo yêu cầu chủ dự án ngày 15/11, thêm `public/llms.txt` ngắn: giới thiệu Imagefold, sáu tool hoạt động, năm trang thông tin/danh mục, giới hạn xử lý thật và link absolute. Đã kiểm tra bản build/local; chưa commit/deploy. Đây là tài liệu tùy chọn, không hứa tăng thứ hạng hoặc được AI trích dẫn; không đếm bot là người dùng.
 
 #### D22 — 05/12 — Guide chọn định dạng — 3 giờ — C + U
 

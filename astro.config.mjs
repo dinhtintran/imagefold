@@ -20,7 +20,11 @@ export default defineConfig({
     react(),
     sitemap({
       // Placeholder tool pages are noindex, so keep them out of the sitemap too.
-      filter: (page) => !unavailableToolUrls.includes(page),
+      filter: (page) =>
+        !page.includes('/404/') &&
+        !unavailableToolUrls.some(
+          (url) => page === url || page === url.replace(site.url, site.url + '/fr'),
+        ),
     }),
   ],
   vite: {

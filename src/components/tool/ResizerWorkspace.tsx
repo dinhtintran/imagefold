@@ -1,3 +1,4 @@
+import { ToolLocaleProvider, type ToolLocaleProps, useToolLocale } from '../../i18n/ToolLocale';
 import { loadOrientedImage, originalRotation, type Rotation } from '../../lib/image/rotate';
 import { useEffect, useId, useRef, useState } from 'react';
 import FileDetails from './FileDetails';
@@ -33,7 +34,15 @@ interface ResizeResult {
   height: number;
 }
 
-export default function ResizerWorkspace() {
+export default function ResizerWorkspace(props: ToolLocaleProps) {
+  return (
+    <ToolLocaleProvider {...props}>
+      <Workspace />
+    </ToolLocaleProvider>
+  );
+}
+function Workspace() {
+  const { t, locale, errorText } = useToolLocale();
   const widthId = useId(),
     heightId = useId(),
     lockId = useId(),
@@ -96,7 +105,7 @@ export default function ResizerWorkspace() {
   }
   async function selectFiles(files: File[]) {
     if (files.length !== 1) {
-      setError('Choose one image at a time. Batch resizing is not available.');
+      setError(t('chooseOneImageAtATimeBatchResizing'));
       return;
     }
     const file = files[0]!;
@@ -119,8 +128,8 @@ export default function ResizerWorkspace() {
       if (request !== operation.current) return;
       setError(
         cause instanceof ImageProcessingError
-          ? cause.message
-          : 'This image could not be read. Try another image.',
+          ? errorText(cause)
+          : t('thisImageCouldNotBeReadTryAnother'),
       );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -150,7 +159,8 @@ export default function ResizerWorkspace() {
       }
     }
   }
-  const validation = selected ? resizeValidation(width, height) : null;
+  const validationCode = selected ? resizeValidation(width, height) : null;
+  const validation = validationCode ? t(`error_${validationCode}`) : null;
   const targetWidth = parseDimension(width),
     targetHeight = parseDimension(height);
   const unchanged =
@@ -187,8 +197,8 @@ export default function ResizerWorkspace() {
       if (request === operation.current)
         setError(
           cause instanceof ImageProcessingError
-            ? cause.message
-            : 'The image could not be rotated. Try again or choose a smaller image.',
+            ? errorText(cause)
+            : t('theImageCouldNotBeRotatedTryAgain'),
         );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -216,8 +226,8 @@ export default function ResizerWorkspace() {
       if (request !== operation.current) return;
       setError(
         cause instanceof ImageProcessingError
-          ? cause.message
-          : 'Something interrupted resizing. Try again or choose a smaller size.',
+          ? errorText(cause)
+          : t('somethingInterruptedResizingTryAgainOrChooseA'),
       );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -225,15 +235,18 @@ export default function ResizerWorkspace() {
   }
   const status =
     busy === 'reading'
-      ? 'Reading your image…'
+      ? t('readingYourImage')
       : busy === 'resizing'
-        ? 'Resizing on your device…'
+        ? t('resizingOnYourDevice')
         : result
-          ? `Resized image ready. ${result.width.toLocaleString('en')} × ${result.height.toLocaleString('en')} pixels.`
+          ? t('resizedReady', {
+              width: result.width.toLocaleString(locale),
+              height: result.height.toLocaleString(locale),
+            })
           : selected && !error && !validation
             ? unchanged
-              ? 'Enter a new width or height to resize your image.'
-              : 'Settings changed. Resize the image to preview the result.'
+              ? t('enterANewWidthOrHeightToResize')
+              : t('settingsChangedResizeTheImageToPreviewThe')
             : '';
 
   return (
@@ -242,7 +255,7 @@ export default function ResizerWorkspace() {
         selected
           ? {
               name: selected.file.name,
-              details: `${formatLabel(selected.format)} · ${selected.width.toLocaleString('en')} × ${selected.height.toLocaleString('en')} px · ${formatBytes(selected.file.size)}`,
+              details: `${formatLabel(selected.format)} · ${selected.width.toLocaleString(locale)} × ${selected.height.toLocaleString(locale)} px · ${formatBytes(selected.file.size, locale)}`,
             }
           : null
       }
@@ -262,13 +275,13 @@ export default function ResizerWorkspace() {
               <div className="min-w-0 border-b border-line p-5 sm:p-6 md:border-r md:border-b-0">
                 <figure>
                   <h3 className="mb-4 text-sm font-semibold">
-                    {result ? 'Resized preview' : 'Original preview'}
+                    {result ? t('resizedPreview') : t('originalPreview')}
                   </h3>
                   <div className="relative h-64 overflow-hidden rounded-lg border border-line bg-checker sm:h-80">
                     {imageActions}
                     <img
                       src={result?.previewUrl ?? selected.url}
-                      alt={result ? 'Resized image preview' : 'Original image preview'}
+                      alt={result ? t('resizedImagePreview') : t('originalImagePreview')}
                       width={result?.width ?? selected.width}
                       height={result?.height ?? selected.height}
                       className="size-full object-contain p-3"
@@ -278,15 +291,16 @@ export default function ResizerWorkspace() {
                     {imageInfo}
                     {result && (
                       <p className="mt-1 text-xs leading-5 text-muted">
-                        Output: {result.width.toLocaleString('en')} ×{' '}
-                        {result.height.toLocaleString('en')} px
+                        {' '}
+                        {t('output2')} {result.width.toLocaleString(locale)} ×{' '}
+                        {result.height.toLocaleString(locale)} px
                       </p>
                     )}
                   </figcaption>
                 </figure>
               </div>
               <div className="min-w-0 p-5 sm:p-6">
-                <h3 className="text-sm font-semibold">Resize settings</h3>
+                <h3 className="text-sm font-semibold">{t('resizeSettings')}</h3>
                 <form
                   className="mt-5"
                   noValidate
@@ -296,7 +310,7 @@ export default function ResizerWorkspace() {
                   }}
                 >
                   <fieldset disabled={!!busy}>
-                    <legend className="sr-only">Output dimensions in pixels</legend>
+                    <legend className="sr-only">{t('outputDimensionsInPixels')}</legend>
                     <div className="grid grid-cols-2 gap-3">
                       {(['width', 'height'] as const).map((side) => (
                         <div key={side} className="min-w-0">
@@ -304,7 +318,7 @@ export default function ResizerWorkspace() {
                             htmlFor={side === 'width' ? widthId : heightId}
                             className="text-sm font-medium"
                           >
-                            {side === 'width' ? 'Width' : 'Height'}
+                            {side === 'width' ? t('width') : t('height')}
                           </label>
                           <div className="relative mt-2">
                             <input
@@ -339,35 +353,39 @@ export default function ResizerWorkspace() {
                         checked={locked}
                         className="size-4 accent-accent"
                         onChange={(event) => toggleLock(event.target.checked)}
-                      />
-                      Lock aspect ratio
+                      />{' '}
+                      {t('lockAspectRatio')}{' '}
                     </label>
                     <p id={helpId} aria-live="polite" className="mt-1 text-xs leading-6 text-muted">
                       {validation ??
                         (locked
-                          ? 'Original ratio, rounded to the nearest pixel.'
-                          : 'Changing the ratio can stretch the image.')}
+                          ? t('originalRatioRounded')
+                          : t('changingTheRatioCanStretchTheImage'))}
                     </p>
                     <p className="mt-2 text-xs leading-6 text-muted">
-                      Max 16,383 px per side · 64 MP
+                      {' '}
+                      {t('max16383PxPerSide64Mp')}{' '}
                     </p>
                     {enlarging && (
                       <p className="mt-4 rounded-xl bg-accent-soft p-3 text-sm leading-6">
-                        You’re enlarging this image. It may look softer; resizing cannot create
-                        extra detail.
+                        {' '}
+                        {t('youReEnlargingThisImageItMayLook')}{' '}
                       </p>
                     )}
                     {selected.format !== 'image/png' && (
                       <div className="mt-5">
                         <div className="flex justify-between gap-3">
                           <label htmlFor={qualityId} className="text-sm font-medium">
-                            Quality
+                            {' '}
+                            {t('quality')}{' '}
                           </label>
                           <output
                             htmlFor={qualityId}
                             className="font-mono text-sm font-medium text-ink tabular-nums"
                           >
-                            {quality}%
+                            {new Intl.NumberFormat(locale, { style: 'percent' }).format(
+                              quality / 100,
+                            )}
                           </output>
                         </div>
                         <input
@@ -385,7 +403,8 @@ export default function ResizerWorkspace() {
                           }}
                         />
                         <p className="text-xs leading-6 text-muted">
-                          Lower quality can reduce size and detail.
+                          {' '}
+                          {t('lowerQualityCanReduceSizeAndDetail')}{' '}
                         </p>
                       </div>
                     )}
@@ -396,12 +415,13 @@ export default function ResizerWorkspace() {
                       className={`${primaryButton} mt-5 w-full`}
                       disabled={!!busy || unchanged || !!validation}
                     >
-                      {busy === 'resizing' ? 'Resizing…' : 'Resize image'}
+                      {busy === 'resizing' ? t('resizing') : t('resizeImage')}
                     </button>
                   )}
                   {unchanged && (
                     <p className="mt-2 text-xs leading-6 text-muted">
-                      These are the original dimensions. Enter a different size to continue.
+                      {' '}
+                      {t('theseAreTheOriginalDimensionsEnterADifferent')}{' '}
                     </p>
                   )}
                 </form>
@@ -409,27 +429,30 @@ export default function ResizerWorkspace() {
                   <div className="mt-6 border-t border-line pt-5">
                     <dl className="grid grid-cols-2 gap-3 text-sm">
                       <div>
-                        <dt className="text-xs text-muted">Original</dt>
+                        <dt className="text-xs text-muted">{t('original')}</dt>
                         <dd className="mt-1 font-mono font-medium tabular-nums">
-                          {selected.width.toLocaleString('en')} ×{' '}
-                          {selected.height.toLocaleString('en')} px
+                          {selected.width.toLocaleString(locale)} ×{' '}
+                          {selected.height.toLocaleString(locale)} px
                         </dd>
                         <dd className="mt-1 text-xs text-muted">
-                          {formatBytes(selected.file.size)}
+                          {formatBytes(selected.file.size, locale)}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-muted">Resized</dt>
+                        <dt className="text-xs text-muted">{t('resized')}</dt>
                         <dd className="mt-1 font-mono font-medium tabular-nums">
-                          {result.width.toLocaleString('en')} × {result.height.toLocaleString('en')}{' '}
-                          px
+                          {result.width.toLocaleString(locale)} ×{' '}
+                          {result.height.toLocaleString(locale)} px
                         </dd>
-                        <dd className="mt-1 text-xs text-muted">{formatBytes(result.size)}</dd>
+                        <dd className="mt-1 text-xs text-muted">
+                          {formatBytes(result.size, locale)}
+                        </dd>
                       </div>
                     </dl>
                     {result.size > selected.file.size && (
                       <p className="mt-3 text-xs leading-6 text-muted">
-                        The resized file is larger than your original.
+                        {' '}
+                        {t('theResizedFileIsLargerThanYourOriginal')}{' '}
                       </p>
                     )}
                     <a
@@ -443,12 +466,13 @@ export default function ResizerWorkspace() {
                       )}
                       className={`${primaryButton} mt-4 w-full`}
                     >
-                      Download resized image
+                      {' '}
+                      {t('downloadResizedImage')}{' '}
                     </a>
                     <FileDetails>
-                      Saved as {formatLabel(selected.format)}. Transparency is kept for PNG and
-                      WebP. Re-encoding removes EXIF metadata, including GPS; color profiles may
-                      change.
+                      {' '}
+                      {t('savedAs')} {formatLabel(selected.format)}
+                      {t('transparencyIsKeptForPngAndWebpRe')}{' '}
                     </FileDetails>
                   </div>
                 )}
@@ -457,7 +481,7 @@ export default function ResizerWorkspace() {
           )}
           <p
             role="status"
-            aria-label="Resize status"
+            aria-label={t('resizeStatus')}
             aria-live="polite"
             aria-atomic="true"
             className={
@@ -468,7 +492,7 @@ export default function ResizerWorkspace() {
           </p>
           {error && (
             <div role="alert" className="border-t border-line px-5 py-4 text-sm leading-6 sm:px-6">
-              <strong className="font-semibold">Couldn’t finish.</strong> {error}
+              <strong className="font-semibold">{t('couldnTFinish')}</strong> {error}
             </div>
           )}
         </>

@@ -1,0 +1,72 @@
+---
+import { pageLocale, getTranslator } from '../i18n/server';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import { site } from '../config/site';
+import InfoLayout from '../layouts/InfoLayout.astro';
+---
+
+<InfoLayout
+  title={t('privacyPolicy')}
+  description={t('howImagefoldHandlesImagesWebsiteTrafficAndAnalytics')}
+  summary={t('yourImagesStayOnYourDeviceHereIs')}
+>
+  <p class="!mt-0 text-sm">
+    {' '}
+    {t('lastUpdated')} <time datetime="2026-11-14">{t('14November2026')}</time>
+  </p>
+  <section class="mt-8">
+    <h2>{t('theImagesYouChoose')}</h2>
+    <p>{t('imagefoldProcessesYourSelectedImagesLocallyInYour')}</p>
+    <p>{t('selectedFilesPreviewsAndResultsAreHeldIn')}</p>
+  </section>
+  <section>
+    <h2>{t('websiteDeliveryAndSecurity')}</h2>
+    <p>{t('cloudflareHostsAndDeliversThisWebsiteWhenYou')}</p>
+    <p>
+      {' '}
+      {t('cloudflareHandlesItsInfrastructureDataUnderIts')}{' '}
+      <a href="https://www.cloudflare.com/privacypolicy/">{t('privacyPolicy')}</a>
+      {t('weDoNotPromiseThatCloudflareSRequest')}{' '}
+    </p>
+  </section>
+  <section>
+    <h2>{t('analytics')}</h2>
+    <p>{t('weUseCloudflareWebAnalyticsToUnderstandSite')}</p>
+    <p>
+      {' '}
+      {t('cloudflareDescribesWebAnalyticsAsAServiceThat')}{' '}
+      <a href="https://developers.cloudflare.com/web-analytics/">{t('cloudflareWebAnalytics')}</a>{' '}
+      {t('forHowItWorks')}{' '}
+    </p>
+    <p>{t('weAlsoUseGoogleTagManagerToLoad')}</p>
+    <p>
+      {' '}
+      {t('see')}{' '}
+      <a href="https://policies.google.com/technologies/partner-sites">
+        {' '}
+        {t('howGoogleUsesInformationFromSitesThatUse')}{' '}
+      </a>{' '}
+      {t('youCanManageCookiesInYourBrowserOr')}{' '}
+      <a href="https://tools.google.com/dlpage/gaoptout">{t('analyticsOptOutBrowserAddOn')}</a>.
+    </p>
+  </section>
+  <section>
+    <h2>{t('localStorageAndImageMetadata')}</h2>
+    <p>{t('theImageToolsDoNotUseCookiesLocal')}</p>
+    <p>{t('reEncodingAnImageCanRemoveEmbeddedMetadata')}</p>
+  </section>
+  <section>
+    <h2>{t('contactingUs')}</h2>
+    <p>{t('ifYouEmailUsWeReceiveYourEmail')}</p>
+    <p>
+      {' '}
+      {t('forPrivacyQuestionsOrARequestAboutAn')}{' '}
+      <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+    </p>
+  </section>
+  <section>
+    <h2>{t('changesToThisPolicy')}</h2>
+    <p>{t('ifTheWayImagefoldHandlesDataChangesWe')}</p>
+  </section>
+</InfoLayout>

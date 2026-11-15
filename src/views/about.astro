@@ -1,0 +1,65 @@
+---
+import { pageLocale, getTranslator } from '../i18n/server';
+import { localePath } from '../config/routes';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import InfoLayout from '../layouts/InfoLayout.astro';
+---
+
+<InfoLayout
+  title={t('aboutImagefold')}
+  description={t('imagefoldIsAFreeImageToolkitToCompress')}
+  summary={t('everyImageMadeSimple')}
+>
+  <section>
+    <h2>{t('smallToolsForEverydayImageTasks')}</h2>
+    <p>{t('imagefoldHelpsYouPrepareAnImageForA')}</p>
+  </section>
+  <section>
+    <h2>{t('yourImagesStayOnYourDevice')}</h2>
+    <p>{t('theToolsProcessImagesInYourBrowserImagefold')}</p>
+    <p>
+      {' '}
+      {t('websiteDeliveryAndTrafficAnalyticsAreSeparateFrom')}{' '}
+      <a href={localePath('/privacy/', locale)}>{t('privacyPolicy')}</a> {t('forDetails')}{' '}
+    </p>
+  </section>
+  <section>
+    <h2>{t('simpleToolsOneWorkflow')}</h2>
+    <ul>
+      <li>
+        <a href={localePath('/compress-image/', locale)}>{t('compressImage')}</a>{' '}
+        {t('toReduceFileSizeWithABeforeAnd')}{' '}
+      </li>
+      <li>
+        <a href={localePath('/resize-image/', locale)}>{t('resizeImage')}</a>{' '}
+        {t('toSetThePixelDimensionsYouNeed')}{' '}
+      </li>
+      <li>
+        <a href={localePath('/crop-image/', locale)}>{t('cropImage')}</a>{' '}
+        {t('toKeepThePartThatMatters')}{' '}
+      </li>
+      <li>
+        <a href={localePath('/convert-image/', locale)}>{t('convertImage')}</a>{' '}
+        {t('betweenJpgPngAndWebp')}{' '}
+      </li>
+      <li>
+        <a href={localePath('/rotate-image/', locale)}>{t('rotateImage')}</a>{' '}
+        {t('toTurnOrFlipYourImage')}{' '}
+      </li>
+      <li>
+        <a href={localePath('/watermark-image/', locale)}>{t('watermarkImage')}</a>{' '}
+        {t('toAddYourTextOrLogo')}{' '}
+      </li>
+    </ul>
+    <p>{t('imagefoldWorksWithOneStillImageAtA')}</p>
+  </section>
+  <section>
+    <h2>{t('helpShapeImagefold')}</h2>
+    <p>
+      {' '}
+      {t('haveFeedbackOrATaskYouWishWere')}{' '}
+      <a href={localePath('/contact/', locale)}>{t('getInTouch')}</a>.
+    </p>
+  </section>
+</InfoLayout>

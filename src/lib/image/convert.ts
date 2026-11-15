@@ -22,14 +22,12 @@ export function convertImage(
   background: string,
 ) {
   if (image.format === format)
-    throw new ImageProcessingError(
-      'Choose a different output format. Your image already uses this format.',
-    );
+    throw new ImageProcessingError('choose_a_different_output_format_your_image');
   return encodeImage(image, format, quality, background);
 }
 
-export function convertedFilename(name: string, format: ImageFormat): string {
+export function convertedFilename(name: string, format: ImageFormat, suffix = 'converted'): string {
   const base = name.replace(/\.[^.]*$/, '') || 'image';
   const extension = format === 'image/jpeg' ? 'jpg' : format === 'image/png' ? 'png' : 'webp';
-  return `${base}-converted.${extension}`;
+  return `${base}-${suffix}.${extension}`;
 }

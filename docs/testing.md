@@ -2,6 +2,40 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Tiếng Pháp toàn site — 15/11/2026, local chưa deploy
+
+Phạm vi: English + Français cho 11 trang mỗi bản và sáu workspace, cùng 404 Pháp. Bản production vẫn là release EN `7ea8032`; chưa commit/deploy phần i18n.
+
+- Từ điển có **544 key EN/FR**, gồm 34 issue xử lý ảnh và 11 template có tham số có tên. `check:i18n` chạy trong validate/CI: đối chiếu key/placeholder, allowlist chuỗi giống nhau, TypeScript AST cho markup/aria/placeholder hardcode và manifest message từng tool. Probe xóa `download` ở FR bị từ chối; probe thiếu `{ format }` bị TypeScript từ chối. Đã khôi phục đầy đủ sau probe.
+- 11 cặp trang được kiểm tra với JavaScript tắt: nội dung Pháp có sẵn trong HTML, một H1, canonical riêng, reciprocal EN/FR/x-default và OG/X Pháp. Breadcrumb và WebApplication khớp locale; sitemap đúng 22 URL. 404 và asset không nằm trong sitemap.
+- Sáu file tải thật ở FR: JPEG nén; PNG → JPG; resize 600×400 → 300×200; crop 300×200; rotate 600×400 → 400×600; text/logo watermark 600×400. Kiểm tra MIME/dimensions, suffix, chữ người dùng, thông báo/accessibility và không có request upload. PNG original fallback giữ byte gốc; tên hiển thị/thuộc tính download giữ tên nguồn, kiểm tra suggested filename chuẩn hóa NFC vì WebKit/macOS có thể trả Unicode NFD.
+- Lỗi FR có fixture: file giả/rỗng/hỏng/quá 25 Mio/quá cạnh, PNG 16-bit/APNG/WebP động; input số thập phân/exponent/âm/0; encoder null/sai MIME và exception browser không rõ loại; logo không hợp lệ rồi hồi phục. Các failure code khác được rà mapping/key và giữ hồi quy EN của library dùng chung; không gọi đây là force mọi nhánh hiếm của mọi tool ở FR.
+- Footer: đổi đúng cả 11 cặp, link native khi JS tắt, mở/đóng bằng phím và Escape; cảnh báo inline khi còn ảnh, cancel giữ download/result, reset xong đi thẳng; Ctrl/Cmd mở tab mới giữ phiên nguồn. Chỉ giữ query `utm_source/medium/campaign/content/term` và hash của phần static tồn tại; bỏ query khác và hash không tồn tại. Không cookie, localStorage, upload hay tự chuyển locale.
+- Rà ảnh mobile sáu tool, Home/OG: 320/390/768/1024/1440 px không overflow; tăng font 200% ở 640 px, reflow 320 px tương đương viewport 1280 px ở zoom 400%. Đây là viewport/font emulation, không phải điện thoại thật hoặc OS zoom UAT. Đã sửa thẻ Home co giãn với chữ Pháp dài, placeholder Watermark và accessible name của selector.
+- Đã sửa race focus tại input rotation: đợi trigger hết disabled sau đọc/nén rồi mới trả focus, tránh tự nén giành focus sang Download. Có regression riêng cho cả EN và FR trên bốn tool, cùng suite inline rotation kiểm pixel, settings và cleanup.
+- Lighthouse 13.6.0 trên build local `/fr/`: **SEO 100, Accessibility 100**; audit label-content-name-mismatch cũng đạt sau sửa tên selector. Không warning. Báo cáo tạm `/private/tmp/imagefold-fr-final-lighthouse.json`. Không có số Performance/CWV mới.
+- Kiểm tra bundle Compressor FR: chỉ tải Compressor + shared React/image modules, không tải workspace khác; props khoảng 9,4 KB, không có legal/Home dictionary hoặc message EN. Không thấy nội dung legal dài trong client JS. 22 link EN/FR trong llms trả 200 trên build local.
+- Wrangler local tại `localhost:4340`: URL lỗi ngoài prefix trả **404 / lang=en / noindex**, dưới `/fr/` trả **404 / lang=fr / noindex**; cả hai không có head alternate. `dist/fr/404.html` được copy từ Astro view sau build, không thêm SSR/Worker xử lý ảnh.
+
+**Kết quả browser cuối:** **138/138 đạt**, 46 ca mỗi engine Chromium/Firefox/WebKit, không skip/retry. Gồm toàn bộ `localization`, `localization-interactions` và `inline-rotation` trên build sau sửa focus. Lượt rộng trước đó: 396 đạt, 5 skip theo fixture/CDP cũ, một assertion dùng dictionary mới với HTML build cũ; không gọi lượt đó là full suite xanh. Lượt chọn lọc tiếp phát hiện race focus và hai vấn đề helper test: tab nền không phát `page.popup`, WebKit/macOS trả tên Unicode NFD. Đã sửa product/helper theo nguyên nhân, không tăng retry hoặc skip ca dịch.
+
+Lệnh lượt cuối: `pnpm test:e2e tests/localization-interactions.spec.ts tests/localization.spec.ts tests/inline-rotation.spec.ts`. Các ca watermark pixel/alpha/font/large image và SEO Home/breadcrumb đã chạy ở lượt chọn lọc trước; các ca đó đều đạt cả ba engine. Những lần fail helper/mixed build được phân biệt với product bug ở trên.
+
+**Còn chờ:** chủ dự án đọc/test UX và chất lượng dịch, thiết bị thật/screenreader thật; commit/deploy khi được yêu cầu, smoke production EN/FR và Google recrawl/indexing. Rà tiếng Pháp bằng glossary và đọc nội dung/screenshot trong phiên làm việc; chưa có xác nhận của biên tập viên bản ngữ.
+
+## SEO Home và breadcrumb — 15/11/2026, local chưa deploy
+
+Phạm vi: nội dung Home, description Compressor/Converter và breadcrumb/schema sáu tool. Không thay thuật toán xử lý ảnh. Kiểm tra bản production build tại `127.0.0.1:4335`, Playwright phục vụ build tại `127.0.0.1:4333`.
+
+- `pnpm format` và `pnpm validate` đạt. Bổ sung ba ca SEO tích hợp tại `tests/seo-content.spec.ts`; cùng các ca Home/help/menu xoay liên quan, **27/27 đạt**, 9 ca mỗi engine Chromium/Firefox/WebKit, không skip. Không gọi đây là lượt chạy lại toàn bộ suite.
+- JavaScript tắt: Home vẫn có đầy đủ HTML hướng dẫn/FAQ, sáu link tool; native details mở/đóng bằng bàn phím/click. Home không có React island. Hero và sáu tool vẫn đứng trước hướng dẫn. Main textContent khoảng 753 từ, riêng hướng dẫn 661 từ; đếm theo khoảng trắng, không dùng làm ngưỡng ranking.
+- Sáu tool: breadcrumb visible khớp `BreadcrumbList` trong JSON-LD graph (ba ListItem vị trí 1–3, URL absolute đúng canonical/trailing slash), vẫn có một WebApplication. Description, OG/X description đồng bộ. Compressor 151, Converter 150 ký tự.
+- Không overflow tại 320/390/768/1440 px, kể cả mở hết details trên Home; đã xem screenshot Home desktop và breadcrumb Watermark mobile. Các ca menu xoay vẫn đạt sau thay đổi vị trí workspace.
+- Lighthouse 13.6.0, Chrome 158, local Home: **SEO 100, Accessibility 100**, không runtime error/run warning. Chỉ đo hai category này; không có số Performance/CWV mới. Báo cáo tạm `/private/tmp/imagefold-seo-content-lighthouse.json`; automated a11y không thay UAT.
+- Không chạy Google Rich Results Test cho source chưa deploy; JSON-LD được kiểm tra trong browser. Google hiển thị breadcrumb/rich results, crawl và index vẫn cần theo dõi sau phát hành. GSC do chủ dự án xác nhận hoàn tất thao tác, không phải agent truy cập/xác minh dashboard.
+
+Lệnh kiểm tra chọn lọc: `pnpm test:e2e tests/seo-content.spec.ts tests/interface.spec.ts tests/inline-rotation.spec.ts --grep 'home|breadcrumb|tool help|compact popover'`.
+
 ## Release Rotate, Watermark và SEO — production 15/11/2026
 
 - Commit ứng dụng `7ea8032`, [CI main thành công](https://github.com/dinhtintran/imagefold/actions/runs/43632491168): Chromium 114 đạt / 1 skip, Firefox và WebKit mỗi engine 113 đạt / 2 skip. Tổng **340 đạt, 5 skip, 0 lỗi**. Validate/build và dry-run Cloudflare đều đạt; Deploy production thành công tự động.

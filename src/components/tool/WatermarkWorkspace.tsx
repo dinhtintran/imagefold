@@ -1,3 +1,4 @@
+import { ToolLocaleProvider, type ToolLocaleProps, useToolLocale } from '../../i18n/ToolLocale';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ImageFileWorkspace, { primaryButton, secondaryButton } from './ImageFileWorkspace';
 import FileDetails from './FileDetails';
@@ -19,18 +20,27 @@ interface Result {
   previewUrl: string;
   size: number;
 }
-const positions = [
-  'Top left',
-  'Top center',
-  'Top right',
-  'Middle left',
-  'Center',
-  'Middle right',
-  'Bottom left',
-  'Bottom center',
-  'Bottom right',
-];
-export default function WatermarkWorkspace() {
+
+export default function WatermarkWorkspace(props: ToolLocaleProps) {
+  return (
+    <ToolLocaleProvider {...props}>
+      <Workspace />
+    </ToolLocaleProvider>
+  );
+}
+function Workspace() {
+  const { t, locale, errorText } = useToolLocale();
+  const positions = [
+    t('topLeft2'),
+    t('topCenter'),
+    t('topRight2'),
+    t('middleLeft'),
+    t('center'),
+    t('middleRight'),
+    t('bottomLeft2'),
+    t('bottomCenter'),
+    t('bottomRight2'),
+  ];
   const [source, setSource] = useState<Source | null>(null);
   const [logo, setLogo] = useState<Source | null>(null);
   const [settings, setSettings] = useState<WatermarkSettings>(defaultWatermark);
@@ -86,7 +96,7 @@ export default function WatermarkWorkspace() {
   }
   async function selectFiles(files: File[]) {
     if (files.length !== 1) {
-      setError('Choose one image at a time. Batch watermarking is not available.');
+      setError(t('chooseOneImageAtATimeBatchWatermarking'));
       return;
     }
     reset();
@@ -102,7 +112,7 @@ export default function WatermarkWorkspace() {
       setSource({ file: files[0]!, image });
     } catch (cause) {
       if (request === sourceRequest.current)
-        setError(cause instanceof Error ? cause.message : 'This image could not be read.');
+        setError(cause instanceof Error ? errorText(cause) : t('thisImageCouldNotBeRead'));
     } finally {
       if (request === sourceRequest.current) setBusy(null);
     }
@@ -124,7 +134,7 @@ export default function WatermarkWorkspace() {
       setLogo({ file, image });
     } catch (cause) {
       if (request === logoRequest.current)
-        setError(cause instanceof Error ? cause.message : 'This logo could not be read.');
+        setError(cause instanceof Error ? errorText(cause) : t('thisLogoCouldNotBeRead'));
     } finally {
       if (request === logoRequest.current) setBusy(null);
     }
@@ -154,11 +164,7 @@ export default function WatermarkWorkspace() {
       setResult({ url, previewUrl, size: blob.size });
     } catch (cause) {
       if (request === saveRequest.current)
-        setError(
-          cause instanceof Error
-            ? cause.message
-            : 'Could not save this image. Try a smaller image.',
-        );
+        setError(cause instanceof Error ? errorText(cause) : t('couldNotSaveThisImageTryASmaller'));
     } finally {
       if (request === saveRequest.current) setBusy(null);
     }
@@ -169,7 +175,7 @@ export default function WatermarkWorkspace() {
         source
           ? {
               name: source.file.name,
-              details: `${formatLabel(source.image.format)} · ${source.image.width.toLocaleString('en')} × ${source.image.height.toLocaleString('en')} px · ${formatBytes(source.file.size)}`,
+              details: `${formatLabel(source.image.format)} · ${source.image.width.toLocaleString(locale)} × ${source.image.height.toLocaleString(locale)} px · ${formatBytes(source.file.size, locale)}`,
             }
           : null
       }
@@ -196,15 +202,16 @@ export default function WatermarkWorkspace() {
                 </div>
                 <div className="mt-3 px-1">{imageInfo}</div>
                 <p className="mt-3 px-1 text-xs leading-5 text-muted">
-                  Drag the watermark to move it. Arrow keys move 1 px; Shift moves 10 px.
+                  {' '}
+                  {t('dragTheWatermarkToMoveItArrowKeys')}{' '}
                 </p>
               </div>
               <div className="min-w-0 p-5 sm:p-6">
                 <fieldset disabled={!!busy}>
-                  <legend className="mb-4 text-sm font-semibold">Watermark</legend>
+                  <legend className="mb-4 text-sm font-semibold">{t('watermark')}</legend>
                   <div
                     role="group"
-                    aria-label="Watermark type"
+                    aria-label={t('watermarkType')}
                     className="mb-5 grid grid-cols-2 gap-1 rounded-lg border border-line bg-canvas p-1"
                   >
                     {(['text', 'logo'] as const).map((kind) => (
@@ -218,20 +225,21 @@ export default function WatermarkWorkspace() {
                             change({ kind, size: kind === 'text' ? 6 : 25 });
                         }}
                       >
-                        {kind === 'text' ? 'Text' : 'Logo'}
+                        {kind === 'text' ? t('text') : t('logo')}
                       </button>
                     ))}
                   </div>
                   {settings.kind === 'text' ? (
                     <label className="block text-sm font-medium">
-                      Watermark text
+                      {' '}
+                      {t('watermarkText')}{' '}
                       <input
                         type="text"
                         name="watermark-text"
                         autoComplete="off"
                         maxLength={120}
                         value={settings.text}
-                        placeholder="Your name or brand…"
+                        placeholder={t('watermarkTextPlaceholder')}
                         className="mt-2 min-h-11 w-full rounded-lg border border-line bg-surface px-3 font-normal"
                         onChange={(event) =>
                           change({ text: event.target.value.replace(/[\r\n\t]/g, ' ') })
@@ -245,7 +253,7 @@ export default function WatermarkWorkspace() {
                         type="file"
                         className="hidden"
                         accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-                        aria-label="Choose watermark logo"
+                        aria-label={t('chooseWatermarkLogo')}
                         onChange={(event) => {
                           const file = event.currentTarget.files?.[0];
                           event.currentTarget.value = '';
@@ -257,7 +265,7 @@ export default function WatermarkWorkspace() {
                         className={`${secondaryButton} w-full`}
                         onClick={() => logoInput.current?.click()}
                       >
-                        {logo ? 'Change logo' : 'Choose logo'}
+                        {logo ? t('changeLogo') : t('chooseLogo')}
                       </button>
                       {logo ? (
                         <p className="mt-2 truncate text-xs text-muted" title={logo.file.name}>
@@ -265,7 +273,8 @@ export default function WatermarkWorkspace() {
                         </p>
                       ) : (
                         <p className="mt-2 text-xs text-muted">
-                          JPG, PNG or WebP. PNG keeps transparent areas.
+                          {' '}
+                          {t('jpgPngOrWebpPngKeepsTransparentAreas')}{' '}
                         </p>
                       )}
                     </div>
@@ -275,10 +284,16 @@ export default function WatermarkWorkspace() {
                       className="flex items-center justify-between text-sm"
                       htmlFor="watermark-size"
                     >
-                      Size <span className="font-mono text-xs">{settings.size}%</span>
+                      {' '}
+                      {t('size')}{' '}
+                      <span className="font-mono text-xs">
+                        {new Intl.NumberFormat(locale, { style: 'percent' }).format(
+                          settings.size / 100,
+                        )}
+                      </span>
                     </label>
                     <input
-                      aria-label="Size"
+                      aria-label={t('size')}
                       id="watermark-size"
                       type="range"
                       min={settings.kind === 'text' ? 2 : 5}
@@ -291,10 +306,16 @@ export default function WatermarkWorkspace() {
                       className="flex items-center justify-between text-sm"
                       htmlFor="watermark-opacity"
                     >
-                      Opacity <span className="font-mono text-xs">{settings.opacity}%</span>
+                      {' '}
+                      {t('opacity')}{' '}
+                      <span className="font-mono text-xs">
+                        {new Intl.NumberFormat(locale, { style: 'percent' }).format(
+                          settings.opacity / 100,
+                        )}
+                      </span>
                     </label>
                     <input
-                      aria-label="Opacity"
+                      aria-label={t('opacity')}
                       id="watermark-opacity"
                       type="range"
                       min="10"
@@ -307,7 +328,8 @@ export default function WatermarkWorkspace() {
                   <div className="mt-3 flex items-start justify-between gap-5">
                     <div>
                       <p id="watermark-position" className="mb-2 text-sm">
-                        Position
+                        {' '}
+                        {t('position')}{' '}
                       </p>
                       <div
                         role="group"
@@ -347,9 +369,10 @@ export default function WatermarkWorkspace() {
                     </div>
                     {settings.kind === 'text' && (
                       <label className="text-sm">
-                        Color
+                        {' '}
+                        {t('color')}{' '}
                         <input
-                          aria-label="Text color"
+                          aria-label={t('textColor')}
                           type="color"
                           value={settings.color}
                           onChange={(event) => change({ color: event.target.value })}
@@ -359,12 +382,14 @@ export default function WatermarkWorkspace() {
                     )}
                   </div>
                   <details className="mt-5 border-t border-line pt-3 text-xs text-muted">
-                    <summary className="min-h-7 cursor-pointer">Output settings</summary>
+                    <summary className="min-h-7 cursor-pointer">{t('outputSettings')}</summary>
                     {source.image.format !== 'image/png' && (
                       <label className="mt-3 block">
-                        Quality · {quality}%
+                        {' '}
+                        {t('quality2')}{' '}
+                        {new Intl.NumberFormat(locale, { style: 'percent' }).format(quality / 100)}
                         <input
-                          aria-label="Quality"
+                          aria-label={t('quality')}
                           type="range"
                           min="10"
                           max="100"
@@ -378,34 +403,36 @@ export default function WatermarkWorkspace() {
                       </label>
                     )}
                     <p className="mt-2 leading-5">
-                      Original format and resolution. Long text shrinks to fit. Text size is
-                      relative to the shorter image edge; logo size to its width.
+                      {' '}
+                      {t('originalFormatAndResolutionLongTextShrinksTo')}{' '}
                     </p>
                   </details>
                 </fieldset>
                 {result ? (
                   <div className="mt-5 border-t border-line pt-4">
                     <p className="text-sm font-medium">
-                      {formatLabel(source.image.format)} · {formatBytes(result.size)}
+                      {formatLabel(source.image.format)} · {formatBytes(result.size, locale)}
                     </p>
                     {result.size > source.file.size && (
                       <p className="mt-2 text-xs text-muted">
-                        The saved file is larger than your original.
+                        {' '}
+                        {t('theSavedFileIsLargerThanYourOriginal')}{' '}
                       </p>
                     )}
                     <a
                       ref={download}
                       href={result.url}
-                      download={watermarkedFilename(source.file.name, source.image.format)}
+                      download={watermarkedFilename(
+                        source.file.name,
+                        source.image.format,
+                        locale === 'fr' ? 'filigrane' : 'watermarked',
+                      )}
                       className={`${primaryButton} mt-4 w-full`}
                     >
-                      Download watermarked image
+                      {' '}
+                      {t('downloadWatermarkedImage')}{' '}
                     </a>
-                    <FileDetails>
-                      One watermark is baked into the image. PNG and WebP keep transparency.
-                      Re-encoding can change quality, color profiles and file size. EXIF metadata
-                      including GPS is removed.
-                    </FileDetails>
+                    <FileDetails> {t('oneWatermarkIsBakedIntoTheImagePng')} </FileDetails>
                   </div>
                 ) : (
                   <>
@@ -415,13 +442,13 @@ export default function WatermarkWorkspace() {
                       onClick={() => void apply()}
                       className={`${primaryButton} mt-5 w-full`}
                     >
-                      {busy === 'saving' ? 'Applying…' : 'Apply watermark'}
+                      {busy === 'saving' ? t('applying') : t('applyWatermark')}
                     </button>
                     {!ready && (
                       <p className="mt-3 text-xs text-muted">
                         {settings.kind === 'text'
-                          ? 'Enter your text to get started.'
-                          : 'Choose a logo to get started.'}
+                          ? t('enterYourTextToGetStarted')
+                          : t('chooseALogoToGetStarted')}
                       </p>
                     )}
                   </>
@@ -431,23 +458,23 @@ export default function WatermarkWorkspace() {
           )}
           <p
             role="status"
-            aria-label="Watermark status"
+            aria-label={t('watermarkStatus')}
             aria-live="polite"
             className={busy ? 'border-t border-line px-5 py-3 text-sm text-muted' : 'sr-only'}
           >
             {busy === 'reading'
-              ? 'Opening image…'
+              ? t('openingImage')
               : busy === 'logo'
-                ? 'Opening logo…'
+                ? t('openingLogo')
                 : busy === 'saving'
-                  ? 'Applying watermark…'
+                  ? t('applyingWatermark')
                   : result
-                    ? 'Ready to download.'
+                    ? t('readyToDownload')
                     : ''}
           </p>
           {error && (
             <p role="alert" className="border-t border-line px-5 py-4 text-sm">
-              <strong>Couldn’t finish.</strong> {error}
+              <strong>{t('couldnTFinish')}</strong> {error}
             </p>
           )}
         </>

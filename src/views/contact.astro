@@ -1,0 +1,37 @@
+---
+import { pageLocale, getTranslator } from '../i18n/server';
+import { localePath } from '../config/routes';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import { site } from '../config/site';
+import InfoLayout from '../layouts/InfoLayout.astro';
+---
+
+<InfoLayout
+  title={t('contact')}
+  description={t('contactImagefoldWithAQuestionBugReportTool')}
+  summary={t('aQuestionAnIdeaOrSomethingNotWorking')}
+>
+  <section>
+    <h2>{t('emailImagefold')}</h2>
+    <p>
+      <a class="inline-flex min-h-11 items-center font-medium" href={`mailto:${site.contactEmail}`}>
+        {site.contactEmail}
+      </a>
+    </p>
+    <p>{t('useThisAddressForSupportFeedbackAndPrivacy')}</p>
+  </section>
+  <section>
+    <h2>{t('reportingAProblem')}</h2>
+    <p>{t('tellUsWhichToolYouUsedWhatYou')}</p>
+    <p>{t('youDoNotNeedToSendYourOriginal')}</p>
+  </section>
+  <section>
+    <h2>{t('privacyQuestions')}</h2>
+    <p>
+      {' '}
+      {t('readOur')} <a href={localePath('/privacy/', locale)}>{t('privacyPolicy')}</a>{' '}
+      {t('forHowImagefoldProcessesImagesAndWebsiteTraffic')}{' '}
+    </p>
+  </section>
+</InfoLayout>

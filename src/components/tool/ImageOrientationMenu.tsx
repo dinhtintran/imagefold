@@ -1,3 +1,4 @@
+import { useToolLocale } from '../../i18n/ToolLocale';
 import { useEffect, useId, useRef, useState } from 'react';
 import { hasRotation, originalRotation, turnImage, type Rotation } from '../../lib/image/rotate';
 
@@ -13,6 +14,7 @@ export default function ImageOrientationMenu({
   onChange,
   disabled,
 }: ImageOrientationControl) {
+  const { t } = useToolLocale();
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -54,7 +56,8 @@ export default function ImageOrientationMenu({
       <button
         ref={button}
         type="button"
-        aria-label="Rotate image"
+        data-input-rotation
+        aria-label={t('rotateImage')}
         popoverTarget={id}
         disabled={disabled}
         className="group relative flex size-11 items-center justify-center rounded-md text-muted hover:bg-accent-soft hover:text-accent disabled:cursor-wait disabled:opacity-40"
@@ -88,7 +91,8 @@ export default function ImageOrientationMenu({
           aria-hidden="true"
           className={`${open ? 'hidden' : ''} pointer-events-none absolute top-full right-0 mt-2 w-max rounded-md bg-ink px-2 py-1 text-xs font-medium text-surface opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100`}
         >
-          Rotate & flip
+          {' '}
+          {t('rotateFlip')}{' '}
         </span>
       </button>
       <div
@@ -96,25 +100,25 @@ export default function ImageOrientationMenu({
         id={id}
         popover="auto"
         role="group"
-        aria-label="Rotate and flip input"
+        aria-label={t('rotateAndFlipInput')}
         onToggle={(event) => setOpen(event.newState === 'open')}
         style={position}
         className="fixed m-0 max-h-[calc(100dvh-16px)] w-56 overflow-y-auto rounded-xl border border-line bg-surface p-2 text-ink shadow-lift"
       >
-        <p className="px-2 py-1 text-xs font-semibold text-muted">Rotate & flip input</p>
+        <p className="px-2 py-1 text-xs font-semibold text-muted">{t('rotateFlipInput')}</p>
         {[
-          { label: 'Rotate left 90°', action: () => choose(turnImage(value, -1)) },
-          { label: 'Rotate right 90°', action: () => choose(turnImage(value, 1)) },
+          { label: t('rotateLeft90'), action: () => choose(turnImage(value, -1)) },
+          { label: t('rotateRight90'), action: () => choose(turnImage(value, 1)) },
           {
-            label: 'Flip horizontally',
+            label: t('flipHorizontally'),
             action: () => choose({ ...value, horizontal: !value.horizontal }),
           },
           {
-            label: 'Flip vertically',
+            label: t('flipVertically'),
             action: () => choose({ ...value, vertical: !value.vertical }),
           },
           {
-            label: 'Restore orientation',
+            label: t('restoreOrientation'),
             action: () => choose(originalRotation),
             disabled: !hasRotation(value),
           },

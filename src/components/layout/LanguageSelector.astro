@@ -1,0 +1,153 @@
+---
+import { getTranslator, pageLocale } from '../../i18n/server';
+import { locales } from '../../config/locales';
+import { localePath, isPublicRoute } from '../../config/routes';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+const path = isPublicRoute(Astro.url.pathname) ? Astro.url.pathname : '/';
+---
+
+<div data-language-selector class="relative text-sm">
+  <details class="group w-fit">
+    <summary
+      class="hover:text-accent flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md px-2 font-medium [&::-webkit-details-marker]:hidden"
+      aria-label={t('languageName', { name: locales[locale].name })}
+    >
+      <svg
+        aria-hidden="true"
+        class="size-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </svg>
+      {locales[locale].name}
+      <svg
+        aria-hidden="true"
+        class="size-3 transition-transform group-open:rotate-180"
+        viewBox="0 0 12 12"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path d="m3 7 3-3 3 3" />
+      </svg>
+    </summary>
+    <ul class="border-line bg-surface absolute bottom-full left-0 z-30 mb-2 min-w-44 rounded-lg border p-1 shadow-lift">
+      {Object.entries(locales).map(([code, language]) => (
+        <li>
+          {code === locale ? (
+            <span
+              lang={code}
+              aria-current="true"
+              class="bg-canvas flex min-h-11 items-center justify-between gap-6 rounded-md px-3"
+            >
+              {language.name}
+              <span aria-hidden="true">✓</span>
+            </span>
+          ) : (
+            <a
+              data-language-link
+              lang={code}
+              hreflang={code}
+              href={localePath(path, code as keyof typeof locales)}
+              class="hover:bg-canvas flex min-h-11 items-center rounded-md px-3"
+            >
+              {language.name}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </details>
+  <div
+    data-language-confirm
+    hidden
+    class="border-line bg-canvas mt-2 max-w-md rounded-lg border p-4"
+  >
+    <p id="language-warning" tabindex="-1" class="text-muted leading-6">
+      {t('switchWarning')}
+    </p>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button
+        data-language-cancel
+        class="border-line bg-surface min-h-11 rounded-md border px-3 font-medium"
+      >
+        {t('stayHere')}
+      </button>
+      <a
+        data-language-continue
+        href={localePath(path, locale === 'fr' ? 'en' : 'fr')}
+        class="bg-ink text-surface hover:bg-accent inline-flex min-h-11 items-center rounded-md px-3 font-medium"
+      >
+        {t('switchLanguage')}
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-language-selector]');
+  const menu = root?.querySelector('details');
+  const summary = menu?.querySelector('summary');
+  const confirmation = root?.querySelector<HTMLElement>('[data-language-confirm]');
+  // Keep public campaign attribution and static section anchors, never image/edit state.
+  const currentUrl = new URL(window.location.href);
+  let section: HTMLElement | null = null;
+  try {
+    section = document.getElementById(decodeURIComponent(currentUrl.hash.slice(1)));
+  } catch {
+    // A malformed or non-existent fragment is discarded.
+  }
+  root
+    ?.querySelectorAll<HTMLAnchorElement>('[data-language-link], [data-language-continue]')
+    .forEach((link) => {
+      const target = new URL(link.href);
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+        for (const value of currentUrl.searchParams.getAll(key))
+          target.searchParams.append(key, value);
+      }
+      if (section && !section.closest('astro-island')) target.hash = currentUrl.hash;
+      link.href = target.pathname + target.search + target.hash;
+    });
+  let triggeringLink: HTMLAnchorElement | null = null;
+  root?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !(event instanceof MouseEvent)) return;
+    const link = event.target.closest<HTMLAnchorElement>('[data-language-link]');
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    if (!document.querySelector('[data-has-local-work="true"]')) return;
+    event.preventDefault();
+    triggeringLink = link;
+    if (menu) menu.open = false;
+    const next = root.querySelector<HTMLAnchorElement>('[data-language-continue]');
+    if (next) next.href = link.href;
+    if (confirmation) confirmation.hidden = false;
+    root.querySelector<HTMLElement>('#language-warning')?.focus({ preventScroll: true });
+  });
+  function cancel() {
+    if (confirmation) confirmation.hidden = true;
+    if (menu && triggeringLink) {
+      menu.open = true;
+      triggeringLink.focus({ preventScroll: true });
+    } else summary?.focus({ preventScroll: true });
+  }
+  root?.querySelector('[data-language-cancel]')?.addEventListener('click', cancel);
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (confirmation && !confirmation.hidden) {
+      event.preventDefault();
+      cancel();
+    } else if (menu?.open) {
+      menu.open = false;
+      summary?.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (menu?.open && event.target instanceof Node && !root?.contains(event.target))
+      menu.open = false;
+  });
+</script>

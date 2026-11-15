@@ -1,3 +1,4 @@
+import { ToolLocaleProvider, type ToolLocaleProps, useToolLocale } from '../../i18n/ToolLocale';
 import { loadOrientedImage, originalRotation, type Rotation } from '../../lib/image/rotate';
 import { useEffect, useId, useRef, useState } from 'react';
 import FileDetails from './FileDetails';
@@ -26,13 +27,21 @@ interface ConversionResult {
   size: number;
   format: ImageFormat;
 }
-const formats: { format: ImageFormat; description: string }[] = [
-  { format: 'image/jpeg', description: 'Widely compatible' },
-  { format: 'image/png', description: 'Lossless, keeps transparency' },
-  { format: 'image/webp', description: 'Compact, keeps transparency' },
-];
 
-export default function ConverterWorkspace() {
+export default function ConverterWorkspace(props: ToolLocaleProps) {
+  return (
+    <ToolLocaleProvider {...props}>
+      <Workspace />
+    </ToolLocaleProvider>
+  );
+}
+function Workspace() {
+  const { t, locale, errorText } = useToolLocale();
+  const formats: { format: ImageFormat; description: string }[] = [
+    { format: 'image/jpeg', description: t('widelyCompatible') },
+    { format: 'image/png', description: t('losslessKeepsTransparency') },
+    { format: 'image/webp', description: t('compactKeepsTransparency') },
+  ];
   const qualityId = useId();
   const backgroundId = useId();
   const formatId = useId();
@@ -66,9 +75,7 @@ export default function ConverterWorkspace() {
       .catch(() => {
         if (active) {
           setSupported([]);
-          setError(
-            'Your browser could not check image format support. Try reloading or using another browser.',
-          );
+          setError(t('yourBrowserCouldNotCheckImageFormatSupport'));
         }
       });
     const ownedResources = resources.current;
@@ -106,7 +113,7 @@ export default function ConverterWorkspace() {
   }
   async function selectFiles(files: File[]) {
     if (files.length !== 1) {
-      setError('Choose one image at a time. Batch conversion is not available.');
+      setError(t('chooseOneImageAtATimeBatchConversion'));
       return;
     }
     const file = files[0]!;
@@ -128,8 +135,8 @@ export default function ConverterWorkspace() {
       if (request !== operation.current) return;
       setError(
         cause instanceof ImageProcessingError
-          ? cause.message
-          : 'This image could not be read. Try another image.',
+          ? errorText(cause)
+          : t('thisImageCouldNotBeReadTryAnother'),
       );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -159,8 +166,8 @@ export default function ConverterWorkspace() {
       if (request === operation.current)
         setError(
           cause instanceof ImageProcessingError
-            ? cause.message
-            : 'The image could not be rotated. Try again or choose a smaller image.',
+            ? errorText(cause)
+            : t('theImageCouldNotBeRotatedTryAgain'),
         );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -185,8 +192,8 @@ export default function ConverterWorkspace() {
       if (request !== operation.current) return;
       setError(
         cause instanceof ImageProcessingError
-          ? cause.message
-          : 'Something interrupted conversion. Try again or choose a smaller image.',
+          ? errorText(cause)
+          : t('somethingInterruptedConversionTryAgainOrChooseA'),
       );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -194,13 +201,13 @@ export default function ConverterWorkspace() {
   }
   const status =
     busy === 'reading'
-      ? 'Reading your image…'
+      ? t('readingYourImage')
       : busy === 'converting'
-        ? 'Converting on your device…'
+        ? t('convertingOnYourDevice')
         : result
-          ? `${formatLabel(result.format)} image ready. Dimensions unchanged.`
+          ? t('convertedReady', { format: formatLabel(result.format) })
           : selected && !error
-            ? 'Choose your output format, then convert.'
+            ? t('chooseYourOutputFormatThenConvert')
             : '';
 
   return (
@@ -209,7 +216,7 @@ export default function ConverterWorkspace() {
         selected
           ? {
               name: selected.file.name,
-              details: `${formatLabel(selected.format)} · ${selected.width.toLocaleString('en')} × ${selected.height.toLocaleString('en')} px · ${formatBytes(selected.file.size)}`,
+              details: `${formatLabel(selected.format)} · ${selected.width.toLocaleString(locale)} × ${selected.height.toLocaleString(locale)} px · ${formatBytes(selected.file.size, locale)}`,
             }
           : null
       }
@@ -239,9 +246,9 @@ export default function ConverterWorkspace() {
                 />
               </div>
               <div className="min-w-0 p-5 sm:p-6">
-                <h3 className="text-sm font-semibold">Conversion settings</h3>
+                <h3 className="text-sm font-semibold">{t('conversionSettings')}</h3>
                 <fieldset className="mt-5" disabled={!!busy} aria-describedby={`${formatId}-help`}>
-                  <legend className="text-sm font-medium">Convert to</legend>
+                  <legend className="text-sm font-medium">{t('convertTo')}</legend>
                   <div className="mt-3 grid grid-cols-3 gap-2">
                     {formats.map((item) => {
                       const isOriginal = item.format === selected.format;
@@ -273,11 +280,11 @@ export default function ConverterWorkspace() {
                           </span>
                           <span className="pointer-events-none mt-1 font-mono text-[11px]">
                             {isOriginal
-                              ? 'Original'
+                              ? t('original')
                               : unavailable
                                 ? supported
-                                  ? 'Unavailable'
-                                  : 'Checking…'
+                                  ? t('unavailable')
+                                  : t('checking')
                                 : ''}
                           </span>
                         </label>
@@ -290,13 +297,15 @@ export default function ConverterWorkspace() {
                 </fieldset>
                 {supported && !supported.includes('image/webp') && (
                   <p className="mt-2 text-xs leading-6 text-muted">
-                    This browser cannot create WebP. Use JPG or PNG, or try another browser.
+                    {' '}
+                    {t('thisBrowserCannotCreateWebpUseJpgOr')}{' '}
                   </p>
                 )}
                 {format === 'image/jpeg' && (
                   <div className="mt-5">
                     <label htmlFor={backgroundId} className="text-sm font-medium">
-                      JPG background
+                      {' '}
+                      {t('jpgBackground')}{' '}
                     </label>
                     <div className="mt-3 flex items-center gap-3">
                       <input
@@ -316,7 +325,8 @@ export default function ConverterWorkspace() {
                       </output>
                     </div>
                     <p className="mt-2 text-xs leading-6 text-muted">
-                      Replaces transparency. Default: white.
+                      {' '}
+                      {t('replacesTransparencyDefaultWhite')}{' '}
                     </p>
                   </div>
                 )}
@@ -324,13 +334,14 @@ export default function ConverterWorkspace() {
                   <div className="mt-5">
                     <div className="flex justify-between gap-3">
                       <label htmlFor={qualityId} className="text-sm font-medium">
-                        Quality
+                        {' '}
+                        {t('quality')}{' '}
                       </label>
                       <output
                         htmlFor={qualityId}
                         className="font-mono text-sm font-medium text-ink tabular-nums"
                       >
-                        {quality}%
+                        {new Intl.NumberFormat(locale, { style: 'percent' }).format(quality / 100)}
                       </output>
                     </div>
                     <input
@@ -350,12 +361,14 @@ export default function ConverterWorkspace() {
                       }}
                     />
                     <p id={`${qualityId}-help`} className="text-xs leading-6 text-muted">
-                      Lower quality can reduce size and detail.
+                      {' '}
+                      {t('lowerQualityCanReduceSizeAndDetail')}{' '}
                     </p>
                   </div>
                 ) : (
                   <p className="mt-5 rounded-xl bg-canvas p-4 text-sm leading-6 text-muted">
-                    Lossless with transparency. File size may increase.
+                    {' '}
+                    {t('losslessWithTransparencyFileSizeMayIncrease')}{' '}
                   </p>
                 )}
                 {!result && (
@@ -365,7 +378,9 @@ export default function ConverterWorkspace() {
                     disabled={!!busy || !supported?.includes(format)}
                     onClick={() => void convert()}
                   >
-                    {busy === 'converting' ? 'Converting…' : `Convert to ${formatLabel(format)}`}
+                    {busy === 'converting'
+                      ? t('converting')
+                      : t('convertToFormat', { format: formatLabel(format) })}
                   </button>
                 )}
                 {result && (
@@ -373,36 +388,44 @@ export default function ConverterWorkspace() {
                     <dl className="grid grid-cols-2 gap-3 text-sm">
                       <div>
                         <dt className="text-xs text-muted">
-                          Original · {formatLabel(selected.format)}
+                          {' '}
+                          {t('original2')} {formatLabel(selected.format)}
                         </dt>
                         <dd className="mt-1 font-mono font-medium tabular-nums">
-                          {formatBytes(selected.file.size)}
+                          {formatBytes(selected.file.size, locale)}
                         </dd>
                       </div>
                       <div>
                         <dt className="text-xs text-muted">
-                          Converted · {formatLabel(result.format)}
+                          {' '}
+                          {t('converted')} {formatLabel(result.format)}
                         </dt>
                         <dd className="mt-1 font-mono font-medium tabular-nums">
-                          {formatBytes(result.size)}
+                          {formatBytes(result.size, locale)}
                         </dd>
                       </div>
                     </dl>
                     <p className="mt-4 rounded-xl bg-accent-soft p-3 text-sm leading-6">
-                      {formatLabel(selected.format)} → {formatLabel(result.format)}. Dimensions
-                      unchanged.
-                      {result.size > selected.file.size ? ' This format made a larger file.' : ''}
+                      {formatLabel(selected.format)} → {formatLabel(result.format)}
+                      {t('dimensionsUnchanged2')}{' '}
+                      {result.size > selected.file.size ? t('thisFormatMadeALargerFile') : ''}
                     </p>
                     <a
                       ref={downloadLink}
                       href={result.url}
-                      download={convertedFilename(selected.file.name, result.format)}
+                      download={convertedFilename(
+                        selected.file.name,
+                        result.format,
+                        locale === 'fr' ? 'convertie' : 'converted',
+                      )}
                       className={`${primaryButton} mt-4 w-full`}
                     >
-                      Download {formatLabel(result.format)}
+                      {' '}
+                      {t('download')} {formatLabel(result.format)}
                     </a>
                     <FileDetails>
-                      Re-encoding removes EXIF metadata, including GPS. Color profiles may change.
+                      {' '}
+                      {t('reEncodingRemovesExifMetadataIncludingGpsColor')}{' '}
                     </FileDetails>
                   </div>
                 )}
@@ -411,7 +434,7 @@ export default function ConverterWorkspace() {
           )}
           <p
             role="status"
-            aria-label="Conversion status"
+            aria-label={t('conversionStatus')}
             aria-live="polite"
             aria-atomic="true"
             className={
@@ -422,7 +445,7 @@ export default function ConverterWorkspace() {
           </p>
           {error && (
             <div role="alert" className="border-t border-line px-5 py-4 text-sm leading-6 sm:px-6">
-              <strong className="font-semibold">Couldn’t finish.</strong> {error}
+              <strong className="font-semibold">{t('couldnTFinish')}</strong> {error}
             </div>
           )}
         </>

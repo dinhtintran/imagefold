@@ -1,3 +1,4 @@
+import { useToolLocale } from '../../i18n/ToolLocale';
 import { useId, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 
 interface Props {
@@ -19,6 +20,13 @@ export default function ImagePreview({
   height,
   resultLabel = 'Compressed',
 }: Props) {
+  const { t, locale } = useToolLocale();
+  const label =
+    resultLabel === 'Compressed'
+      ? t('compressed')
+      : resultLabel === 'Converted'
+        ? t('converted')
+        : t('processed');
   const helpId = useId();
   const [position, setPosition] = useState(50);
 
@@ -58,8 +66,8 @@ export default function ImagePreview({
   return (
     <figure>
       <div className="mb-2 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold">{compressed ? 'Compare images' : 'Preview'}</h3>
-        {compressed && <span className="text-xs text-muted">Drag to compare</span>}
+        <h3 className="text-sm font-semibold">{compressed ? t('compareImages') : t('preview')}</h3>
+        {compressed && <span className="text-xs text-muted">{t('dragToCompare')}</span>}
       </div>
       <div className="relative h-64 overflow-hidden rounded-lg border border-line bg-checker sm:h-80">
         {actions}
@@ -67,7 +75,7 @@ export default function ImagePreview({
           <>
             <img
               src={compressed}
-              alt={`${resultLabel} image preview`}
+              alt={t('resultImagePreview', { label })}
               width={width}
               height={height}
               draggable={false}
@@ -79,7 +87,7 @@ export default function ImagePreview({
             >
               <img
                 src={original}
-                alt="Original image preview"
+                alt={t('originalImagePreview')}
                 width={width}
                 height={height}
                 draggable={false}
@@ -93,23 +101,28 @@ export default function ImagePreview({
               <span
                 className={`rounded border border-line bg-surface px-2 py-0.5 font-mono text-[11px] font-medium ${position < 15 ? 'invisible' : ''}`}
               >
-                Original
+                {' '}
+                {t('original')}{' '}
               </span>
               <span
                 className={`rounded border border-line bg-surface px-2 py-0.5 font-mono text-[11px] font-medium ${position > 85 ? 'invisible' : ''}`}
               >
-                {resultLabel}
+                {label}
               </span>
             </div>
             <div
               role="slider"
               tabIndex={0}
-              aria-label="Image comparison"
+              aria-label={t('imageComparison')}
               aria-orientation="horizontal"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={position}
-              aria-valuetext={`${position}% original, ${100 - position}% ${resultLabel.toLowerCase()}`}
+              aria-valuetext={t('comparisonValue', {
+                original: position,
+                processed: 100 - position,
+                label: label.toLocaleLowerCase(locale),
+              })}
               aria-describedby={helpId}
               className="absolute inset-0 cursor-ew-resize touch-pan-y select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
               onPointerDown={(event) => {
@@ -151,7 +164,7 @@ export default function ImagePreview({
         ) : (
           <img
             src={original}
-            alt="Original image preview"
+            alt={t('originalImagePreview')}
             width={width}
             height={height}
             className="size-full object-contain p-3"
@@ -161,8 +174,8 @@ export default function ImagePreview({
       <figcaption className="mt-3">
         {info}
         <p id={helpId} className="sr-only">
-          Drag left or right to compare. Use arrow keys for fine adjustments. Downloads keep the
-          original dimensions.
+          {' '}
+          {t('dragLeftOrRightToCompareUseArrow')}{' '}
         </p>
       </figcaption>
     </figure>

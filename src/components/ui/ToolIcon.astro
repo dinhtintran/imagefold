@@ -20,7 +20,7 @@ const icons: Record<ToolId, string> = { compress, resize, crop, convert, rotate,
   style={{ width: `${size}px`, height: `${size}px` }}
   aria-hidden="true"
 >
-  <Fragment set:html={icons[id]} />
+  <Fragment set:html={icons[id].replace(/<title>[\s\S]*?<\/title>/g, '')} />
 </span>
 <style>
   .tool-icon :global(svg) {

@@ -1,3 +1,4 @@
+import { useToolLocale } from '../../i18n/ToolLocale';
 import { useEffect, useRef, useState } from 'react';
 import type { LoadedImage } from '../../lib/image/image';
 import {
@@ -26,6 +27,7 @@ export default function WatermarkPreview({
   onPosition,
   onError,
 }: Props) {
+  const { t, errorText } = useToolLocale();
   const canvas = useRef<HTMLCanvasElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const drag = useRef<{
@@ -46,7 +48,7 @@ export default function WatermarkPreview({
       } catch (cause) {
         if (active) {
           setBounds(null);
-          onError(cause instanceof Error ? cause.message : 'Could not preview this watermark.');
+          onError(cause instanceof Error ? errorText(cause) : t('couldNotPreviewThisWatermark'));
         }
       }
     })();
@@ -65,7 +67,7 @@ export default function WatermarkPreview({
     >
       <canvas
         ref={canvas}
-        aria-label="Watermark preview"
+        aria-label={t('watermarkPreview')}
         className={`block h-auto w-full ${resultUrl ? 'invisible' : ''}`}
         style={{ aspectRatio: `${image.width}/${image.height}` }}
       />
@@ -74,14 +76,14 @@ export default function WatermarkPreview({
           width={image.width}
           height={image.height}
           src={resultUrl}
-          alt="Saved watermarked image"
+          alt={t('savedWatermarkedImage')}
           className="absolute inset-0 h-full w-full object-contain"
         />
       )}
       {bounds && (
         <button
           type="button"
-          aria-label="Move watermark"
+          aria-label={t('moveWatermark')}
           disabled={disabled}
           className="absolute min-h-11 min-w-11 cursor-move touch-none rounded-sm border border-dashed border-accent bg-transparent select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           style={{

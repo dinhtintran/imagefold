@@ -1,3 +1,4 @@
+import { ToolLocaleProvider, type ToolLocaleProps, useToolLocale } from '../../i18n/ToolLocale';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import ImagePreview from './ImagePreview';
@@ -39,7 +40,15 @@ interface CompressionResult {
   savedPercent: number;
 }
 
-export default function CompressorWorkspace() {
+export default function CompressorWorkspace(props: ToolLocaleProps) {
+  return (
+    <ToolLocaleProvider {...props}>
+      <Workspace />
+    </ToolLocaleProvider>
+  );
+}
+function Workspace() {
+  const { t, locale, errorText } = useToolLocale();
   const qualityId = useId();
   const operation = useRef(0);
   const downloadLink = useRef<HTMLAnchorElement>(null);
@@ -134,8 +143,8 @@ export default function CompressorWorkspace() {
       if (request !== operation.current) return;
       setError(
         cause instanceof ImageProcessingError
-          ? cause.message
-          : 'Something interrupted compression. Try again or choose a smaller image.',
+          ? errorText(cause)
+          : t('somethingInterruptedCompressionTryAgainOrChooseA'),
       );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -144,7 +153,7 @@ export default function CompressorWorkspace() {
 
   async function selectFiles(files: File[]) {
     if (files.length !== 1) {
-      setError('Choose one image at a time. Batch compression is not available.');
+      setError(t('chooseOneImageAtATimeBatchCompression'));
       return;
     }
     const file = files[0]!;
@@ -176,8 +185,8 @@ export default function CompressorWorkspace() {
       setBusy(null);
       setError(
         cause instanceof ImageProcessingError
-          ? cause.message
-          : 'This image could not be read. Try choosing it again.',
+          ? errorText(cause)
+          : t('thisImageCouldNotBeReadTryChoosing'),
       );
     }
   }
@@ -213,8 +222,8 @@ export default function CompressorWorkspace() {
         setBusy(null);
         setError(
           cause instanceof ImageProcessingError
-            ? cause.message
-            : 'The image could not be rotated. Try another image.',
+            ? errorText(cause)
+            : t('theImageCouldNotBeRotatedTryAnother'),
         );
       }
     }
@@ -224,17 +233,22 @@ export default function CompressorWorkspace() {
     error && !busy
       ? ''
       : busy === 'reading'
-        ? 'Reading your image…'
+        ? t('readingYourImage')
         : busy === 'compressing'
-          ? 'Compressing on your device…'
+          ? t('compressingOnYourDevice')
           : result?.edited && result.savedPercent === 0
-            ? 'Rotated image ready. The file did not get smaller.'
+            ? t('rotatedImageReadyTheFileDidNotGet')
             : result?.url
-              ? `Compressed image ready. ${result.savedPercent < 1 ? 'Less than 1' : Math.floor(result.savedPercent)}% smaller.`
+              ? t('compressedReady', {
+                  percent:
+                    result.savedPercent < 1
+                      ? t('lessThan1')
+                      : Math.floor(result.savedPercent).toLocaleString(locale),
+                })
               : result
-                ? 'No smaller file at this setting. Your original has been kept.'
+                ? t('noSmallerFileAtThisSettingYourOriginal')
                 : selected
-                  ? 'Settings changed. Compress the image to see a new result.'
+                  ? t('settingsChangedCompressTheImageToSeeA')
                   : '';
   const isPng = selected?.format === 'image/png';
 
@@ -244,7 +258,7 @@ export default function CompressorWorkspace() {
         selected
           ? {
               name: selected.file.name,
-              details: `${formatLabel(selected.format)} · ${selected.width.toLocaleString('en')} × ${selected.height.toLocaleString('en')} px · ${formatBytes(selected.file.size)}`,
+              details: `${formatLabel(selected.format)} · ${selected.width.toLocaleString(locale)} × ${selected.height.toLocaleString(locale)} px · ${formatBytes(selected.file.size, locale)}`,
             }
           : null
       }
@@ -277,25 +291,29 @@ export default function CompressorWorkspace() {
                   />
                 </div>
                 <div className="min-w-0 p-5 sm:p-6">
-                  <h3 className="text-sm font-semibold">Compression settings</h3>
+                  <h3 className="text-sm font-semibold">{t('compressionSettings')}</h3>
                   {isPng ? (
                     <div className="mt-5 rounded-xl bg-canvas p-4 text-sm leading-6">
-                      <p className="font-medium">PNG keeps its original quality.</p>
+                      <p className="font-medium">{t('pngKeepsItsOriginalQuality')}</p>
                       <p className="mt-1 text-muted">
-                        Transparency stays intact. Already optimized PNGs may not get smaller.
+                        {' '}
+                        {t('transparencyStaysIntactAlreadyOptimizedPngsMayNot')}{' '}
                       </p>
                     </div>
                   ) : (
                     <div className="mt-6">
                       <div className="flex items-center justify-between gap-3">
                         <label htmlFor={qualityId} className="text-sm font-medium">
-                          Quality
+                          {' '}
+                          {t('quality')}{' '}
                         </label>
                         <output
                           htmlFor={qualityId}
                           className="font-mono text-sm font-medium text-ink tabular-nums"
                         >
-                          {quality}%
+                          {new Intl.NumberFormat(locale, { style: 'percent' }).format(
+                            quality / 100,
+                          )}
                         </output>
                       </div>
                       <input
@@ -315,11 +333,12 @@ export default function CompressorWorkspace() {
                         }}
                       />
                       <div className="flex justify-between text-xs text-muted">
-                        <span>Smaller file</span>
-                        <span>More detail</span>
+                        <span>{t('smallerFile')}</span>
+                        <span>{t('moreDetail')}</span>
                       </div>
                       <p id={`${qualityId}-help`} className="sr-only">
-                        Lower quality can reduce size and detail.
+                        {' '}
+                        {t('lowerQualityCanReduceSizeAndDetail')}{' '}
                       </p>
                     </div>
                   )}
@@ -334,26 +353,26 @@ export default function CompressorWorkspace() {
                           void processImage(image, selected.file, quality, ++operation.current);
                       }}
                     >
-                      {busy === 'compressing' ? 'Compressing…' : 'Compress image'}
+                      {busy === 'compressing' ? t('compressing') : t('compressImage')}
                     </button>
                   )}
                   <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-5 text-sm">
                     <div>
-                      <dt className="text-xs text-muted">Original</dt>
+                      <dt className="text-xs text-muted">{t('original')}</dt>
                       <dd className="mt-1 font-mono text-lg font-medium tabular-nums">
-                        {formatBytes(selected.file.size)}
+                        {formatBytes(selected.file.size, locale)}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-xs text-muted">
                         {result?.edited && result.savedPercent === 0
-                          ? 'Rotated'
+                          ? t('rotated')
                           : result?.url
-                            ? 'Compressed'
-                            : 'Output'}
+                            ? t('compressed')
+                            : t('output')}
                       </dt>
                       <dd className="mt-1 font-mono text-lg font-medium tabular-nums">
-                        {result ? formatBytes(result.size) : '—'}
+                        {result ? formatBytes(result.size, locale) : '—'}
                       </dd>
                     </div>
                   </dl>
@@ -361,29 +380,27 @@ export default function CompressorWorkspace() {
                     <div className="mt-5">
                       <p className="rounded-lg bg-accent-soft px-3 py-3 text-sm leading-6">
                         {result.edited && result.savedPercent === 0 ? (
-                          <>
-                            Rotation applied. The file did not get smaller. Download keeps your new
-                            orientation.
-                          </>
+                          <> {t('rotationAppliedTheFileDidNotGetSmaller')} </>
                         ) : result.url ? (
                           <>
                             <strong className="font-semibold text-accent">
                               {result.savedPercent < 1
-                                ? 'Less than 1'
-                                : Math.floor(result.savedPercent)}
-                              % smaller.
+                                ? t('lessThan1')
+                                : Math.floor(result.savedPercent)}{' '}
+                              {t('smaller')}{' '}
                             </strong>{' '}
-                            {result.edited ? 'Full resolution kept.' : 'Dimensions unchanged.'}
+                            {result.edited ? t('fullResolutionKept') : t('dimensionsUnchanged')}
                           </>
                         ) : (
                           <>
                             <strong className="font-medium">
-                              No smaller file at this setting.
+                              {' '}
+                              {t('noSmallerFileAtThisSetting')}{' '}
                             </strong>{' '}
-                            Your original has been kept.{' '}
+                            {t('yourOriginalHasBeenKept')}{' '}
                             {isPng
-                              ? 'This PNG may need a different format to get smaller.'
-                              : 'Try lowering the quality.'}
+                              ? t('thisPngMayNeedADifferentFormatTo')
+                              : t('tryLoweringTheQuality')}
                           </>
                         )}
                       </p>
@@ -393,22 +410,30 @@ export default function CompressorWorkspace() {
                         href={result.url ?? selected.originalUrl}
                         download={
                           result.edited && result.savedPercent === 0
-                            ? rotatedFilename(selected.file.name, selected.format)
+                            ? rotatedFilename(
+                                selected.file.name,
+                                selected.format,
+                                locale === 'fr' ? 'pivotee' : 'rotated',
+                              )
                             : result.url
-                              ? compressedFilename(selected.file.name, selected.format)
+                              ? compressedFilename(
+                                  selected.file.name,
+                                  selected.format,
+                                  locale === 'fr' ? 'compressee' : 'compressed',
+                                )
                               : selected.file.name
                         }
                       >
                         {result.edited && result.savedPercent === 0
-                          ? 'Download rotated image'
+                          ? t('downloadRotatedImage')
                           : result.url
-                            ? 'Download compressed image'
-                            : 'Download original'}
+                            ? t('downloadCompressedImage')
+                            : t('downloadOriginal')}
                       </a>
                       <FileDetails>
                         {result.url
-                          ? 'Re-encoding removes EXIF metadata, including GPS. Color profiles may change.'
-                          : 'The original download is unchanged, including any metadata it contains.'}
+                          ? t('reEncodingRemovesExifMetadataIncludingGpsColor')
+                          : t('theOriginalDownloadIsUnchangedIncludingAnyMetadata')}
                       </FileDetails>
                     </div>
                   )}
@@ -418,7 +443,7 @@ export default function CompressorWorkspace() {
           )}
           <p
             role="status"
-            aria-label="Compression status"
+            aria-label={t('compressionStatus')}
             aria-live="polite"
             aria-atomic="true"
             className={
@@ -434,7 +459,7 @@ export default function CompressorWorkspace() {
               role="alert"
               className="border-t border-line px-5 py-4 text-sm leading-6 text-ink sm:px-6"
             >
-              <strong className="font-semibold">Couldn’t finish. </strong>
+              <strong className="font-semibold">{t('couldnTFinish')} </strong>
               {error}
             </p>
           )}

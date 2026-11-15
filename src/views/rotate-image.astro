@@ -1,0 +1,50 @@
+---
+import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
+import { toolMessageKeys } from '../i18n/tool-keys';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import RotatorWorkspace from '../components/tool/RotatorWorkspace';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+
+<ToolLayout tool={getTool('rotate', locale)}>
+  <RotatorWorkspace
+    client:load
+    locale={locale}
+    messages={getToolMessages(locale, toolMessageKeys.rotator)}
+  />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">
+      {' '}
+      {t('enableJavascriptToRotateImagesInYourBrowser')}{' '}
+    </p>
+  </noscript>
+  <section slot="details" aria-labelledby="rotate-help" class="mx-auto max-w-4xl pt-3">
+    <h2 id="rotate-help" class="text-base font-semibold tracking-tight">
+      {' '}
+      {t('beforeYouRotate')}{' '}
+    </h2>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      <div>
+        <dt class="font-semibold">{t('whatCanIChange')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('turnLeftOrRightBy90Turn180')}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('willTheImageBeCropped')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('noA90Or270RotationSwapsWidth')}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('isRotationLossless')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          {' '}
+          {t('pngKeepsItsDecodedPixelsAndTransparencyJpg')}{' '}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('whichImagesAreSupported')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('oneStillJpgPngOrWebpUpTo5')}</dd>
+      </div>
+    </dl>
+  </section>
+</ToolLayout>

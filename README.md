@@ -16,7 +16,7 @@ The workspace puts the image first, with small change/reset icons on the preview
 | -------------------------------------- | ------------------------------------------------------------------- |
 | [Master plan](docs/master-plan.md)     | Current scope, MVP checklist and detailed 30-day SEO/marketing plan |
 | [Testing](docs/testing.md)             | Commands, automated evidence and manual UAT                         |
-| [Language plan](docs/language-plan.md) | Planned global locales and rollout; not implemented                 |
+| [Language plan](docs/language-plan.md) | EN/FR implementation, rollout checklist and future locales          |
 | [Backlog](docs/backlog.md)             | Detailed future-tool checklists; not approved scope                 |
 
 Start with the master plan; its [30-day SEO/marketing section](docs/master-plan.md#seo-và-marketing--kế-hoạch-30-ngày) covers proposed routes, daily tasks, distribution and measurement. Agent workflow rules live in [AGENTS.md](AGENTS.md); `CLAUDE.md` imports it.
@@ -35,23 +35,30 @@ pnpm exec astro dev status
 
 ## Commands
 
-| Command             | What it does                                                       |
-| ------------------- | ------------------------------------------------------------------ |
-| `pnpm dev`          | Start the dev server (default port 4321; see terminal URL)         |
-| `pnpm build`        | Build the static site into `dist/`                                 |
-| `pnpm preview`      | Serve the production build locally                                 |
-| `pnpm check`        | Type-check `.astro` and `.ts` files (`astro check`)                |
-| `pnpm lint`         | Run ESLint                                                         |
-| `pnpm format`       | Format everything with Prettier                                    |
-| `pnpm format:check` | Verify formatting without writing                                  |
-| `pnpm validate`     | Type check + lint + format check + build. Run after changes.       |
-| `pnpm test:e2e`     | Run browser tests against a production build (`pnpm build` first). |
-| `pnpm run deploy`   | Build and deploy to Cloudflare                                     |
+| Command             | What it does                                                                  |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `pnpm dev`          | Start the dev server (default port 4321; see terminal URL)                    |
+| `pnpm build`        | Build the static site into `dist/`                                            |
+| `pnpm preview`      | Serve the production build locally                                            |
+| `pnpm check:i18n`   | Check EN/FR keys, named parameters, hardcoded markup and scoped tool messages |
+| `pnpm check`        | Type-check `.astro` and `.ts` files (`astro check`)                           |
+| `pnpm lint`         | Run ESLint                                                                    |
+| `pnpm format`       | Format everything with Prettier                                               |
+| `pnpm format:check` | Verify formatting without writing                                             |
+| `pnpm validate`     | Translation check + types + lint + format check + build. Run after changes.   |
+| `pnpm test:e2e`     | Run browser tests against a production build (`pnpm build` first).            |
+| `pnpm run deploy`   | Build and deploy to Cloudflare                                                |
+
+## Languages
+
+English keeps its existing URLs; French uses `/fr/` with the same tool slugs. The footer switches to the equivalent page and warns before discarding a selected image or edits. No language cookie, image persistence or automatic language redirect is used.
+
+Shared Astro page views live in `src/views/`. `src/i18n/en.json` and `fr.json` contain site copy; TypeScript checks keys and named parameters. Each React tool receives only its locale’s tool/shared/error messages. When adding a message, run `pnpm check:i18n --write` and `pnpm format`, then `pnpm validate`. Build also creates `dist/fr/404.html` for Cloudflare’s nearest-404 handling. See the [language plan](docs/language-plan.md) for scope and release status.
 
 ## Architecture
 
 - **Static-first.** Astro prerenders every page at build time (`output: 'static'`). There is no server, adapter, database, or API.
-- **Static UI.** Only tool workspaces hydrate React; static pages do not load interactive workspaces. Google Tag Manager loads separately on the production hostname for analytics.
+- **Static UI.** Only tool workspaces hydrate React; static pages do not load interactive workspaces. A small Astro footer script handles the language menu and protects unsaved local edits. Google Tag Manager loads separately on the production hostname for analytics.
 - **Client-side processing.** All tools process images in the browser and never upload them. Shared validation, decoding and encoding live in `src/lib/image/image.ts`; tool-specific wrappers live in `compress.ts`, `convert.ts`, `resize.ts`, `crop.ts`, `rotate.ts` and `watermark.ts`, separate from React.
 - **Central config.** `src/config/site.ts` and `src/config/tools.ts` drive navigation, tool cards, page metadata, and the sitemap filter. A tool's `isAvailable` flag controls its "Coming soon" badge, its `noindex` tag, and its sitemap entry.
 - **Styling.** Tailwind CSS v4 via the Vite plugin. Design tokens live in the `@theme` block of `src/styles/global.css`. The Geist font is self-hosted through Fontsource.
@@ -82,7 +89,7 @@ imagefold/
 
 ### Routes
 
-“Indexed” below means indexable in the current build, not confirmed Google indexing. Production has six tool routes and 11 indexable URLs.
+“Indexed” below means indexable in the current build, not confirmed Google indexing. The build has 11 English URLs and 11 French equivalents under `/fr/`, plus localized noindex 404 pages. Six tools are available in both languages.
 
 | Route               | Page                             | Indexed |
 | ------------------- | -------------------------------- | ------- |
@@ -151,6 +158,7 @@ To regenerate the share image after a branding change, use Node 24 and the exist
 ```sh
 pnpm exec playwright install chromium
 node scripts/generate-social-image.mjs
+node scripts/generate-social-image.mjs --fr
 ```
 
 The generator reads the brand mark, custom tool icons, Geist font and global color tokens. The PNG is committed as a static asset; the generator is not run during site builds or user visits. See [testing](docs/testing.md#seo-ngày-2--kiểm-chứng-14112026) for the SEO/mobile audit evidence and limits.

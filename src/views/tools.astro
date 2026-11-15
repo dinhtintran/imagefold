@@ -1,0 +1,25 @@
+---
+import { pageLocale, getTranslator } from '../i18n/server';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+const tools = getTools(locale);
+import ToolCard from '../components/ui/ToolCard.astro';
+import { getTools } from '../config/tools';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={t('allImageTools')} description={t('compressResizeCropConvertAndRotateJpgPng')}>
+  <div class="page-container pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <header class="mx-auto max-w-2xl text-center">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{t('allImageTools2')}</h1>
+      <p class="text-muted mt-4 leading-7">{t('simpleImageToolsYourImagesStayOnYour')}</p>
+    </header>
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+      {tools.map((tool) => (
+        <li class="grid">
+          <ToolCard tool={tool} headingLevel="h2" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

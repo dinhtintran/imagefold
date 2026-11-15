@@ -10,15 +10,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/finalize-locales.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "validate": "pnpm check && pnpm lint && pnpm format:check && pnpm build",
+    "validate": "pnpm check:i18n && pnpm check && pnpm lint && pnpm format:check && pnpm build",
     "test:e2e": "playwright test",
-    "deploy": "pnpm build && wrangler deploy"
+    "deploy": "pnpm build && wrangler deploy",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

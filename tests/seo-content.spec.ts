@@ -1,0 +1,125 @@
+import { test, expect } from '@playwright/test';
+import { tools } from '../src/config/tools';
+
+test('home guidance is server-rendered and disclosures work without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  try {
+    await page.goto('/');
+    await expect(page.locator('h1')).toHaveText('Every image, made simple.');
+    const cards = page.locator('section[aria-labelledby="tools-heading"]');
+    const guide = page.locator('section[aria-labelledby="home-guide-heading"]');
+    const positions = await page.evaluate(() => ({
+      cards: document.getElementById('tools-heading')!.getBoundingClientRect().top,
+      guide: document.getElementById('home-guide-heading')!.getBoundingClientRect().top,
+    }));
+    expect(positions.cards).toBeLessThan(positions.guide);
+    await expect(cards.locator('a')).toHaveCount(6);
+    await expect(guide).toContainText('Your browser reads the image');
+    await expect(guide).toContainText('There is no target-size setting yet.');
+    expect(await page.locator('astro-island').count()).toBe(0);
+    const choose = guide
+      .locator('details')
+      .filter({ has: page.locator('summary', { hasText: 'Which image tool should I use?' }) });
+    await expect(choose).not.toHaveAttribute('open');
+    await choose.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(choose).toHaveAttribute('open', '');
+    for (const tool of tools) await expect(choose.locator(`a[href="${tool.path}"]`)).toBeVisible();
+    await choose.locator('summary').press('Enter');
+    await expect(choose).not.toHaveAttribute('open');
+    const faq = guide.locator('details').filter({
+      has: page.locator('summary', { hasText: 'Can I compress an image to exactly 100 KiB?' }),
+    });
+    await faq.locator('summary').click();
+    await expect(faq.locator('p')).toBeVisible();
+    const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(data.map((s) => JSON.parse(s)['@type'])).toEqual(['WebSite']);
+  } finally {
+    await context.close();
+  }
+});
+
+test('tool breadcrumb schema matches visible navigation and preserves app and social metadata', async ({
+  page,
+}) => {
+  for (const tool of tools) {
+    await page.goto(tool.path);
+    const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb', exact: true });
+    await expect(breadcrumb.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute(
+      'href',
+      '/',
+    );
+    await expect(
+      breadcrumb.getByRole('link', { name: 'All image tools', exact: true }),
+    ).toHaveAttribute('href', '/tools/');
+    await expect(breadcrumb.locator('[aria-current=page]')).toHaveText(tool.name);
+    const schema = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) =>
+      nodes.flatMap((node) => {
+        const data = JSON.parse(node.textContent!);
+        return data['@graph'] ?? [data];
+      }),
+    );
+    expect(schema.filter((s) => s['@type'] === 'WebApplication')).toHaveLength(1);
+    const crumb = schema.find((s) => s['@type'] === 'BreadcrumbList');
+    expect(crumb.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://imagefold.site/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'All image tools',
+        item: 'https://imagefold.site/tools/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: tool.name,
+        item: `https://imagefold.site${tool.path}`,
+      },
+    ]);
+    await expect(page.locator('meta[name=description]')).toHaveAttribute(
+      'content',
+      tool.description,
+    );
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+      'content',
+      tool.description,
+    );
+    await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute(
+      'content',
+      tool.description,
+    );
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      `https://imagefold.site${tool.path}`,
+    );
+    await expect(page.locator('h1')).toHaveCount(1);
+  }
+});
+
+test('home disclosures and long tool breadcrumbs fit mobile, tablet and desktop', async ({
+  page,
+}, testInfo) => {
+  for (const path of ['/', '/watermark-image/']) {
+    await page.goto(path);
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      if (path === '/') {
+        const details = page.locator('section[aria-labelledby="home-guide-heading"] details');
+        await details.evaluateAll((nodes) =>
+          nodes.forEach((node) => node.setAttribute('open', '')),
+        );
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+    }
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.screenshot({
+      path: testInfo.outputPath(path === '/' ? 'home-guide-mobile.png' : 'breadcrumb-mobile.png'),
+      fullPage: true,
+    });
+  }
+});

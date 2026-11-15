@@ -1,9 +1,14 @@
 ---
+import { pageLocale, getTranslator } from '../../i18n/server';
+import { localePath } from '../../config/routes';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+const tools = getTools(locale);
 import { Image } from 'astro:assets';
 
 import logo from '../../assets/branding/logo-mark.png';
 import { site } from '../../config/site';
-import { tools } from '../../config/tools';
+import { getTools } from '../../config/tools';
 
 const currentPath = Astro.url.pathname;
 // No display utility here: tool links add `hidden lg:flex`, and a base `flex`
@@ -15,7 +20,10 @@ const linkClass =
 
 <header class="border-line bg-surface sticky top-0 z-20 border-b">
   <div class="page-container flex h-16 items-center justify-between gap-4">
-    <a href="/" class="flex min-h-11 shrink-0 items-center gap-2 text-[1.0625rem] font-semibold">
+    <a
+      href={localePath('/', locale)}
+      class="flex min-h-11 shrink-0 items-center gap-2 text-[1.0625rem] font-semibold"
+    >
       <Image
         src={logo}
         alt=""
@@ -29,7 +37,7 @@ const linkClass =
       <span class="tracking-[-0.02em]">{site.name}</span>
     </a>
 
-    <nav aria-label="Main" class="flex items-center">
+    <nav aria-label={t('main')} class="flex items-center">
       {tools.map((tool) => (
         <a
           href={tool.path}
@@ -41,11 +49,12 @@ const linkClass =
       ))}
       <span class="bg-line mx-3 hidden h-5 w-px lg:block" aria-hidden="true"></span>
       <a
-        href="/tools/"
-        aria-current={currentPath === '/tools/' ? 'page' : undefined}
+        href={localePath('/tools/', locale)}
+        aria-current={currentPath === localePath('/tools/', locale) ? 'page' : undefined}
         class:list={[linkClass, 'flex']}
       >
-        All tools
+        {' '}
+        {t('allTools')}{' '}
       </a>
     </nav>
   </div>

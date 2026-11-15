@@ -1,4 +1,8 @@
 ---
+import { pageLocale, getTranslator } from '../i18n/server';
+import { localePath, isPublicRoute } from '../config/routes';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
@@ -16,11 +20,19 @@ interface Props {
   structuredData?: Record<string, unknown>;
 }
 
-const { title, description = site.description, noindex = false, structuredData } = Astro.props;
+const {
+  title,
+  description = t('compressResizeCropConvertRotateAndWatermarkJpg'),
+  noindex = false,
+  structuredData,
+} = Astro.props;
 
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.homeTitle}`;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${t('freeOnlineImageTools')}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const socialImageUrl = new URL(site.socialImage.path, site.url);
+const socialImageUrl = new URL(
+  locale === 'fr' ? '/og-image-fr.png' : site.socialImage.path,
+  site.url,
+);
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -30,7 +42,7 @@ const websiteSchema = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale} dir="ltr">
   <head>
     <meta charset="utf-8" />
     <script
@@ -58,6 +70,25 @@ const websiteSchema = {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {!noindex && isPublicRoute(Astro.url.pathname) && (
+      <>
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={new URL(localePath(Astro.url.pathname, 'en'), site.url)}
+        />
+        <link
+          rel="alternate"
+          hreflang="fr"
+          href={new URL(localePath(Astro.url.pathname, 'fr'), site.url)}
+        />
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(localePath(Astro.url.pathname, 'en'), site.url)}
+        />
+      </>
+    )}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -76,6 +107,8 @@ const websiteSchema = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f7f8fa" />
 
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'fr' ? 'en_US' : 'fr_FR'} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
@@ -85,19 +118,20 @@ const websiteSchema = {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content={String(site.socialImage.width)} />
     <meta property="og:image:height" content={String(site.socialImage.height)} />
-    <meta property="og:image:alt" content={site.socialImage.alt} />
+    <meta property="og:image:alt" content={t('imagefoldFreePrivateToolsToCompressResizeCrop')} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
-    <meta name="twitter:image:alt" content={site.socialImage.alt} />
+    <meta name="twitter:image:alt" content={t('imagefoldFreePrivateToolsToCompressResizeCrop')} />
   </head>
   <body class="flex min-h-dvh flex-col font-sans">
     <a
       href="#main"
       class="bg-surface border-line sr-only rounded-md border px-3 py-2 text-sm font-medium focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10"
     >
-      Skip to content
+      {' '}
+      {t('skipToContent')}{' '}
     </a>
     <Header />
     <main id="main" class="flex-1">

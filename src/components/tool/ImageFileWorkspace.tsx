@@ -1,3 +1,4 @@
+import { useToolLocale } from '../../i18n/ToolLocale';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import ImageOrientationMenu, { type ImageOrientationControl } from './ImageOrientationMenu';
 import { hasRotation } from '../../lib/image/rotate';
@@ -24,9 +25,11 @@ export default function ImageFileWorkspace({
   orientation,
   children,
 }: Props) {
+  const { t } = useToolLocale();
   const input = useRef<HTMLInputElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const previousOrientation = useRef(orientation?.value);
+  const restoreOrientationFocus = useRef(false);
   const selectButton = useRef<HTMLButtonElement>(null);
   const dragDepth = useRef(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -34,17 +37,24 @@ export default function ImageFileWorkspace({
   useEffect(() => setInteractive(true), []);
   useEffect(() => {
     if (selected && previousOrientation.current !== orientation?.value)
-      requestAnimationFrame(() =>
-        workspace.current
-          ?.querySelector<HTMLButtonElement>('button[aria-label="Rotate image"]')
-          ?.focus({ preventScroll: true }),
-      );
+      restoreOrientationFocus.current = true;
     previousOrientation.current = orientation?.value;
-  }, [orientation?.value, selected]);
+    if (!selected) restoreOrientationFocus.current = false;
+    // A disabled trigger cannot receive focus while the rotated input is being prepared.
+    if (!restoreOrientationFocus.current || reading || orientation?.disabled) return;
+    const frame = requestAnimationFrame(() => {
+      restoreOrientationFocus.current = false;
+      workspace.current
+        ?.querySelector<HTMLButtonElement>('button[data-input-rotation]')
+        ?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [orientation?.value, orientation?.disabled, selected, reading]);
 
   return (
     <div
       ref={workspace}
+      data-has-local-work={selected || reading ? 'true' : 'false'}
       className={`w-full overflow-hidden rounded-xl border bg-surface transition-colors ${isDragging ? 'border-accent' : 'border-line'}`}
       onDragEnter={(event) => {
         if (!event.dataTransfer.types.includes('Files')) return;
@@ -72,14 +82,14 @@ export default function ImageFileWorkspace({
         tabIndex={-1}
         type="file"
         accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-        aria-label={selected ? 'Choose a different image' : 'Choose an image'}
+        aria-label={selected ? t('chooseADifferentImage') : t('chooseAnImage')}
         onChange={(event) => {
           const files = Array.from(event.currentTarget.files ?? []);
           event.currentTarget.value = '';
           if (files.length) onFiles(files);
         }}
       />
-      <h2 className="sr-only">Image workspace</h2>
+      <h2 className="sr-only">{t('imageWorkspace')}</h2>
       {!selected && (
         <div className="p-2 sm:p-3">
           <div
@@ -103,14 +113,15 @@ export default function ImageFileWorkspace({
                 aria-hidden="true"
               >
                 <path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" />
-              </svg>
-              Select image
+              </svg>{' '}
+              {t('selectImage')}{' '}
             </button>
             <p className="mt-4 text-sm text-muted">
-              {isDragging ? 'Release to open your image' : 'or drop it anywhere here'}
+              {isDragging ? t('releaseToOpenYourImage') : t('orDropItAnywhereHere')}
             </p>
             <p className="mt-8 font-mono text-xs leading-6 text-muted">
-              JPG · PNG · WebP — up to 25 MB / 64 MP
+              {' '}
+              {t('jpgPngWebpUpTo25Mb64')}{' '}
             </p>
           </div>
         </div>
@@ -118,17 +129,17 @@ export default function ImageFileWorkspace({
       {children(
         <div
           role="group"
-          aria-label="Image actions"
+          aria-label={t('imageActions')}
           className="absolute top-2 right-2 z-20 flex rounded-lg border border-line bg-surface p-0.5 shadow-sm"
         >
           {[
             {
-              label: 'Change image',
+              label: t('changeImage'),
               path: 'M16 3h5v5m0-5-6 6M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M3 16l5-5 5 5 3-3 4 4',
               action: () => input.current?.click(),
             },
             {
-              label: 'Reset',
+              label: t('reset'),
               path: 'm6 6 12 12M18 6 6 18',
               action: () => {
                 onReset();
@@ -166,14 +177,14 @@ export default function ImageFileWorkspace({
           {orientation && <ImageOrientationMenu {...orientation} />}
         </div>,
         selected && (
-          <div role="group" aria-label="Source image" className="min-w-0 text-xs leading-5">
+          <div role="group" aria-label={t('sourceImage')} className="min-w-0 text-xs leading-5">
             <p className="truncate font-medium text-ink" title={selected.name}>
               {selected.name}
             </p>
             <p className="font-mono text-muted">{selected.details}</p>
             {orientation && hasRotation(orientation.value) && (
               <p className="mt-1 text-muted">
-                {orientation.notice ?? 'Orientation adjusted · file size refers to the original.'}
+                {orientation.notice ?? t('orientationAdjustedFileSizeRefersToTheOriginal')}
               </p>
             )}
           </div>

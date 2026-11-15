@@ -1,0 +1,35 @@
+---
+import { pageLocale, getTranslator } from '../i18n/server';
+import { localePath } from '../config/routes';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={t('pageNotFound')} noindex>
+  <div class="page-container py-20 sm:py-28">
+    <div class="max-w-xl">
+      <p class="text-muted font-mono text-xs tracking-wide uppercase">{t('error404')}</p>
+      <h1 class="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+        {t('pageNotFound')}
+      </h1>
+      <p class="text-muted mt-4 leading-7">{t('thePageYouAreLookingForDoesNot')}</p>
+      <p class="mt-8 flex flex-wrap gap-3 text-sm font-medium">
+        <a
+          href={localePath('/', locale)}
+          class="bg-ink text-surface hover:bg-accent inline-flex min-h-11 items-center rounded-lg px-5 transition-colors"
+        >
+          {' '}
+          {t('goHome')}{' '}
+        </a>
+        <a
+          href={localePath('/tools/', locale)}
+          class="border-line bg-surface hover:border-ink inline-flex min-h-11 items-center rounded-lg border px-5 transition-colors"
+        >
+          {' '}
+          {t('allTools')}{' '}
+        </a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>

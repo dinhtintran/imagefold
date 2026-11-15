@@ -1,0 +1,56 @@
+---
+import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
+import { toolMessageKeys } from '../i18n/tool-keys';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import CompressorWorkspace from '../components/tool/CompressorWorkspace';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+
+<ToolLayout tool={getTool('compress', locale)}>
+  <CompressorWorkspace
+    client:load
+    locale={locale}
+    messages={getToolMessages(locale, toolMessageKeys.compressor)}
+  />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">
+      {' '}
+      {t('enableJavascriptToCompressImagesInYourBrowser')}{' '}
+    </p>
+  </noscript>
+  <section slot="details" aria-labelledby="compress-help" class="mx-auto max-w-4xl pt-3">
+    <h2 id="compress-help" class="text-base font-semibold tracking-tight">
+      {' '}
+      {t('beforeYouDownload')}{' '}
+    </h2>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      <div>
+        <dt class="font-semibold">{t('willTheImageGetSmaller')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          {' '}
+          {t('jpegAndWebpUsuallyGetSmallerAtLower')}{' '}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('whatAboutPng')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          {' '}
+          {t('pngIsSavedWithoutReducingColorQualitySo')}{' '}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('whatChangesInTheDownload')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          {' '}
+          {t('widthAndHeightStayTheSameUnlessYou')}{' '}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('whichImagesCanIUse')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('oneStillJpgPngOrWebpUpTo')}</dd>
+      </div>
+    </dl>
+  </section>
+</ToolLayout>

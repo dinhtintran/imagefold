@@ -1,6 +1,12 @@
 ---
+import LanguageSelector from './LanguageSelector.astro';
+import { pageLocale, getTranslator } from '../../i18n/server';
+import { localePath } from '../../config/routes';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+const tools = getTools(locale);
 import { site } from '../../config/site';
-import { tools } from '../../config/tools';
+import { getTools } from '../../config/tools';
 
 const year = new Date().getFullYear();
 const linkClass =
@@ -11,17 +17,20 @@ const linkClass =
   <div class="page-container">
     <div class="grid gap-8 py-9 sm:py-12 lg:grid-cols-5 lg:gap-12">
       <div class="lg:col-span-2">
-        <a href="/" class="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight">
+        <a
+          href={localePath('/', locale)}
+          class="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight"
+        >
           {site.name}
         </a>
-        <p class="text-muted mt-1 text-sm leading-6">{site.tagline}</p>
+        <p class="text-muted mt-1 text-sm leading-6">{t('everyImageMadeSimple')}</p>
       </div>
       <nav
-        aria-label="Footer"
+        aria-label={t('footer')}
         class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:col-span-3"
       >
         <div class="row-span-2 sm:row-span-1">
-          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">Tools</h2>
+          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">{t('tools')}</h2>
           <ul>
             {tools.map((tool) => (
               <li>
@@ -31,8 +40,9 @@ const linkClass =
               </li>
             ))}
             <li>
-              <a href="/tools/" class={linkClass}>
-                All tools
+              <a href={localePath('/tools/', locale)} class={linkClass}>
+                {' '}
+                {t('allTools')}{' '}
               </a>
             </li>
           </ul>
@@ -41,30 +51,34 @@ const linkClass =
           <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">Imagefold</h2>
           <ul>
             <li>
-              <a href="/about/" class={linkClass}>
-                About
+              <a href={localePath('/about/', locale)} class={linkClass}>
+                {' '}
+                {t('about')}{' '}
               </a>
             </li>
             <li>
-              <a href="/contact/" class={linkClass}>
-                Contact
+              <a href={localePath('/contact/', locale)} class={linkClass}>
+                {' '}
+                {t('contact')}{' '}
               </a>
             </li>
           </ul>
         </div>
         <div>
-          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">Legal</h2>
+          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">{t('legal')}</h2>
           <ul>
             <li>
-              <a href="/privacy/" class={linkClass}>
-                Privacy Policy
+              <a href={localePath('/privacy/', locale)} class={linkClass}>
+                {' '}
+                {t('privacyPolicy')}{' '}
               </a>
             </li>
           </ul>
         </div>
       </nav>
     </div>
-    <div class="border-line border-t py-5">
+    <div class="border-line flex flex-col items-start justify-between gap-3 border-t py-5 sm:flex-row sm:items-center">
+      <LanguageSelector />
       <p class="text-muted text-xs">
         © {year} {site.name}
       </p>

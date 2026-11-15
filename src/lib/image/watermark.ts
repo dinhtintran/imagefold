@@ -36,9 +36,7 @@ export async function loadWatermarkFont(text: string) {
     await document.fonts.load('600 16px "Geist Variable"', text || 'Watermark');
     await document.fonts.ready;
   } catch {
-    throw new ImageProcessingError(
-      'The watermark font could not load. Check your connection and try again.',
-    );
+    throw new ImageProcessingError('the_watermark_font_could_not_load_check');
   }
 }
 function prepareText(context: CanvasRenderingContext2D) {
@@ -71,7 +69,7 @@ export function watermarkBounds(
     settings.opacity > 100 ||
     !/^#[0-9a-f]{6}$/i.test(settings.color)
   ) {
-    throw new ImageProcessingError('Choose valid watermark settings.');
+    throw new ImageProcessingError('choose_valid_watermark_settings');
   }
   const margin = Math.min(image.width, image.height) * 0.03;
   const availableW = image.width - margin * 2,
@@ -107,10 +105,7 @@ export function watermarkBounds(
       if (fit === 1) break;
       fontSize *= fit * 0.999;
     }
-    if (fontSize < 1)
-      throw new ImageProcessingError(
-        'This text is too long for this image. Shorten it or choose a larger image.',
-      );
+    if (fontSize < 1) throw new ImageProcessingError('this_text_is_too_long_for_this');
   }
   // Bounds include padding for text accents; coordinates are always in source pixels.
   const travelX = Math.max(0, availableW - width!),
@@ -162,10 +157,7 @@ export function renderWatermarkPreview(
   preview.height = Math.max(1, Math.round(image.height * scale));
   try {
     const context = preview.getContext('2d');
-    if (!context)
-      throw new ImageProcessingError(
-        'Your device could not create a preview. Try a smaller image.',
-      );
+    if (!context) throw new ImageProcessingError('your_device_could_not_create_a_preview');
     context.imageSmoothingEnabled = true;
     context.imageSmoothingQuality = 'high';
     context.scale(preview.width / image.width, preview.height / image.height);
@@ -175,10 +167,7 @@ export function renderWatermarkPreview(
     canvas.width = preview.width;
     canvas.height = preview.height;
     const display = canvas.getContext('2d');
-    if (!display)
-      throw new ImageProcessingError(
-        'Your device could not display this image. Try a smaller image.',
-      );
+    if (!display) throw new ImageProcessingError('your_device_could_not_display_this_image');
     display.drawImage(preview, 0, 0);
     return bounds;
   } finally {
@@ -203,12 +192,12 @@ export async function watermarkImage(
     undefined,
     (context) => {
       const bounds = watermarkBounds(context, image, settings, logo);
-      if (!bounds) throw new ImageProcessingError('Add text or choose a logo first.');
+      if (!bounds) throw new ImageProcessingError('add_text_or_choose_a_logo_first');
       drawWatermark(context, settings, logo, bounds);
     },
   );
 }
-export function watermarkedFilename(name: string, format: ImageFormat) {
+export function watermarkedFilename(name: string, format: ImageFormat, suffix = 'watermarked') {
   const dot = name.lastIndexOf('.');
-  return `${dot > 0 ? name.slice(0, dot) : name}-watermarked${format === 'image/jpeg' ? '.jpg' : format === 'image/png' ? '.png' : '.webp'}`;
+  return `${dot > 0 ? name.slice(0, dot) : name}-${suffix}${format === 'image/jpeg' ? '.jpg' : format === 'image/png' ? '.png' : '.webp'}`;
 }

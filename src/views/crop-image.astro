@@ -1,0 +1,50 @@
+---
+import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
+import { toolMessageKeys } from '../i18n/tool-keys';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import CropperWorkspace from '../components/tool/CropperWorkspace';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+
+<ToolLayout tool={getTool('crop', locale)}>
+  <CropperWorkspace
+    client:load
+    locale={locale}
+    messages={getToolMessages(locale, toolMessageKeys.cropper)}
+  />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">
+      {' '}
+      {t('enableJavascriptToCropImagesInYourBrowser')}{' '}
+    </p>
+  </noscript>
+  <section slot="details" aria-labelledby="crop-help" class="mx-auto max-w-4xl pt-3">
+    <h2 id="crop-help" class="text-base font-semibold tracking-tight">
+      {' '}
+      {t('croppingTips')}{' '}
+    </h2>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      <div>
+        <dt class="font-semibold">{t('moveAndResize')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('dragTheBoxToMoveItOrDrag')}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('fixedRatios')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('chooseFree1143Or16')}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('fullResolutionOutput')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          {' '}
+          {t('theDownloadUsesTheOriginalImageAfterApplying')}{' '}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('limitsAndMetadata')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('oneStillJpgPngOrWebpUpTo2')}</dd>
+      </div>
+    </dl>
+  </section>
+</ToolLayout>

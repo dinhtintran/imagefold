@@ -1,4 +1,7 @@
 ---
+import { pageLocale, getTranslator } from '../../i18n/server';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
 import type { Tool } from '../../config/tools';
 import ToolIcon from '../ui/ToolIcon.astro';
 
@@ -24,13 +27,12 @@ const { tool } = Astro.props;
       aria-describedby="workspace-status"
       class="bg-ink text-surface inline-flex min-h-14 cursor-not-allowed items-center justify-center rounded-lg px-8 text-base font-semibold opacity-40"
     >
-      Select image
+      {' '}
+      {t('selectImage')}{' '}
     </button>
     <p id="workspace-status" class="mt-5 max-w-sm text-sm leading-6">
-      <strong class="font-semibold">Not available yet.</strong>{' '}
-      <span class="text-muted">
-        This tool is still being built, so you can’t select or process images here.
-      </span>
+      <strong class="font-semibold">{t('notAvailableYet')}</strong>{' '}
+      <span class="text-muted"> {t('thisToolIsStillBeingBuiltSoYou')} </span>
     </p>
   </div>
 </div>

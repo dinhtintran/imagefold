@@ -1,3 +1,4 @@
+import { imageErrorMessages, type ImageErrorCode } from './errors';
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 export const MAX_PIXELS = 64_000_000;
 export const MAX_EDGE = 16_383;
@@ -23,18 +24,35 @@ interface EncodedImage {
   preview: Blob | null;
 }
 
-export class ImageProcessingError extends Error {}
+type ImageErrorArguments =
+  | [code: Exclude<ImageErrorCode, 'your_browser_cannot_encode_format_images_try'>]
+  | [code: 'your_browser_cannot_encode_format_images_try', parameters: { format: string }];
+
+export class ImageProcessingError extends Error {
+  readonly code: ImageErrorCode;
+  readonly parameters: Record<string, string | number>;
+  constructor(...args: ImageErrorArguments) {
+    const [code, parameters = {}] = args;
+    const values: Record<string, string | number> = parameters;
+    super(
+      imageErrorMessages[code].replace(/\{(\w+)\}/g, (_, key: string) =>
+        String(values[key] ?? key),
+      ),
+    );
+    this.code = code;
+    this.parameters = values;
+    this.name = 'ImageProcessingError';
+  }
+}
 
 function invalidImage(): never {
-  throw new ImageProcessingError('This image is damaged or incomplete. Try another file.');
+  throw new ImageProcessingError('this_image_is_damaged_or_incomplete_try');
 }
 
 function checkDimensions(width: number, height: number): void {
   if (!width || !height) invalidImage();
   if (width * height > MAX_PIXELS || width > MAX_EDGE || height > MAX_EDGE) {
-    throw new ImageProcessingError(
-      'This image exceeds the supported size. Use an image up to 64 megapixels, with each side no longer than 16,383 pixels.',
-    );
+    throw new ImageProcessingError('this_image_exceeds_the_supported_size_use');
   }
 }
 
@@ -50,9 +68,7 @@ function readPng(bytes: Uint8Array, view: DataView): ImageHeader {
   const height = view.getUint32(20);
   checkDimensions(width, height);
   if (bytes[24] === 16) {
-    throw new ImageProcessingError(
-      '16-bit PNG is not supported. Choose an 8-bit PNG, JPG, or WebP image.',
-    );
+    throw new ImageProcessingError('16_bit_png_is_not_supported_choose');
   }
   let offset = 8;
   while (offset + 12 <= bytes.length) {
@@ -60,9 +76,7 @@ function readPng(bytes: Uint8Array, view: DataView): ImageHeader {
     if (offset + length + 12 > bytes.length) invalidImage();
     const name = chunkName(bytes, offset + 4);
     if (name === 'acTL') {
-      throw new ImageProcessingError(
-        'Animated PNG is not supported. Choose a still JPG, PNG, or WebP image.',
-      );
+      throw new ImageProcessingError('animated_png_is_not_supported_choose_a');
     }
     if (name === 'IEND') return { format: 'image/png', width, height };
     offset += length + 12;
@@ -110,9 +124,7 @@ function readWebp(bytes: Uint8Array, view: DataView): ImageHeader {
       name === 'ANMF' ||
       (name === 'VP8X' && length >= 10 && bytes[start]! & 2)
     ) {
-      throw new ImageProcessingError(
-        'Animated WebP is not supported. Choose a still JPG, PNG, or WebP image.',
-      );
+      throw new ImageProcessingError('animated_webp_is_not_supported_choose_a');
     }
     if (name === 'VP8X' && length >= 10) {
       dimensions = {
@@ -142,10 +154,9 @@ function readWebp(bytes: Uint8Array, view: DataView): ImageHeader {
 }
 
 export async function inspectImage(file: File): Promise<ImageHeader> {
-  if (!file.size)
-    throw new ImageProcessingError('This file is empty. Choose a JPG, PNG, or WebP image.');
+  if (!file.size) throw new ImageProcessingError('this_file_is_empty_choose_a_jpg');
   if (file.size > MAX_FILE_BYTES)
-    throw new ImageProcessingError('This file exceeds 25 MB. Choose a smaller image.');
+    throw new ImageProcessingError('this_file_exceeds_25_mb_choose_a');
   const bytes = new Uint8Array(await file.arrayBuffer());
   const view = new DataView(bytes.buffer);
   let header: ImageHeader;
@@ -163,9 +174,7 @@ export async function inspectImage(file: File): Promise<ImageHeader> {
   ) {
     header = readWebp(bytes, view);
   } else {
-    throw new ImageProcessingError(
-      'This file is not a supported image. Choose a still JPG, PNG, or WebP file.',
-    );
+    throw new ImageProcessingError('this_file_is_not_a_supported_image');
   }
   checkDimensions(header.width, header.height);
   return header;
@@ -174,17 +183,13 @@ export async function inspectImage(file: File): Promise<ImageHeader> {
 export async function loadImage(file: File, withPreview = true): Promise<LoadedImage> {
   const header = await inspectImage(file);
   if (typeof createImageBitmap !== 'function') {
-    throw new ImageProcessingError(
-      'Your browser cannot process this image. Try a recent version of Safari, Chrome, or Firefox.',
-    );
+    throw new ImageProcessingError('your_browser_cannot_process_this_image_try');
   }
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
   } catch {
-    throw new ImageProcessingError(
-      'This image could not be opened. It may be damaged or use an unsupported encoding. Try another image.',
-    );
+    throw new ImageProcessingError('this_image_could_not_be_opened_it');
   }
   try {
     checkDimensions(bitmap.width, bitmap.height);
@@ -211,7 +216,7 @@ export async function encodeImage(
   paint?: (context: CanvasRenderingContext2D) => void,
 ): Promise<EncodedImage> {
   if (!Number.isFinite(quality) || quality < 1 || quality > 100) {
-    throw new ImageProcessingError('Choose a quality between 1 and 100.');
+    throw new ImageProcessingError('choose_a_quality_between_1_and_100');
   }
   const { width, height } = size;
   checkDimensions(width, height);
@@ -220,13 +225,10 @@ export async function encodeImage(
   canvas.height = height;
   try {
     const context = canvas.getContext('2d');
-    if (!context)
-      throw new ImageProcessingError(
-        'There is not enough memory to process this image. Try a smaller image or close other tabs.',
-      );
+    if (!context) throw new ImageProcessingError('there_is_not_enough_memory_to_process');
     if (format === 'image/jpeg') {
       if (!/^#[0-9a-f]{6}$/i.test(background))
-        throw new ImageProcessingError('Choose a valid background color.');
+        throw new ImageProcessingError('choose_a_valid_background_color');
       context.fillStyle = background;
       context.fillRect(0, 0, width, height);
     }
@@ -251,14 +253,11 @@ export async function encodeImage(
     const blob = await new Promise<Blob | null>((resolve) => {
       canvas.toBlob(resolve, format, format === 'image/png' ? undefined : quality / 100);
     });
-    if (!blob?.size)
-      throw new ImageProcessingError(
-        'Your browser could not save this image. Try a smaller image.',
-      );
+    if (!blob?.size) throw new ImageProcessingError('your_browser_could_not_save_this_image');
     if (blob.type !== format) {
-      throw new ImageProcessingError(
-        `Your browser cannot encode ${formatLabel(format)} images. Try the same image in another browser. No format has been changed.`,
-      );
+      throw new ImageProcessingError('your_browser_cannot_encode_format_images_try', {
+        format: formatLabel(format),
+      });
     }
     const output = format === 'image/jpeg' ? await stripJpegMetadata(blob) : blob;
     // Release the full-size canvas before decoding the actual output for its preview.
@@ -297,16 +296,10 @@ export async function createPreview(
   canvas.height = Math.max(1, Math.round(height * scale));
   try {
     const context = canvas.getContext('2d');
-    if (!context)
-      throw new ImageProcessingError(
-        'Your device does not have enough memory to preview this image. Try closing other tabs or using a desktop browser.',
-      );
+    if (!context) throw new ImageProcessingError('your_device_does_not_have_enough_memory');
     context.drawImage(source, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-    if (!blob)
-      throw new ImageProcessingError(
-        'Your browser could not create a preview. Try another browser or a smaller image.',
-      );
+    if (!blob) throw new ImageProcessingError('your_browser_could_not_create_a_preview');
     return blob;
   } finally {
     canvas.width = canvas.height = 0;
@@ -341,9 +334,16 @@ export function formatLabel(format: ImageFormat): string {
   return format === 'image/jpeg' ? 'JPG' : format === 'image/png' ? 'PNG' : 'WebP';
 }
 
-export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  const unit = bytes < 1024 * 1024 ? 'KB' : 'MB';
-  const value = bytes / (unit === 'KB' ? 1024 : 1024 * 1024);
-  return `${new Intl.NumberFormat('en', { maximumFractionDigits: value < 10 ? 2 : 1 }).format(value)} ${unit}`;
+export function formatBytes(bytes: number, locale: 'en' | 'fr' = 'en'): string {
+  const divisor = bytes < 1024 ? 1 : bytes < 1024 * 1024 ? 1024 : 1024 * 1024;
+  const units = locale === 'fr' ? ['o', 'Kio', 'Mio'] : ['B', 'KiB', 'MiB'];
+  const unit = units[divisor === 1 ? 0 : divisor === 1024 ? 1 : 2];
+  const value = bytes / divisor;
+  return (
+    new Intl.NumberFormat(locale, {
+      maximumFractionDigits: divisor === 1 ? 0 : value < 10 ? 2 : 1,
+    }).format(value) +
+    ' ' +
+    unit
+  );
 }

@@ -1,0 +1,40 @@
+# Imagefold
+
+> Imagefold is a free image toolkit for compressing, resizing, cropping, converting, rotating and watermarking images in the browser. Every image, made simple.
+
+Selected images and watermark logos are processed on the user's device, without uploading them to an image-processing server. No account is required. Website hosting and analytics are described in the Privacy Policy.
+
+The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64 megapixels and 16,383 pixels per side. Animated images and 16-bit PNG are not supported. WebP export requires browser encoder support. Batch processing and target-file-size compression are not currently available.
+
+## Image tools
+
+- [Compress image](https://imagefold.site/compress-image/): Adjust quality and compare results while keeping the same pixel dimensions. Compression is not guaranteed to reduce every file or reach a specific byte limit.
+- [Resize image](https://imagefold.site/resize-image/): Set width and height in pixels, with an optional aspect-ratio lock.
+- [Crop image](https://imagefold.site/crop-image/): Select an area freely or use an aspect-ratio preset.
+- [Convert image](https://imagefold.site/convert-image/): Convert between JPG, PNG and WebP. Choose a solid background when converting transparent images to JPG.
+- [Rotate image](https://imagefold.site/rotate-image/): Rotate by quarter turns or flip horizontally and vertically. JPG and WebP are re-encoded; this is not lossless JPEG rotation.
+- [Watermark image](https://imagefold.site/watermark-image/): Add one text or logo watermark, adjust position, size and opacity, and download at the original resolution.
+
+## Site information
+
+- [Home](https://imagefold.site/): Overview of Imagefold and available tools.
+- [All image tools](https://imagefold.site/tools/): Tool directory.
+- [About Imagefold](https://imagefold.site/about/): Product purpose and supported workflows.
+- [Privacy Policy](https://imagefold.site/privacy/): Local image processing, hosting, analytics and contact data.
+- [Contact](https://imagefold.site/contact/): Support and bug reports.
+
+## Français
+
+La version française comprend les mêmes six outils, traités dans le navigateur sans téléversement.
+
+- [Accueil](https://imagefold.site/fr/): Outils d’image gratuits.
+- [Tous les outils](https://imagefold.site/fr/tools/): Les six outils disponibles.
+- [Compresser une image](https://imagefold.site/fr/compress-image/): Réduire la taille du fichier.
+- [Redimensionner une image](https://imagefold.site/fr/resize-image/): Modifier les dimensions en pixels.
+- [Recadrer une image](https://imagefold.site/fr/crop-image/): Conserver une partie de l’image.
+- [Convertir une image](https://imagefold.site/fr/convert-image/): JPG, PNG et WebP.
+- [Faire pivoter une image](https://imagefold.site/fr/rotate-image/): Rotation et symétrie.
+- [Ajouter un filigrane](https://imagefold.site/fr/watermark-image/): Texte ou logo.
+- [À propos](https://imagefold.site/fr/about/): Présentation d’Imagefold.
+- [Confidentialité](https://imagefold.site/fr/privacy/): Traitement des données et mesure d’audience.
+- [Contact](https://imagefold.site/fr/contact/): Assistance et questions de confidentialité.

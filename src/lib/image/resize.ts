@@ -6,6 +6,10 @@ import {
   type ImageFormat,
   type LoadedImage,
 } from './image';
+type ResizeValidationCode =
+  | 'enter_a_positive_whole_number_for_both'
+  | 'each_side_must_be_16_383_pixels'
+  | 'the_resized_image_must_be_64_megapixels';
 
 export function parseDimension(value: string): number | null {
   if (!/^\d+$/.test(value.trim())) return null;
@@ -13,13 +17,12 @@ export function parseDimension(value: string): number | null {
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
 }
 
-export function resizeValidation(width: string, height: string): string | null {
+export function resizeValidation(width: string, height: string): ResizeValidationCode | null {
   const w = parseDimension(width),
     h = parseDimension(height);
-  if (w === null || h === null) return 'Enter a positive whole number for both width and height.';
-  if (w > MAX_EDGE || h > MAX_EDGE) return 'Each side must be 16,383 pixels or less.';
-  if (w * h > MAX_PIXELS)
-    return 'The resized image must be 64 megapixels or less. Reduce the width or height.';
+  if (w === null || h === null) return 'enter_a_positive_whole_number_for_both';
+  if (w > MAX_EDGE || h > MAX_EDGE) return 'each_side_must_be_16_383_pixels';
+  if (w * h > MAX_PIXELS) return 'the_resized_image_must_be_64_megapixels';
   return null;
 }
 
@@ -39,9 +42,7 @@ export function resizeImage(image: LoadedImage, width: number, height: number, q
   const error = resizeValidation(String(width), String(height));
   if (error) throw new ImageProcessingError(error);
   if (width === image.width && height === image.height)
-    throw new ImageProcessingError(
-      'Choose a different size. Your image already has these dimensions.',
-    );
+    throw new ImageProcessingError('choose_a_different_size_your_image_already');
   return encodeImage(image, image.format, quality, undefined, { width, height });
 }
 

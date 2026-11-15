@@ -1,4 +1,7 @@
 ---
+import { pageLocale, getTranslator } from '../../i18n/server';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
 import type { Tool } from '../../config/tools';
 import ToolIcon from './ToolIcon.astro';
 interface Props {
@@ -10,13 +13,15 @@ const { tool, headingLevel: Heading = 'h3' } = Astro.props;
 
 <a
   href={tool.path}
-  class="group border-line bg-surface hover:border-accent/40 grid h-full grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 rounded-2xl border p-5 transition-colors sm:flex sm:flex-col sm:p-7"
+  class="group border-line bg-surface hover:border-accent/40 grid h-full min-w-0 grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 rounded-2xl border p-5 transition-colors sm:flex sm:flex-col sm:p-7"
 >
   <div class="row-span-2 self-center sm:self-start">
     <ToolIcon id={tool.id} size={56} />
   </div>
   <div class="min-w-0 sm:mt-6">
-    <Heading class="text-lg font-semibold tracking-tight sm:text-xl">{tool.name}</Heading>
+    <Heading class="text-lg font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-xl">
+      {tool.name}
+    </Heading>
     <p class="text-muted mt-1.5 text-sm leading-6 sm:mt-2">{tool.summary}</p>
   </div>
   <p class="text-muted col-start-2 mt-3 flex items-center gap-2 text-xs sm:mt-auto sm:pt-6">
@@ -24,7 +29,7 @@ const { tool, headingLevel: Heading = 'h3' } = Astro.props;
       class:list={['size-1.5 rounded-full', tool.isAvailable ? 'bg-accent' : 'bg-line-strong']}
       aria-hidden="true"
     />
-    {tool.isAvailable ? 'Available' : 'Coming soon'}
+    {tool.isAvailable ? t('available') : t('comingSoon')}
     <svg
       class="text-muted/60 group-hover:text-accent ml-auto size-4 transition-colors"
       viewBox="0 0 24 24"

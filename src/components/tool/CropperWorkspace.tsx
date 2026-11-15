@@ -1,3 +1,4 @@
+import { ToolLocaleProvider, type ToolLocaleProps, useToolLocale } from '../../i18n/ToolLocale';
 import { loadOrientedImage, originalRotation, type Rotation } from '../../lib/image/rotate';
 import { useEffect, useId, useRef, useState } from 'react';
 import ImageFileWorkspace, { primaryButton } from './ImageFileWorkspace';
@@ -39,7 +40,15 @@ interface CropResult {
 const ratios: CropRatio[] = ['free', '1:1', '4:3', '16:9'];
 const emptyRect: CropRect = { x: 0, y: 0, width: 1, height: 1 };
 
-export default function CropperWorkspace() {
+export default function CropperWorkspace(props: ToolLocaleProps) {
+  return (
+    <ToolLocaleProvider {...props}>
+      <Workspace />
+    </ToolLocaleProvider>
+  );
+}
+function Workspace() {
+  const { t, locale, errorText } = useToolLocale();
   const id = useId();
   const operation = useRef(0),
     downloadLink = useRef<HTMLAnchorElement>(null),
@@ -102,7 +111,7 @@ export default function CropperWorkspace() {
   }
   async function selectFiles(files: File[]) {
     if (files.length !== 1) {
-      setError('Choose one image at a time. Batch cropping is not available.');
+      setError(t('chooseOneImageAtATimeBatchCropping'));
       return;
     }
     const file = files[0]!;
@@ -124,8 +133,8 @@ export default function CropperWorkspace() {
       if (request === operation.current)
         setError(
           cause instanceof ImageProcessingError
-            ? cause.message
-            : 'This image could not be read. Try another image.',
+            ? errorText(cause)
+            : t('thisImageCouldNotBeReadTryAnother'),
         );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -156,7 +165,7 @@ export default function CropperWorkspace() {
       setValidation('');
     } catch (cause) {
       setValidation(
-        cause instanceof ImageProcessingError ? cause.message : 'Check the crop dimensions.',
+        cause instanceof ImageProcessingError ? errorText(cause) : t('checkTheCropDimensions'),
       );
     }
   }
@@ -164,7 +173,7 @@ export default function CropperWorkspace() {
     clearResult();
     requestAnimationFrame(() =>
       editor.current
-        ?.querySelector<HTMLButtonElement>('[aria-label="Move crop"]')
+        ?.querySelector<HTMLButtonElement>('[data-crop-move]')
         ?.focus({ preventScroll: true }),
     );
   }
@@ -193,8 +202,8 @@ export default function CropperWorkspace() {
       if (request === operation.current)
         setError(
           cause instanceof ImageProcessingError
-            ? cause.message
-            : 'The image could not be rotated. Try again or choose a smaller image.',
+            ? errorText(cause)
+            : t('theImageCouldNotBeRotatedTryAgain'),
         );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -219,8 +228,8 @@ export default function CropperWorkspace() {
       if (request === operation.current)
         setError(
           cause instanceof ImageProcessingError
-            ? cause.message
-            : 'Cropping was interrupted. Try again or choose a smaller image.',
+            ? errorText(cause)
+            : t('croppingWasInterruptedTryAgainOrChooseA'),
         );
     } finally {
       if (request === operation.current) setBusy(null);
@@ -228,11 +237,14 @@ export default function CropperWorkspace() {
   }
   const status =
     busy === 'reading'
-      ? 'Reading your image…'
+      ? t('readingYourImage')
       : busy === 'cropping'
-        ? 'Cropping on your device…'
+        ? t('croppingOnYourDevice')
         : result
-          ? `Cropped image ready. ${result.rect.width.toLocaleString('en')} × ${result.rect.height.toLocaleString('en')} pixels.`
+          ? t('croppedReady', {
+              width: result.rect.width.toLocaleString(locale),
+              height: result.rect.height.toLocaleString(locale),
+            })
           : '';
 
   return (
@@ -241,7 +253,7 @@ export default function CropperWorkspace() {
         selected
           ? {
               name: selected.file.name,
-              details: `${formatLabel(selected.format)} · ${selected.width.toLocaleString('en')} × ${selected.height.toLocaleString('en')} px · ${formatBytes(selected.file.size)}`,
+              details: `${formatLabel(selected.format)} · ${selected.width.toLocaleString(locale)} × ${selected.height.toLocaleString(locale)} px · ${formatBytes(selected.file.size, locale)}`,
             }
           : null
       }
@@ -252,7 +264,7 @@ export default function CropperWorkspace() {
         value: orientation,
         onChange: (next) => void rotateInput(next),
         disabled: !!busy,
-        notice: 'Orientation adjusted · crop reset.',
+        notice: t('orientationAdjustedCropReset'),
       }}
     >
       {(imageActions, imageInfo) => (
@@ -266,20 +278,21 @@ export default function CropperWorkspace() {
                 {result ? (
                   <figure>
                     <div className="mb-4 flex items-center justify-between gap-3">
-                      <h3 className="text-sm font-semibold">Cropped preview</h3>
+                      <h3 className="text-sm font-semibold">{t('croppedPreview')}</h3>
                       <button
                         type="button"
                         onClick={editCrop}
                         className="min-h-11 px-2 text-sm font-medium text-accent hover:underline"
                       >
-                        Edit crop
+                        {' '}
+                        {t('editCrop')}{' '}
                       </button>
                     </div>
                     <div className="relative h-72 overflow-hidden rounded-lg border border-line bg-checker sm:h-96">
                       {imageActions}
                       <img
                         src={result.previewUrl}
-                        alt="Cropped image preview"
+                        alt={t('croppedImagePreview')}
                         width={result.rect.width}
                         height={result.rect.height}
                         className="size-full object-contain p-3"
@@ -288,8 +301,9 @@ export default function CropperWorkspace() {
                     <figcaption className="mt-3">
                       {imageInfo}
                       <p className="mt-1 text-xs leading-5 text-muted">
-                        Crop: {result.rect.width.toLocaleString('en')} ×{' '}
-                        {result.rect.height.toLocaleString('en')} px
+                        {' '}
+                        {t('crop')} {result.rect.width.toLocaleString(locale)} ×{' '}
+                        {result.rect.height.toLocaleString(locale)} px
                       </p>
                     </figcaption>
                   </figure>
@@ -308,7 +322,7 @@ export default function CropperWorkspace() {
                 )}
               </div>
               <div className="min-w-0 p-5 sm:p-6">
-                <h3 className="text-sm font-semibold">Crop settings</h3>
+                <h3 className="text-sm font-semibold">{t('cropSettings')}</h3>
                 <form
                   className="mt-5"
                   noValidate
@@ -318,9 +332,9 @@ export default function CropperWorkspace() {
                   }}
                 >
                   <fieldset disabled={!!busy}>
-                    <legend className="sr-only">Crop dimensions</legend>
+                    <legend className="sr-only">{t('cropDimensions')}</legend>
                     <fieldset>
-                      <legend className="text-sm font-medium">Aspect ratio</legend>
+                      <legend className="text-sm font-medium">{t('aspectRatio')}</legend>
                       <div className="mt-3 grid grid-cols-4 gap-2">
                         {ratios.map((value) => (
                           <label
@@ -334,14 +348,14 @@ export default function CropperWorkspace() {
                               checked={ratio === value}
                               className="peer absolute inset-0 size-full cursor-pointer opacity-0"
                               onChange={() => changeRatio(value)}
-                              aria-label={value === 'free' ? 'Free' : value}
+                              aria-label={value === 'free' ? t('free') : value}
                             />
                             <span
                               className="pointer-events-none absolute inset-0 rounded-lg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
                               aria-hidden="true"
                             />
                             <span className="pointer-events-none">
-                              {value === 'free' ? 'Free' : value}
+                              {value === 'free' ? t('free') : value}
                             </span>
                           </label>
                         ))}
@@ -356,8 +370,8 @@ export default function CropperWorkspace() {
                               : field === 'y'
                                 ? 'Y'
                                 : field === 'width'
-                                  ? 'Width'
-                                  : 'Height'}
+                                  ? t('width')
+                                  : t('height')}
                           </label>
                           <div className="relative mt-2">
                             <input
@@ -385,26 +399,30 @@ export default function CropperWorkspace() {
                       aria-live="polite"
                       className={validation ? 'mt-3 text-sm leading-6' : 'sr-only'}
                     >
-                      {validation || 'Coordinates use pixels from the oriented original image.'}
+                      {validation || t('coordinatesUsePixelsFromTheOrientedOriginalImage')}
                     </p>
                     <button
                       type="button"
                       className="mt-2 min-h-11 text-xs font-medium text-muted hover:text-accent"
                       onClick={() => updateRect(centeredCrop(selected, ratio))}
                     >
-                      Reset crop
+                      {' '}
+                      {t('resetCrop')}{' '}
                     </button>
                     {selected.format !== 'image/png' && (
                       <div className="mt-3">
                         <div className="flex justify-between gap-3">
                           <label htmlFor={`${id}-quality`} className="text-sm font-medium">
-                            Quality
+                            {' '}
+                            {t('quality')}{' '}
                           </label>
                           <output
                             htmlFor={`${id}-quality`}
                             className="font-mono text-sm font-medium text-ink tabular-nums"
                           >
-                            {quality}%
+                            {new Intl.NumberFormat(locale, { style: 'percent' }).format(
+                              quality / 100,
+                            )}
                           </output>
                         </div>
                         <input
@@ -430,7 +448,7 @@ export default function CropperWorkspace() {
                       className={`${primaryButton} mt-4 w-full`}
                       disabled={!!busy || !!validation}
                     >
-                      {busy === 'cropping' ? 'Cropping…' : 'Crop image'}
+                      {busy === 'cropping' ? t('cropping') : t('cropImage')}
                     </button>
                   )}
                 </form>
@@ -438,38 +456,45 @@ export default function CropperWorkspace() {
                   <div className="mt-5 border-t border-line pt-5">
                     <dl className="grid grid-cols-2 gap-3 text-sm">
                       <div>
-                        <dt className="text-xs text-muted">Original</dt>
+                        <dt className="text-xs text-muted">{t('original')}</dt>
                         <dd className="mt-1 font-mono font-medium tabular-nums">
-                          {formatBytes(selected.file.size)}
+                          {formatBytes(selected.file.size, locale)}
                         </dd>
                       </div>
                       <div>
                         <dt className="text-xs text-muted">
-                          Cropped · {result.rect.width.toLocaleString('en')} ×{' '}
-                          {result.rect.height.toLocaleString('en')}
+                          {' '}
+                          {t('cropped')} {result.rect.width.toLocaleString(locale)} ×{' '}
+                          {result.rect.height.toLocaleString(locale)}
                         </dt>
                         <dd className="mt-1 font-mono font-medium tabular-nums">
-                          {formatBytes(result.size)}
+                          {formatBytes(result.size, locale)}
                         </dd>
                       </div>
                     </dl>
                     {result.size > selected.file.size && (
                       <p className="mt-3 text-xs leading-6 text-muted">
-                        The cropped file is larger than your original.
+                        {' '}
+                        {t('theCroppedFileIsLargerThanYourOriginal')}{' '}
                       </p>
                     )}
                     <a
                       ref={downloadLink}
                       href={result.url}
-                      download={croppedFilename(selected.file.name, selected.format)}
+                      download={croppedFilename(
+                        selected.file.name,
+                        selected.format,
+                        locale === 'fr' ? 'recadree' : 'cropped',
+                      )}
                       className={`${primaryButton} mt-4 w-full`}
                     >
-                      Download cropped image
+                      {' '}
+                      {t('downloadCroppedImage')}{' '}
                     </a>
                     <FileDetails>
-                      Saved as {formatLabel(selected.format)} at original pixel resolution. PNG/WebP
-                      keep transparency. Re-encoding removes EXIF metadata, including GPS; color
-                      profiles may change.
+                      {' '}
+                      {t('savedAs')} {formatLabel(selected.format)}{' '}
+                      {t('atOriginalPixelResolutionPngWebpKeepTransparency')}{' '}
                     </FileDetails>
                   </div>
                 )}
@@ -478,7 +503,7 @@ export default function CropperWorkspace() {
           )}
           <p
             role="status"
-            aria-label="Crop status"
+            aria-label={t('cropStatus')}
             aria-live="polite"
             aria-atomic="true"
             className={
@@ -489,7 +514,7 @@ export default function CropperWorkspace() {
           </p>
           {error && (
             <div role="alert" className="border-t border-line px-5 py-4 text-sm leading-6 sm:px-6">
-              <strong className="font-semibold">Couldn’t finish.</strong> {error}
+              <strong className="font-semibold">{t('couldnTFinish')}</strong> {error}
             </div>
           )}
         </>

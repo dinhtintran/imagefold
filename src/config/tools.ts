@@ -1,3 +1,6 @@
+import { getTranslator } from '../i18n/server';
+import type { Locale } from './locales';
+import { localePath, routes } from './routes';
 export type ToolId = 'compress' | 'resize' | 'crop' | 'convert' | 'rotate' | 'watermark';
 
 export interface ToolStep {
@@ -28,154 +31,154 @@ export interface Tool {
   isAvailable: boolean;
 }
 
-export const tools: readonly Tool[] = [
-  {
-    id: 'compress',
-    name: 'Compress image',
-    seoTitle: 'Compress JPG, PNG & WebP Online',
-    shortName: 'Compress',
-    path: '/compress-image/',
-    summary: 'Reduce file size. Keep the same dimensions.',
-    description:
-      'Compress JPG, PNG, and WebP on your device. Compare file sizes and adjust quality while keeping the same dimensions.',
-    steps: [
-      { title: 'Select an image', text: 'Choose a JPG, PNG, or WebP file from your device.' },
-      { title: 'Set the quality', text: 'Compare the original and compressed file sizes.' },
-      { title: 'Download', text: 'Save the smaller file. The dimensions stay the same.' },
-    ],
-    plannedFeatures: [
-      'JPG, PNG, and WebP input',
-      'Adjustable quality where the format supports it',
-      'Original and compressed size, side by side',
-      'Original dimensions preserved by default',
-    ],
-    isAvailable: true,
-  },
-  {
-    id: 'resize',
-    name: 'Resize image',
-    seoTitle: 'Resize Images by Pixels Online',
-    shortName: 'Resize',
-    path: '/resize-image/',
-    summary: 'Set the width and height in pixels.',
-    description:
-      'Resize JPG, PNG and WebP images to exact pixel dimensions in your browser. Keep the aspect ratio or set width and height independently. No uploads.',
-    steps: [
-      { title: 'Select an image', text: 'Choose a JPG, PNG, or WebP file from your device.' },
-      { title: 'Enter a size', text: 'Type a width or height. The other side follows the ratio.' },
-      { title: 'Download', text: 'Preview the result and save the resized image.' },
-    ],
-    plannedFeatures: [
-      'Resize by width and height',
-      'Aspect ratio locked by default',
-      'Independent width and height when unlocked',
-      'Preview before download',
-    ],
-    isAvailable: true,
-  },
-  {
-    id: 'crop',
-    name: 'Crop image',
-    seoTitle: 'Crop Images Online — Free & Private',
-    shortName: 'Crop',
-    path: '/crop-image/',
-    summary: 'Keep just the part you need.',
-    description:
-      'Crop JPG, PNG and WebP images online for free. Drag to crop freely or choose an aspect ratio, then download. Your images stay on your device.',
-    steps: [
-      { title: 'Select an image', text: 'Choose a JPG, PNG, or WebP file from your device.' },
-      { title: 'Adjust the crop', text: 'Drag the area freely or pick 1:1, 4:3, or 16:9.' },
-      { title: 'Download', text: 'Preview the result and save the cropped image.' },
-    ],
-    plannedFeatures: [
-      'Interactive crop area',
-      'Freeform cropping',
-      '1:1, 4:3, and 16:9 presets',
-      'Preview before download',
-    ],
-    isAvailable: true,
-  },
-  {
-    id: 'convert',
-    name: 'Convert image',
-    seoTitle: 'Convert JPG, PNG & WebP Online',
-    shortName: 'Convert',
-    path: '/convert-image/',
-    summary: 'Switch between JPG, PNG and WebP.',
-    description: 'Convert images between JPG, PNG, and WebP directly in your browser.',
-    steps: [
-      { title: 'Select an image', text: 'Choose a JPG, PNG, or WebP file from your device.' },
-      { title: 'Pick a format', text: 'Choose JPG, PNG, or WebP as the output.' },
-      { title: 'Download', text: 'Preview the result and save the converted file.' },
-    ],
-    plannedFeatures: [
-      'JPG, PNG, and WebP output',
-      'Automatic detection of the original format',
-      'Background color choice when converting transparent images to JPG',
-      'Preview before download',
-    ],
-    isAvailable: true,
-  },
-  {
-    id: 'rotate',
-    name: 'Rotate image',
-    seoTitle: 'Rotate & Flip Images Online — Free & Private',
-    shortName: 'Rotate',
-    path: '/rotate-image/',
-    summary: 'Turn or mirror your image in a few clicks.',
-    description:
-      'Rotate JPG, PNG and WebP images by 90 or 180 degrees, or flip horizontally and vertically. Preview and download privately in your browser.',
-    steps: [
-      { title: 'Select an image', text: 'Choose one still JPG, PNG or WebP from your device.' },
-      {
-        title: 'Rotate or flip',
-        text: 'Turn left, right or upside down, or mirror the image. Preview updates immediately.',
-      },
-      {
-        title: 'Apply and download',
-        text: 'Apply your changes and save the full-resolution image in its original format.',
-      },
-    ],
-    plannedFeatures: [
-      'Quarter-turn rotation',
-      'Horizontal and vertical flips',
-      'Live preview and reset',
-      'Full-resolution download in the original format',
-    ],
-    isAvailable: true,
-  },
-  {
-    id: 'watermark',
-    name: 'Watermark image',
-    seoTitle: 'Add Text & Logo Watermarks Online — Free & Private',
-    shortName: 'Watermark',
-    path: '/watermark-image/',
-    summary: 'Add your text or logo. Make it yours.',
-    description:
-      'Add a text or logo watermark to JPG, PNG and WebP images. Adjust position, size and opacity, then download at full resolution. No uploads.',
-    steps: [
-      { title: 'Select an image', text: 'Choose one still JPG, PNG or WebP from your device.' },
-      {
-        title: 'Add your watermark',
-        text: 'Type your text or choose a logo. Drag to position it and adjust size and opacity.',
-      },
-      {
-        title: 'Apply and download',
-        text: 'Save the full-resolution image in its original format.',
-      },
-    ],
-    plannedFeatures: [
-      'One text or logo watermark',
-      'Drag and keyboard positioning',
-      'Size, color and opacity controls',
-      'Full-resolution download',
-    ],
-    isAvailable: true,
-  },
-];
+export function getTools(locale: Locale = 'en'): readonly Tool[] {
+  const t = getTranslator(locale);
+  const localized: Tool[] = [
+    {
+      id: 'compress',
+      name: t('compressImage'),
+      seoTitle: t('compressJpgPngWebpOnline'),
+      shortName: t('compress'),
+      path: routes.compress,
+      summary: t('reduceFileSizeKeepTheSameDimensions'),
+      description: t('compressJpgPngAndWebpImagesForFree'),
+      steps: [
+        { title: t('selectAnImage'), text: t('chooseAJpgPngOrWebpFileFrom') },
+        { title: t('setTheQuality'), text: t('compareTheOriginalAndCompressedFileSizes') },
+        { title: t('download'), text: t('saveTheSmallerFileTheDimensionsStayThe') },
+      ],
+      plannedFeatures: [
+        t('jpgPngAndWebpInput'),
+        t('adjustableQualityWhereTheFormatSupportsIt'),
+        t('originalAndCompressedSizeSideBySide'),
+        t('originalDimensionsPreservedByDefault'),
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'resize',
+      name: t('resizeImage'),
+      seoTitle: t('resizeImagesByPixelsOnline'),
+      shortName: t('resize'),
+      path: routes.resize,
+      summary: t('setTheWidthAndHeightInPixels'),
+      description: t('resizeJpgPngAndWebpImagesToExact'),
+      steps: [
+        { title: t('selectAnImage'), text: t('chooseAJpgPngOrWebpFileFrom') },
+        { title: t('enterASize'), text: t('typeAWidthOrHeightTheOtherSide') },
+        { title: t('download'), text: t('previewTheResultAndSaveTheResizedImage') },
+      ],
+      plannedFeatures: [
+        t('resizeByWidthAndHeight'),
+        t('aspectRatioLockedByDefault'),
+        t('independentWidthAndHeightWhenUnlocked'),
+        t('previewBeforeDownload'),
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'crop',
+      name: t('cropImage'),
+      seoTitle: t('cropImagesOnlineFreePrivate'),
+      shortName: t('crop2'),
+      path: routes.crop,
+      summary: t('keepJustThePartYouNeed'),
+      description: t('cropJpgPngAndWebpImagesOnlineFor'),
+      steps: [
+        { title: t('selectAnImage'), text: t('chooseAJpgPngOrWebpFileFrom') },
+        { title: t('adjustTheCrop'), text: t('dragTheAreaFreelyOrPick11') },
+        { title: t('download'), text: t('previewTheResultAndSaveTheCroppedImage') },
+      ],
+      plannedFeatures: [
+        t('interactiveCropArea'),
+        t('freeformCropping'),
+        t('1143And169Presets'),
+        t('previewBeforeDownload'),
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'convert',
+      name: t('convertImage'),
+      seoTitle: t('convertJpgPngWebpOnline'),
+      shortName: t('convert'),
+      path: routes.convert,
+      summary: t('switchBetweenJpgPngAndWebp'),
+      description: t('convertJpgPngAndWebpImagesOnlineFor'),
+      steps: [
+        { title: t('selectAnImage'), text: t('chooseAJpgPngOrWebpFileFrom') },
+        { title: t('pickAFormat'), text: t('chooseJpgPngOrWebpAsTheOutput') },
+        { title: t('download'), text: t('previewTheResultAndSaveTheConvertedFile') },
+      ],
+      plannedFeatures: [
+        t('jpgPngAndWebpOutput'),
+        t('automaticDetectionOfTheOriginalFormat'),
+        t('backgroundColorChoiceWhenConvertingTransparentImagesTo'),
+        t('previewBeforeDownload'),
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'rotate',
+      name: t('rotateImage'),
+      seoTitle: t('rotateFlipImagesOnlineFreePrivate'),
+      shortName: t('rotate'),
+      path: routes.rotate,
+      summary: t('turnOrMirrorYourImageInAFew'),
+      description: t('rotateJpgPngAndWebpImagesBy90'),
+      steps: [
+        { title: t('selectAnImage'), text: t('chooseOneStillJpgPngOrWebpFrom') },
+        {
+          title: t('rotateOrFlip'),
+          text: t('turnLeftRightOrUpsideDownOrMirror'),
+        },
+        {
+          title: t('applyAndDownload'),
+          text: t('applyYourChangesAndSaveTheFullResolution'),
+        },
+      ],
+      plannedFeatures: [
+        t('quarterTurnRotation'),
+        t('horizontalAndVerticalFlips'),
+        t('livePreviewAndReset'),
+        t('fullResolutionDownloadInTheOriginalFormat'),
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'watermark',
+      name: t('watermarkImage'),
+      seoTitle: t('addTextLogoWatermarksOnlineFreePrivate'),
+      shortName: t('watermark'),
+      path: routes.watermark,
+      summary: t('addYourTextOrLogoMakeItYours'),
+      description: t('addATextOrLogoWatermarkToJpg'),
+      steps: [
+        { title: t('selectAnImage'), text: t('chooseOneStillJpgPngOrWebpFrom') },
+        {
+          title: t('addYourWatermark'),
+          text: t('typeYourTextOrChooseALogoDrag'),
+        },
+        {
+          title: t('applyAndDownload'),
+          text: t('saveTheFullResolutionImageInItsOriginal'),
+        },
+      ],
+      plannedFeatures: [
+        t('oneTextOrLogoWatermark'),
+        t('dragAndKeyboardPositioning'),
+        t('sizeColorAndOpacityControls'),
+        t('fullResolutionDownload'),
+      ],
+      isAvailable: true,
+    },
+  ];
+  return localized.map((tool) => ({ ...tool, path: localePath(tool.path, locale) }));
+}
+export const tools = getTools();
 
-export function getTool(id: ToolId): Tool {
-  const tool = tools.find((candidate) => candidate.id === id);
+export function getTool(id: ToolId, locale: Locale = 'en'): Tool {
+  const tool = getTools(locale).find((candidate) => candidate.id === id);
   if (!tool) {
     throw new Error(`Unknown tool id: ${id}`);
   }

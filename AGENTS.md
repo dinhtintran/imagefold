@@ -31,7 +31,7 @@ Do not create folders, interfaces, services, or API clients for hypothetical fut
 - Astro (static output) + TypeScript strict + Tailwind CSS v4 + pnpm. Node version is pinned in `.nvmrc`.
 - Hosting is Cloudflare Workers Static Assets (`wrangler.jsonc` serves `dist/`). Do not enable SSR or add the Cloudflare adapter unless real server functionality is introduced.
 - Every page is prerendered. The site is not a React SPA.
-- React is only for interactive tool workspaces. Hydrate it only where interaction needs it (`client:load` / `client:visible` on the tool island). Header, footer, cards, and page content stay as `.astro` components with zero client JavaScript.
+- React is only for interactive tool workspaces. Hydrate it only where interaction needs it (`client:load` / `client:visible` on the tool island). Header, footer, cards, and page content stay as `.astro` components. The user-approved language plan permits a small Astro footer script for the language menu and the inline guard before discarding local edits; it must not hydrate React or persist images.
 - Keep these concerns separate:
   - `src/pages/` — routes and per-page SEO metadata
   - `src/layouts/` — `BaseLayout.astro` (document, `<head>`, SEO) and `ToolLayout.astro` (tool page shell)
@@ -72,6 +72,7 @@ Do not create folders, interfaces, services, or API clients for hypothetical fut
 
 - Every page gets a unique title and description through `BaseLayout`. Canonical URL and Open Graph tags are generated there.
 - Unfinished pages stay `noindex` and out of the sitemap. Do not publish thin or keyword-stuffed pages.
+- English routes stay unprefixed; French uses `/fr/` with shared page views and workspaces. Keep site-owned labels, errors, accessibility text and SEO metadata localized. Run `pnpm check:i18n --write` after adding messages, then format and validate. Keep canonical URLs self-referencing and EN/FR/x-default alternates reciprocal.
 - All routes use a trailing slash (`trailingSlash: 'always'`). Write internal links that way.
 
 ## Workflow
