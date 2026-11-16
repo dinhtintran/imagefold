@@ -9,20 +9,20 @@ import { Image } from 'astro:assets';
 import logo from '../../assets/branding/logo-mark.png';
 import { site } from '../../config/site';
 import { getTools } from '../../config/tools';
+import ToolIcon from '../ui/ToolIcon.astro';
 
 const currentPath = Astro.url.pathname;
 // No display utility here: tool links add `hidden lg:flex`, and a base `flex`
 // would override `hidden` and show them on phones.
-// The active link gets an ink underline that sits on the header's bottom border.
 const linkClass =
-  'text-muted hover:text-ink aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-ink)] h-16 items-center text-sm font-medium transition-colors';
+  'text-muted hover:text-ink hover:bg-canvas aria-[current=page]:text-accent aria-[current=page]:bg-accent-soft h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors';
 ---
 
-<header class="border-line bg-surface sticky top-0 z-20 border-b">
+<header class="border-line bg-surface/92 sticky top-0 z-20 border-b backdrop-blur-md">
   <div class="page-container flex h-16 items-center justify-between gap-4">
     <a
       href={localePath('/', locale)}
-      class="flex min-h-11 shrink-0 items-center gap-2 text-[1.0625rem] font-semibold"
+      class="font-display flex min-h-11 shrink-0 items-center gap-2 text-lg font-bold"
     >
       <Image
         src={logo}
@@ -37,12 +37,12 @@ const linkClass =
       <span class="tracking-[-0.02em]">{site.name}</span>
     </a>
 
-    <nav aria-label={t('main')} class="flex min-w-0 items-center">
+    <nav aria-label={t('main')} class="flex min-w-0 items-center gap-1">
       {tools.slice(0, 4).map((tool) => (
         <a
           href={tool.path}
           aria-current={currentPath === tool.path ? 'page' : undefined}
-          class:list={[linkClass, 'hidden px-3 lg:flex']}
+          class:list={[linkClass, 'hidden lg:flex']}
         >
           {tool.shortName}
         </a>
@@ -51,7 +51,7 @@ const linkClass =
         type="button"
         popovertarget="header-more-tools"
         aria-current={tools.slice(4).some((tool) => tool.path === currentPath) ? 'page' : undefined}
-        class:list={[linkClass, 'hidden cursor-pointer gap-1 px-3 lg:flex']}
+        class:list={[linkClass, 'hidden cursor-pointer gap-1.5 lg:flex']}
       >
         {t('moreTools')}
         <svg
@@ -69,30 +69,35 @@ const linkClass =
       <div
         id="header-more-tools"
         popover="auto"
-        class="border-line bg-surface fixed top-18 right-5 bottom-auto left-auto z-30 m-0 w-56 rounded-lg border p-1 shadow-lift sm:right-8 xl:right-[max(2rem,calc((100vw-72rem)/2+2rem))]"
+        class="more-tools border-line bg-surface shadow-card fixed top-18 right-5 bottom-auto left-auto z-30 m-0 w-80 max-w-[calc(100vw-2.5rem)] rounded-2xl border p-2 sm:right-8 xl:right-[max(2rem,calc((100vw-72rem)/2+2rem))]"
       >
-        <ul>
+        <ul class="grid gap-1">
           {tools.slice(4).map((tool) => (
             <li>
               <a
                 href={tool.path}
                 aria-current={currentPath === tool.path ? 'page' : undefined}
-                class="hover:bg-canvas aria-[current=page]:text-accent flex min-h-11 items-center rounded-md px-3 py-2 text-sm"
+                class="group hover:bg-canvas aria-[current=page]:bg-accent-soft flex items-center gap-3 rounded-xl p-2.5 transition-colors"
               >
-                {tool.name}
+                <span class="border-line bg-surface flex size-11 shrink-0 items-center justify-center rounded-lg border">
+                  <ToolIcon id={tool.id} size={28} />
+                </span>
+                <span class="min-w-0">
+                  <span class="text-ink group-hover:text-accent block text-sm font-semibold transition-colors">
+                    {tool.name}
+                  </span>
+                  <span class="text-muted mt-0.5 block text-xs leading-5">{tool.summary}</span>
+                </span>
               </a>
             </li>
           ))}
         </ul>
       </div>
-      <span class="bg-line mx-3 hidden h-5 w-px lg:block" aria-hidden="true"></span>
+      <span class="bg-line mx-2 hidden h-5 w-px lg:block" aria-hidden="true"></span>
       <a
         href={localePath('/tools/', locale)}
         aria-current={currentPath === localePath('/tools/', locale) ? 'page' : undefined}
-        class:list={[
-          linkClass,
-          'flex min-w-0 justify-center px-1 text-center wrap-anywhere sm:px-3',
-        ]}
+        class="bg-ink text-surface hover:bg-accent aria-[current=page]:bg-accent flex min-h-11 min-w-0 items-center justify-center rounded-lg px-3 text-center text-sm font-semibold wrap-anywhere transition-colors sm:px-4 lg:min-h-10"
       >
         {' '}
         {t('allTools')}{' '}
@@ -100,3 +105,28 @@ const linkClass =
     </nav>
   </div>
 </header>
+
+<style>
+  /* The menu fades down from the header; closing reverses it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .more-tools {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 160ms ease,
+        transform 160ms ease,
+        overlay 160ms allow-discrete,
+        display 160ms allow-discrete;
+    }
+    .more-tools:popover-open {
+      opacity: 1;
+      transform: none;
+    }
+    @starting-style {
+      .more-tools:popover-open {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+    }
+  }
+</style>

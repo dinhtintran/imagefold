@@ -49,7 +49,7 @@ function invalidImage(): never {
   throw new ImageProcessingError('this_image_is_damaged_or_incomplete_try');
 }
 
-function checkDimensions(width: number, height: number): void {
+export function checkDimensions(width: number, height: number): void {
   if (!width || !height) invalidImage();
   if (width * height > MAX_PIXELS || width > MAX_EDGE || height > MAX_EDGE) {
     throw new ImageProcessingError('this_image_exceeds_the_supported_size_use');
@@ -202,7 +202,7 @@ export async function loadImage(file: File, withPreview = true): Promise<LoadedI
 }
 
 export async function encodeImage(
-  image: LoadedImage,
+  image: Pick<LoadedImage, 'bitmap' | 'width' | 'height'>,
   format: ImageFormat,
   quality: number,
   background = '#ffffff',

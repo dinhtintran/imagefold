@@ -496,6 +496,8 @@ Phụ thuộc D2-19 và công cụ một file tương ứng. Không gộp ảnh 
 
 ##### D3-01 — HEIC sang JPG / PNG
 
+**Trạng thái 16/11/2026:** chủ dự án đã chọn và duyệt phạm vi; đã triển khai local EN/FR tại `/heic-to-jpg/` với `libheif-js` trong Web Worker. Chờ UAT ảnh iPhone thật và lệnh commit/deploy; xem master plan.
+
 - [ ] Sau khi được duyệt HEIC, đánh giá decoder chạy cục bộ bằng ảnh iPhone thật, giấy phép, dung lượng tải và mức bộ nhớ; xác định chính sách ảnh nhiều khung/HDR.
 - [ ] Tích hợp lazy-load, tiến độ và lỗi không hỗ trợ; giữ hướng ảnh, nền JPG đúng, không tự rơi về xử lý server.
 - [ ] Hoàn thành khi ảnh HEIC mẫu được giải mã/xuất đúng trên thiết bị mục tiêu và pass checklist chung.

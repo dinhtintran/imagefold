@@ -13,13 +13,13 @@ const { tool, headingLevel: Heading = 'h3' } = Astro.props;
 
 <a
   href={tool.path}
-  class="group border-line bg-surface hover:border-accent/40 grid h-full min-w-0 grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 rounded-2xl border p-5 transition-colors sm:flex sm:flex-col sm:p-7"
+  class="group border-line bg-surface hover:border-accent/50 hover:shadow-card grid h-full min-w-0 grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 rounded-2xl border p-5 transition duration-200 hover:-translate-y-1 motion-reduce:transform-none sm:flex sm:flex-col sm:p-7"
 >
-  <div class="row-span-2 self-center sm:self-start">
+  <div class="row-span-2 self-center transition-transform duration-200 group-hover:scale-105 motion-reduce:transform-none sm:self-start">
     <ToolIcon id={tool.id} size={56} />
   </div>
   <div class="min-w-0 sm:mt-6">
-    <Heading class="text-lg font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-xl">
+    <Heading class="group-hover:text-accent text-[1.0625rem] font-semibold tracking-[-0.01em] transition-colors [overflow-wrap:anywhere] sm:text-lg">
       {tool.name}
     </Heading>
     <p class="text-muted mt-1.5 text-sm leading-6 sm:mt-2">{tool.summary}</p>
@@ -31,7 +31,7 @@ const { tool, headingLevel: Heading = 'h3' } = Astro.props;
     />
     {tool.isAvailable ? t('available') : t('comingSoon')}
     <svg
-      class="text-muted/60 group-hover:text-accent ml-auto size-4 transition-colors"
+      class="text-muted/60 group-hover:text-accent ml-auto size-4 transition duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

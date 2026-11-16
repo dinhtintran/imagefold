@@ -13,6 +13,7 @@ const identicalAllowed = new Set([
   'position',
   'cloudflareWebAnalytics',
   'facebook',
+  'heicShortName',
   'memeTemplateDrakeHotlineBling',
   'memeTemplateTwoButtons',
   'memeTemplateDistractedBoyfriend',
@@ -52,7 +53,16 @@ for (const key of new Set([...Object.keys(en), ...Object.keys(fr)])) {
   else if (parameters(en[key]) !== parameters(fr[key])) issues.push(`Parameter mismatch: ${key}`);
 }
 const shared = ['ImageFileWorkspace', 'ImagePreview', 'ImageOrientationMenu', 'FileDetails'];
-const tools = ['Compressor', 'Converter', 'Resizer', 'Cropper', 'Rotator', 'Watermark', 'Meme'];
+const tools = [
+  'Compressor',
+  'Converter',
+  'Resizer',
+  'Cropper',
+  'Rotator',
+  'Watermark',
+  'Meme',
+  'Heic',
+];
 function keysFor(name) {
   const file = `src/components/tool/${name}.tsx`;
   const source = fs.readFileSync(file, 'utf8');

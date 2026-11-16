@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Imagefold · HEIC to JPG</title>
+  <path d="M4 5h14l6 6v18H4V5Z" fill="var(--color-accent-soft, #e7ecfc)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M18 5v6h6" fill="var(--color-accent, #1f4fe0)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2"/>
+  <path d="M24 20h14l6 6v18H24V20Z" fill="var(--color-surface, #fffefb)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M38 20v6h6" fill="var(--color-accent, #1f4fe0)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2"/>
+  <g fill="var(--color-ink, #111a2e)" font-family="Arial, sans-serif" font-weight="700" font-size="7" text-anchor="middle">
+    <text x="14" y="22" font-size="6">HEIC</text><text x="34" y="37">JPG</text>
+  </g>
+  <path d="M29 7h6a5 5 0 0 1 5 5v2m-4-4 4 4 4-4" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+</svg>

@@ -7,34 +7,39 @@ const t = getTranslator(locale);
 const tools = getTools(locale);
 import { site } from '../../config/site';
 import { getTools } from '../../config/tools';
+import ToolIcon from '../ui/ToolIcon.astro';
+import { Image } from 'astro:assets';
+import logo from '../../assets/branding/logo-mark.png';
 
 const year = new Date().getFullYear();
 const linkClass =
-  'text-muted hover:text-ink flex min-h-11 min-w-0 items-center text-sm wrap-anywhere transition-colors';
+  'text-muted hover:text-accent flex min-h-11 min-w-0 items-center gap-2.5 text-sm wrap-anywhere transition-colors';
 ---
 
 <footer class="border-line bg-surface border-t wrap-anywhere">
   <div class="page-container">
-    <div class="grid gap-8 py-9 sm:py-12 lg:grid-cols-5 lg:gap-12">
-      <div class="lg:col-span-2">
+    <div class="grid gap-8 py-9 sm:py-12 lg:grid-cols-4 lg:gap-10">
+      <div>
         <a
           href={localePath('/', locale)}
-          class="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight"
+          class="font-display inline-flex min-h-11 items-center gap-2 text-lg font-bold"
         >
+          <Image src={logo} alt="" width={28} height={28} densities={[1, 2, 3]} format="png" />
           {site.name}
         </a>
-        <p class="text-muted mt-1 text-sm leading-6">{t('everyImageMadeSimple')}</p>
+        <p class="text-muted mt-2 max-w-xs text-sm leading-6">{t('everyImageMadeSimple')}</p>
       </div>
       <nav
         aria-label={t('footer')}
-        class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:col-span-3"
+        class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:col-span-3"
       >
-        <div class="row-span-2 sm:row-span-1">
-          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">{t('tools')}</h2>
-          <ul>
+        <div class="row-span-2 sm:col-span-2 sm:row-span-1">
+          <h2 class="mb-1 font-sans text-sm font-semibold">{t('tools')}</h2>
+          <ul class="sm:grid sm:grid-cols-2 sm:gap-x-4">
             {tools.map((tool) => (
               <li>
                 <a href={tool.path} class={linkClass}>
+                  <ToolIcon id={tool.id} size={20} />
                   {tool.name}
                 </a>
               </li>
@@ -48,7 +53,7 @@ const linkClass =
           </ul>
         </div>
         <div>
-          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">Imagefold</h2>
+          <h2 class="mb-1 font-sans text-sm font-semibold">Imagefold</h2>
           <ul>
             <li>
               <a href={localePath('/about/', locale)} class={linkClass}>
@@ -65,7 +70,7 @@ const linkClass =
           </ul>
         </div>
         <div>
-          <h2 class="mb-2 text-xs font-semibold tracking-wider uppercase">{t('legal')}</h2>
+          <h2 class="mb-1 font-sans text-sm font-semibold">{t('legal')}</h2>
           <ul>
             <li>
               <a href={localePath('/privacy/', locale)} class={linkClass}>

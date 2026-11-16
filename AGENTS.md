@@ -7,7 +7,7 @@ Read this file before changing anything. `README.md` covers commands and deploym
 
 ## Current stage
 
-- **Seven tools are implemented and available on production:** the four MVP tools (Compressor, Converter, Resizer, Cropper), Rotate/Flip, Watermark and Meme Generator. The four original workspaces also have compact Rotate/Flip input menus. Meme has 30 templates, including 26 requested memes with their own caption areas. English + French are live; release `1ae7ca1` and the compact Facebook footer were deployed and verified on 16 November 2026. Evidence is in the master plan and testing docs. Physical-device UAT and user quality/UX review remain pending. Resize % was subsequently selected and deployed in EN/FR on 16 November 2026, release `5138eab`: full CI 625 passed/5 conditional skips, eight live downloads verified. Phase 2A is 4/4 deployed; user/device UAT remains pending. Do not start 2B or other backlog items automatically.
+- **Seven tools are implemented and available on production:** the four MVP tools (Compressor, Converter, Resizer, Cropper), Rotate/Flip, Watermark and Meme Generator. The four original workspaces also have compact Rotate/Flip input menus. Meme has 30 templates, including 26 requested memes with their own caption areas. English + French are live; release `1ae7ca1` and the compact Facebook footer were deployed and verified on 16 November 2026. Evidence is in the master plan and testing docs. Physical-device UAT and user quality/UX review remain pending. Resize % was subsequently selected and deployed in EN/FR on 16 November 2026, release `5138eab`: full CI 625 passed/5 conditional skips, eight live downloads verified. Phase 2A is 4/4 deployed; user/device UAT remains pending. The owner then picked the first 2B item, HEIC to JPG/PNG (D3-01): it is implemented locally in EN/FR as an eighth tool at `/heic-to-jpg/`, awaiting user review and an explicit commit/deploy. Do not start other 2B or backlog items automatically.
 - **Current handoff:** production serves `https://imagefold.site` on Cloudflare Workers Static Assets. GitHub CI/CD is configured to deploy from `main` after all browser checks; `develop`/PRs run checks only. Deployment evidence is tracked in the master plan and testing docs. Physical-device UAT and other release tasks remain separate. Do not add backlog tools or unrelated Phase 5 work automatically. See README for credentials, DNS and deployment workflow.
 - `docs/master-plan.md` is the single source of truth for current MVP scope and progress. `docs/testing.md` holds verification/UAT, `docs/language-plan.md` holds the planned locales, and `docs/backlog.md` holds future-tool proposals. Backlog items are not approved scope until the user picks one. Update these documents instead of adding duplicate plans or per-tool handoff files.
 
@@ -23,7 +23,7 @@ Read this file before changing anything. `README.md` covers commands and deploym
 
 ## Out of scope — do not build or scaffold
 
-Authentication, dashboards, databases, backend image processing, cloud storage, AI features (background removal, upscaling), an advanced editor, batch processing or ZIP export, saved presets, payments, ad systems, a CMS, a public API, state-management libraries, HEIC/GIF/SVG/PDF/AVIF conversion.
+Authentication, dashboards, databases, backend image processing, cloud storage, AI features (background removal, upscaling), an advanced editor, batch processing or ZIP export, saved presets, payments, ad systems, a CMS, a public API, state-management libraries, GIF/SVG/PDF/AVIF conversion. HEIC/HEIF is approved as input only for the HEIC to JPG tool; the other tools stay JPG, PNG and WebP.
 
 Do not create folders, interfaces, services, or API clients for hypothetical future features.
 
@@ -40,7 +40,7 @@ Do not create folders, interfaces, services, or API clients for hypothetical fut
   - `src/config/` — `site.ts` and `tools.ts`, the single source of truth for site and tool metadata
   - `src/lib/image/` — browser-side validation, decoding, encoding and tool processing; already shared by the four tools.
 - Processing functions must not import React. UI components must not contain image-processing algorithms.
-- Prefer native browser APIs (File, Blob/Object URL, Canvas, `createImageBitmap`, Web Workers for heavy work). Add a WebAssembly codec or an image library only when native APIs cannot meet a functional or quality requirement, and say why.
+- Prefer native browser APIs (File, Blob/Object URL, Canvas, `createImageBitmap`, Web Workers for heavy work). Add a WebAssembly codec or an image library only when native APIs cannot meet a functional or quality requirement, and say why. Approved case: `libheif-js` (LGPL-3.0) decodes HEIC in a Web Worker, loaded only when the browser cannot decode HEIC itself; keep it out of every other page and keep the license link on the tool page.
 
 ## Shipping a tool
 
@@ -63,10 +63,10 @@ Do not create folders, interfaces, services, or API clients for hypothetical fut
 
 - Modern minimal utility: it should feel like polished software, not an ad-heavy tools site.
 - Use the tokens in `src/styles/global.css` (`canvas`, `surface`, `ink`, `muted`, `line`, `accent`, `accent-soft`). Do not hardcode new colors in components.
-- Geist typography, moderate radii, subtle borders, minimal shadows, restrained accent color.
+- Geist for body copy and controls, Plus Jakarta Sans (`font-display`) for headings and the brand name, moderate radii, subtle borders, minimal shadows, restrained accent color.
 - Tool identity uses the custom SVG family in `src/assets/tool-icons/` via `ToolIcon.astro`: folded image corner, navy frame, cobalt action. Keep symbols consistent and recognizable; do not replace them with generic arrow icons or decorate tool cards with folded corners.
 - Keep visible copy concise: tools first on Home, short task summaries, and one primary next action. Put longer guidance and file metadata explanations in native details disclosures; keep validation, output sizes, unsupported-format messages and enlargement warnings visible.
-- No gradients, hero illustrations, decorative elements, or unnecessary animation. Light theme only for now.
+- No gradients, hero illustrations, decorative elements, or unnecessary animation. Light theme only for now. Owner-approved exceptions: flat `accent-soft` shapes behind the Home hero and tool grid, and short motion-safe transitions on tool cards and the header menu.
 - Accessibility is required: semantic HTML, one `h1` per page with a correct heading order, visible focus states, keyboard access, responsive from mobile up.
 
 ## SEO rules

@@ -12,6 +12,8 @@ Meme Generator at `/meme-generator/` and `/fr/meme-generator/` includes 30 local
 
 The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
 
+**Local addition awaiting user review (16 November 2026):** HEIC to JPG/PNG at `/heic-to-jpg/` and `/fr/heic-to-jpg/` as an eighth tool. HEIC is decoded on the device: natively where the browser can, otherwise with `libheif-js` (LGPL-3.0) in a Web Worker that only this page loads. Not committed or deployed; real iPhone photos still need testing. The same local work adds the Home redesign, category filter and heading font.
+
 **Released 16 November 2026 (`5138eab`):** Resizer now also supports percentages, decimal dot/comma, rounded output dimensions and true 100% re-encoding. It always scales the oriented source image, checks output limits before encoding and keeps the two modes’ drafts separate. Deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43806214242): 625 passed, 5 conditional skips, no failures. Eight live percentage downloads passed in EN/FR; user/device UAT remains pending. See the master plan/testing docs.
 
 ## Documentation

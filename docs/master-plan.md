@@ -17,6 +17,15 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## HEIC → JPG/PNG — D3-01, local 16/11/2026
+
+- [x] Chủ dự án chọn D3-01 làm mục đầu của chặng 2B và duyệt mở phạm vi HEIC/HEIF (chỉ làm đầu vào của tool này). Tool thứ tám tại `/heic-to-jpg/` và `/fr/heic-to-jpg/`, nhóm Convert.
+- [x] Bộ giải mã: `libheif-js` 1.23.5 (LGPL-3.0, cập nhật 10/2026), chạy trong Web Worker, khoảng 718 KB gzip, chỉ tải khi trình duyệt không tự đọc được HEIC (Safari đọc sẵn). Trang tool có link mã nguồn/giấy phép libheif. Đã loại `heic2any` (ngừng cập nhật 2023) và `heic-to` (lớp bọc nặng hơn).
+- [x] Kiểm tra nội dung file theo brand `ftyp`, không tin phần mở rộng; từ chối AVIF. Giới hạn 25 MiB/64 MP/16.383 px được chặn trước khi cấp phát bộ đệm RGBA. Live Photo/burst chỉ lấy ảnh chính; HDR xuất 8 bit; EXIF không được sao chép.
+- [x] Đầu ra JPG (chất lượng 10–100, mặc định 90) hoặc PNG; tên file giữ tên gốc và đổi đuôi. Home, All tools, menu More tools, footer, llms.txt và sitemap (26 URL) đã cập nhật EN/FR.
+- [x] QA: `pnpm validate` đạt; `tests/heic.spec.ts` 10/10 trên Chromium/WebKit với file HEIC thật do macOS tạo; hồi quy chọn lọc đạt. Chi tiết ở testing.
+- [ ] Chưa thử ảnh iPhone thật (xoay bằng `irot`, HDR, Live Photo, 48 MP) và chưa chạy Firefox/full suite; chờ chủ dự án test rồi mới commit/deploy.
+
 ## Resize theo phần trăm — D2-02, production 16/11/2026
 
 - [x] Chủ dự án yêu cầu triển khai tiếp để khép lại chặng 2A; thêm mode trong `/resize-image/` và `/fr/resize-image/`, không thêm tool/card/route mới.

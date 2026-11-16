@@ -9,6 +9,9 @@ interface Props {
   onFiles: (files: File[]) => void;
   onReset: () => void;
   orientation?: ImageOrientationControl;
+  /** File input filter and the matching hint; default to the JPG, PNG and WebP tools. */
+  accept?: string;
+  formatsHint?: string;
   children: (imageActions: ReactNode, imageInfo: ReactNode) => ReactNode;
 }
 
@@ -23,6 +26,8 @@ export default function ImageFileWorkspace({
   onFiles,
   onReset,
   orientation,
+  accept = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
+  formatsHint,
   children,
 }: Props) {
   const { t } = useToolLocale();
@@ -92,7 +97,7 @@ export default function ImageFileWorkspace({
         className="hidden"
         tabIndex={-1}
         type="file"
-        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+        accept={accept}
         aria-label={selected ? t('chooseADifferentImage') : t('chooseAnImage')}
         onChange={(event) => {
           const files = Array.from(event.currentTarget.files ?? []);
@@ -132,7 +137,7 @@ export default function ImageFileWorkspace({
             </p>
             <p className="mt-8 font-mono text-xs leading-6 text-muted">
               {' '}
-              {t('jpgPngWebpUpTo25Mb64')}{' '}
+              {formatsHint ?? t('jpgPngWebpUpTo25Mb64')}{' '}
             </p>
           </div>
         </div>

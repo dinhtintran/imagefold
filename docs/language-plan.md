@@ -272,11 +272,11 @@ Không có câu hỏi chặn việc triển khai kế hoạch: chọn Pháp đ�
 
 Đây là backlog sản phẩm, không scaffold dictionary/route hoặc hiển thị trong footer. Tiếng Việt không còn là bước bắt buộc trước Pháp. Thứ tự các bản sau sẽ xét lại từ GSC, nhu cầu thực tế và khả năng kiểm chứng bản dịch; không suy quốc gia = ngôn ngữ và không hứa doanh thu.
 
-| Nhóm                        | Locale                                              | Nhãn bản địa                                                                   |
-| --------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Bản gốc                     | `en`                                                | English                                                                        |
-| Đang được giao đầu tiên     | `fr`                                                | Français                                                                       |
-| Thử nghiệm tiếp / ưu tiên 1 | `vi`, `es`, `pt-BR`, `de`, `ja`                     | Tiếng Việt, Español, Português (Brasil), Deutsch, 日本語                       |
+| Nhóm                        | Locale                                              | Nhãn bản địa                                                                  |
+| --------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Bản gốc                     | `en`                                                | English                                                                       |
+| Đang được giao đầu tiên     | `fr`                                                | Français                                                                      |
+| Thử nghiệm tiếp / ưu tiên 1 | `vi`, `es`, `pt-BR`, `de`, `ja`                     | Tiếng Việt, Español, Português (Brasil), Deutsch, 日本語                      |
 | Ưu tiên sau                 | `zh-Hans`, `hi`, `id`, `ko`, `ar`, `ru`, `it`, `tr` | 简体中文, हिन्दी, Bahasa Indonesia, 한국어, العربية, Русский, Italiano, Türkçe |
 
 Giữ tổng mục tiêu ban đầu 15 ngôn ngữ. Prefix `pt-br`/`zh-hans` ánh xạ từ locale chuẩn trong config khi thật sự triển khai. Không tách thêm vùng EN/ES hoặc Trung phồn thể khi nội dung chưa khác. Bản Ả Rập cần gate RTL riêng: CSS logical properties, `<bdi>` cho số/file và không lật ảnh/logo/toạ độ thao tác.

@@ -1,7 +1,10 @@
 import { getTranslator } from '../i18n/server';
 import type { Locale } from './locales';
 import { localePath, routes } from './routes';
-export type ToolId = 'compress' | 'resize' | 'crop' | 'convert' | 'rotate' | 'watermark' | 'meme';
+export type ToolId =
+  'compress' | 'resize' | 'crop' | 'convert' | 'rotate' | 'watermark' | 'meme' | 'heic';
+
+export type ToolCategory = 'optimize' | 'edit' | 'convert' | 'create';
 
 export interface ToolStep {
   title: string;
@@ -10,6 +13,8 @@ export interface ToolStep {
 
 export interface Tool {
   id: ToolId;
+  /** Group used by the Home category filter. */
+  category: ToolCategory;
   /** Task-style name, used as the page heading and card title. */
   name: string;
   seoTitle: string;
@@ -36,6 +41,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
   const localized: Tool[] = [
     {
       id: 'compress',
+      category: 'optimize',
       name: t('compressImage'),
       seoTitle: t('compressJpgPngWebpOnline'),
       shortName: t('compress'),
@@ -57,6 +63,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
     },
     {
       id: 'resize',
+      category: 'optimize',
       name: t('resizeImage'),
       seoTitle: t('resizeImagesByPixelsOnline'),
       shortName: t('resize'),
@@ -78,6 +85,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
     },
     {
       id: 'crop',
+      category: 'edit',
       name: t('cropImage'),
       seoTitle: t('cropImagesOnlineFreePrivate'),
       shortName: t('crop2'),
@@ -99,6 +107,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
     },
     {
       id: 'convert',
+      category: 'convert',
       name: t('convertImage'),
       seoTitle: t('convertJpgPngWebpOnline'),
       shortName: t('convert'),
@@ -120,6 +129,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
     },
     {
       id: 'rotate',
+      category: 'edit',
       name: t('rotateImage'),
       seoTitle: t('rotateFlipImagesOnlineFreePrivate'),
       shortName: t('rotate'),
@@ -147,6 +157,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
     },
     {
       id: 'watermark',
+      category: 'edit',
       name: t('watermarkImage'),
       seoTitle: t('addTextLogoWatermarksOnlineFreePrivate'),
       shortName: t('watermark'),
@@ -174,6 +185,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
     },
     {
       id: 'meme',
+      category: 'create',
       name: t('memeToolName'),
       seoTitle: t('memeSeoTitle'),
       shortName: t('memeShortName'),
@@ -190,6 +202,28 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('memeFeatureLayouts'),
         t('memeFeatureTemplates'),
         t('memeFeaturePrivacy'),
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'heic',
+      category: 'convert',
+      name: t('heicToJpg'),
+      seoTitle: t('heicSeoTitle'),
+      shortName: t('heicShortName'),
+      path: routes.heic,
+      summary: t('heicSummary'),
+      description: t('heicDescription'),
+      steps: [
+        { title: t('heicStepSelectTitle'), text: t('heicStepSelectText') },
+        { title: t('pickAFormat'), text: t('heicStepFormatText') },
+        { title: t('download'), text: t('previewTheResultAndSaveTheConvertedFile') },
+      ],
+      plannedFeatures: [
+        t('heicFeatureInput'),
+        t('heicFeatureOutput'),
+        t('heicFeatureQuality'),
+        t('previewBeforeDownload'),
       ],
       isAvailable: true,
     },

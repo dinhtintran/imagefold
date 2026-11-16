@@ -2,6 +2,14 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## HEIC → JPG/PNG — local 16/11/2026
+
+- [x] `pnpm format` và `pnpm validate` đạt (746 message EN/FR, 8 dictionary theo tool, build 28 trang).
+- [x] `pnpm test:e2e tests/heic.spec.ts --project=chromium --project=webkit`: **10/10 đạt**. Fixture `tests/fixtures/sample.heic` 320×240 do `sips` của macOS mã hoá. Kiểm tra: JPG/PNG tải thật đúng signature, kích thước và tên file ở EN/FR; đổi định dạng xoá download cũ; reset trả focus; file JPG (kể cả đổi tên thành `.heic`) bị từ chối; file HEIC hỏng báo lỗi giải mã, không có download; không lỗi JS, không request ngoài GET.
+- [x] Hồi quy chọn lọc Chromium/WebKit sau khi sửa `encodeImage`/`ImageFileWorkspace`: interface, seo-content, localization, localization-interactions, converter, compressor, rotator, watermark và ca header của meme đều đạt (2 skip có điều kiện cũ). Đã cập nhật số tool 7 → 8 và sitemap 24 → 26 trong test.
+- Chromium dùng nhánh libheif trong worker; WebKit của Playwright có thể dùng nhánh giải mã sẵn của trình duyệt. Mobile 390 px bản FR không tràn ngang.
+- [ ] Chưa chạy Firefox và toàn bộ suite ở local (CI sẽ chạy khi push). Chưa có ảnh iPhone thật: xoay `irot`, HDR, Live Photo, 48 MP và bộ nhớ trên điện thoại vẫn cần UAT.
+
 ## Resize theo phần trăm — production 16/11/2026
 
 - [x] `pnpm format` và `pnpm validate` đạt sau thêm mode EN/FR, xử lý/validation, helper encode và metadata/help.

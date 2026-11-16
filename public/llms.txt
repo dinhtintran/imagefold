@@ -16,6 +16,7 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 - [Watermark image](https://imagefold.site/watermark-image/): Add one text or logo watermark, adjust position, size and opacity, and download at the original resolution.
 
 - [Meme generator](https://imagefold.site/meme-generator/): Caption 30 local templates with areas matching their panels, signs or speech bubbles. Your own images support top/bottom captions and white bars; private processing.
+- [HEIC to JPG](https://imagefold.site/heic-to-jpg/): Convert one HEIC or HEIF photo to JPG or PNG. Decoded on the device; EXIF is not copied and only the main still of a Live Photo is converted.
 
 ## Site information
 
@@ -27,10 +28,10 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 
 ## Français
 
-La version française comprend les mêmes sept outils, traités dans le navigateur sans téléversement.
+La version française comprend les mêmes huit outils, traités dans le navigateur sans téléversement.
 
 - [Accueil](https://imagefold.site/fr/): Outils d’image gratuits.
-- [Tous les outils](https://imagefold.site/fr/tools/): Les sept outils disponibles.
+- [Tous les outils](https://imagefold.site/fr/tools/): Les huit outils disponibles.
 - [Compresser une image](https://imagefold.site/fr/compress-image/): Réduire la taille du fichier.
 - [Redimensionner une image](https://imagefold.site/fr/resize-image/): Modifier les dimensions en pixels ou redimensionner en pourcentage.
 - [Recadrer une image](https://imagefold.site/fr/crop-image/): Conserver une partie de l’image.

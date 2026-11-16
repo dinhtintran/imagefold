@@ -1,0 +1,53 @@
+---
+import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
+import { toolMessageKeys } from '../i18n/tool-keys';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import HeicWorkspace from '../components/tool/HeicWorkspace';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+
+<ToolLayout tool={getTool('heic', locale)}>
+  <HeicWorkspace
+    client:load
+    locale={locale}
+    messages={getToolMessages(locale, toolMessageKeys.heic)}
+  />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">{t('heicEnableJavascript')}</p>
+  </noscript>
+  <section slot="details" aria-labelledby="heic-help" class="mx-auto max-w-4xl pt-3">
+    <h2 id="heic-help" class="text-base font-semibold tracking-tight">
+      {t('heicHelpHeading')}
+    </h2>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      <div>
+        <dt class="font-semibold">{t('heicWhatIsHeic')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('heicWhatIsHeicText')}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('heicWhichOutput')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('heicWhichOutputText')}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('heicWhatChanges')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{t('heicWhatChangesText')}</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">{t('heicLimits')}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">
+          {t('heicLimitsText')}{' '}
+          <a
+            href="https://github.com/strukturag/libheif"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-ink underline underline-offset-4"
+          >
+            {t('heicDecoderLicense')}
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </section>
+</ToolLayout>

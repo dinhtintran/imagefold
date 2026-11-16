@@ -12,6 +12,7 @@ export const routes = {
   rotate: '/rotate-image/',
   watermark: '/watermark-image/',
   meme: '/meme-generator/',
+  heic: '/heic-to-jpg/',
 } as const;
 export function localePath(path: string, locale: Locale): string {
   const unprefixed = path.replace(/^\/fr(?=\/|$)/, '') || '/';
