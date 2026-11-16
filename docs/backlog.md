@@ -10,14 +10,14 @@ Giữ nguyên mã D2/D3/D4 để giao việc về sau. Các mã và nhóm chi ti
 
 Bốn tool MVP đã hoàn thành; D2-03 Xoay/lật và D2-16 Watermark đã triển khai, deploy ngày 15/11; UAT còn chờ. Meme D3-38 được giao sau đó và đã deploy EN/FR ngày 16/11; Resize % đã được giao tiếp và triển khai local ngày 16/11; các công cụ khác chưa bắt đầu. Chủ dự án yêu cầu ưu tiên các công cụ iLoveIMG có trong đợt kế tiếp. Thứ tự cũ (nén mục tiêu → resize % → xoay/lật → cắt tròn) được thay bằng:
 
-| Ưu tiên chuẩn bị | Công cụ               | Mã chi tiết | Phạm vi lượt đầu                                              |
-| ---------------- | --------------------- | ----------- | ------------------------------------------------------------- |
-| 1                | Xoay và lật ảnh       | D2-03       | Xoay 90°/180°/270°, lật ngang/dọc; một ảnh.                   |
-| 2                | Watermark             | D2-16       | Chữ hoặc logo, vị trí/kích thước/độ trong suốt.               |
-| 3                | Meme Generator        | D3-38       | Đã deploy 16/11: caption theo vùng, 30 template và tìm kiếm.  |
-| 4                | Resize theo phần trăm | D2-02       | Đã triển khai local: thêm mode trong Resizer, chờ UAT/deploy. |
+| Ưu tiên chuẩn bị | Công cụ               | Mã chi tiết | Phạm vi lượt đầu                                             |
+| ---------------- | --------------------- | ----------- | ------------------------------------------------------------ |
+| 1                | Xoay và lật ảnh       | D2-03       | Xoay 90°/180°/270°, lật ngang/dọc; một ảnh.                  |
+| 2                | Watermark             | D2-16       | Chữ hoặc logo, vị trí/kích thước/độ trong suốt.              |
+| 3                | Meme Generator        | D3-38       | Đã deploy 16/11: caption theo vùng, 30 template và tìm kiếm. |
+| 4                | Resize theo phần trăm | D2-02       | Đã deploy `5138eab`: mode trong Resizer EN/FR; chờ UAT.      |
 
-Không tự làm cả đợt: mỗi công cụ phải được giao việc → triển khai → kiểm thử → cập nhật Home/All tools → chủ dự án test → chờ lệnh tiếp. Người dùng đã giao D2-03, D2-16 và D3-38; D2-02 đã được giao và triển khai local ngày 16/11; chờ UAT và lệnh commit/deploy. Một mode thêm vào tool cũ cập nhật tại tool đó; không tạo card mới chỉ để tăng số lượng.
+Không tự làm cả đợt: mỗi công cụ phải được giao việc → triển khai → kiểm thử → cập nhật Home/All tools → chủ dự án test → chờ lệnh tiếp. Người dùng đã giao D2-03, D2-16 và D3-38; D2-02 đã được giao, triển khai và deploy ngày 16/11 (`5138eab`); chờ UAT. Một mode thêm vào tool cũ cập nhật tại tool đó; không tạo card mới chỉ để tăng số lượng.
 
 **Nhóm sáng tạo được chủ dự án yêu cầu ghi nhớ** — muốn có trên Imagefold, chưa duyệt bắt đầu triển khai:
 
@@ -64,7 +64,7 @@ Nguồn chính thức: [Home/danh sách công cụ](https://www.iloveimg.com/), 
 | Công cụ iLoveIMG  | Mục tương ứng Imagefold            | Độ phủ thực tế / khoảng trống                                                                                                                         |
 | ----------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Compress IMAGE    | MVP Compressor; D3-03/04, D3-28/34 | Đã chạy JPG/PNG/WebP một ảnh. SVG/GIF và codec nâng cao là backlog, chưa ngang phạm vi đối thủ.                                                       |
-| Resize IMAGE      | MVP Resizer; D2-02, D2-20, D3-34   | Pixel đã chạy; phần trăm, batch và GIF còn tương lai.                                                                                                 |
+| Resize IMAGE      | MVP Resizer; D2-02, D2-20, D3-34   | Pixel và phần trăm đã deploy; batch và GIF còn tương lai.                                                                                             |
 | Crop IMAGE        | MVP Cropper; D2-04, D2-20, D3-34   | Cắt một ảnh đã chạy; cắt hàng loạt/ảnh động chưa có.                                                                                                  |
 | Convert to JPG    | MVP Converter; D2-12/13, D3-01/05  | PNG/WebP → JPG đã chạy. SVG/GIF/HEIC/TIFF có đề xuất; PSD/RAW đang ghi không định làm.                                                                |
 | Convert from JPG  | MVP Converter; D3-33               | JPG → PNG/WebP đã chạy. JPG → GIF/chuỗi ảnh thành GIF chưa triển khai.                                                                                |
@@ -325,7 +325,8 @@ Phụ thuộc Compressor. Giữ kích thước mặc định; không hứa mọi
 - [x] Mọi kích thước tính từ nguồn đang hiển thị sau EXIF/xoay/lật; làm tròn từng cạnh về số nguyên gần nhất, tối thiểu 1 px. Không tính từ kết quả trước, không nhân lũy tiến.
 - [x] Chặn input không hợp lệ và output vượt 64 MP/16.383 px mỗi cạnh trước encode; cảnh báo phóng lớn. 100% encode thật cùng kích thước và hiện chú thích dung lượng có thể thay đổi.
 - [x] QA: 171/171 ca chọn lọc và 15/15 regression xoay/focus đạt trên ba engine, không skip; gồm 50%/100%/200%, lẻ/chấm-phẩy, ảnh xoay/EXIF, PNG alpha, JPG/WebP, lỗi/recovery/race, bàn phím/responsive. `pnpm validate` đạt; xem testing.
-- [ ] User UAT và commit/deploy theo lệnh riêng. Sau mục này source chặng 2A là 4/4; không tự làm 2B.
+- [x] Commit/deploy theo yêu cầu: `5138eab`, CI 625 đạt/5 skip/0 lỗi; live tám download phần trăm EN/FR đạt. Chặng 2A là 4/4 đã deploy; không tự làm 2B.
+- [ ] User UAT/thiết bị thật.
 
 ##### D2-03 — Xoay và lật
 

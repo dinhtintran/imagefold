@@ -1,10 +1,11 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
-## Resize theo phần trăm — local 16/11/2026
+## Resize theo phần trăm — production 16/11/2026
 
 - [x] Nhãn mode, field %, forecast, validation, chú thích 100%, hướng dẫn/SEO/Home/About/llms dịch EN/FR. Giá trị phần trăm hỗ trợ chấm/phẩy; số output dùng Intl theo locale. Không tạo route hoặc locale mới.
 - [x] Regression chọn lọc 171/171 và xoay/focus 15/15 đạt trên ba engine; labels/metadata/server-rendered FR và zoom text 200% đã kiểm tra.
-- [ ] UAT/native-speaker review, commit/deploy còn chờ. Production hiện vẫn bản Pixels; phiên bản % ở source local.
+- [x] Commit/deploy `5138eab` ngày 16/11 qua CI main: 625 đạt/5 skip điều kiện/0 lỗi. Live EN/FR tám download phần trăm đúng kích thước; sitemap vẫn 24 URL.
+- [ ] UAT thiết bị thật/native-speaker review còn chờ.
 
 ## Bổ sung đã phát hành — 16/11/2026
 

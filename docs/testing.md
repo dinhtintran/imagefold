@@ -2,16 +2,18 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
-## Resize theo phần trăm — local 16/11/2026
+## Resize theo phần trăm — production 16/11/2026
 
 - [x] `pnpm format` và `pnpm validate` đạt sau thêm mode EN/FR, xử lý/validation, helper encode và metadata/help.
 - [x] `pnpm test:e2e tests/resize-percentage.spec.ts tests/resizer.spec.ts tests/interface.spec.ts tests/localization.spec.ts tests/seo-content.spec.ts`: **171/171 đạt, 0 skip, 0 lỗi** (6,8 phút), mỗi engine Chromium/Firefox/WebKit 57 ca; 45 ca phần trăm mới.
 - [x] `pnpm test:e2e tests/inline-rotation.spec.ts --grep resiz`: **15/15 đạt**, đủ ba engine; gồm target axes, source orientation, đổi ảnh trong lúc xoay và late-focus nhập dimensions. Không tăng timeout/retry hoặc skip.
-- Lượt đầu 27/28 Chromium đạt; lỗi còn lại là overflow Pháp khi font 200% ở 390 px. Chẩn đoán xác định header nav, từ dài ở H1/H3/Other tools/footer. Đã sửa min-width/padding header và wrap tại ToolLayout/footer, giữ nguyên nội dung/JS. Bản cuối kiểm tra 200% text EN/FR đều đạt; xem ảnh desktop 1440/mobile 390, không tràn ngang. Kiểm tra mới là regression chọn lọc, chưa chạy toàn bộ suite production cũ.
+- Lượt đầu 27/28 Chromium đạt; lỗi còn lại là overflow Pháp khi font 200% ở 390 px. Chẩn đoán xác định header nav, từ dài ở H1/H3/Other tools/footer. Đã sửa min-width/padding header và wrap tại ToolLayout/footer, giữ nguyên nội dung/JS. Bản cuối kiểm tra 200% text EN/FR đều đạt; xem ảnh desktop 1440/mobile 390, không tràn ngang. Đây là regression chọn lọc trước release; toàn bộ suite CI đã đạt khi phát hành như bên dưới.
 - 100% PNG so sánh toàn bộ RGBA giữ nguyên nguồn; 100% JPG áp EXIF orientation và bỏ tag. WebP không có encoder phải hiện lỗi, không đổi sang PNG giả nhãn. Source 20 MP preview nhỏ nhưng output 50% là 2500×2000 thật.
 - Phần trăm: số dương với tối đa hai số thập phân (cả chấm/phẩy), `Math.round` từng cạnh tối thiểu 1 px. 100% thật sự re-encode cùng kích thước; kiểm chứng PNG giữ nguyên toàn bộ RGBA và alpha. Mode Pixels vẫn chặn no-op như trước.
 - Kiểm tra mới bao gồm chuỗi 50% → 12,5% → 200% → 50.25% → 12.50% từ ảnh 641×479, không co theo kết quả trước; bytes/signature/dimensions/tên file thật và không upload. Nhập sai/giới hạn/giá trị cực lớn không được encode; ảnh 20 MP ở 200% bị chặn vì vượt 64 MP, còn 50% tải thật 2500×2000. Xoay/EXIF, đổi mode/draft/lock, stale download, reset khi encode, encoder không hỗ trợ, keyboard và bố cục 320–1440 px/200% text.
-- [ ] User UAT/thiết bị thật; chưa commit/deploy. Đây là thay đổi local sau release `1ae7ca1`, không coi production đã có chế độ %.
+- [x] Release `5138eab` trên main/develop, [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43806214242) thành công: Chromium 209 đạt/1 skip, Firefox và WebKit mỗi engine 208 đạt/2 skip. Tổng **625 đạt, 5 skip, 0 lỗi**; cả 45 ca phần trăm mới đạt. Skip cũ: ba fixture ảnh cá nhân thiếu `IMAGEFOLD_TEST_PHOTO`, hai ca CDP touch chỉ chạy Chromium; không retry/bypass. CI develop cũng thành công, không deploy theo thiết kế.
+- [x] Cloudflare Worker `imagefold`, version `6862635c-3f71-462c-a8b2-18c4d0cda0ac`. Live `/resize-image/` và `/fr/resize-image/`: HTTP 200, lang/H1/canonical đúng; tám file PNG tải thật từ nguồn 641×479 ở 50% → 321×240, 12,5% → 80×60, 100% → 641×479, 200% → 1282×958; kiểm signature và decode kích thước. Mobile 390 px không tràn, không lỗi JS/upload ảnh; Home EN/FR, robots/llms/sitemap index trả 200, sitemap 24 URL. Analytics bị chặn trong browser kiểm tra. Mốc rollback trước: version `f3400f5e-5509-475b-a8fb-ce068a0bc396`, release `1ae7ca1`.
+- [ ] User UAT/thiết bị thật và đánh giá bản ngữ vẫn chờ; phát hành không thay cho xác nhận người dùng.
 
 ## Phát hành Meme và footer — production 16/11/2026
 
