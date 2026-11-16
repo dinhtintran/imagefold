@@ -81,7 +81,7 @@ const summaryClass =
   </div>
 
   <div class="page-container pt-8 pb-14 sm:pt-12 sm:pb-20">
-    <div class="mx-auto max-w-5xl">
+    <div class="mx-auto max-w-5xl wrap-anywhere">
       <nav aria-label={t('breadcrumb')} class="mb-3 text-xs text-muted">
         <ol class="flex flex-wrap items-center gap-x-2">
           {breadcrumbItems.map((item, index) => (
@@ -108,7 +108,7 @@ const summaryClass =
         )}
         <div class="flex items-center justify-center gap-3">
           <ToolIcon id={tool.id} size={36} />
-          <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <h1 class="min-w-0 text-3xl font-semibold tracking-tight text-balance wrap-anywhere sm:text-4xl">
             {tool.name}
           </h1>
         </div>

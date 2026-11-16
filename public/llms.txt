@@ -9,7 +9,7 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 ## Image tools
 
 - [Compress image](https://imagefold.site/compress-image/): Adjust quality and compare results while keeping the same pixel dimensions. Compression is not guaranteed to reduce every file or reach a specific byte limit.
-- [Resize image](https://imagefold.site/resize-image/): Set width and height in pixels, with an optional aspect-ratio lock.
+- [Resize image](https://imagefold.site/resize-image/): Set width and height in pixels, or scale both sides by a percentage with up to two decimal places. Pixel mode has an optional aspect-ratio lock. 100% re-encodes at the same dimensions.
 - [Crop image](https://imagefold.site/crop-image/): Select an area freely or use an aspect-ratio preset.
 - [Convert image](https://imagefold.site/convert-image/): Convert between JPG, PNG and WebP. Choose a solid background when converting transparent images to JPG.
 - [Rotate image](https://imagefold.site/rotate-image/): Rotate by quarter turns or flip horizontally and vertically. JPG and WebP are re-encoded; this is not lossless JPEG rotation.
@@ -32,7 +32,7 @@ La version française comprend les mêmes sept outils, traités dans le navigate
 - [Accueil](https://imagefold.site/fr/): Outils d’image gratuits.
 - [Tous les outils](https://imagefold.site/fr/tools/): Les sept outils disponibles.
 - [Compresser une image](https://imagefold.site/fr/compress-image/): Réduire la taille du fichier.
-- [Redimensionner une image](https://imagefold.site/fr/resize-image/): Modifier les dimensions en pixels.
+- [Redimensionner une image](https://imagefold.site/fr/resize-image/): Modifier les dimensions en pixels ou redimensionner en pourcentage.
 - [Recadrer une image](https://imagefold.site/fr/crop-image/): Conserver une partie de l’image.
 - [Convertir une image](https://imagefold.site/fr/convert-image/): JPG, PNG et WebP.
 - [Faire pivoter une image](https://imagefold.site/fr/rotate-image/): Rotation et symétrie.

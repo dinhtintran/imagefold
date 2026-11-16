@@ -42,6 +42,9 @@ export const imageErrorMessages = {
     'The resized image must be 64 megapixels or less. Reduce the width or height.',
   choose_a_different_size_your_image_already:
     'Choose a different size. Your image already has these dimensions.',
+  resize_percentage_invalid: 'Enter a percentage greater than 0 with up to two decimal places.',
+  resize_percentage_exceeds_limits:
+    'This percentage exceeds 64 megapixels or 16,383 pixels per side. Choose a smaller percentage.',
   choose_a_valid_rotation: 'Choose a valid rotation.',
   rotate_or_flip_your_image_first: 'Rotate or flip your image first.',
   there_is_not_enough_memory_to_rotate:

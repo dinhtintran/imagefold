@@ -26,6 +26,46 @@ export function resizeValidation(width: string, height: string): ResizeValidatio
   return null;
 }
 
+export function parsePercentage(value: string): number | null {
+  if (!/^(?:\d+(?:[.,]\d{1,2})?|[.,]\d{1,2})$/.test(value.trim())) return null;
+  const parsed = Number(value.trim().replace(',', '.'));
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
+export function percentageDimensions(
+  value: string,
+  source: { width: number; height: number },
+): { width: number; height: number } | null {
+  const percentage = parsePercentage(value);
+  if (percentage === null) return null;
+  const width = Math.max(1, Math.round((source.width * percentage) / 100));
+  const height = Math.max(1, Math.round((source.height * percentage) / 100));
+  return Number.isFinite(width) && Number.isFinite(height) ? { width, height } : null;
+}
+
+export function percentageValidation(
+  value: string,
+  source: { width: number; height: number },
+): 'resize_percentage_invalid' | 'resize_percentage_exceeds_limits' | null {
+  if (parsePercentage(value) === null) return 'resize_percentage_invalid';
+  const size = percentageDimensions(value, source);
+  if (
+    !size ||
+    size.width > MAX_EDGE ||
+    size.height > MAX_EDGE ||
+    size.width * size.height > MAX_PIXELS
+  )
+    return 'resize_percentage_exceeds_limits';
+  return null;
+}
+
+export function resizeByPercentage(image: LoadedImage, value: string, quality: number) {
+  const error = percentageValidation(value, image);
+  if (error) throw new ImageProcessingError(error);
+  // 100% is an intentional export at the same pixel size, including the current orientation.
+  return encodeImage(image, image.format, quality, undefined, percentageDimensions(value, image)!);
+}
+
 export function linkedDimension(
   value: string,
   source: 'width' | 'height',

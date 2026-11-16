@@ -15,7 +15,7 @@ const currentPath = Astro.url.pathname;
 // would override `hidden` and show them on phones.
 // The active link gets an ink underline that sits on the header's bottom border.
 const linkClass =
-  'text-muted hover:text-ink aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-ink)] h-16 items-center px-3 text-sm font-medium transition-colors';
+  'text-muted hover:text-ink aria-[current=page]:text-ink aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-ink)] h-16 items-center text-sm font-medium transition-colors';
 ---
 
 <header class="border-line bg-surface sticky top-0 z-20 border-b">
@@ -37,12 +37,12 @@ const linkClass =
       <span class="tracking-[-0.02em]">{site.name}</span>
     </a>
 
-    <nav aria-label={t('main')} class="flex items-center">
+    <nav aria-label={t('main')} class="flex min-w-0 items-center">
       {tools.slice(0, 4).map((tool) => (
         <a
           href={tool.path}
           aria-current={currentPath === tool.path ? 'page' : undefined}
-          class:list={[linkClass, 'hidden lg:flex']}
+          class:list={[linkClass, 'hidden px-3 lg:flex']}
         >
           {tool.shortName}
         </a>
@@ -51,7 +51,7 @@ const linkClass =
         type="button"
         popovertarget="header-more-tools"
         aria-current={tools.slice(4).some((tool) => tool.path === currentPath) ? 'page' : undefined}
-        class:list={[linkClass, 'hidden cursor-pointer gap-1 lg:flex']}
+        class:list={[linkClass, 'hidden cursor-pointer gap-1 px-3 lg:flex']}
       >
         {t('moreTools')}
         <svg
@@ -89,7 +89,10 @@ const linkClass =
       <a
         href={localePath('/tools/', locale)}
         aria-current={currentPath === localePath('/tools/', locale) ? 'page' : undefined}
-        class:list={[linkClass, 'flex']}
+        class:list={[
+          linkClass,
+          'flex min-w-0 justify-center px-1 text-center wrap-anywhere sm:px-3',
+        ]}
       >
         {' '}
         {t('allTools')}{' '}

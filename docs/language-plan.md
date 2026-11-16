@@ -1,5 +1,11 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
+## Resize theo phần trăm — local 16/11/2026
+
+- [x] Nhãn mode, field %, forecast, validation, chú thích 100%, hướng dẫn/SEO/Home/About/llms dịch EN/FR. Giá trị phần trăm hỗ trợ chấm/phẩy; số output dùng Intl theo locale. Không tạo route hoặc locale mới.
+- [x] Regression chọn lọc 171/171 và xoay/focus 15/15 đạt trên ba engine; labels/metadata/server-rendered FR và zoom text 200% đã kiểm tra.
+- [ ] UAT/native-speaker review, commit/deploy còn chờ. Production hiện vẫn bản Pixels; phiên bản % ở source local.
+
 ## Bổ sung đã phát hành — 16/11/2026
 
 Meme Generator, 30 template/vùng chữ riêng và footer Facebook gọn đã lên production EN/FR, release `1ae7ca1` qua [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43740777134). Hiện có **12 trang mỗi locale / 24 URL indexable và bảy tool mỗi bản**. CI 580 đạt/5 skip/0 lỗi; live 24 trang, 60 asset và tám download thật đạt, footer language guard giữ caption. UAT thiết bị thật/native-speaker review còn chờ; bằng chứng đầy đủ tại testing. Mục ngày 15/11 bên dưới giữ lịch sử triển khai local và release tiếng Pháp sáu tool trước đó.

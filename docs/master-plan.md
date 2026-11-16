@@ -17,6 +17,18 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## Resize theo phần trăm — D2-02, local 16/11/2026
+
+- [x] Chủ dự án yêu cầu triển khai tiếp để khép lại chặng 2A; thêm mode trong `/resize-image/` và `/fr/resize-image/`, không thêm tool/card/route mới.
+- [x] Hai chế độ Pixels/Phần trăm, mặc định Pixels. Phần trăm nhận số dương tối đa hai chữ số thập phân, dấu chấm hoặc phẩy; hiển thị kích thước dự kiến. Mỗi mode giữ draft riêng; đổi mode xoá download cũ.
+- [x] Tính trực tiếp từ ảnh nguồn đã áp EXIF/xoay/lật, không tính từ kết quả trước. Hai cạnh dùng `Math.round`, tối thiểu 1 px. Chặn vượt 64 MP/16.383 px mỗi cạnh trước cấp phát; hiện cảnh báo phóng lớn.
+- [x] 100% xuất lại file cùng kích thước, dùng encoder thật và gỡ EXIF như pipeline hiện có; UI nói rõ mã hoá lại có thể đổi dung lượng. Pixels giữ cách chặn kích thước không đổi như trước. Giữ format JPG/PNG/WebP và alpha khi encoder hỗ trợ.
+- [x] UI/error/help/SEO/Home/About/llms EN/FR cập nhật. Home/All tools vẫn bảy tool Available; sitemap vẫn 24 URL.
+- [x] QA: `pnpm validate` đạt; 171/171 ca chọn lọc trên Chromium/Firefox/WebKit (45 ca phần trăm mới), thêm 15/15 regression xoay/focus đạt, không skip. Đã xem desktop/mobile EN/FR; sửa wrap chữ Pháp ở 200% để không tràn trang. Chi tiết ở testing.
+- [ ] Chủ dự án test local/thiết bị thật; commit/deploy khi được yêu cầu. Production vẫn chưa có mode phần trăm.
+
+**Checkpoint 2A:** 4/4 hạng mục đã triển khai trong source; Rotate/Flip, Watermark, Meme đã deploy, Resize % còn local chờ UAT/phát hành. Chặng 2B/2C/2D chưa được bắt đầu.
+
 ## Phát hành Meme Generator và footer — production 16/11/2026
 
 - [x] Chủ dự án yêu cầu commit/deploy. Commit `1ae7ca1` đã lên `main` và `develop`; production deploy qua [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43740777134), không bỏ qua gate trình duyệt.

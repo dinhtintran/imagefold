@@ -14,4 +14,5 @@ export const messageParameters = {
   memeOutputDimensions: ['height', 'width'],
   memeTemplateCount: ['count', 'total'],
   memeRegionLabel: ['name', 'number'],
+  resizePercentageOutput: ['height', 'width'],
 } as const;

@@ -12,6 +12,8 @@ Meme Generator at `/meme-generator/` and `/fr/meme-generator/` includes 30 local
 
 The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
 
+**Local addition awaiting user review:** Resizer now also supports percentages, decimal dot/comma, rounded output dimensions and true 100% re-encoding. It always scales the oriented source image, checks output limits before encoding and keeps the two modes’ drafts separate. This change is not deployed yet; see the master plan/testing docs.
+
 ## Documentation
 
 | Document                               | Purpose                                                             |

@@ -13,6 +13,9 @@ import {
 } from '../../lib/image/image';
 import {
   linkedDimension,
+  percentageDimensions,
+  percentageValidation,
+  resizeByPercentage,
   parseDimension,
   resizeImage,
   resizedFilename,
@@ -45,10 +48,13 @@ function Workspace() {
   const { t, locale, errorText } = useToolLocale();
   const widthId = useId(),
     heightId = useId(),
+    percentageId = useId(),
+    modeId = useId(),
     lockId = useId(),
     qualityId = useId(),
     helpId = useId();
   const widthInput = useRef<HTMLInputElement>(null);
+  const percentageInput = useRef<HTMLInputElement>(null);
   const operation = useRef(0);
   const downloadLink = useRef<HTMLAnchorElement>(null);
   const resources = useRef<{
@@ -61,6 +67,8 @@ function Workspace() {
   const [result, setResult] = useState<ResizeResult | null>(null);
   const [width, setWidth] = useState('');
   const [height, setHeight] = useState('');
+  const [mode, setMode] = useState<'pixels' | 'percentage'>('pixels');
+  const [percentage, setPercentage] = useState('100');
   const [locked, setLocked] = useState(true);
   const [lastEdited, setLastEdited] = useState<'width' | 'height'>('width');
   const [quality, setQuality] = useState(90);
@@ -99,6 +107,8 @@ function Workspace() {
     setBusy(null);
     setWidth('');
     setHeight('');
+    setMode('pixels');
+    setPercentage('100');
     setLocked(true);
     setLastEdited('width');
     setQuality(90);
@@ -159,12 +169,22 @@ function Workspace() {
       }
     }
   }
-  const validationCode = selected ? resizeValidation(width, height) : null;
+  const percentageSize = selected ? percentageDimensions(percentage, selected) : null;
+  const validationCode = selected
+    ? mode === 'percentage'
+      ? percentageValidation(percentage, selected)
+      : resizeValidation(width, height)
+    : null;
   const validation = validationCode ? t(`error_${validationCode}`) : null;
-  const targetWidth = parseDimension(width),
-    targetHeight = parseDimension(height);
+  const targetWidth =
+      mode === 'percentage' ? (percentageSize?.width ?? null) : parseDimension(width),
+    targetHeight =
+      mode === 'percentage' ? (percentageSize?.height ?? null) : parseDimension(height);
   const unchanged =
-    !!selected && targetWidth === selected.width && targetHeight === selected.height;
+    mode === 'pixels' &&
+    !!selected &&
+    targetWidth === selected.width &&
+    targetHeight === selected.height;
   const enlarging =
     !!selected && !validation && (targetWidth! > selected.width || targetHeight! > selected.height);
 
@@ -208,14 +228,16 @@ function Workspace() {
     const image = resources.current.image;
     if (!image || !selected || busy) return;
     if (validation || targetWidth === null || targetHeight === null) {
-      widthInput.current?.focus();
+      (mode === 'percentage' ? percentageInput : widthInput).current?.focus();
       return;
     }
     const request = ++operation.current;
     clearResult();
     setBusy('resizing');
     try {
-      const { blob, preview } = await resizeImage(image, targetWidth, targetHeight, quality);
+      const { blob, preview } = await (mode === 'percentage'
+        ? resizeByPercentage(image, percentage, quality)
+        : resizeImage(image, targetWidth, targetHeight, quality));
       if (request !== operation.current) return;
       const url = URL.createObjectURL(blob),
         previewUrl = preview ? URL.createObjectURL(preview) : url;
@@ -311,57 +333,145 @@ function Workspace() {
                 >
                   <fieldset disabled={!!busy}>
                     <legend className="sr-only">{t('outputDimensionsInPixels')}</legend>
-                    <div className="grid grid-cols-2 gap-3">
-                      {(['width', 'height'] as const).map((side) => (
-                        <div key={side} className="min-w-0">
+                    <fieldset className="mb-5">
+                      <legend className="sr-only">{t('resizeMethod')}</legend>
+                      <div className="grid grid-cols-2 gap-2">
+                        {(['pixels', 'percentage'] as const).map((value) => (
                           <label
-                            htmlFor={side === 'width' ? widthId : heightId}
-                            className="text-sm font-medium"
+                            key={value}
+                            className="relative flex min-h-11 min-w-0 cursor-pointer items-center justify-center rounded-md border border-line px-3 py-2 text-center text-sm has-checked:border-ink has-checked:bg-ink has-checked:text-surface"
                           >
-                            {side === 'width' ? t('width') : t('height')}
-                          </label>
-                          <div className="relative mt-2">
                             <input
-                              ref={side === 'width' ? widthInput : undefined}
-                              id={side === 'width' ? widthId : heightId}
-                              name={side}
-                              type="text"
-                              inputMode="numeric"
-                              autoComplete="off"
-                              pattern="[0-9]*"
-                              value={side === 'width' ? width : height}
-                              aria-invalid={!!validation}
-                              aria-describedby={helpId}
-                              className="min-h-12 w-full min-w-0 rounded-lg border border-line bg-surface pr-9 pl-3 font-mono text-base tabular-nums"
-                              onChange={(event) => changeDimension(event.target.value, side)}
+                              type="radio"
+                              name={modeId}
+                              value={value}
+                              checked={mode === value}
+                              onChange={() => {
+                                clearResult();
+                                setMode(value);
+                              }}
+                              className="peer absolute inset-0 size-full cursor-pointer opacity-0"
                             />
-                            <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted">
-                              px
+                            <span className="pointer-events-none absolute inset-0 rounded-md peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" />
+                            <span className="min-w-0 wrap-anywhere">
+                              {value === 'pixels' ? t('resizeByPixels') : t('resizeByPercentage')}
                             </span>
-                          </div>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                    {mode === 'percentage' ? (
+                      <>
+                        <label htmlFor={percentageId} className="text-sm font-medium">
+                          {t('resizePercentage')}
+                        </label>
+                        <div className="relative mt-2">
+                          <input
+                            ref={percentageInput}
+                            id={percentageId}
+                            name="percentage"
+                            type="text"
+                            inputMode="decimal"
+                            autoComplete="off"
+                            value={percentage}
+                            aria-invalid={!!validation}
+                            aria-describedby={helpId}
+                            className="min-h-12 w-full min-w-0 rounded-lg border border-line bg-surface pr-9 pl-3 font-mono text-base tabular-nums"
+                            onChange={(event) => {
+                              clearResult();
+                              setPercentage(event.target.value);
+                            }}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted"
+                          >
+                            %
+                          </span>
                         </div>
-                      ))}
-                    </div>
-                    <label
-                      htmlFor={lockId}
-                      className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium"
-                    >
-                      <input
-                        id={lockId}
-                        name="aspect-ratio"
-                        type="checkbox"
-                        checked={locked}
-                        className="size-4 accent-accent"
-                        onChange={(event) => toggleLock(event.target.checked)}
-                      />{' '}
-                      {t('lockAspectRatio')}{' '}
-                    </label>
-                    <p id={helpId} aria-live="polite" className="mt-1 text-xs leading-6 text-muted">
-                      {validation ??
-                        (locked
-                          ? t('originalRatioRounded')
-                          : t('changingTheRatioCanStretchTheImage'))}
-                    </p>
+                        <output
+                          aria-label={t('outputDimensionsInPixels')}
+                          className="mt-3 block rounded-lg border border-line bg-canvas px-3 py-3 font-mono text-sm wrap-break-word tabular-nums"
+                        >
+                          {t('resizePercentageOutput', {
+                            width: percentageSize?.width.toLocaleString(locale) ?? '—',
+                            height: percentageSize?.height.toLocaleString(locale) ?? '—',
+                          })}
+                        </output>
+                        <p
+                          id={helpId}
+                          aria-live="polite"
+                          className="mt-2 text-xs leading-6 text-muted"
+                        >
+                          {validation ?? t('resizePercentageHelp')}
+                        </p>
+                        {!validation &&
+                          targetWidth === selected.width &&
+                          targetHeight === selected.height && (
+                            <p className="mt-2 text-xs leading-6 text-muted">
+                              {t('resizePercentageSameSize')}
+                            </p>
+                          )}
+                      </>
+                    ) : (
+                      <>
+                        <div className="grid grid-cols-2 gap-3">
+                          {(['width', 'height'] as const).map((side) => (
+                            <div key={side} className="min-w-0">
+                              <label
+                                htmlFor={side === 'width' ? widthId : heightId}
+                                className="text-sm font-medium"
+                              >
+                                {side === 'width' ? t('width') : t('height')}
+                              </label>
+                              <div className="relative mt-2">
+                                <input
+                                  ref={side === 'width' ? widthInput : undefined}
+                                  id={side === 'width' ? widthId : heightId}
+                                  name={side}
+                                  type="text"
+                                  inputMode="numeric"
+                                  autoComplete="off"
+                                  pattern="[0-9]*"
+                                  value={side === 'width' ? width : height}
+                                  aria-invalid={!!validation}
+                                  aria-describedby={helpId}
+                                  className="min-h-12 w-full min-w-0 rounded-lg border border-line bg-surface pr-9 pl-3 font-mono text-base tabular-nums"
+                                  onChange={(event) => changeDimension(event.target.value, side)}
+                                />
+                                <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-muted">
+                                  px
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <label
+                          htmlFor={lockId}
+                          className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium"
+                        >
+                          <input
+                            id={lockId}
+                            name="aspect-ratio"
+                            type="checkbox"
+                            checked={locked}
+                            className="size-4 accent-accent"
+                            onChange={(event) => toggleLock(event.target.checked)}
+                          />{' '}
+                          {t('lockAspectRatio')}{' '}
+                        </label>
+                        <p
+                          id={helpId}
+                          aria-live="polite"
+                          className="mt-1 text-xs leading-6 text-muted"
+                        >
+                          {validation ??
+                            (locked
+                              ? t('originalRatioRounded')
+                              : t('changingTheRatioCanStretchTheImage'))}
+                        </p>
+                      </>
+                    )}
                     <p className="mt-2 text-xs leading-6 text-muted">
                       {' '}
                       {t('max16383PxPerSide64Mp')}{' '}
