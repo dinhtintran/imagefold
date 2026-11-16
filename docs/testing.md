@@ -2,13 +2,15 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
-## HEIC → JPG/PNG — local 16/11/2026
+## HEIC → JPG/PNG — production 16/11/2026
 
 - [x] `pnpm format` và `pnpm validate` đạt (746 message EN/FR, 8 dictionary theo tool, build 28 trang).
 - [x] `pnpm test:e2e tests/heic.spec.ts --project=chromium --project=webkit`: **10/10 đạt**. Fixture `tests/fixtures/sample.heic` 320×240 do `sips` của macOS mã hoá. Kiểm tra: JPG/PNG tải thật đúng signature, kích thước và tên file ở EN/FR; đổi định dạng xoá download cũ; reset trả focus; file JPG (kể cả đổi tên thành `.heic`) bị từ chối; file HEIC hỏng báo lỗi giải mã, không có download; không lỗi JS, không request ngoài GET.
 - [x] Hồi quy chọn lọc Chromium/WebKit sau khi sửa `encodeImage`/`ImageFileWorkspace`: interface, seo-content, localization, localization-interactions, converter, compressor, rotator, watermark và ca header của meme đều đạt (2 skip có điều kiện cũ). Đã cập nhật số tool 7 → 8 và sitemap 24 → 26 trong test.
 - Chromium dùng nhánh libheif trong worker; WebKit của Playwright có thể dùng nhánh giải mã sẵn của trình duyệt. Mobile 390 px bản FR không tràn ngang.
-- [ ] Chưa chạy Firefox và toàn bộ suite ở local (CI sẽ chạy khi push). Chưa có ảnh iPhone thật: xoay `irot`, HDR, Live Photo, 48 MP và bộ nhớ trên điện thoại vẫn cần UAT.
+- [x] Release `1a554bc`, [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43844075755): lượt đầu WebKit fail `resize-percentage.spec.ts:58` (en) vì **Test timeout of 30000ms exceeded**, không phải sai kết quả; job WebKit chậm 18,6 phút so với Firefox 13,8 phút. Local WebKit `--repeat-each=5` cho ca này: 10/10 đạt, ~9,5 s mỗi lần. Chạy lại job fail: WebKit 213 đạt/2 skip. Tổng **640 đạt, 5 skip, 0 lỗi** sau rerun; deploy thành công, version `d10f92d6-44f8-47f3-9b90-fb30bf3931a6`.
+- [x] Live: 26/26 trang EN/FR đạt status/H1/canonical/noindex; sitemap 26 URL; 404 EN/FR; HEIC → JPG (EN) và → PNG (FR) tải thật trên Chromium/WebKit, 320×240, signature đúng, 0 lỗi JS, 0 request ngoài GET, chỉ host `imagefold.site`. Analytics bị chặn trong lượt kiểm tra.
+- [ ] Firefox chưa chạy được ở local (sandbox profile); đã đạt trên CI. Chưa có ảnh iPhone thật: xoay `irot`, HDR, Live Photo, 48 MP và bộ nhớ trên điện thoại vẫn cần UAT.
 
 ## Resize theo phần trăm — production 16/11/2026
 

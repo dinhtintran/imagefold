@@ -8,23 +8,25 @@
 | -------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Nền tảng Astro static                        | Đã có                                                                                    |
 | Compress → Convert → Resize → Crop           | 4/4 đã triển khai, Available trên Home/All tools                                         |
-| Index và sitemap                             | Production/build: 24 URL Anh/Pháp. Không đồng nghĩa Google đã index                      |
+| Index và sitemap                             | Production/build: 26 URL Anh/Pháp. Không đồng nghĩa Google đã index                      |
 | UX hiện tại                                  | Icon đổi ảnh/reset trên ảnh; tên file và thông số dưới ảnh; mobile xem ảnh trước cài đặt |
 | Người dùng duyệt chất lượng và thiết bị thật | Còn chờ; lệnh làm tool tiếp không thay cho xác nhận UAT                                  |
 | Ra mắt                                       | Đã online tại imagefold.site; lượt auto-deploy từ GitHub main đã thành công              |
-| Ngôn ngữ                                     | English + Français đã deploy, đủ 12 trang và bảy tool mỗi bản; bộ chọn ở footer          |
+| Ngôn ngữ                                     | English + Français đã deploy, đủ 13 trang và tám tool mỗi bản; bộ chọn ở footer          |
 | Công cụ sau MVP                              | Rotate/Flip, Watermark và Meme đã deploy; chờ UAT; xem [backlog](backlog.md)             |
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
-## HEIC → JPG/PNG — D3-01, local 16/11/2026
+## HEIC → JPG/PNG — D3-01, production 16/11/2026
 
 - [x] Chủ dự án chọn D3-01 làm mục đầu của chặng 2B và duyệt mở phạm vi HEIC/HEIF (chỉ làm đầu vào của tool này). Tool thứ tám tại `/heic-to-jpg/` và `/fr/heic-to-jpg/`, nhóm Convert.
 - [x] Bộ giải mã: `libheif-js` 1.23.5 (LGPL-3.0, cập nhật 10/2026), chạy trong Web Worker, khoảng 718 KB gzip, chỉ tải khi trình duyệt không tự đọc được HEIC (Safari đọc sẵn). Trang tool có link mã nguồn/giấy phép libheif. Đã loại `heic2any` (ngừng cập nhật 2023) và `heic-to` (lớp bọc nặng hơn).
 - [x] Kiểm tra nội dung file theo brand `ftyp`, không tin phần mở rộng; từ chối AVIF. Giới hạn 25 MiB/64 MP/16.383 px được chặn trước khi cấp phát bộ đệm RGBA. Live Photo/burst chỉ lấy ảnh chính; HDR xuất 8 bit; EXIF không được sao chép.
 - [x] Đầu ra JPG (chất lượng 10–100, mặc định 90) hoặc PNG; tên file giữ tên gốc và đổi đuôi. Home, All tools, menu More tools, footer, llms.txt và sitemap (26 URL) đã cập nhật EN/FR.
 - [x] QA: `pnpm validate` đạt; `tests/heic.spec.ts` 10/10 trên Chromium/WebKit với file HEIC thật do macOS tạo; hồi quy chọn lọc đạt. Chi tiết ở testing.
-- [ ] Chưa thử ảnh iPhone thật (xoay bằng `irot`, HDR, Live Photo, 48 MP) và chưa chạy Firefox/full suite; chờ chủ dự án test rồi mới commit/deploy.
+- [x] Chủ dự án yêu cầu commit/deploy. Commit `1a554bc` (kèm thiết kế lại Home/header/footer, bộ lọc categories, font tiêu đề và nâng cấp dependency) lên `main`/`develop`. [CI main](https://github.com/dinhtintran/imagefold/actions/runs/43844075755) lượt đầu: WebKit fail đúng một ca cũ `resize-percentage` do quá 30 s (runner chậm; local 10/10 đạt ~9,5 s); chạy lại job fail thì đạt. Tổng: Chromium 214, Firefox 213, WebKit 213 đạt; 5 skip có điều kiện cũ; deploy thành công, Cloudflare version `d10f92d6-44f8-47f3-9b90-fb30bf3931a6`.
+- [x] Kiểm tra live: 26 trang EN/FR HTTP 200, một H1, canonical tự trỏ, không noindex; sitemap 26 URL có `/heic-to-jpg/`; 404 EN/FR đúng; llms.txt và link giấy phép libheif có mặt. Chuyển HEIC thật trên production: Chromium và WebKit, EN → JPG, FR → PNG, đều 320×240 đúng signature, không lỗi JS, không request ngoài GET, chỉ gọi `imagefold.site`.
+- [ ] Chưa thử ảnh iPhone thật (xoay bằng `irot`, HDR, Live Photo, 48 MP) và bộ nhớ trên điện thoại; chờ UAT của chủ dự án. Ca `resize-percentage` WebKit sát giới hạn 30 s trên CI, theo dõi nếu lặp lại.
 
 ## Resize theo phần trăm — D2-02, production 16/11/2026
 

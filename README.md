@@ -6,13 +6,13 @@ Production: **https://imagefold.site** — Cloudflare Workers Static Assets; lat
 
 ## Status
 
-Seven tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip, Watermark and Meme Generator. English and French are live, with 12 indexable pages per language. Release `1ae7ca1` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43740777134) and verified on 16 November 2026. Full CI: 580 passed, 5 conditional skips; live checks: 24 pages, 60 template assets and eight real image downloads. Physical-device UAT remains pending.
+Eight tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip, Watermark, Meme Generator and HEIC to JPG. English and French are live, with 13 indexable pages per language. Release `1a554bc` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43844075755) and verified on 16 November 2026. Full CI: 640 passed, 5 conditional skips (after rerunning one WebKit timeout); live checks: 26 pages and real HEIC conversions. Physical-device UAT remains pending.
 
 Meme Generator at `/meme-generator/` and `/fr/meme-generator/` includes 30 locally served templates (26 requested memes plus four public-domain artworks), search, caption areas matched to each template and full-resolution export. User uploads retain classic top/bottom or white-bar layouts. The footer groups the language selector, Facebook icon and copyright into a compact row. Deployment evidence is tracked in the master plan and testing docs.
 
 The workspace puts the image first, with small change/reset icons on the preview and source metadata below it. The four original tools now also have a compact Rotate/Flip input menu; orientation is applied to real working pixels before the tool runs, and original files remain available for restore. Download is the primary result action. The custom SVG tool icons live in `src/assets/tool-icons/`.
 
-**Local addition awaiting user review (16 November 2026):** HEIC to JPG/PNG at `/heic-to-jpg/` and `/fr/heic-to-jpg/` as an eighth tool. HEIC is decoded on the device: natively where the browser can, otherwise with `libheif-js` (LGPL-3.0) in a Web Worker that only this page loads. Not committed or deployed; real iPhone photos still need testing. The same local work adds the Home redesign, category filter and heading font.
+**Released 16 November 2026 (`1a554bc`):** HEIC to JPG/PNG at `/heic-to-jpg/` and `/fr/heic-to-jpg/` as an eighth tool. HEIC is decoded on the device: natively where the browser can, otherwise with `libheif-js` (LGPL-3.0) in a Web Worker that only this page loads. Full CI passed after rerunning one WebKit timeout; live HEIC conversion verified in Chromium and WebKit. Real iPhone photos still need testing. The same release adds the Home redesign, category filter and heading font.
 
 **Released 16 November 2026 (`5138eab`):** Resizer now also supports percentages, decimal dot/comma, rounded output dimensions and true 100% re-encoding. It always scales the oriented source image, checks output limits before encoding and keeps the two modes’ drafts separate. Deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43806214242): 625 passed, 5 conditional skips, no failures. Eight live percentage downloads passed in EN/FR; user/device UAT remains pending. See the master plan/testing docs.
 
@@ -95,7 +95,7 @@ imagefold/
 
 ### Routes
 
-“Indexed” below means indexable in the current build, not confirmed Google indexing. The local build has 12 English URLs and 12 French equivalents under `/fr/`, plus localized noindex 404 pages. Seven tools are available in both languages on production.
+“Indexed” below means indexable in the current build, not confirmed Google indexing. The build has 13 English URLs and 13 French equivalents under `/fr/`, plus localized noindex 404 pages. Eight tools are available in both languages on production.
 
 | Route               | Page                             | Indexed |
 | ------------------- | -------------------------------- | ------- |
