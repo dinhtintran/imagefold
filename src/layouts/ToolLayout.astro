@@ -7,14 +7,22 @@ const tools = getTools(locale);
 import WorkspacePlaceholder from '../components/tool/WorkspacePlaceholder.astro';
 import ToolIcon from '../components/ui/ToolIcon.astro';
 import { site } from '../config/site';
-import { getTools, type Tool } from '../config/tools';
+import { getTools, getTool, type Tool } from '../config/tools';
+import { getConversions } from '../config/conversions';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   tool: Tool;
+  /** Set on conversion pages so the breadcrumb runs through the general converter. */
+  parent?: Tool;
 }
 
-const { tool } = Astro.props;
+const { tool, parent } = Astro.props;
+// The general converter and every conversion page link to each other and to HEIC.
+const showConversions = tool.category === 'convert';
+const conversionLinks = showConversions
+  ? [...getConversions(locale), getTool('heic', locale)].filter((item) => item.path !== tool.path)
+  : [];
 const hasWorkspace = Astro.slots.has('default');
 const otherTools = tools.filter((item) => item.id !== tool.id);
 const trustPoints = [t('onYourDevice'), t('noUploads'), t('freeToUse')];
@@ -33,7 +41,9 @@ const toolSchema = {
 };
 const breadcrumbItems = [
   { name: t('home'), path: localePath('/', locale) },
-  { name: t('allImageTools2'), path: localePath('/tools/', locale) },
+  parent
+    ? { name: parent.name, path: parent.path }
+    : { name: t('allImageTools2'), path: localePath('/tools/', locale) },
   { name: tool.name, path: tool.path },
 ];
 const pageSchema = {
@@ -49,6 +59,18 @@ const pageSchema = {
         item: new URL(item.path, site.url).href,
       })),
     },
+    ...(tool.faq?.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: tool.faq.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          },
+        ]
+      : []),
   ],
 };
 const summaryClass =
@@ -133,6 +155,36 @@ const summaryClass =
         ))}
       </ul>
 
+      {conversionLinks.length > 0 && (
+        <nav aria-labelledby="conversion-links" class="mt-6 text-center">
+          <h2 id="conversion-links" class="text-muted text-xs font-medium">
+            {t('popularConversions')}
+          </h2>
+          <ul class="mt-3 flex flex-wrap justify-center gap-2">
+            {parent && (
+              <li>
+                <a
+                  href={parent.path}
+                  class="border-line bg-surface text-muted hover:border-ink hover:text-ink inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors"
+                >
+                  {t('allFormats')}
+                </a>
+              </li>
+            )}
+            {conversionLinks.map((item) => (
+              <li>
+                <a
+                  href={item.path}
+                  class="border-line bg-surface text-muted hover:border-ink hover:text-ink inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors"
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
       <div class="border-line mt-8 border-t">
         <details class="border-line border-b">
           <summary class={summaryClass}>
@@ -160,6 +212,22 @@ const summaryClass =
           </details>
         )}
       </div>
+
+      {tool.faq && tool.faq.length > 0 && (
+        <section aria-labelledby="tool-faq" class="mt-10">
+          <h2 id="tool-faq" class="text-lg font-semibold tracking-tight">
+            {t('commonQuestions')}
+          </h2>
+          <div class="border-line mt-3 border-t">
+            {tool.faq.map((item) => (
+              <details class="border-line border-b">
+                <summary class={summaryClass}>{item.question}</summary>
+                <p class="text-muted pb-5 text-sm leading-7">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
 
       {!tool.isAvailable && !hasWorkspace && (
         <section

@@ -6,7 +6,7 @@ Production: **https://imagefold.site** — Cloudflare Workers Static Assets; lat
 
 ## Status
 
-Eight tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip, Watermark, Meme Generator and HEIC to JPG. English and French are live, with 13 indexable pages per language. Release `1a554bc` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43844075755) and verified on 16 November 2026. Full CI: 640 passed, 5 conditional skips (after rerunning one WebKit timeout); live checks: 26 pages and real HEIC conversions. Physical-device UAT remains pending.
+Eight tools are **Available on production**: Compress, Convert, Resize, Crop, Rotate/Flip, Watermark, Meme Generator and HEIC to JPG. English and French are live, with 13 indexable pages per language (17 once the local single-format conversion pages are deployed). Release `1a554bc` was deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43844075755) and verified on 16 November 2026. Full CI: 640 passed, 5 conditional skips (after rerunning one WebKit timeout); live checks: 26 pages and real HEIC conversions. Physical-device UAT remains pending.
 
 Meme Generator at `/meme-generator/` and `/fr/meme-generator/` includes 30 locally served templates (26 requested memes plus four public-domain artworks), search, caption areas matched to each template and full-resolution export. User uploads retain classic top/bottom or white-bar layouts. The footer groups the language selector, Facebook icon and copyright into a compact row. Deployment evidence is tracked in the master plan and testing docs.
 
@@ -15,6 +15,10 @@ The workspace puts the image first, with small change/reset icons on the preview
 **Released 16 November 2026 (`1a554bc`):** HEIC to JPG/PNG at `/heic-to-jpg/` and `/fr/heic-to-jpg/` as an eighth tool. HEIC is decoded on the device: natively where the browser can, otherwise with `libheif-js` (LGPL-3.0) in a Web Worker that only this page loads. Full CI passed after rerunning one WebKit timeout; live HEIC conversion verified in Chromium and WebKit. Real iPhone photos still need testing. The same release adds the Home redesign, category filter and heading font.
 
 **Released 16 November 2026 (`5138eab`):** Resizer now also supports percentages, decimal dot/comma, rounded output dimensions and true 100% re-encoding. It always scales the oriented source image, checks output limits before encoding and keeps the two modes’ drafts separate. Deployed through [GitHub Actions](https://github.com/dinhtintran/imagefold/actions/runs/43806214242): 625 passed, 5 conditional skips, no failures. Eight live percentage downloads passed in EN/FR; user/device UAT remains pending. See the master plan/testing docs.
+
+## Blog
+
+An English-only blog lives at `/blog/`. Articles are MDX files in `src/content/blog/` (an Astro content collection), so publishing is a commit: add `src/content/blog/<slug>.mdx` with the required front matter (see `src/content.config.ts`), put images in `src/assets/blog/`, run `pnpm validate`, and deploy as usual. No CMS or database is involved. The first article, [Image file formats explained](https://imagefold.site/blog/image-file-formats/), takes its sizes and figures from `scripts/generate-blog-image-formats.mjs`; run `node scripts/generate-blog-image-formats.mjs` (Chromium installed) to regenerate them.
 
 ## Documentation
 

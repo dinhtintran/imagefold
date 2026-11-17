@@ -1,0 +1,117 @@
+{
+  "generator": {
+    "sharp": "0.35.5",
+    "libvips": "8.18.7"
+  },
+  "photo": {
+    "source": "NASA photograph of Bruce McCandless II, 1984, public domain",
+    "width": 960,
+    "height": 960,
+    "originalJpegBytes": 161394,
+    "uncompressedBytes": 2764800,
+    "encodings": {
+      "png": {
+        "bytes": 1063130,
+        "setting": "lossless, compression level 9"
+      },
+      "webpLossless": {
+        "bytes": 729466,
+        "setting": "lossless"
+      },
+      "jpeg95": {
+        "bytes": 207580,
+        "setting": "quality 95",
+        "psnr": 48.1
+      },
+      "jpeg80": {
+        "bytes": 141217,
+        "setting": "quality 80",
+        "psnr": 39.5
+      },
+      "webp80": {
+        "bytes": 86120,
+        "setting": "quality 80",
+        "psnr": 38.1
+      },
+      "avif60": {
+        "bytes": 75820,
+        "setting": "quality 60",
+        "psnr": 38.6
+      },
+      "gif": {
+        "bytes": 466159,
+        "setting": "256 colours",
+        "psnr": 41.7
+      }
+    }
+  },
+  "photoEqualSize": {
+    "budgetBytes": 51411,
+    "jpeg": {
+      "quality": 40,
+      "bytes": 51411,
+      "psnr": 33.2
+    },
+    "webp": {
+      "quality": 58,
+      "bytes": 50906,
+      "psnr": 35.4
+    },
+    "avif": {
+      "quality": 53,
+      "bytes": 49980,
+      "psnr": 36
+    }
+  },
+  "graphic": {
+    "width": 960,
+    "height": 540,
+    "uncompressedBytes": 1555200,
+    "encodings": {
+      "png": {
+        "bytes": 43880,
+        "setting": "lossless"
+      },
+      "png8": {
+        "bytes": 17511,
+        "setting": "64-colour palette"
+      },
+      "webpLossless": {
+        "bytes": 15228,
+        "setting": "lossless"
+      },
+      "gif": {
+        "bytes": 23456,
+        "setting": "64 colours"
+      },
+      "jpeg95": {
+        "bytes": 53881,
+        "setting": "quality 95"
+      },
+      "jpeg80": {
+        "bytes": 34502,
+        "setting": "quality 80"
+      },
+      "webp80": {
+        "bytes": 18254,
+        "setting": "quality 80"
+      },
+      "avif60": {
+        "bytes": 12412,
+        "setting": "quality 60"
+      }
+    }
+  },
+  "chroma": {
+    "jpeg444Bytes": 42707,
+    "jpeg420Bytes": 34502
+  },
+  "logo": {
+    "jpegblackBytes": 4614,
+    "jpegwhiteBytes": 7105
+  },
+  "icon": {
+    "svgBytes": 981,
+    "png48Bytes": 1093
+  }
+}

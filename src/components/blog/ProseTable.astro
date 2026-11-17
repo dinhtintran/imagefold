@@ -1,0 +1,52 @@
+---
+import { pageLocale, getTranslator } from '../../i18n/server';
+const t = getTranslator(pageLocale(Astro.url.pathname));
+---
+
+<div class="table-wrap" role="region" aria-label={t('blogScrollableTable')} tabindex="0">
+  <table>
+    <slot />
+  </table>
+</div>
+
+<style>
+  .table-wrap {
+    margin: 2rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-surface);
+  }
+  .table-wrap :global(table) {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .table-wrap :global(th),
+  .table-wrap :global(td) {
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+    /* The article column breaks anywhere; table cells should only wrap at spaces. */
+    overflow-wrap: normal;
+  }
+  .table-wrap :global(thead th) {
+    background: var(--color-canvas);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .table-wrap :global(tbody tr:last-child td),
+  .table-wrap :global(tbody tr:last-child th) {
+    border-bottom: 0;
+  }
+  .table-wrap :global(tbody th) {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .table-wrap :global(td) {
+    color: var(--color-muted);
+  }
+</style>

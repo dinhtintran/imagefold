@@ -17,6 +17,31 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## Blog và bài đầu tiên — 17/11/2026, local
+
+- [x] Chủ dự án duyệt làm blog tiếng Anh theo cách file-based (không CMS, không database): MDX trong `src/content/blog/` qua content collection của Astro; build tĩnh, deploy như cũ. Thêm `@astrojs/mdx` và `sharp` (devDependency, vốn đã có do Astro). Giải thích Cloudflare free: đủ cho CMS thật (Workers/D1/R2/Access) nhưng làm mất tính tĩnh và D1 free sẽ lỗi truy vấn khi vượt hạn mức từ 1/9/2026, nên chưa chọn.
+- [x] Hạ tầng: `/blog/` (chỉ mục, CollectionPage), `/blog/<slug>/` (BlogPosting + BreadcrumbList + FAQPage do layout sinh, `og:type=article`, ảnh chia sẻ riêng 1200×630 tuyệt đối, mục lục sticky/đóng mở trên mobile, FAQ và nguồn từ front matter); component hình (`Figure`, `Compare`, `SizeBars`, `ScaleDemo`, `JpegPipeline`, `UseCases`, `Callout`, bảng cuộn được). Link Blog ở header/footer và thẻ "Latest guide" ở Home chỉ cho bản EN. Sitemap 36 URL; `lastmod` bài viết lấy từ `updatedAt`/`publishedAt`.
+- [x] Bài 1 "Image file formats explained" (~5.700 chữ, 19 ảnh): JPG, PNG, GIF, WebP, AVIF, HEIC/HEIF, SVG, JPEG XL, BMP/TIFF/ICO/RAW; cách hoạt động kỹ thuật, bảng so sánh, lộ trình chọn, tối ưu, lỗi thường gặp, FAQ 6 câu, 10 nguồn. Mọi số liệu dung lượng lấy từ `scripts/generate-blog-image-formats.mjs` (ảnh NASA domain công cộng từ thư viện meme + một thẻ giao diện tự dựng); nêu rõ đây là hai ảnh, không phải benchmark.
+- [x] Phát hiện từ phép đo, đã ghi thẳng trong bài: JPG q80 nhẹ hơn PNG lossless trên ảnh đồ hoạ mẫu (43,9 so với 34,5 KiB) nhưng làm bẩn chữ; WebP lossless nhẹ hơn PNG 65% trên ảnh đó, hơn mức trung bình 26% của Google vì ít màu và PNG chưa qua optimizer.
+- [x] QA: `pnpm validate` đạt; `tests/blog.spec.ts` 9 ca đạt trên Chromium/WebKit (SEO, schema khớp FAQ, số liệu khớp file đo, mọi ảnh có alt/kích thước và tải được, mục lục, 320/390/1440 px, link nội bộ, sitemap/llms). Kiểm tra mọi URL nguồn: 9/10 trả 200; trang W3C chặn trình tải tự động (403) nên chưa xác minh bằng máy.
+- [ ] Chưa commit/deploy. Cần chủ dự án đọc duyệt nội dung (số liệu mức hỗ trợ trình duyệt và JPEG XL thay đổi nhanh, cần kiểm lại ngày đăng), quyết định có làm bản tiếng Pháp hay không, và rà quyền dùng ảnh NASA. Chưa có tác giả cá nhân (byline là "Imagefold"), chưa có RSS.
+
+## Nội dung tool và trang cặp chuyển đổi — mục 6, 7 audit, 17/11/2026, local
+
+- [x] Mục 6: mỗi tool trong tám tool có ba câu hỏi thường gặp riêng (EN/FR) trong phần "Common questions" dạng disclosure dưới tool, cùng JSON-LD `FAQPage` khớp nội dung hiển thị. Google hiện chỉ hiển thị rich result FAQ cho số ít site chính phủ/y tế, nên đây là nội dung cho người dùng và AI search, không kỳ vọng rich result.
+- [x] Mục 7 (S05/S06, D08–D12): `/png-to-jpg/`, `/webp-to-png/`, `/webp-to-jpg/`, `/jpg-to-webp/` và bản `/fr/`. `ConverterWorkspace` nhận prop `preset` (nguồn + đích cố định); bộ chọn định dạng ẩn; nguồn kiểm theo header file (đổi tên không qua được); sai nguồn báo lỗi kèm link về Converter chung; JPG→WebP báo rõ khi trình duyệt không mã hoá được WebP. Mỗi trang có title/description/H1/bước dùng và năm câu hỏi riêng. Không thêm ToolId hay thẻ Home; truy cập từ Converter, hàng "Popular conversions" (kèm HEIC) và breadcrumb Home / Convert image / trang.
+- [x] Sitemap 34 URL; llms.txt bổ sung. QA: `pnpm validate` đạt; `tests/conversions.spec.ts` 23 đạt + 1 skip có điều kiện (WebKit không tạo được fixture WebP trong suốt; Chromium đã kiểm alpha) trên Chromium/WebKit; hồi quy converter, localization, interface, seo-content, compressor, heic, inline-rotation: 192 đạt, 2 skip cũ. Mobile 390 px không tràn.
+- [ ] Chưa có ví dụ đo thật (byte trước/sau trên ảnh mẫu có quyền dùng) như S05 gợi ý; chưa commit/deploy; các bài Guides (S05 P2) chưa làm.
+
+## SEO audit và sửa metadata — 17/11/2026, local
+
+- [x] Audit site live 26 trang (render bằng trình duyệt): crawl/index, canonical, hreflang, H1, JSON-LD, alt, link nội bộ đều đạt; LCP lab 0,3–0,65 s, CLS ~0. Không có lỗi chặn index.
+- [x] Chủ dự án đã thêm `www` trên Cloudflare: `http(s)://www.imagefold.site/*` trả 301 về apex, giữ path và query.
+- [x] Sửa trong code: title Home theo ý định tìm kiếm ("Free Private Image Tools, No Uploads"), description Home/All tools/About và alt ảnh OG nêu đủ tám tool (meme, HEIC); title About/Contact không lặp tên thương hiệu; Contact EN/FR có title riêng; Home FR có JSON-LD `WebSite` với `inLanguage`; xoá các trường mô tả cũ không dùng trong `site.ts`.
+- [x] Sitemap có `lastmod` theo ngày commit gần nhất của view mỗi trang (bỏ trống nếu repo là shallow clone); CI checkout lấy đủ lịch sử. Giới hạn: thay đổi chỉ nằm trong file dịch hoặc component dùng chung không làm đổi `lastmod`.
+- [x] QA: `pnpm validate` đạt; seo-content, localization, localization-interactions, interface và heic: 96/96 trên Chromium/WebKit.
+- [ ] Chưa commit/deploy. Còn mở từ audit: GSC/Bing (submit sitemap, inspect `/heic-to-jpg/`), redirect 307 → 301 cho URL thiếu `/`, HSTS, nội dung trang tool (D06) và các trang cặp chuyển đổi (S05).
+
 ## HEIC → JPG/PNG — D3-01, production 16/11/2026
 
 - [x] Chủ dự án chọn D3-01 làm mục đầu của chặng 2B và duyệt mở phạm vi HEIC/HEIF (chỉ làm đầu vào của tool này). Tool thứ tám tại `/heic-to-jpg/` và `/fr/heic-to-jpg/`, nhóm Convert.

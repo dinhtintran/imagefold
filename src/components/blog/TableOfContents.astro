@@ -1,0 +1,62 @@
+---
+import { pageLocale, getTranslator } from '../../i18n/server';
+const t = getTranslator(pageLocale(Astro.url.pathname));
+
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+  /** The page shows a collapsible list on phones and a sticky list beside the text on desktop. */
+  variant: 'mobile' | 'desktop';
+}
+const { variant } = Astro.props;
+const items = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{items.length > 0 && variant === 'mobile' && (
+  <>
+    <details class="toc-mobile border-line bg-surface mb-8 rounded-2xl border lg:hidden">
+      <summary class="disclosure font-display flex min-h-12 cursor-pointer items-center gap-3 px-4 text-sm font-bold">
+        {t('blogOnThisPage')}
+      </summary>
+      <ol class="grid gap-0.5 px-4 pb-4 text-sm">
+        {items.map((item) => (
+          <li class:list={[item.depth === 3 && 'ml-4']}>
+            <a
+              href={`#${item.slug}`}
+              class:list={[
+                'text-muted hover:text-accent flex min-h-10 items-center leading-5 transition-colors',
+                item.depth === 2 && 'text-ink font-medium',
+              ]}
+            >
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </>
+)}
+{items.length > 0 && variant === 'desktop' && (
+  <>
+    <nav
+      aria-label={t('blogOnThisPage')}
+      class="sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto pr-2"
+    >
+      <p class="font-display text-ink mb-3 text-sm font-bold">{t('blogOnThisPage')}</p>
+      <ol class="border-line grid gap-0.5 border-l text-sm">
+        {items.map((item) => (
+          <li>
+            <a
+              href={`#${item.slug}`}
+              class:list={[
+                'hover:text-accent hover:border-accent -ml-px flex min-h-8 items-center border-l-2 border-transparent py-1 leading-5 transition-colors',
+                item.depth === 2 ? 'text-ink pl-4 font-medium' : 'text-muted pl-7 text-[0.8125rem]',
+              ]}
+            >
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </>
+)}

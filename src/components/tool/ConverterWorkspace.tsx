@@ -1,6 +1,7 @@
 import { ToolLocaleProvider, type ToolLocaleProps, useToolLocale } from '../../i18n/ToolLocale';
 import { loadOrientedImage, originalRotation, type Rotation } from '../../lib/image/rotate';
 import { useEffect, useId, useRef, useState } from 'react';
+import { localePath, routes } from '../../config/routes';
 import FileDetails from './FileDetails';
 import ImageFileWorkspace, { primaryButton } from './ImageFileWorkspace';
 import ImagePreview from './ImagePreview';
@@ -28,14 +29,29 @@ interface ConversionResult {
   format: ImageFormat;
 }
 
-export default function ConverterWorkspace(props: ToolLocaleProps) {
+/** A conversion page fixes both formats; the general converter leaves them open. */
+export interface ConversionPreset {
+  source: ImageFormat;
+  target: ImageFormat;
+}
+
+const presetAccept: Record<ImageFormat, string> = {
+  'image/jpeg': 'image/jpeg,.jpg,.jpeg',
+  'image/png': 'image/png,.png',
+  'image/webp': 'image/webp,.webp',
+};
+
+export default function ConverterWorkspace({
+  preset,
+  ...props
+}: ToolLocaleProps & { preset?: ConversionPreset }) {
   return (
     <ToolLocaleProvider {...props}>
-      <Workspace />
+      <Workspace preset={preset} />
     </ToolLocaleProvider>
   );
 }
-function Workspace() {
+function Workspace({ preset }: { preset?: ConversionPreset }) {
   const { t, locale, errorText } = useToolLocale();
   const formats: { format: ImageFormat; description: string }[] = [
     { format: 'image/jpeg', description: t('widelyCompatible') },
@@ -55,12 +71,13 @@ function Workspace() {
   const [orientation, setOrientation] = useState<Rotation>(originalRotation);
   const [selected, setSelected] = useState<SelectedImage | null>(null);
   const [result, setResult] = useState<ConversionResult | null>(null);
-  const [format, setFormat] = useState<ImageFormat>('image/png');
+  const [format, setFormat] = useState<ImageFormat>(preset?.target ?? 'image/png');
   const [quality, setQuality] = useState(90);
   const [background, setBackground] = useState('#ffffff');
   const [supported, setSupported] = useState<ImageFormat[] | null>(null);
   const [busy, setBusy] = useState<'reading' | 'converting' | null>(null);
   const [error, setError] = useState('');
+  const [wrongSource, setWrongSource] = useState(false);
 
   useEffect(() => {
     if (result) downloadLink.current?.focus({ preventScroll: true });
@@ -104,6 +121,7 @@ function Workspace() {
     setSelected(null);
     setBusy(null);
     setError('');
+    setWrongSource(false);
     setQuality(90);
     setBackground('#ffffff');
   }
@@ -113,6 +131,7 @@ function Workspace() {
   }
   async function selectFiles(files: File[]) {
     if (files.length !== 1) {
+      setWrongSource(false);
       setError(t('chooseOneImageAtATimeBatchConversion'));
       return;
     }
@@ -126,11 +145,18 @@ function Workspace() {
         image.bitmap.close();
         return;
       }
+      // Checked from the decoded file header, so a renamed file cannot pass.
+      if (preset && image.format !== preset.source) {
+        image.bitmap.close();
+        setWrongSource(true);
+        setError(t('conversionWrongSource', { format: formatLabel(preset.source) }));
+        return;
+      }
       resources.current.image = image;
       const url = URL.createObjectURL(image.preview ?? file);
       resources.current.urls.add(url);
       setSelected({ file, url, width: image.width, height: image.height, format: image.format });
-      setFormat(image.format === 'image/jpeg' ? 'image/png' : 'image/jpeg');
+      setFormat(preset?.target ?? (image.format === 'image/jpeg' ? 'image/png' : 'image/jpeg'));
     } catch (cause) {
       if (request !== operation.current) return;
       setError(
@@ -223,6 +249,10 @@ function Workspace() {
       reading={busy === 'reading'}
       onFiles={(files) => void selectFiles(files)}
       onReset={reset}
+      accept={preset ? presetAccept[preset.source] : undefined}
+      formatsHint={
+        preset ? t('conversionFormatsHint', { format: formatLabel(preset.source) }) : undefined
+      }
       orientation={{
         value: orientation,
         onChange: (next) => void rotateInput(next),
@@ -247,54 +277,64 @@ function Workspace() {
               </div>
               <div className="min-w-0 p-5 sm:p-6">
                 <h3 className="text-sm font-semibold">{t('conversionSettings')}</h3>
-                <fieldset className="mt-5" disabled={!!busy} aria-describedby={`${formatId}-help`}>
-                  <legend className="text-sm font-medium">{t('convertTo')}</legend>
-                  <div className="mt-3 grid grid-cols-3 gap-2">
-                    {formats.map((item) => {
-                      const isOriginal = item.format === selected.format;
-                      const unavailable = !supported?.includes(item.format);
-                      return (
-                        <label
-                          key={item.format}
-                          className={`relative flex min-h-16 min-w-0 flex-col items-center justify-center rounded-lg border px-1 py-3 text-sm transition-colors ${format === item.format ? 'border-ink bg-ink text-surface' : isOriginal || unavailable ? 'cursor-not-allowed border-line text-muted' : 'cursor-pointer border-line hover:border-ink'}`}
-                        >
-                          <input
-                            type="radio"
-                            name={formatId}
-                            value={item.format}
-                            aria-label={formatLabel(item.format)}
-                            checked={format === item.format}
-                            disabled={isOriginal || unavailable}
-                            className="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
-                            onChange={() => {
-                              setFormat(item.format);
-                              changeSettings();
-                            }}
-                          />
-                          <span
-                            className="pointer-events-none absolute inset-0 rounded-lg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
-                            aria-hidden="true"
-                          />
-                          <span className="pointer-events-none font-semibold">
-                            {formatLabel(item.format)}
-                          </span>
-                          <span className="pointer-events-none mt-1 font-mono text-[11px]">
-                            {isOriginal
-                              ? t('original')
-                              : unavailable
-                                ? supported
-                                  ? t('unavailable')
-                                  : t('checking')
-                                : ''}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                  <p id={`${formatId}-help`} className="mt-3 text-xs leading-6 text-muted">
-                    {formats.find((item) => item.format === format)?.description}.
+                {preset ? (
+                  <p className="mt-5 text-sm">
+                    {`${formatLabel(preset.source)} → ${formatLabel(preset.target)}`}
                   </p>
-                </fieldset>
+                ) : (
+                  <fieldset
+                    className="mt-5"
+                    disabled={!!busy}
+                    aria-describedby={`${formatId}-help`}
+                  >
+                    <legend className="text-sm font-medium">{t('convertTo')}</legend>
+                    <div className="mt-3 grid grid-cols-3 gap-2">
+                      {formats.map((item) => {
+                        const isOriginal = item.format === selected.format;
+                        const unavailable = !supported?.includes(item.format);
+                        return (
+                          <label
+                            key={item.format}
+                            className={`relative flex min-h-16 min-w-0 flex-col items-center justify-center rounded-lg border px-1 py-3 text-sm transition-colors ${format === item.format ? 'border-ink bg-ink text-surface' : isOriginal || unavailable ? 'cursor-not-allowed border-line text-muted' : 'cursor-pointer border-line hover:border-ink'}`}
+                          >
+                            <input
+                              type="radio"
+                              name={formatId}
+                              value={item.format}
+                              aria-label={formatLabel(item.format)}
+                              checked={format === item.format}
+                              disabled={isOriginal || unavailable}
+                              className="peer absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+                              onChange={() => {
+                                setFormat(item.format);
+                                changeSettings();
+                              }}
+                            />
+                            <span
+                              className="pointer-events-none absolute inset-0 rounded-lg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
+                              aria-hidden="true"
+                            />
+                            <span className="pointer-events-none font-semibold">
+                              {formatLabel(item.format)}
+                            </span>
+                            <span className="pointer-events-none mt-1 font-mono text-[11px]">
+                              {isOriginal
+                                ? t('original')
+                                : unavailable
+                                  ? supported
+                                    ? t('unavailable')
+                                    : t('checking')
+                                  : ''}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                    <p id={`${formatId}-help`} className="mt-3 text-xs leading-6 text-muted">
+                      {formats.find((item) => item.format === format)?.description}.
+                    </p>
+                  </fieldset>
+                )}
                 {supported && !supported.includes('image/webp') && (
                   <p className="mt-2 text-xs leading-6 text-muted">
                     {' '}
@@ -446,6 +486,17 @@ function Workspace() {
           {error && (
             <div role="alert" className="border-t border-line px-5 py-4 text-sm leading-6 sm:px-6">
               <strong className="font-semibold">{t('couldnTFinish')}</strong> {error}
+              {wrongSource && (
+                <>
+                  {' '}
+                  <a
+                    href={localePath(routes.convert, locale)}
+                    className="font-medium text-accent underline underline-offset-4"
+                  >
+                    {t('openTheImageConverter')}
+                  </a>
+                </>
+              )}
             </div>
           )}
         </>

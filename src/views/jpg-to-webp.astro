@@ -1,0 +1,25 @@
+---
+import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
+import { toolMessageKeys } from '../i18n/tool-keys';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+const conversion = getConversion('jpgToWebp', locale);
+import ConverterWorkspace from '../components/tool/ConverterWorkspace';
+import { getConversion } from '../config/conversions';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+---
+
+<ToolLayout tool={conversion} parent={getTool('convert', locale)}>
+  <ConverterWorkspace
+    client:load
+    locale={locale}
+    messages={getToolMessages(locale, toolMessageKeys.converter)}
+    preset={{ source: conversion.source, target: conversion.target }}
+  />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">
+      {t('enableJavascriptToConvertImagesInYourBrowser')}
+    </p>
+  </noscript>
+</ToolLayout>

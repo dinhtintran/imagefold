@@ -13,6 +13,10 @@ export const routes = {
   watermark: '/watermark-image/',
   meme: '/meme-generator/',
   heic: '/heic-to-jpg/',
+  pngToJpg: '/png-to-jpg/',
+  webpToPng: '/webp-to-png/',
+  webpToJpg: '/webp-to-jpg/',
+  jpgToWebp: '/jpg-to-webp/',
 } as const;
 export function localePath(path: string, locale: Locale): string {
   const unprefixed = path.replace(/^\/fr(?=\/|$)/, '') || '/';

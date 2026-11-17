@@ -15,4 +15,10 @@ export const messageParameters = {
   memeTemplateCount: ['count', 'total'],
   memeRegionLabel: ['name', 'number'],
   resizePercentageOutput: ['height', 'width'],
+  conversionWrongSource: ['format', 'format'],
+  conversionFormatsHint: ['format'],
+  blogPublished: ['date'],
+  blogUpdated: ['date'],
+  blogMinRead: ['minutes'],
+  blogByline: ['name'],
 } as const;

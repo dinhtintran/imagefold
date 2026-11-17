@@ -21,6 +21,14 @@ Read this file before changing anything. `README.md` covers commands and deploym
 - Meme catalog templates must define caption areas, labels and styles matched to the actual vendored image; never assume every meme is top/bottom. Preserve printed template phrases, keep normal words intact when fitting text, and verify each area. User uploads and the four artwork starters retain classic captions.
 - Compressor uses Download to preserve the compressed file. Copy is optional for future tools only when it serves their purpose; do not add it automatically.
 
+## Blog
+
+- The owner approved an English-only blog at `/blog/` (17 November 2026). Articles are MDX files in `src/content/blog/` read through an Astro content collection (`src/content.config.ts`); there is no CMS, database or admin UI, and that stays out of scope. A git-based editor such as Keystatic or Decap may be added later only if the owner asks.
+- Every article needs `seoTitle` (about 60 characters with the site name), a `description` of at most 160 characters, a 1200×630 `cover` that is also its sharing image, real `coverAlt`, `sources` for factual claims, and a `faq` that matches the page. The layout adds `BlogPosting`, `BreadcrumbList` and `FAQPage` data, so do not hand-write schema.
+- Numbers about file sizes or quality must come from a measurement script such as `scripts/generate-blog-image-formats.mjs`, never be typed by hand. Do not state browser support, standards dates or percentages without a source in `sources`.
+- Figures are components in `src/components/blog/`; those components mark their lists `not-prose`. Keep images lossless (`format="png"`) when the figure is about compression.
+- French routes have no blog yet: the Blog link and Home card show only on English pages. Do not add blog URLs to `routes`, which would require French equivalents.
+
 ## Out of scope — do not build or scaffold
 
 Authentication, dashboards, databases, backend image processing, cloud storage, AI features (background removal, upscaling), an advanced editor, batch processing or ZIP export, saved presets, payments, ad systems, a CMS, a public API, state-management libraries, GIF/SVG/PDF/AVIF conversion. HEIC/HEIF is approved as input only for the HEIC to JPG tool; the other tools stay JPG, PNG and WebP.
@@ -40,7 +48,7 @@ Do not create folders, interfaces, services, or API clients for hypothetical fut
   - `src/config/` — `site.ts` and `tools.ts`, the single source of truth for site and tool metadata
   - `src/lib/image/` — browser-side validation, decoding, encoding and tool processing; already shared by the four tools.
 - Processing functions must not import React. UI components must not contain image-processing algorithms.
-- Prefer native browser APIs (File, Blob/Object URL, Canvas, `createImageBitmap`, Web Workers for heavy work). Add a WebAssembly codec or an image library only when native APIs cannot meet a functional or quality requirement, and say why. Approved case: `libheif-js` (LGPL-3.0) decodes HEIC in a Web Worker, loaded only when the browser cannot decode HEIC itself; keep it out of every other page and keep the license link on the tool page.
+- Prefer native browser APIs (File, Blob/Object URL, Canvas, `createImageBitmap`, Web Workers for heavy work). Add a WebAssembly codec or an image library only when native APIs cannot meet a functional or quality requirement, and say why. Approved cases: `@astrojs/mdx` for blog articles and `sharp` (already installed by Astro) for the blog figure script; `libheif-js` (LGPL-3.0) decodes HEIC in a Web Worker, loaded only when the browser cannot decode HEIC itself; keep it out of every other page and keep the license link on the tool page.
 
 ## Shipping a tool
 

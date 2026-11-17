@@ -11,6 +11,11 @@ export interface ToolStep {
   text: string;
 }
 
+export interface ToolQuestion {
+  question: string;
+  answer: string;
+}
+
 export interface Tool {
   id: ToolId;
   /** Group used by the Home category filter. */
@@ -29,6 +34,8 @@ export interface Tool {
   /** The three steps from choosing an image to saving the result. */
   steps: readonly ToolStep[];
   plannedFeatures: readonly string[];
+  /** Shown as the page's common questions and its FAQPage data. */
+  faq?: readonly ToolQuestion[];
   /**
    * False while the tool is a placeholder. Unavailable tools are labeled
    * "Coming soon", marked noindex, and left out of the sitemap.
@@ -59,6 +66,11 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('originalAndCompressedSizeSideBySide'),
         t('originalDimensionsPreservedByDefault'),
       ],
+      faq: [
+        { question: t('faqCompressQ1'), answer: t('faqCompressA1') },
+        { question: t('faqCompressQ2'), answer: t('faqCompressA2') },
+        { question: t('faqCompressQ3'), answer: t('faqCompressA3') },
+      ],
       isAvailable: true,
     },
     {
@@ -80,6 +92,11 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('aspectRatioLockedByDefault'),
         t('independentWidthAndHeightWhenUnlocked'),
         t('previewBeforeDownload'),
+      ],
+      faq: [
+        { question: t('faqResizeQ1'), answer: t('faqResizeA1') },
+        { question: t('faqResizeQ2'), answer: t('faqResizeA2') },
+        { question: t('faqResizeQ3'), answer: t('faqResizeA3') },
       ],
       isAvailable: true,
     },
@@ -103,6 +120,11 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('1143And169Presets'),
         t('previewBeforeDownload'),
       ],
+      faq: [
+        { question: t('faqCropQ1'), answer: t('faqCropA1') },
+        { question: t('faqCropQ2'), answer: t('faqCropA2') },
+        { question: t('faqCropQ3'), answer: t('faqCropA3') },
+      ],
       isAvailable: true,
     },
     {
@@ -124,6 +146,11 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('automaticDetectionOfTheOriginalFormat'),
         t('backgroundColorChoiceWhenConvertingTransparentImagesTo'),
         t('previewBeforeDownload'),
+      ],
+      faq: [
+        { question: t('faqConvertQ1'), answer: t('faqConvertA1') },
+        { question: t('faqConvertQ2'), answer: t('faqConvertA2') },
+        { question: t('faqConvertQ3'), answer: t('faqConvertA3') },
       ],
       isAvailable: true,
     },
@@ -153,6 +180,11 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('livePreviewAndReset'),
         t('fullResolutionDownloadInTheOriginalFormat'),
       ],
+      faq: [
+        { question: t('faqRotateQ1'), answer: t('faqRotateA1') },
+        { question: t('faqRotateQ2'), answer: t('faqRotateA2') },
+        { question: t('faqRotateQ3'), answer: t('faqRotateA3') },
+      ],
       isAvailable: true,
     },
     {
@@ -181,6 +213,11 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('sizeColorAndOpacityControls'),
         t('fullResolutionDownload'),
       ],
+      faq: [
+        { question: t('faqWatermarkQ1'), answer: t('faqWatermarkA1') },
+        { question: t('faqWatermarkQ2'), answer: t('faqWatermarkA2') },
+        { question: t('faqWatermarkQ3'), answer: t('faqWatermarkA3') },
+      ],
       isAvailable: true,
     },
     {
@@ -203,6 +240,11 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('memeFeatureTemplates'),
         t('memeFeaturePrivacy'),
       ],
+      faq: [
+        { question: t('faqMemeQ1'), answer: t('faqMemeA1') },
+        { question: t('faqMemeQ2'), answer: t('faqMemeA2') },
+        { question: t('faqMemeQ3'), answer: t('faqMemeA3') },
+      ],
       isAvailable: true,
     },
     {
@@ -224,6 +266,11 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('heicFeatureOutput'),
         t('heicFeatureQuality'),
         t('previewBeforeDownload'),
+      ],
+      faq: [
+        { question: t('faqHeicQ1'), answer: t('faqHeicA1') },
+        { question: t('faqHeicQ2'), answer: t('faqHeicA2') },
+        { question: t('faqHeicQ3'), answer: t('faqHeicA3') },
       ],
       isAvailable: true,
     },

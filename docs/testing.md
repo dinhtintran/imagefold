@@ -2,6 +2,14 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Blog — local 17/11/2026
+
+- [x] `pnpm validate` đạt (891 message EN/FR, 38 trang).
+- [x] `tests/blog.spec.ts`: 9 ca × Chromium/WebKit đạt. Kiểm tra: title ≤ 65 ký tự, description 100–160, canonical, `og:type=article`, `article:published_time`, ảnh chia sẻ tuyệt đối tải được và là PNG 1200×630; JSON-LD có BlogPosting/BreadcrumbList/FAQPage và FAQ khớp từng câu hỏi hiển thị; số dung lượng trong bài khớp `measurements.json` và kết luận (WebP < JPG < PNG) vẫn đúng; 19 ảnh đều có alt, width/height và `naturalWidth > 0` sau khi cuộn; ảnh đầu `fetchpriority=high`, không lazy; mọi link mục lục trỏ tới đúng một heading; không tràn ngang ở 1440/390/320 px; bảng nằm trong vùng cuộn có thể focus; link nội bộ trả 200; link nguồn có `noopener`; Blog hiện ở header/footer/Home EN, không ở FR; sitemap và llms.txt có bài.
+- [x] Hồi quy chọn lọc Chromium/WebKit sau khi đổi Header/Footer/Home/BaseLayout/ToolLayout: interface, seo-content, localization, localization-interactions, conversions, heic: 137 đạt, 1 skip có điều kiện. Cập nhật số URL sitemap 34 → 36.
+- [x] URL nguồn: 9/10 trả 200 (Google ×3, Chrome, web.dev ×2, Can I use ×3). `w3.org/TR/png/` trả 403 cho mọi trình tải tự động nên chưa xác minh.
+- [ ] Toàn bộ suite Chromium và Firefox/WebKit đầy đủ chạy ở CI khi push. Chưa thử đọc bài trên thiết bị thật và bằng screen reader.
+
 ## HEIC → JPG/PNG — production 16/11/2026
 
 - [x] `pnpm format` và `pnpm validate` đạt (746 message EN/FR, 8 dictionary theo tool, build 28 trang).

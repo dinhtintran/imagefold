@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Item {
+  src: ImageMetadata;
+  alt: string;
+  label: string;
+  note?: string;
+  checker?: boolean;
+}
+interface Props {
+  items: Item[];
+  columns?: 2 | 3 | 4;
+}
+const { items, columns = items.length === 3 ? 3 : 2 } = Astro.props;
+const columnClass = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4' }[columns];
+---
+
+<figure class="not-prose my-9 sm:my-10">
+  <ul class:list={['grid grid-cols-2 gap-3 sm:gap-4', columnClass]}>
+    {items.map((item) => (
+      <li class="min-w-0">
+        <Image
+          src={item.src}
+          alt={item.alt}
+          format="png"
+          width={item.src.width}
+          height={item.src.height}
+          sizes="(min-width: 1024px) 340px, 50vw"
+          loading="lazy"
+          class:list={['border-line h-auto w-full rounded-xl border', item.checker && 'bg-checker']}
+        />
+        <p class="mt-2 text-sm leading-5 font-semibold">{item.label}</p>
+        {item.note && <p class="text-muted font-mono text-xs leading-5">{item.note}</p>}
+      </li>
+    ))}
+  </ul>
+  {Astro.slots.has('default') && (
+    <figcaption class="text-muted mt-4 text-sm leading-6">
+      <slot />
+    </figcaption>
+  )}
+</figure>

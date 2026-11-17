@@ -1,0 +1,56 @@
+---
+import { kib, percentSmaller } from '../../lib/blog';
+
+interface Item {
+  label: string;
+  bytes: number;
+  note?: string;
+  /** Marks the bar the article is about. */
+  highlight?: boolean;
+}
+interface Props {
+  items: Item[];
+  /** Bytes that percentages are measured against; the first item by default. */
+  reference?: number;
+}
+const { items } = Astro.props;
+const reference = Astro.props.reference ?? items[0]!.bytes;
+const largest = Math.max(...items.map((item) => item.bytes));
+---
+
+<figure class="not-prose border-line bg-surface my-9 rounded-2xl border p-4 sm:my-10 sm:p-6">
+  <ul class="grid gap-4">
+    {items.map((item) => {
+      const change = percentSmaller(item.bytes, reference);
+      return (
+        <li class="grid gap-1.5">
+          <div class="flex items-baseline justify-between gap-3 text-sm">
+            <span class="font-semibold">
+              {item.label}
+              {item.note && <span class="text-muted ml-1.5 font-normal">{item.note}</span>}
+            </span>
+            <span class="font-mono tabular-nums">
+              {kib(item.bytes)}
+              {item.bytes !== reference && (
+                <span class:list={['ml-2 text-xs', change > 0 ? 'text-accent' : 'text-muted']}>
+                  {change > 0 ? `−${change}%` : `+${Math.abs(change)}%`}
+                </span>
+              )}
+            </span>
+          </div>
+          <div class="bg-canvas h-3 overflow-hidden rounded-full" aria-hidden="true">
+            <div
+              class:list={['h-full rounded-full', item.highlight ? 'bg-accent' : 'bg-line-strong']}
+              style={`width:${Math.max(1.5, (item.bytes / largest) * 100)}%`}
+            />
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  {Astro.slots.has('default') && (
+    <figcaption class="text-muted mt-5 text-sm leading-6">
+      <slot />
+    </figcaption>
+  )}
+</figure>

@@ -14,6 +14,8 @@ const identicalAllowed = new Set([
   'cloudflareWebAnalytics',
   'facebook',
   'heicShortName',
+  'blogNavLabel',
+  'blogGuideLabel',
   'memeTemplateDrakeHotlineBling',
   'memeTemplateTwoButtons',
   'memeTemplateDistractedBoyfriend',

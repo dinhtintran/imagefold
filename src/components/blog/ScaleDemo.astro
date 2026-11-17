@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** The SVG file as text, so the page draws it as real vector graphics. */
+  svg: string;
+  raster: ImageMetadata;
+  svgLabel: string;
+  rasterLabel: string;
+}
+const { svg, raster, svgLabel, rasterLabel } = Astro.props;
+---
+
+<figure class="not-prose my-9 sm:my-10">
+  <div class="grid grid-cols-2 gap-3 sm:gap-4">
+    <div class="border-line bg-surface rounded-xl border p-4">
+      <div class="scale-box mx-auto" aria-hidden="true">
+        <Fragment set:html={svg} />
+      </div>
+      <p class="mt-3 text-center text-sm font-semibold">{svgLabel}</p>
+    </div>
+    <div class="border-line bg-surface rounded-xl border p-4">
+      <Image
+        src={raster}
+        alt=""
+        format="png"
+        width={raster.width}
+        height={raster.height}
+        class="scale-box mx-auto"
+        loading="lazy"
+      />
+      <p class="mt-3 text-center text-sm font-semibold">{rasterLabel}</p>
+    </div>
+  </div>
+  {Astro.slots.has('default') && (
+    <figcaption class="text-muted mt-4 text-sm leading-6">
+      <slot />
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .scale-box {
+    width: min(100%, 12rem);
+    aspect-ratio: 1;
+    display: block;
+  }
+  .scale-box :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>

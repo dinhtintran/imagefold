@@ -1,0 +1,242 @@
+import { expect, test, type Page } from '@playwright/test';
+import measurements from '../src/assets/blog/image-formats/measurements.json' with { type: 'json' };
+
+const post = '/blog/image-file-formats/';
+
+const kib = (bytes: number) =>
+  bytes >= 1024 * 1024
+    ? `${(bytes / 1024 / 1024).toFixed(2)} MiB`
+    : `${(bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0)} KiB`;
+
+async function jsonLd(page: Page) {
+  const blocks = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent ?? '')));
+  return blocks.flatMap((block) => (block['@graph'] ? block['@graph'] : [block]));
+}
+
+test('blog index lists the article with a real link, one H1 and its own metadata', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/blog/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page).toHaveTitle(/Image Guides and Tips \| Imagefold$/);
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    'https://imagefold.site/blog/',
+  );
+  await expect(page.locator('link[hreflang]')).toHaveCount(0);
+  const card = page.getByRole('link', { name: /Image file formats explained/ });
+  await expect(card).toHaveAttribute('href', post);
+  await expect(card.getByRole('img')).toBeVisible();
+  expect((await jsonLd(page)).map((item) => item['@type'])).toContain('CollectionPage');
+  expect(errors).toEqual([]);
+});
+
+test('article has complete SEO: unique title, description, canonical, article Open Graph and schema', async ({
+  page,
+}) => {
+  await page.goto(post);
+  await expect(page.locator('h1')).toHaveCount(1);
+  const title = await page.title();
+  expect(title.length).toBeLessThanOrEqual(65);
+  const description = await page.locator('meta[name=description]').getAttribute('content');
+  expect(description!.length).toBeGreaterThan(100);
+  expect(description!.length).toBeLessThanOrEqual(160);
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    `https://imagefold.site${post}`,
+  );
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+  await expect(page.locator('meta[property="article:published_time"]')).toHaveAttribute(
+    'content',
+    /^2026-11-17/,
+  );
+  const sharing = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(sharing).toMatch(/^https:\/\/imagefold\.site\/_astro\/cover\..+\.png$/);
+  const image = await page.request.get(new URL(sharing!).pathname);
+  expect(image.status()).toBe(200);
+  expect(image.headers()['content-type']).toBe('image/png');
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', sharing!);
+
+  const graph = await jsonLd(page);
+  const types = graph.map((item) => item['@type']);
+  expect(types).toEqual(expect.arrayContaining(['BlogPosting', 'BreadcrumbList', 'FAQPage']));
+  const article = graph.find((item) => item['@type'] === 'BlogPosting');
+  expect(article.datePublished).toMatch(/^2026-11-17/);
+  expect(article.author.name).toBe('Imagefold');
+  expect(article.image[0]).toBe(sharing);
+  // The FAQ schema must describe exactly the questions people can read on the page.
+  const faq = graph.find((item) => item['@type'] === 'FAQPage');
+  const visible = await page.locator('#article-faq ~ div summary').allTextContents();
+  expect(visible.map((text) => text.trim())).toEqual(
+    faq.mainEntity.map((question: { name: string }) => question.name),
+  );
+});
+
+test('every figure number comes from the measurements file and appears on the page', async ({
+  page,
+}) => {
+  await page.goto(post);
+  const text = await page.locator('article').innerText();
+  const { photo, graphic, photoEqualSize } = measurements;
+  for (const bytes of [
+    photo.encodings.png.bytes,
+    photo.encodings.jpeg80.bytes,
+    photo.encodings.webp80.bytes,
+    photo.encodings.avif60.bytes,
+    graphic.encodings.png.bytes,
+    graphic.encodings.avif60.bytes,
+    photoEqualSize.jpeg.bytes,
+  ])
+    expect(text, `missing ${kib(bytes)}`).toContain(kib(bytes));
+  // The headline claim must still be true for the numbers shown.
+  expect(photo.encodings.webp80.bytes).toBeLessThan(photo.encodings.jpeg80.bytes);
+  expect(photo.encodings.avif60.bytes).toBeLessThan(photo.encodings.webp80.bytes);
+  expect(photo.encodings.png.bytes).toBeGreaterThan(photo.encodings.jpeg80.bytes);
+});
+
+test('all images have alt text and dimensions, and every one actually loads', async ({ page }) => {
+  await page.goto(post, { waitUntil: 'load' });
+  const count = await page.locator('article img').count();
+  expect(count).toBeGreaterThan(15);
+  // Scroll through the page so lazy images are requested.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 700) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 60));
+    }
+  });
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('article img')].every(
+      (img) => (img as HTMLImageElement).complete,
+    ),
+  );
+  const images = await page.locator('article img').evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const img = node as HTMLImageElement;
+      return {
+        src: img.currentSrc,
+        hasAlt: img.hasAttribute('alt'),
+        alt: img.getAttribute('alt'),
+        width: img.getAttribute('width'),
+        height: img.getAttribute('height'),
+        loaded: img.naturalWidth > 0,
+      };
+    }),
+  );
+  for (const image of images) {
+    expect(image.loaded, `not loaded: ${image.src}`).toBe(true);
+    expect(image.hasAlt, `no alt: ${image.src}`).toBe(true);
+    expect(image.width && image.height, `no size: ${image.src}`).toBeTruthy();
+  }
+  // Content images describe themselves; only the decorative scale demo may use empty alt.
+  expect(images.filter((image) => !image.alt).length).toBeLessThanOrEqual(1);
+  // The first image is the LCP image: loaded eagerly and with high priority.
+  const cover = page.locator('article img').first();
+  await expect(cover).toHaveAttribute('fetchpriority', 'high');
+  await expect(cover).not.toHaveAttribute('loading', 'lazy');
+});
+
+test('table of contents links point to real headings, on desktop and on mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(post);
+  const desktop = page.getByRole('navigation', { name: 'On this page' });
+  await expect(desktop).toBeVisible();
+  const hrefs = await desktop
+    .locator('a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(hrefs.length).toBeGreaterThan(15);
+  for (const href of hrefs) await expect(page.locator(href)).toHaveCount(1);
+  await desktop.getByRole('link', { name: 'AVIF', exact: true }).click();
+  await expect(page).toHaveURL(/#avif$/);
+  await expect(page.locator('#avif')).toBeInViewport();
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(desktop).toBeHidden();
+  const mobile = page.locator('details.toc-mobile');
+  await expect(mobile).toBeVisible();
+  await expect(mobile).not.toHaveAttribute('open', '');
+  await mobile.locator('summary').click();
+  await expect(mobile.getByRole('link', { name: 'JPEG (JPG)' })).toBeVisible();
+});
+
+test('layout fits 320, 390 and 1440 px; wide tables scroll inside their own region', async ({
+  page,
+}) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/blog/', post]) {
+      await page.goto(path);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        `${path} at ${width}px`,
+      ).toBe(true);
+    }
+  }
+  await page.goto(post);
+  const tables = page.getByRole('region', { name: 'Scrollable table' });
+  expect(await tables.count()).toBeGreaterThanOrEqual(3);
+  await tables.nth(1).focus();
+  await expect(tables.nth(1)).toBeFocused();
+});
+
+test('article text links resolve, outside links are safe and tools are offered', async ({
+  page,
+  request,
+}) => {
+  await page.goto(post);
+  const internal = await page
+    .locator('article a[href^="/"]')
+    .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute('href')!))]);
+  expect(internal.length).toBeGreaterThan(8);
+  for (const href of internal) {
+    if (href.startsWith('/#') || href.includes('#')) continue;
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  for (const rel of await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('rel')))) {
+    expect(rel).toContain('noopener');
+  }
+  expect(await page.locator('#article-sources ~ ul a').count()).toBeGreaterThanOrEqual(8);
+  const tools = page.locator('#article-tools ~ ul a');
+  await expect(tools).toHaveCount(4);
+});
+
+test('Blog is linked from the English header, footer and Home but not shown in French', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Blog', exact: true }),
+  ).toHaveAttribute('href', '/blog/');
+  await expect(
+    page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'Blog' }),
+  ).toHaveAttribute('href', '/blog/');
+  const latest = page.getByRole('region', { name: 'Latest guide' });
+  await expect(latest.getByRole('link', { name: /Image file formats explained/ })).toHaveAttribute(
+    'href',
+    post,
+  );
+  await page.goto('/fr/');
+  await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
+  await expect(page.getByText('Dernier guide')).toHaveCount(0);
+});
+
+test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  expect(sitemap).toContain(
+    '<loc>https://imagefold.site/blog/image-file-formats/</loc><lastmod>2026-11-17T00:00:00.000Z</lastmod>',
+  );
+  expect(sitemap).toContain('<loc>https://imagefold.site/blog/</loc>');
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(llms).toContain('https://imagefold.site/blog/image-file-formats/');
+});

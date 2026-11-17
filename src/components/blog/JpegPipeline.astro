@@ -1,0 +1,86 @@
+---
+interface Step {
+  title: string;
+  text: string;
+}
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+// An 8×8 grid of coefficients: strong in the top-left corner, fading towards the bottom-right.
+const cells = Array.from({ length: 64 }, (_, index) => {
+  const x = index % 8;
+  const y = Math.floor(index / 8);
+  return { x, y, strength: Math.max(0, 1 - (x + y) / 9) };
+});
+---
+
+<ol class="not-prose my-9 grid gap-3 sm:my-10 sm:grid-cols-2">
+  {steps.map((step, index) => (
+    <li class="border-line bg-surface flex gap-4 rounded-2xl border p-4 sm:p-5">
+      <svg viewBox="0 0 64 64" class="size-16 shrink-0" aria-hidden="true">
+        <rect width="64" height="64" rx="10" class="fill-canvas" />
+        {index === 0 && (
+          <>
+            <rect x="10" y="12" width="12" height="40" rx="3" fill="#111a2e" opacity="0.85" />
+            <rect x="26" y="12" width="12" height="40" rx="3" fill="#1f4fe0" opacity="0.85" />
+            <rect x="42" y="12" width="12" height="40" rx="3" fill="#d9232d" opacity="0.85" />
+          </>
+        )}
+        {index === 1 && (
+          <>
+            <rect x="8" y="8" width="30" height="30" rx="3" fill="#111a2e" opacity="0.85" />
+            <rect x="42" y="8" width="14" height="14" rx="3" fill="#1f4fe0" opacity="0.85" />
+            <rect x="42" y="26" width="14" height="14" rx="3" fill="#d9232d" opacity="0.85" />
+            <path d="M12 48h40" stroke="#626b7d" stroke-width="2" stroke-linecap="round" />
+          </>
+        )}
+        {index === 2 && (
+          <>
+            {Array.from({ length: 8 }, (_, line) => (
+              <>
+                <path d={`M${8 + line * 6.857} 8v48`} stroke="#cbd2de" stroke-width="1" />
+                <path d={`M8 ${8 + line * 6.857}h48`} stroke="#cbd2de" stroke-width="1" />
+              </>
+            ))}
+            <rect x="21.7" y="21.7" width="6.857" height="6.857" fill="#1f4fe0" />
+          </>
+        )}
+        {(index === 3 || index === 4) &&
+          cells.map((cell) => {
+            const kept = index === 3 || cell.strength > 0.3;
+            return (
+              <rect
+                x={8 + cell.x * 6.9}
+                y={8 + cell.y * 6.9}
+                width="5.6"
+                height="5.6"
+                rx="1"
+                fill="#1f4fe0"
+                opacity={kept ? 0.12 + cell.strength * 0.88 : 0.07}
+              />
+            );
+          })}
+        {index >= 5 && (
+          <>
+            <path
+              d="M10 22h44M10 32h30M10 42h38"
+              stroke="#111a2e"
+              stroke-width="4"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <path d="M44 32h10" stroke="#1f4fe0" stroke-width="4" stroke-linecap="round" />
+          </>
+        )}
+      </svg>
+      <div class="min-w-0">
+        <p class="font-display mt-0 text-sm leading-5 font-bold">
+          <span class="text-accent mr-1.5 font-mono">{index + 1}</span>
+          {step.title}
+        </p>
+        <p class="text-muted mt-1 text-sm leading-6">{step.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>

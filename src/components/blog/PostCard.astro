@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { pageLocale, getTranslator } from '../../i18n/server';
+import { formatPostDate, postMinutes } from '../../lib/blog';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  /** The newest article gets a larger, side-by-side card. */
+  featured?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, featured = false, headingLevel: Heading = 'h2' } = Astro.props;
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+const minutes = postMinutes(post);
+---
+
+<a
+  href={`/blog/${post.id}/`}
+  class:list={[
+    'group border-line bg-surface hover:border-accent/50 hover:shadow-card grid overflow-hidden rounded-2xl border transition duration-200 hover:-translate-y-1 motion-reduce:transform-none',
+    featured && 'lg:grid-cols-[1.15fr_1fr]',
+  ]}
+>
+  <Image
+    src={post.data.cover}
+    alt={post.data.coverAlt}
+    format="webp"
+    quality={88}
+    widths={[480, 720, 1200]}
+    sizes={featured ? '(min-width: 1024px) 600px, 100vw' : '(min-width: 640px) 340px, 100vw'}
+    class="bg-canvas aspect-[1200/630] h-full w-full object-cover"
+  />
+  <div class="flex flex-col p-5 sm:p-7">
+    <p class="text-accent text-xs font-semibold tracking-wide uppercase">{t('blogGuideLabel')}</p>
+    <Heading
+      class:list={[
+        'font-display group-hover:text-accent mt-2 leading-tight font-bold tracking-[-0.02em] transition-colors',
+        featured ? 'text-2xl sm:text-[1.75rem]' : 'text-xl',
+      ]}
+    >
+      {post.data.title}
+    </Heading>
+    <p class="text-muted mt-3 text-[0.95rem] leading-7">{post.data.description}</p>
+    <p class="text-muted mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-5 text-xs">
+      <time datetime={post.data.publishedAt.toISOString()}>
+        {formatPostDate(post.data.publishedAt, locale)}
+      </time>
+      <span aria-hidden="true">·</span>
+      <span>{t('blogMinRead', { minutes })}</span>
+      <span class="text-muted/60 group-hover:text-accent ml-auto inline-flex items-center gap-1.5 text-sm font-medium transition-colors">
+        {t('blogReadArticle')}
+        <svg
+          class="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14m-5-5 5 5-5 5" />
+        </svg>
+      </span>
+    </p>
+  </div>
+</a>

@@ -1,0 +1,341 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import ToolIcon from '../components/ui/ToolIcon.astro';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import { site } from '../config/site';
+import { getTool } from '../config/tools';
+import { pageLocale, getTranslator } from '../i18n/server';
+import { formatPostDate, postMinutes } from '../lib/blog';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { post, headings } = Astro.props;
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+const { data } = post;
+const minutes = postMinutes(post);
+const url = new URL(`/blog/${post.id}/`, site.url).href;
+const published = data.publishedAt;
+const updated = data.updatedAt;
+
+// Social platforms need an absolute PNG/JPEG URL, so the cover is also built at its own size.
+const sharing = await getImage({ src: data.cover, format: 'png' });
+const sharingUrl = new URL(sharing.src, site.url).href;
+const tools = data.relatedTools.map((id) => getTool(id, locale));
+const wordCount = (post.body ?? '').split(/\s+/).length;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      headline: data.title,
+      description: data.description,
+      image: [sharingUrl],
+      datePublished: published.toISOString(),
+      dateModified: (updated ?? published).toISOString(),
+      inLanguage: 'en',
+      author: { '@type': 'Organization', name: site.name, url: site.url },
+      publisher: {
+        '@type': 'Organization',
+        name: site.name,
+        url: site.url,
+        logo: { '@type': 'ImageObject', url: new URL('/logo.png', site.url).href },
+      },
+      wordCount,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { name: t('home'), path: '/' },
+        { name: t('blogNavLabel'), path: '/blog/' },
+        { name: data.title, path: `/blog/${post.id}/` },
+      ].map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: new URL(item.path, site.url).href,
+      })),
+    },
+    ...(data.faq.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: data.faq.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<BaseLayout
+  title={data.seoTitle ?? data.title}
+  description={data.description}
+  structuredData={schema}
+  image={{
+    url: sharingUrl,
+    alt: data.coverAlt,
+    width: sharing.options.width ?? data.cover.width,
+    height: sharing.options.height ?? data.cover.height,
+    type: 'image/png',
+  }}
+  article={{ publishedAt: published, updatedAt: updated }}
+>
+  <article class="page-container pt-8 pb-16 sm:pt-12 sm:pb-24">
+    <div class="mx-auto max-w-5xl">
+      <nav aria-label={t('blogBreadcrumb')} class="text-muted mb-5 text-xs">
+        <ol class="flex flex-wrap items-center gap-x-2">
+          <li class="flex items-center gap-2">
+            <a href="/" class="hover:text-ink inline-flex min-h-11 items-center">
+              {t('home')}
+            </a>
+          </li>
+          <li class="flex items-center gap-2">
+            <span aria-hidden="true">/</span>
+            <a href="/blog/" class="hover:text-ink inline-flex min-h-11 items-center">
+              {t('blogNavLabel')}
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <header class="max-w-3xl">
+        <p class="text-accent text-sm font-semibold tracking-wide uppercase">
+          {t('blogGuideLabel')}
+        </p>
+        <h1 class="font-display mt-3 text-[2rem] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance sm:text-5xl">
+          {data.title}
+        </h1>
+        <p class="text-muted mt-5 text-lg leading-8 sm:text-xl sm:leading-9">{data.description}</p>
+        <p class="text-muted mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span>{t('blogByline', { name: site.name })}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={published.toISOString()}>
+            {t('blogPublished', { date: formatPostDate(published, locale) })}
+          </time>
+          {updated && (
+            <>
+              <span aria-hidden="true">·</span>
+              <time datetime={updated.toISOString()}>
+                {t('blogUpdated', { date: formatPostDate(updated, locale) })}
+              </time>
+            </>
+          )}
+          <span aria-hidden="true">·</span>
+          <span>{t('blogMinRead', { minutes })}</span>
+        </p>
+      </header>
+
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        format="webp"
+        quality={90}
+        widths={[640, 960, 1200]}
+        sizes="(min-width: 1024px) 1024px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="border-line mt-9 h-auto w-full rounded-2xl border"
+      />
+
+      <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,44rem)_1fr] lg:gap-14">
+        <div class="min-w-0">
+          <TableOfContents headings={headings} variant="mobile" />
+          <div class="article-body wrap-anywhere">
+            <slot />
+          </div>
+
+          {data.faq.length > 0 && (
+            <section aria-labelledby="article-faq" class="mt-14">
+              <h2 id="article-faq" class="font-display text-2xl font-bold tracking-[-0.02em]">
+                {t('commonQuestions')}
+              </h2>
+              <div class="border-line mt-4 border-t">
+                {data.faq.map((item) => (
+                  <details class="border-line border-b">
+                    <summary class="disclosure hover:text-accent flex min-h-14 cursor-pointer items-center gap-3 py-3 text-[0.95rem] font-medium">
+                      {item.question}
+                    </summary>
+                    <p class="text-muted pb-5 text-[0.95rem] leading-7">{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {tools.length > 0 && (
+            <section aria-labelledby="article-tools" class="mt-14">
+              <h2 id="article-tools" class="font-display text-2xl font-bold tracking-[-0.02em]">
+                {t('blogTryTools')}
+              </h2>
+              <p class="text-muted mt-2 text-[0.95rem] leading-7">{t('blogTryToolsIntro')}</p>
+              <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+                {tools.map((tool) => (
+                  <li>
+                    <a
+                      href={tool.path}
+                      class="group border-line bg-surface hover:border-accent/50 hover:shadow-card flex min-h-20 items-center gap-4 rounded-2xl border p-4 transition duration-200 hover:-translate-y-0.5 motion-reduce:transform-none"
+                    >
+                      <ToolIcon id={tool.id} size={40} />
+                      <span class="min-w-0">
+                        <span class="group-hover:text-accent block font-semibold transition-colors">
+                          {tool.name}
+                        </span>
+                        <span class="text-muted block text-sm leading-5">{tool.summary}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {data.sources.length > 0 && (
+            <section aria-labelledby="article-sources" class="mt-14">
+              <h2 id="article-sources" class="font-display text-xl font-bold tracking-[-0.02em]">
+                {t('blogSources')}
+              </h2>
+              <ul class="text-muted mt-4 grid gap-2 text-sm leading-6">
+                {data.sources.map((source) => (
+                  <li class="flex gap-2">
+                    <span class="text-accent" aria-hidden="true">
+                      ↗
+                    </span>
+                    <a
+                      href={source.url}
+                      rel="noopener noreferrer"
+                      class="hover:text-accent underline underline-offset-4"
+                    >
+                      {source.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+        <aside class="hidden lg:block">
+          <TableOfContents headings={headings} variant="desktop" />
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .article-body {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: var(--color-ink);
+  }
+  .article-body > :first-child {
+    margin-top: 0;
+  }
+  /* :where keeps these at element specificity, so utility classes inside components win. */
+  :where(.article-body) p {
+    margin-top: 1.25rem;
+    color: color-mix(in srgb, var(--color-ink) 88%, var(--color-surface));
+  }
+  .article-body h2 {
+    margin-top: 3.5rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--color-line);
+    scroll-margin-top: 6rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .article-body h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .article-body h3 {
+    margin-top: 2.5rem;
+    scroll-margin-top: 6rem;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .article-body h2 + h3 {
+    margin-top: 1.5rem;
+  }
+  .article-body h4 {
+    margin-top: 1.75rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  /* Lists written in Markdown; the components mark their own lists with not-prose. */
+  .article-body :is(ul, ol):not(.not-prose, .not-prose *) {
+    margin-top: 1.1rem;
+    padding-left: 1.4rem;
+  }
+  .article-body ul:not(.not-prose, .not-prose *) {
+    list-style: disc;
+  }
+  .article-body ol:not(.not-prose, .not-prose *) {
+    list-style: decimal;
+  }
+  .article-body li:not(.not-prose *) {
+    margin-top: 0.45rem;
+    padding-left: 0.2rem;
+    color: color-mix(in srgb, var(--color-ink) 88%, var(--color-surface));
+  }
+  .article-body li:not(.not-prose *)::marker {
+    color: var(--color-accent);
+  }
+  :where(.article-body) a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  :where(.article-body) a:hover {
+    color: var(--color-accent-strong);
+  }
+  :where(.article-body) strong {
+    font-weight: 650;
+    color: var(--color-ink);
+  }
+  .article-body pre {
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-surface) !important;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  .article-body pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+  .article-body code {
+    padding: 0.12em 0.4em;
+    border-radius: 0.375rem;
+    background: var(--color-accent-soft);
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+  .article-body hr {
+    margin: 3rem 0;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+</style>

@@ -18,6 +18,20 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 - [Meme generator](https://imagefold.site/meme-generator/): Caption 30 local templates with areas matching their panels, signs or speech bubbles. Your own images support top/bottom captions and white bars; private processing.
 - [HEIC to JPG](https://imagefold.site/heic-to-jpg/): Convert one HEIC or HEIF photo to JPG or PNG. Decoded on the device; EXIF is not copied and only the main still of a Live Photo is converted.
 
+## Single-format conversions
+
+These pages use the same converter with both formats fixed. They check the file itself and refuse other formats.
+
+- [PNG to JPG](https://imagefold.site/png-to-jpg/): Choose the background color for transparent areas and the JPG quality.
+- [WebP to PNG](https://imagefold.site/webp-to-png/): Keeps transparency; the PNG is lossless and often larger. Animated WebP is refused.
+- [WebP to JPG](https://imagefold.site/webp-to-jpg/): JPG quality and background color for transparent WebP.
+- [JPG to WebP](https://imagefold.site/jpg-to-webp/): Requires a browser that can encode WebP; otherwise it says so instead of saving another format.
+
+## Blog (English)
+
+- [Image file formats explained](https://imagefold.site/blog/image-file-formats/): JPG, PNG, GIF, WebP, AVIF, HEIC, SVG and JPEG XL compared, with how each works technically, which to use for what, and size tests on real files.
+- [Blog index](https://imagefold.site/blog/): Image guides and tips.
+
 ## Site information
 
 - [Home](https://imagefold.site/): Overview of Imagefold and available tools.
@@ -39,6 +53,8 @@ La version française comprend les mêmes huit outils, traités dans le navigate
 - [Faire pivoter une image](https://imagefold.site/fr/rotate-image/): Rotation et symétrie.
 - [Ajouter un filigrane](https://imagefold.site/fr/watermark-image/): Texte ou logo.
 - [Générateur de mèmes](https://imagefold.site/fr/meme-generator/): 30 modèles avec zones de texte adaptées aux cases, panneaux et bulles ; légendes classiques pour vos propres images, traitement local.
+- [HEIC en JPG](https://imagefold.site/fr/heic-to-jpg/): Photos HEIC ou HEIF de l’iPhone en JPG ou PNG.
+- [PNG en JPG](https://imagefold.site/fr/png-to-jpg/), [WebP en PNG](https://imagefold.site/fr/webp-to-png/), [WebP en JPG](https://imagefold.site/fr/webp-to-jpg/), [JPG en WebP](https://imagefold.site/fr/jpg-to-webp/) : conversions à format fixe.
 - [À propos](https://imagefold.site/fr/about/): Présentation d’Imagefold.
 - [Confidentialité](https://imagefold.site/fr/privacy/): Traitement des données et mesure d’audience.
 - [Contact](https://imagefold.site/fr/contact/): Assistance et questions de confidentialité.

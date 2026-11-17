@@ -93,6 +93,15 @@ const linkClass =
           ))}
         </ul>
       </div>
+      {locale === 'en' && (
+        <a
+          href="/blog/"
+          aria-current={currentPath.startsWith('/blog/') ? 'page' : undefined}
+          class:list={[linkClass, 'hidden lg:flex']}
+        >
+          {t('blogNavLabel')}
+        </a>
+      )}
       <span class="bg-line mx-2 hidden h-5 w-px lg:block" aria-hidden="true"></span>
       <a
         href={localePath('/tools/', locale)}

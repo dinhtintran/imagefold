@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  kind?: 'tip' | 'warning' | 'note';
+}
+const { title, kind = 'note' } = Astro.props;
+const tone = {
+  note: 'border-line bg-surface',
+  tip: 'border-accent/30 bg-accent-soft',
+  warning: 'border-line-strong bg-canvas',
+}[kind];
+---
+
+<aside class:list={['not-prose my-8 rounded-2xl border p-5 sm:p-6', tone]}>
+  <p class="font-display mt-0 flex items-center gap-2 text-sm font-bold">
+    <span
+      class:list={['size-2 rounded-full', kind === 'warning' ? 'bg-ink' : 'bg-accent']}
+      aria-hidden="true"
+    ></span>
+    {title}
+  </p>
+  <div class="callout-body text-muted mt-2 text-[0.95rem] leading-7">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout-body :global(p) {
+    margin-top: 0;
+  }
+  .callout-body :global(p + p) {
+    margin-top: 0.75rem;
+  }
+  .callout-body :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .callout-body :global(strong) {
+    color: var(--color-ink);
+  }
+</style>

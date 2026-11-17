@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from 'astro:content';
+import ProseTable from '../../components/blog/ProseTable.astro';
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<BlogPostLayout post={post} headings={headings}>
+  <Content components={{ table: ProseTable }} />
+</BlogPostLayout>
