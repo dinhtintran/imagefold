@@ -1,0 +1,22 @@
+{
+  "generator": {
+    "heicEncoder": "sips (macOS 27.2), default quality",
+    "sharp": "0.35.5",
+    "libvips": "8.18.7"
+  },
+  "photo": {
+    "width": 960,
+    "height": 960,
+    "bytes": {
+      "heic": 142888,
+      "jpeg90": 173233,
+      "jpeg80": 127932,
+      "png": 1232857
+    },
+    "psnr": {
+      "heic": 41.8,
+      "jpeg90": 41.1,
+      "jpeg80": 37.6
+    }
+  }
+}

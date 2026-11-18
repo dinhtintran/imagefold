@@ -2,6 +2,18 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Sửa kéo khung Crop trên điện thoại — local 18/11/2026
+
+- Lỗi chủ dự án báo: trên điện thoại không kéo/đổi cỡ được khung crop. Nguyên nhân tái hiện được: thao tác kéo bị huỷ khi cửa sổ đổi kích thước (thanh địa chỉ mobile ẩn/hiện); ngoài ra trình duyệt trong app có thể bỏ qua `touch-action` và cuộn trang thay vì kéo.
+- Sửa `CropSelection.tsx`: không huỷ kéo khi resize, đo lại khung ảnh ở mỗi lần di chuyển; chặn cuộn/zoom bằng listener `touchstart`/`touchmove` không passive chỉ trên tay cầm và khung crop.
+- Test mới trong `tests/crop.spec.ts` (Chromium, chạm qua CDP, đổi viewport giữa cú kéo): code cũ lệch 85 px, code mới đạt. Crop/inline rotation/interface: 82 đạt trên Chromium + WebKit. Chưa kiểm tra trên iPhone/Android thật.
+
+## SVG → PNG và GIF/BMP → JPG — local 18/11/2026
+
+- `tests/format-tools.spec.ts` (16 ca): SVG EN/FR vẽ lại ở 2× (200×100) giữ alpha và màu đúng; JPG nhận màu nền; viewBox không có width/height; width vượt 16.383 bị chặn; từ chối ảnh ngoài, CSS `@import`, `foreignObject`, không kích thước, file không phải SVG mà không phát sinh request ra ngoài; script/`onload` không chạy. GIF động EN/FR hiện thông báo 3 khung và xuất 40×30; GIF tĩnh giữ alpha khi ra PNG; BMP ra JPG đúng kích thước và màu; file khác bị từ chối; Converter liên kết tới hai tool, sitemap có 4 URL mới.
+- File mẫu: `tests/fixtures/animated.gif`, `still.gif`, `photo.bmp` (tạo bằng ffmpeg/sharp); SVG được tạo trong test.
+- Kết quả: Chromium và WebKit đạt cùng `heic.spec.ts` (HEIC chuyển sang workspace dùng chung). Firefox chỉ chạy được trên CI.
+
 ## Blog — local 17/11/2026
 
 - [x] `pnpm validate` đạt (891 message EN/FR, 38 trang).

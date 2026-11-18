@@ -17,6 +17,22 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## SVG → PNG và GIF/BMP → JPG — 18/11/2026, local
+
+- [x] Chủ dự án duyệt làm D2-12 và D2-13 (18/11). AGENTS.md cập nhật phạm vi: SVG tự chứa chỉ cho tool SVG; GIF/BMP chỉ cho tool GIF; xuất GIF động, PDF, AVIF vẫn ngoài phạm vi.
+- [x] Kiến trúc: `FormatConvertWorkspace` dùng chung cho HEIC, SVG, GIF/BMP (ba nơi dùng thật); mỗi tool là wrapper nhỏ cấp decoder và nhãn. Xử lý ảnh ở `src/lib/image/svg.ts` và `gif-bmp.ts`, không thêm dependency.
+- [x] SVG (`/svg-to-png/`, EN/FR): đọc bằng DOMParser, xoá script/thuộc tính `on*`, từ chối `foreignObject`, `href`/`src`/`url()`/`@import` trỏ ra ngoài (trừ `#` và `data:`), báo lỗi khi không có kích thước. Vẽ lại bằng `<img>` + canvas ở độ rộng chọn (mặc định kích thước gốc, nút 1×/2×/4×), giới hạn 16.383 px/cạnh và 64 MP; PNG giữ alpha, JPG có màu nền.
+- [x] GIF/BMP (`/gif-to-jpg/`, EN/FR): nhận diện chữ ký file, đếm khung GIF theo cấu trúc block; GIF động hiện thông báo số khung và chỉ chuyển khung đầu. BMP giải mã native; biến thể không mở được có lỗi riêng. PNG giữ alpha, JPG có màu nền.
+- [x] Liên kết: thẻ Home/All tools/menu từ `tools.ts`, mục link ở Home, "Popular conversions", FAQ Converter, llms.txt; sitemap 40 URL.
+- [ ] Commit/deploy theo yêu cầu; UAT với file SVG/GIF/BMP thật của chủ dự án.
+
+## Bài blog 2: HEIC sang JPG — 18/11/2026, local
+
+- [x] Bài `/blog/heic-to-jpg/` "How to convert HEIC to JPG on iPhone, Windows and Mac": vì sao HEIC không mở được, bốn cách (trình duyệt/Imagefold, cài đặt iPhone Most Compatible và Keep Originals, Windows với HEIF + HEVC extensions, Mac với Preview), bảng chọn cách, phần đo chất lượng/dung lượng, những gì mất khi chuyển, FAQ 6 câu, 6 nguồn (Apple, Microsoft, Can I use, libheif).
+- [x] Số liệu từ `scripts/generate-blog-heic.mjs` (chỉ chạy trên macOS): ảnh NASA 960×960 mã hoá HEIC bằng `sips` (bộ mã hoá Apple, mặc định), sau đó JPG q90/q80 và PNG bằng sharp; kèm PSNR so với ảnh gốc. Script cũng chụp tool HEIC trên site live và tạo ảnh bìa 1200×630.
+- [x] Home "Latest guide" tự chuyển sang bài mới; llms.txt thêm bài. `tests/blog.spec.ts` thêm 1 ca cho bài mới; 20/20 đạt trên Chromium + WebKit.
+- [ ] Commit/deploy theo yêu cầu.
+
 ## Blog và bài đầu tiên — 17/11/2026, đã deploy
 
 - [x] Chủ dự án duyệt làm blog tiếng Anh theo cách file-based (không CMS, không database): MDX trong `src/content/blog/` qua content collection của Astro; build tĩnh, deploy như cũ. Thêm `@astrojs/mdx` và `sharp` (devDependency, vốn đã có do Astro). Giải thích Cloudflare free: đủ cho CMS thật (Workers/D1/R2/Access) nhưng làm mất tính tĩnh và D1 free sẽ lỗi truy vấn khi vượt hạn mức từ 1/9/2026, nên chưa chọn.

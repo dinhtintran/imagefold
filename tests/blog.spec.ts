@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import measurements from '../src/assets/blog/image-formats/measurements.json' with { type: 'json' };
+import heicMeasurements from '../src/assets/blog/heic-to-jpg/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -221,10 +222,11 @@ test('Blog is linked from the English header, footer and Home but not shown in F
   await expect(
     page.getByRole('navigation', { name: 'Footer' }).getByRole('link', { name: 'Blog' }),
   ).toHaveAttribute('href', '/blog/');
+  // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
-  await expect(latest.getByRole('link', { name: /Image file formats explained/ })).toHaveAttribute(
+  await expect(latest.getByRole('link', { name: /How to convert HEIC to JPG/ })).toHaveAttribute(
     'href',
-    post,
+    '/blog/heic-to-jpg/',
   );
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
@@ -239,4 +241,43 @@ test('sitemap and llms.txt include the blog, dated from the article', async ({ r
   expect(sitemap).toContain('<loc>https://imagefold.site/blog/</loc>');
   const llms = await (await request.get('/llms.txt')).text();
   expect(llms).toContain('https://imagefold.site/blog/image-file-formats/');
+});
+
+test('HEIC guide: measured sizes, official sources, working tool links and its own schema', async ({
+  page,
+  request,
+}) => {
+  const heicPost = '/blog/heic-to-jpg/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(heicPost);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    `https://imagefold.site${heicPost}`,
+  );
+  const text = await page.locator('article').innerText();
+  const { bytes } = heicMeasurements.photo;
+  for (const value of [bytes.heic, bytes.jpeg90, bytes.jpeg80, bytes.png])
+    expect(text, `missing ${kib(value)}`).toContain(kib(value));
+  // The article's claims depend on these relationships staying true.
+  expect(bytes.jpeg90).toBeGreaterThan(bytes.heic);
+  expect(bytes.jpeg80).toBeLessThan(bytes.heic);
+  expect(bytes.png).toBeGreaterThan(bytes.jpeg90 * 4);
+  const sources = await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(sources).toEqual(
+    expect.arrayContaining([
+      'https://support.apple.com/en-us/116944',
+      'https://support.apple.com/guide/preview/prvw1012/mac',
+      'https://caniuse.com/heif',
+    ]),
+  );
+  for (const href of ['/heic-to-jpg/', '/compress-image/', '/resize-image/'])
+    expect((await request.get(href)).status(), href).toBe(200);
+  const graph = (await jsonLd(page)).map((item) => item['@type']);
+  expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  expect(errors).toEqual([]);
 });

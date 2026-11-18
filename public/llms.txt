@@ -17,6 +17,8 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 
 - [Meme generator](https://imagefold.site/meme-generator/): Caption 30 local templates with areas matching their panels, signs or speech bubbles. Your own images support top/bottom captions and white bars; private processing.
 - [HEIC to JPG](https://imagefold.site/heic-to-jpg/): Convert one HEIC or HEIF photo to JPG or PNG. Decoded on the device; EXIF is not copied and only the main still of a Live Photo is converted.
+- [SVG to PNG](https://imagefold.site/svg-to-png/): Convert one self-contained SVG to PNG or JPG at any width up to 16,383 px. SVGs that load outside files or contain foreignObject are refused; nothing is fetched.
+- [GIF to JPG](https://imagefold.site/gif-to-jpg/): Convert one GIF or BMP image to JPG or PNG. Animated GIFs are flagged and only their first frame is converted.
 
 ## Single-format conversions
 
@@ -29,6 +31,7 @@ These pages use the same converter with both formats fixed. They check the file 
 
 ## Blog (English)
 
+- [How to convert HEIC to JPG on iPhone, Windows and Mac](https://imagefold.site/blog/heic-to-jpg/): Why HEIC photos will not open and four ways to convert them, with measured HEIC, JPG and PNG sizes.
 - [Image file formats explained](https://imagefold.site/blog/image-file-formats/): JPG, PNG, GIF, WebP, AVIF, HEIC, SVG and JPEG XL compared, with how each works technically, which to use for what, and size tests on real files.
 - [Blog index](https://imagefold.site/blog/): Image guides and tips.
 
@@ -54,6 +57,8 @@ La version française comprend les mêmes huit outils, traités dans le navigate
 - [Ajouter un filigrane](https://imagefold.site/fr/watermark-image/): Texte ou logo.
 - [Générateur de mèmes](https://imagefold.site/fr/meme-generator/): 30 modèles avec zones de texte adaptées aux cases, panneaux et bulles ; légendes classiques pour vos propres images, traitement local.
 - [HEIC en JPG](https://imagefold.site/fr/heic-to-jpg/): Photos HEIC ou HEIF de l’iPhone en JPG ou PNG.
+- [SVG en PNG](https://imagefold.site/fr/svg-to-png/): Fichiers SVG en PNG ou JPG à la largeur voulue.
+- [GIF en JPG](https://imagefold.site/fr/gif-to-jpg/): Images GIF ou BMP en JPG ou PNG ; première image des GIF animés.
 - [PNG en JPG](https://imagefold.site/fr/png-to-jpg/), [WebP en PNG](https://imagefold.site/fr/webp-to-png/), [WebP en JPG](https://imagefold.site/fr/webp-to-jpg/), [JPG en WebP](https://imagefold.site/fr/jpg-to-webp/) : conversions à format fixe.
 - [À propos](https://imagefold.site/fr/about/): Présentation d’Imagefold.
 - [Confidentialité](https://imagefold.site/fr/privacy/): Traitement des données et mesure d’audience.
