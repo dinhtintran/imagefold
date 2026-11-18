@@ -98,7 +98,7 @@ test('all French pages are complete in server HTML with reciprocal SEO and local
     }
     const xml = await (await request.get('/sitemap-0.xml')).text();
     const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locations).toHaveLength(40);
+    expect(locations).toHaveLength(41);
     for (const path of Object.values(routes)) {
       expect(locations).toContain(`https://imagefold.site${path}`);
       expect(locations).toContain(`https://imagefold.site/fr${path}`);
