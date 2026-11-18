@@ -18,10 +18,16 @@ interface Props {
 }
 
 const { tool, parent } = Astro.props;
-// The general converter and every conversion page link to each other and to HEIC.
+// The general converter and every conversion page link to each other and to the
+// tools for other input formats.
 const showConversions = tool.category === 'convert';
 const conversionLinks = showConversions
-  ? [...getConversions(locale), getTool('heic', locale)].filter((item) => item.path !== tool.path)
+  ? [
+      ...getConversions(locale),
+      getTool('heic', locale),
+      getTool('svg', locale),
+      getTool('gif', locale),
+    ].filter((item) => item.path !== tool.path)
   : [];
 const hasWorkspace = Astro.slots.has('default');
 const otherTools = tools.filter((item) => item.id !== tool.id);

@@ -72,5 +72,17 @@ export const imageErrorMessages = {
   heic_decode_failed:
     'This HEIC photo could not be decoded. It may be damaged or use an unsupported encoding. Try another photo.',
   heic_decoder_unavailable: 'The HEIC decoder could not load. Check your connection and try again.',
+  svg_unsupported_file: 'This file is not a valid SVG image. Choose an .svg file.',
+  svg_no_size:
+    'This SVG has no size. Add a width and height or a viewBox to the file, then try again.',
+  svg_external_reference:
+    'This SVG loads images, fonts or styles from other files or websites, which are not supported. Embed them in the SVG and try again.',
+  svg_foreign_object:
+    'This SVG contains embedded HTML (foreignObject), which is not supported. Export it again without HTML content.',
+  svg_render_failed:
+    'This SVG could not be drawn. It may use features your browser does not support. Try another file.',
+  gif_bmp_unsupported_file: 'This file is not a GIF or BMP image. Choose a .gif or .bmp file.',
+  bmp_decode_failed:
+    'This BMP image could not be opened. It may use a rare variant; save it again as a 24-bit BMP or PNG and try again.',
 } as const;
 export type ImageErrorCode = keyof typeof imageErrorMessages;

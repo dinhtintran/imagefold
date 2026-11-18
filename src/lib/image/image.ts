@@ -330,6 +330,13 @@ async function stripJpegMetadata(blob: Blob): Promise<Blob> {
   return new Blob(parts, { type: 'image/jpeg' });
 }
 
+/** Same file name with the new format's extension, for tools that only change the format. */
+export function outputFilename(name: string, format: ImageFormat): string {
+  const base = name.replace(/\.[^.]*$/, '') || 'image';
+  const extension = format === 'image/jpeg' ? 'jpg' : format === 'image/png' ? 'png' : 'webp';
+  return `${base}.${extension}`;
+}
+
 export function formatLabel(format: ImageFormat): string {
   return format === 'image/jpeg' ? 'JPG' : format === 'image/png' ? 'PNG' : 'WebP';
 }

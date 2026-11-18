@@ -14,6 +14,9 @@ const identicalAllowed = new Set([
   'cloudflareWebAnalytics',
   'facebook',
   'heicShortName',
+  'svgShortName',
+  'gifShortName',
+  'formatConvertOutputSize',
   'blogNavLabel',
   'blogGuideLabel',
   'memeTemplateDrakeHotlineBling',
@@ -64,6 +67,8 @@ const tools = [
   'Watermark',
   'Meme',
   'Heic',
+  'Svg',
+  'Gif',
 ];
 function keysFor(name) {
   const file = `src/components/tool/${name}.tsx`;
@@ -158,6 +163,7 @@ const selections = Object.fromEntries(
               ),
             ]
           : []),
+        ...(['Heic', 'Svg', 'Gif'].includes(name) ? keysFor('FormatConvertWorkspace') : []),
         ...keysFor(name + 'Workspace'),
       ]),
     ].sort(),

@@ -103,8 +103,3 @@ export async function loadHeicImage(file: File): Promise<HeicImage> {
 export function convertHeic(image: HeicImage, format: HeicOutputFormat, quality: number) {
   return encodeImage(image, format, quality);
 }
-
-export function heicFilename(name: string, format: HeicOutputFormat): string {
-  const base = name.replace(/\.[^.]*$/, '') || 'image';
-  return `${base}.${format === 'image/jpeg' ? 'jpg' : 'png'}`;
-}

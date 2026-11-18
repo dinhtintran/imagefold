@@ -409,6 +409,8 @@ Phụ thuộc Converter; xác minh nội dung JPEG thay vì chỉ nhìn đuôi f
 
 ##### D2-12 — SVG sang PNG / JPG
 
+**Trạng thái 18/11/2026:** chủ dự án đã chọn; triển khai local EN/FR tại `/svg-to-png/`, chờ commit/deploy và UAT. Chi tiết trong master plan.
+
 Cần duyệt mở rộng SVG. Phụ thuộc Converter; chỉ raster hoá ảnh tĩnh, không cung cấp trình biên tập SVG.
 
 - [ ] Chốt chính sách SVG an toàn: chặn script, nội dung nhúng và tham chiếu tài nguyên bên ngoài; không chèn SVG đầu vào trực tiếp vào DOM trang.
@@ -416,6 +418,8 @@ Cần duyệt mở rộng SVG. Phụ thuộc Converter; chỉ raster hoá ảnh 
 - [ ] Hoàn thành khi chữ/hình/alpha đúng trên tập SVG hỗ trợ, không có request ra ngoài từ SVG và pass checklist chung.
 
 ##### D2-13 — BMP và GIF tĩnh sang JPG / PNG
+
+**Trạng thái 18/11/2026:** chủ dự án đã chọn; triển khai local EN/FR tại `/gif-to-jpg/`. GIF động: báo rõ số khung và chỉ chuyển khung đầu. Chờ commit/deploy và UAT.
 
 Cần duyệt định dạng mới. Phụ thuộc Converter; GIF động không thuộc mục này.
 

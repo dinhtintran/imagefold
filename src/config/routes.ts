@@ -13,6 +13,8 @@ export const routes = {
   watermark: '/watermark-image/',
   meme: '/meme-generator/',
   heic: '/heic-to-jpg/',
+  svg: '/svg-to-png/',
+  gif: '/gif-to-jpg/',
   pngToJpg: '/png-to-jpg/',
   webpToPng: '/webp-to-png/',
   webpToJpg: '/webp-to-jpg/',

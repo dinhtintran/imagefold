@@ -258,6 +258,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </dt>
             <dd class="text-muted mt-1">{t('heicHomeDescription')}</dd>
           </div>
+          <div>
+            <dt class="font-semibold">
+              <a
+                class="hover:text-accent underline underline-offset-4"
+                href={localePath('/svg-to-png/', locale)}
+              >
+                {t('svgHomeHeading')}
+              </a>
+            </dt>
+            <dd class="text-muted mt-1">{t('svgHomeDescription')}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">
+              <a
+                class="hover:text-accent underline underline-offset-4"
+                href={localePath('/gif-to-jpg/', locale)}
+              >
+                {t('gifHomeHeading')}
+              </a>
+            </dt>
+            <dd class="text-muted mt-1">{t('gifHomeDescription')}</dd>
+          </div>
         </dl>
       </details>
 

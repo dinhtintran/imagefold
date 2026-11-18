@@ -172,7 +172,7 @@ test('conversion pages are linked from the converter, link to each other and sta
   await expect(siblings.getByRole('link', { name: 'PNG to JPG', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Common questions' })).toBeVisible();
   await page.goto('/');
-  await expect(page.locator('section[aria-labelledby=tools-heading] a')).toHaveCount(8);
+  await expect(page.locator('section[aria-labelledby=tools-heading] a')).toHaveCount(10);
   await expect(page.locator('a[href="/png-to-jpg/"]')).toHaveCount(0);
 });
 

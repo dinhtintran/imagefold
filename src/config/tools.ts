@@ -2,7 +2,16 @@ import { getTranslator } from '../i18n/server';
 import type { Locale } from './locales';
 import { localePath, routes } from './routes';
 export type ToolId =
-  'compress' | 'resize' | 'crop' | 'convert' | 'rotate' | 'watermark' | 'meme' | 'heic';
+  | 'compress'
+  | 'resize'
+  | 'crop'
+  | 'convert'
+  | 'rotate'
+  | 'watermark'
+  | 'meme'
+  | 'heic'
+  | 'svg'
+  | 'gif';
 
 export type ToolCategory = 'optimize' | 'edit' | 'convert' | 'create';
 
@@ -271,6 +280,60 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         { question: t('faqHeicQ1'), answer: t('faqHeicA1') },
         { question: t('faqHeicQ2'), answer: t('faqHeicA2') },
         { question: t('faqHeicQ3'), answer: t('faqHeicA3') },
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'svg',
+      category: 'convert',
+      name: t('svgToPng'),
+      seoTitle: t('svgSeoTitle'),
+      shortName: t('svgShortName'),
+      path: routes.svg,
+      summary: t('svgSummary'),
+      description: t('svgDescription'),
+      steps: [
+        { title: t('svgStepSelectTitle'), text: t('svgStepSelectText') },
+        { title: t('svgStepSizeTitle'), text: t('svgStepSizeText') },
+        { title: t('download'), text: t('previewTheResultAndSaveTheConvertedFile') },
+      ],
+      plannedFeatures: [
+        t('svgFeatureInput'),
+        t('svgFeatureOutput'),
+        t('svgFeatureSize'),
+        t('previewBeforeDownload'),
+      ],
+      faq: [
+        { question: t('faqSvgQ1'), answer: t('faqSvgA1') },
+        { question: t('faqSvgQ2'), answer: t('faqSvgA2') },
+        { question: t('faqSvgQ3'), answer: t('faqSvgA3') },
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'gif',
+      category: 'convert',
+      name: t('gifToJpg'),
+      seoTitle: t('gifSeoTitle'),
+      shortName: t('gifShortName'),
+      path: routes.gif,
+      summary: t('gifSummary'),
+      description: t('gifDescription'),
+      steps: [
+        { title: t('gifStepSelectTitle'), text: t('gifStepSelectText') },
+        { title: t('pickAFormat'), text: t('gifStepFormatText') },
+        { title: t('download'), text: t('previewTheResultAndSaveTheConvertedFile') },
+      ],
+      plannedFeatures: [
+        t('gifFeatureInput'),
+        t('gifFeatureOutput'),
+        t('gifFeatureAnimated'),
+        t('previewBeforeDownload'),
+      ],
+      faq: [
+        { question: t('faqGifQ1'), answer: t('faqGifA1') },
+        { question: t('faqGifQ2'), answer: t('faqGifA2') },
+        { question: t('faqGifQ3'), answer: t('faqGifA3') },
       ],
       isAvailable: true,
     },

@@ -21,4 +21,8 @@ export const messageParameters = {
   blogUpdated: ['date'],
   blogMinRead: ['minutes'],
   blogByline: ['name'],
+  formatConvertOutputSize: ['height', 'width'],
+  formatConvertScaleButton: ['scale'],
+  formatConvertReadyAtSize: ['format', 'height', 'width'],
+  gifAnimatedNotice: ['frames'],
 } as const;
