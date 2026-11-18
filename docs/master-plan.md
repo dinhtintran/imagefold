@@ -17,21 +17,22 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
-## SVG → PNG và GIF/BMP → JPG — 18/11/2026, local
+## SVG → PNG và GIF/BMP → JPG — 18/11/2026, đã deploy 19/11
 
 - [x] Chủ dự án duyệt làm D2-12 và D2-13 (18/11). AGENTS.md cập nhật phạm vi: SVG tự chứa chỉ cho tool SVG; GIF/BMP chỉ cho tool GIF; xuất GIF động, PDF, AVIF vẫn ngoài phạm vi.
 - [x] Kiến trúc: `FormatConvertWorkspace` dùng chung cho HEIC, SVG, GIF/BMP (ba nơi dùng thật); mỗi tool là wrapper nhỏ cấp decoder và nhãn. Xử lý ảnh ở `src/lib/image/svg.ts` và `gif-bmp.ts`, không thêm dependency.
 - [x] SVG (`/svg-to-png/`, EN/FR): đọc bằng DOMParser, xoá script/thuộc tính `on*`, từ chối `foreignObject`, `href`/`src`/`url()`/`@import` trỏ ra ngoài (trừ `#` và `data:`), báo lỗi khi không có kích thước. Vẽ lại bằng `<img>` + canvas ở độ rộng chọn (mặc định kích thước gốc, nút 1×/2×/4×), giới hạn 16.383 px/cạnh và 64 MP; PNG giữ alpha, JPG có màu nền.
 - [x] GIF/BMP (`/gif-to-jpg/`, EN/FR): nhận diện chữ ký file, đếm khung GIF theo cấu trúc block; GIF động hiện thông báo số khung và chỉ chuyển khung đầu. BMP giải mã native; biến thể không mở được có lỗi riêng. PNG giữ alpha, JPG có màu nền.
 - [x] Liên kết: thẻ Home/All tools/menu từ `tools.ts`, mục link ở Home, "Popular conversions", FAQ Converter, llms.txt; sitemap 40 URL.
-- [ ] Commit/deploy theo yêu cầu; UAT với file SVG/GIF/BMP thật của chủ dự án.
+- [x] Deploy 19/11/2026: commit `7966f5a` (crop mobile), `40bc720` (SVG/GIF), `afc5674` (blog HEIC), `79a4c32` (sitemap test 41 URL), `8adc0e2` (CI timeout 20 → 35 phút vì Firefox chạy đủ 254 test nhưng chạm giới hạn). CI run 44362872673: Chromium/Firefox/WebKit đạt, deploy thành công. Live: `/svg-to-png/`, `/gif-to-jpg/`, bản FR, `/blog/heic-to-jpg/` trả 200; sitemap 41 URL; chuyển SVG 2× ra PNG 200×100 và GIF động (báo 3 khung) ra JPG trên site live; request không phải GET duy nhất là beacon Cloudflare Web Analytics `/cdn-cgi/rum`.
+- [ ] UAT với file SVG/GIF/BMP thật của chủ dự án; thử kéo khung Crop trên điện thoại thật.
 
-## Bài blog 2: HEIC sang JPG — 18/11/2026, local
+## Bài blog 2: HEIC sang JPG — 18/11/2026, đã deploy 19/11
 
 - [x] Bài `/blog/heic-to-jpg/` "How to convert HEIC to JPG on iPhone, Windows and Mac": vì sao HEIC không mở được, bốn cách (trình duyệt/Imagefold, cài đặt iPhone Most Compatible và Keep Originals, Windows với HEIF + HEVC extensions, Mac với Preview), bảng chọn cách, phần đo chất lượng/dung lượng, những gì mất khi chuyển, FAQ 6 câu, 6 nguồn (Apple, Microsoft, Can I use, libheif).
 - [x] Số liệu từ `scripts/generate-blog-heic.mjs` (chỉ chạy trên macOS): ảnh NASA 960×960 mã hoá HEIC bằng `sips` (bộ mã hoá Apple, mặc định), sau đó JPG q90/q80 và PNG bằng sharp; kèm PSNR so với ảnh gốc. Script cũng chụp tool HEIC trên site live và tạo ảnh bìa 1200×630.
 - [x] Home "Latest guide" tự chuyển sang bài mới; llms.txt thêm bài. `tests/blog.spec.ts` thêm 1 ca cho bài mới; 20/20 đạt trên Chromium + WebKit.
-- [ ] Commit/deploy theo yêu cầu.
+- [x] Đã deploy cùng release SVG/GIF (xem mục trên). Còn lại cho chủ dự án: yêu cầu lập chỉ mục URL mới trong Search Console.
 
 ## Blog và bài đầu tiên — 17/11/2026, đã deploy
 
