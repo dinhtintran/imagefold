@@ -56,19 +56,26 @@ export default function CropSelection({
     y: number;
     crop: CropRect;
     handle: CropHandle;
-    scaleX: number;
-    scaleY: number;
   } | null>(null);
   const helpId = useId();
   useEffect(() => {
     drag.current = null;
   }, [url, width, height]);
   useEffect(() => {
-    const cancel = () => {
-      drag.current = null;
+    const element = board.current;
+    if (!element) return;
+    // touch-action alone is not honored by every mobile browser, notably in-app browsers.
+    // Without this the page scrolls or zooms instead, and the drag ends with pointercancel.
+    const holdTouch = (event: TouchEvent) => {
+      if (drag.current || (event.target as Element).closest('[data-crop-control]'))
+        event.preventDefault();
     };
-    window.addEventListener('resize', cancel);
-    return () => window.removeEventListener('resize', cancel);
+    element.addEventListener('touchstart', holdTouch, { passive: false });
+    element.addEventListener('touchmove', holdTouch, { passive: false });
+    return () => {
+      element.removeEventListener('touchstart', holdTouch);
+      element.removeEventListener('touchmove', holdTouch);
+    };
   }, []);
 
   function begin(event: PointerEvent<HTMLButtonElement>, handle: CropHandle) {
@@ -85,19 +92,20 @@ export default function CropSelection({
       y: event.clientY,
       crop,
       handle,
-      scaleX: width / bounds.width,
-      scaleY: height / bounds.height,
     };
   }
   function move(event: PointerEvent<HTMLButtonElement>) {
     const current = drag.current;
     if (!current || current.id !== event.pointerId || disabled) return;
+    // Measured on every move: mobile toolbars resize the page during a drag.
+    const bounds = board.current?.getBoundingClientRect();
+    if (!bounds?.width || !bounds.height) return;
     onChange(
       adjustCrop(
         current.crop,
         current.handle,
-        (event.clientX - current.x) * current.scaleX,
-        (event.clientY - current.y) * current.scaleY,
+        ((event.clientX - current.x) * width) / bounds.width,
+        ((event.clientY - current.y) * height) / bounds.height,
         { width, height },
         ratio,
       ),
@@ -134,7 +142,7 @@ export default function CropSelection({
           ref={board}
           role="group"
           aria-label={t('cropSelection')}
-          className="relative shrink-0 select-none"
+          className="relative shrink-0 select-none [-webkit-touch-callout:none]"
           style={{
             width: `min(100%, ${(420 * width) / height}px)`,
             aspectRatio: `${width} / ${height}`,
@@ -166,6 +174,7 @@ export default function CropSelection({
             <button
               type="button"
               data-crop-move
+              data-crop-control
               aria-label={t('moveCrop')}
               aria-describedby={helpId}
               disabled={disabled}
@@ -200,6 +209,7 @@ export default function CropSelection({
               <button
                 key={item.handle}
                 type="button"
+                data-crop-control
                 aria-label={t('resizeHandle', { position: item.label })}
                 aria-describedby={helpId}
                 disabled={disabled}

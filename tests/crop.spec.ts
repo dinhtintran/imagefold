@@ -480,3 +480,55 @@ test.describe('Crop workspace', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test('on a phone, touch drags move and resize the crop and survive a toolbar resize', async ({
+  browser,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Touch input is driven through the Chromium protocol.');
+  const context = await browser.newContext({
+    viewport: { width: 412, height: 839 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await page.goto('/crop-image/');
+  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+  await page.locator('input[type=file]').setInputFiles(await fixture(page, 'image/png', 800, 800));
+  const field = (name: string) => page.getByRole('textbox', { name, exact: true });
+  await expect(field('Width')).toHaveValue('640');
+  async function touchDrag(name: RegExp, dx: number, dy: number, midway?: () => Promise<void>) {
+    const control = page.getByRole('button', { name });
+    await control.scrollIntoViewIfNeeded();
+    const box = (await control.boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', step: number) =>
+      cdp.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints:
+          type === 'touchEnd' ? [] : [{ x: x + (dx * step) / 8, y: y + (dy * step) / 8 }],
+      });
+    await touch('touchStart', 0);
+    for (let step = 1; step <= 8; step++) {
+      await touch('touchMove', step);
+      // A mobile browser toolbar hiding or showing resizes the window mid-gesture.
+      if (step === 4 && midway) await midway();
+    }
+    await touch('touchEnd', 8);
+  }
+  await touchDrag(/^Resize bottom right/, -60, -60, () =>
+    page.setViewportSize({ width: 412, height: 780 }),
+  );
+  // The whole 60 px gesture counts, including the part after the resize.
+  const board = (await page.getByRole('group', { name: 'Crop selection' }).boundingBox())!;
+  const resized = Number(await field('Width').inputValue());
+  expect(Math.abs(resized - (640 - (60 * 800) / board.width))).toBeLessThanOrEqual(4);
+  expect(Number(await field('Height').inputValue())).toBe(resized);
+  await touchDrag(/^Move crop/, 20, 20);
+  expect(Number(await field('X').inputValue())).toBeGreaterThan(80);
+  expect(Number(await field('Width').inputValue())).toBe(resized);
+  await context.close();
+});
