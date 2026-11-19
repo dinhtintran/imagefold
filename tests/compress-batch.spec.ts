@@ -65,11 +65,17 @@ test('compresses several images in turn and bundles them in a valid ZIP without 
   });
 
   // Each finished file can also be downloaded on its own.
+  const single = page.getByRole('link', {
+    name: 'Download holiday.photo-compressed (2).jpg',
+    exact: true,
+  });
+  await expect(single).toHaveAttribute('download', 'holiday.photo-compressed (2).jpg');
   const pending = page.waitForEvent('download');
-  await page
-    .getByRole('link', { name: 'Download holiday.photo-compressed (2).jpg', exact: true })
-    .click();
-  expect((await pending).suggestedFilename()).toBe('holiday.photo-compressed (2).jpg');
+  await single.click();
+  // WebKit on Linux replaces spaces in the suggested name; the page's name is checked above.
+  expect((await pending).suggestedFilename().replace(/_/g, ' ')).toBe(
+    'holiday.photo-compressed (2).jpg',
+  );
   expect(outside).toEqual([]);
 });
 
