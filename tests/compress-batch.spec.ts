@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type FileChooser, type Page } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import { downloadZip, fixture, inspectDownload, readZip } from './image-fixtures';
 
@@ -174,9 +174,14 @@ test('images can be added to a single image and to a batch, keeping the chosen q
   await expect(page.getByRole('slider', { name: 'Quality' })).toHaveValue('55');
   await expect(page.locator('p[role=status]')).toContainText('3 of 3 images ready');
 
-  const more = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Add more images', exact: true }).click();
-  await (await more).setFiles([{ ...jpeg, name: 'fourth.jpg' }]);
+  // Firefox can ignore a second picker opened a moment after the first, so retry the click.
+  let more: FileChooser | undefined;
+  await expect(async () => {
+    const opened = page.waitForEvent('filechooser', { timeout: 2000 });
+    await page.getByRole('button', { name: 'Add more images', exact: true }).click();
+    more = await opened;
+  }).toPass({ timeout: 15000 });
+  await more!.setFiles([{ ...jpeg, name: 'fourth.jpg' }]);
   await expect(page.getByRole('heading', { name: '4 images selected' })).toBeVisible();
   await expect(page.locator('p[role=status]')).toContainText('4 of 4 images ready');
   const names = readZip((await downloadZip(page)).bytes).map((entry) => entry.name);
