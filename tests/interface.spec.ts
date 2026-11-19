@@ -9,7 +9,7 @@ test('compact home keeps real tool statuses visible on desktop and mobile', asyn
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
   const cards = page.locator('section[aria-labelledby=tools-heading] a');
-  await expect(cards).toHaveCount(10);
+  await expect(cards).toHaveCount(11);
   expect(
     await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
   ).toEqual([
@@ -23,6 +23,7 @@ test('compact home keeps real tool statuses visible on desktop and mobile', asyn
     '/heic-to-jpg/',
     '/svg-to-png/',
     '/gif-to-jpg/',
+    '/screenshot-beautifier/',
   ]);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -40,7 +41,7 @@ test('tool help is collapsed, keyboard accessible and keeps limits available', a
   page,
 }, testInfo) => {
   await page.goto('/compress-image/');
-  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeVisible();
   const tips = page
     .locator('details')
     .filter({ has: page.locator('summary', { hasText: 'Tips & limits' }) });
@@ -60,7 +61,7 @@ for (const tool of ['compress', 'convert', 'resize']) {
     page,
   }) => {
     await page.goto(`/${tool}-image/`);
-    await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+    await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeEnabled();
     await page.locator('input[type=file]').setInputFiles(await fixture(page));
     if (tool === 'convert')
       await page.getByRole('button', { name: 'Convert to PNG', exact: true }).click();
@@ -89,7 +90,7 @@ for (const tool of ['compress', 'convert', 'resize', 'crop']) {
     page,
   }, testInfo) => {
     await page.goto(`/${tool}-image/`);
-    await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+    await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeEnabled();
     if (tool === 'compress') {
       // Exercise keyboard actions after an encoder that is slower than the local machine.
       await page.addInitScript(() => {
@@ -159,7 +160,7 @@ for (const tool of ['compress', 'convert', 'resize', 'crop']) {
     });
     await page.keyboard.press('Enter');
     await expect(actions).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeFocused();
+    await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeFocused();
   });
 }
 
@@ -175,7 +176,7 @@ test('file selection waits for hydration instead of silently losing the first im
     await route.continue();
   });
   await page.goto('/convert-image/', { waitUntil: 'commit' });
-  const select = page.getByRole('button', { name: 'Select image', exact: true });
+  const select = page.getByRole('button', { name: /^Select images?$/ });
   await expect(select).toBeVisible();
   await expect(select).toBeDisabled();
   release();

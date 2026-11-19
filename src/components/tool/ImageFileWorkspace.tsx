@@ -6,13 +6,26 @@ import { hasRotation } from '../../lib/image/rotate';
 interface Props {
   selected: { name: string; details: string } | null;
   reading: boolean;
-  onFiles: (files: File[]) => void;
+  /** `append` is true when the files come from the add-more picker of a batch tool. */
+  onFiles: (files: File[], append: boolean) => void;
   onReset: () => void;
   orientation?: ImageOrientationControl;
   /** File input filter and the matching hint; default to the JPG, PNG and WebP tools. */
   accept?: string;
   formatsHint?: string;
-  children: (imageActions: ReactNode, imageInfo: ReactNode) => ReactNode;
+  /** Lets the picker select several images and states the limit; only batch tools set it. */
+  multiple?: { hint: string };
+  /**
+   * The tool shows its controls before an image is chosen and places the select prompt (the
+   * fourth render argument) inside its own preview instead of the full-width drop zone.
+   */
+  promptInPreview?: boolean;
+  children: (
+    imageActions: ReactNode,
+    imageInfo: ReactNode,
+    pickMore: () => void,
+    prompt: ReactNode,
+  ) => ReactNode;
 }
 
 export const secondaryButton =
@@ -28,6 +41,8 @@ export default function ImageFileWorkspace({
   orientation,
   accept = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
   formatsHint,
+  multiple,
+  promptInPreview = false,
   children,
 }: Props) {
   const { t } = useToolLocale();
@@ -37,6 +52,11 @@ export default function ImageFileWorkspace({
   const restoreOrientationFocus = useRef(false);
   const selectButton = useRef<HTMLButtonElement>(null);
   const dragDepth = useRef(0);
+  const appending = useRef(false);
+  function pick(append: boolean) {
+    appending.current = append;
+    input.current?.click();
+  }
   const [isDragging, setIsDragging] = useState(false);
   const [interactive, setInteractive] = useState(false);
   useEffect(() => setInteractive(true), []);
@@ -67,6 +87,62 @@ export default function ImageFileWorkspace({
     return () => cancelAnimationFrame(frame);
   }, [orientation?.value, orientation?.disabled, selected, reading]);
 
+  const prompt = (
+    <>
+      <button
+        ref={selectButton}
+        type="button"
+        className={`${primaryButton} min-h-14 gap-3 px-8 text-base`}
+        onClick={() => pick(false)}
+        disabled={reading || !interactive}
+      >
+        <svg
+          className="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" />
+        </svg>{' '}
+        {multiple ? t('selectImages') : t('selectImage')}{' '}
+      </button>
+      <p className="mt-4 text-sm text-muted">
+        {multiple
+          ? isDragging
+            ? t('releaseToOpenYourImages')
+            : t('orDropThemAnywhereHere')
+          : isDragging
+            ? t('releaseToOpenYourImage')
+            : t('orDropItAnywhereHere')}
+      </p>
+      {multiple && (
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-medium text-ink">
+          <svg
+            className="size-4 text-accent"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 8V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3M4 9h11v11H4z" />
+          </svg>
+          {multiple.hint}
+        </p>
+      )}
+      <p className="mt-8 font-mono text-xs leading-6 text-muted">
+        {' '}
+        {formatsHint ?? t('jpgPngWebpUpTo25Mb64')}{' '}
+      </p>
+    </>
+  );
+
   return (
     <div
       ref={workspace}
@@ -89,7 +165,7 @@ export default function ImageFileWorkspace({
         dragDepth.current = 0;
         setIsDragging(false);
         const files = Array.from(event.dataTransfer.files);
-        if (files.length) onFiles(files);
+        if (files.length) onFiles(files, false);
       }}
     >
       <input
@@ -97,48 +173,22 @@ export default function ImageFileWorkspace({
         className="hidden"
         tabIndex={-1}
         type="file"
+        multiple={!!multiple}
         accept={accept}
         aria-label={selected ? t('chooseADifferentImage') : t('chooseAnImage')}
         onChange={(event) => {
           const files = Array.from(event.currentTarget.files ?? []);
           event.currentTarget.value = '';
-          if (files.length) onFiles(files);
+          if (files.length) onFiles(files, appending.current);
         }}
       />
       <h2 className="sr-only">{t('imageWorkspace')}</h2>
-      {!selected && (
+      {!selected && !promptInPreview && (
         <div className="p-2 sm:p-3">
           <div
             className={`flex min-h-72 flex-col items-center justify-center rounded-lg border border-dashed px-5 py-10 text-center transition-colors sm:min-h-80 ${isDragging ? 'border-accent bg-accent-soft' : 'border-line-strong bg-canvas'}`}
           >
-            <button
-              ref={selectButton}
-              type="button"
-              className={`${primaryButton} min-h-14 gap-3 px-8 text-base`}
-              onClick={() => input.current?.click()}
-              disabled={reading || !interactive}
-            >
-              <svg
-                className="size-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" />
-              </svg>{' '}
-              {t('selectImage')}{' '}
-            </button>
-            <p className="mt-4 text-sm text-muted">
-              {isDragging ? t('releaseToOpenYourImage') : t('orDropItAnywhereHere')}
-            </p>
-            <p className="mt-8 font-mono text-xs leading-6 text-muted">
-              {' '}
-              {formatsHint ?? t('jpgPngWebpUpTo25Mb64')}{' '}
-            </p>
+            {prompt}
           </div>
         </div>
       )}
@@ -152,7 +202,7 @@ export default function ImageFileWorkspace({
             {
               label: t('changeImage'),
               path: 'M16 3h5v5m0-5-6 6M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M3 16l5-5 5 5 3-3 4 4',
-              action: () => input.current?.click(),
+              action: () => pick(false),
             },
             {
               label: t('reset'),
@@ -205,6 +255,8 @@ export default function ImageFileWorkspace({
             )}
           </div>
         ),
+        () => pick(true),
+        prompt,
       )}
     </div>
   );

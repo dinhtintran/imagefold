@@ -9,7 +9,7 @@ const tools = ['compress', 'convert', 'resize', 'crop', 'rotate', 'watermark'] a
 async function open(page: Page, tool: (typeof tools)[number]) {
   await page.goto(`/fr${routes[tool]}`);
   await expect(
-    page.getByRole('button', { name: 'Sélectionner une image', exact: true }),
+    page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
 }
 async function noEnglish(page: Page) {
@@ -98,7 +98,7 @@ test('all French pages are complete in server HTML with reciprocal SEO and local
     }
     const xml = await (await request.get('/sitemap-0.xml')).text();
     const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locations).toHaveLength(41);
+    expect(locations).toHaveLength(43);
     for (const path of Object.values(routes)) {
       expect(locations).toContain(`https://imagefold.site${path}`);
       expect(locations).toContain(`https://imagefold.site/fr${path}`);
@@ -248,14 +248,14 @@ test('footer warns before losing local edits, cancel preserves result, reset rem
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.goto('/fr/resize-image/');
   await expect(
-    page.getByRole('button', { name: 'Sélectionner une image', exact: true }),
+    page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
   await page.locator('input[type=file]').setInputFiles(await fixture(page));
   await page.locator('[data-language-selector] summary').click();
   await page.locator('[data-language-link]').click();
   await page.locator('[data-language-continue]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeVisible();
 });
 
 test('French numeric input rejects decimals and exponent notation, formats byte counts and catches encoder failure', async ({

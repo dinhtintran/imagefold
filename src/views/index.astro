@@ -12,6 +12,19 @@ const latestPost =
         (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
       )[0]
     : undefined;
+// The newest tool gets the announcement pill and the spotlight below the hero.
+const newTool = tools.find((tool) => tool.isNew && tool.isAvailable);
+const availableCount = tools.filter((tool) => tool.isAvailable).length;
+const check = 'm5 12 4 4L19 6';
+// The demo is drawn in the tool's X post shape; its label is that real preset.
+const xPost = sizePresets.find((size) => size.id === 'x')!;
+const demoSize = `${xPost.width} × ${xPost.height} · X`;
+const spotlightFeatures = [
+  t('spotlightBackgrounds', { count: gradientPresets.length + meshPresets.length }),
+  t('spotlightFrames'),
+  t('spotlightSizes', { count: sizePresets.length }),
+  t('spotlightPaste'),
+];
 const categories = [
   { id: 'all', label: t('categoryAll') },
   { id: 'optimize', label: t('categoryOptimize') },
@@ -20,6 +33,9 @@ const categories = [
   { id: 'create', label: t('categoryCreate') },
 ];
 import PostCard from '../components/blog/PostCard.astro';
+import ToolIcon from '../components/ui/ToolIcon.astro';
+import { sizePresets, trafficLights } from '../lib/image/screenshot';
+import { gradientPresets, meshCss, meshPresets } from '../lib/image/screenshot-backgrounds';
 import ToolCard from '../components/ui/ToolCard.astro';
 import { getTools } from '../config/tools';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -34,15 +50,179 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="bg-accent-soft/70 absolute bottom-32 left-[30%] size-[18rem] rotate-45 rounded-[3rem] sm:bottom-44 sm:size-[26rem]"></div>
     </div>
     <div class="page-container pb-12 sm:pb-16">
-      <header class="mx-auto max-w-3xl pt-12 pb-9 text-center sm:pt-16 sm:pb-12">
-        <h1 class="text-4xl leading-[1.12] font-bold tracking-[-0.03em] text-balance sm:text-5xl">
+      <header class="mx-auto max-w-3xl pt-10 pb-8 text-center sm:pt-14 sm:pb-10">
+        {newTool && (
+          <a
+            href={newTool.path}
+            class="group border-line bg-surface shadow-card hover:border-accent/50 mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border py-1 pr-3 pl-1 text-left text-sm font-medium transition-colors"
+          >
+            <span class="bg-accent text-surface shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold">
+              {t('newBadge')}
+            </span>
+            <span class="text-ink min-w-0">{t('homeAnnouncement')}</span>
+            <svg
+              class="text-accent size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </a>
+        )}
+        <h1 class="text-4xl leading-[1.08] font-bold tracking-[-0.035em] text-balance sm:text-6xl">
           {t('everyImageMadeSimple')}
         </h1>
-        <p class="text-muted mx-auto mt-4 max-w-xl text-base leading-7 sm:text-lg">
-          {' '}
-          {t('compressResizeCropConvertRotateAndWatermarkAll')}{' '}
+        <p class="text-muted mx-auto mt-5 max-w-xl text-base leading-7 sm:text-lg">
+          {t('compressResizeCropConvertRotateAndWatermarkAll')}
         </p>
+        <ul
+          aria-label={t('whyImagefold')}
+          class="text-ink mt-7 flex flex-wrap justify-center gap-2 text-sm font-medium"
+        >
+          {[
+            {
+              label: t('homeToolCount', { count: availableCount }),
+              path: 'M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z',
+            },
+            { label: t('noUploads'), path: 'M3 4h18v13H3zm5 17h8m-4-4v4' },
+            { label: t('freeToUse'), path: check },
+            {
+              label: t('noSignUp'),
+              path: 'M12 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM5 20v-2a7 7 0 0 1 14 0v2',
+            },
+          ].map((item) => (
+            <li class="border-line bg-surface/80 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5">
+              <svg
+                class="text-accent size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d={item.path} />
+              </svg>
+              {item.label}
+            </li>
+          ))}
+        </ul>
       </header>
+      {newTool && (
+        <section
+          aria-labelledby="spotlight-heading"
+          class="group/spot border-line bg-surface shadow-card mb-10 grid items-center gap-8 overflow-hidden rounded-3xl border p-6 sm:mb-14 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12"
+        >
+          <div>
+            <div class="flex items-center gap-3">
+              <ToolIcon id={newTool.id} size={44} />
+              <span class="bg-accent-soft text-accent rounded-full px-2.5 py-1 text-xs font-semibold">
+                {t('newBadge')}
+              </span>
+            </div>
+            <h2
+              id="spotlight-heading"
+              class="mt-5 text-3xl leading-tight font-bold tracking-[-0.03em] text-balance sm:text-4xl"
+            >
+              {newTool.name}
+            </h2>
+            <p class="text-muted mt-3 text-base leading-7">{t('spotlightText')}</p>
+            <ul class="mt-6 grid gap-2.5 text-sm font-medium sm:grid-cols-2">
+              {spotlightFeatures.map((feature) => (
+                <li class="flex items-start gap-2.5">
+                  <svg
+                    class="bg-accent-soft text-accent mt-px size-5 shrink-0 rounded-full p-1"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d={check} />
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={newTool.path}
+              class="bg-accent text-surface hover:bg-accent-strong mt-8 inline-flex min-h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors"
+            >
+              {t('screenshotHomeHeading')}
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-5-5 5 5-5 5" />
+              </svg>
+            </a>
+          </div>
+          {/* A live-looking example built from the tool's own presets, not a stock image. */}
+          <div role="img" aria-label={t('spotlightDemoLabel')} class="relative px-3 py-4 sm:px-6">
+            <div
+              aria-hidden="true"
+              class="spot-card absolute inset-x-10 inset-y-6 -rotate-[7deg] rounded-2xl shadow-lg sm:inset-x-16"
+              style={`background:${meshCss(meshPresets[5]!)}`}
+            />
+            <div
+              aria-hidden="true"
+              class="spot-card absolute inset-x-10 inset-y-6 rotate-[6deg] rounded-2xl shadow-lg sm:inset-x-16"
+              style={`background:${meshCss(meshPresets[1]!)}`}
+            />
+            <div
+              aria-hidden="true"
+              class="relative aspect-video rounded-2xl p-[7%] shadow-xl"
+              style={`background:${meshCss(meshPresets[0]!)}`}
+            >
+              <div class="bg-surface flex size-full flex-col overflow-hidden rounded-lg shadow-2xl">
+                <div class="border-line bg-canvas flex h-5 shrink-0 items-center gap-1.5 border-b px-2.5 sm:h-6">
+                  {trafficLights.map((color) => (
+                    <span class="size-2 rounded-full" style={`background:${color}`} />
+                  ))}
+                </div>
+                <div class="grid min-h-0 flex-1 grid-cols-[1fr_3fr] gap-3 p-3">
+                  <div class="bg-canvas space-y-1.5 rounded-md p-2">
+                    <div class="bg-accent h-1.5 w-3/4 rounded-full" />
+                    <div class="bg-line h-1.5 w-full rounded-full" />
+                    <div class="bg-line h-1.5 w-2/3 rounded-full" />
+                    <div class="bg-line h-1.5 w-5/6 rounded-full" />
+                  </div>
+                  <div class="flex min-h-0 flex-col gap-2">
+                    <div class="bg-ink h-2 w-1/3 rounded-full" />
+                    <div class="grid grid-cols-3 gap-2">
+                      <div class="border-line h-7 rounded-md border" />
+                      <div class="border-line h-7 rounded-md border" />
+                      <div class="bg-accent-soft h-7 rounded-md" />
+                    </div>
+                    <div class="border-line flex min-h-0 flex-1 items-end gap-1.5 rounded-md border p-2">
+                      {[40, 65, 50, 80, 60, 95, 75].map((height) => (
+                        <div class="bg-accent/80 flex-1 rounded-sm" style={`height:${height}%`} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="bg-surface text-ink absolute right-3 bottom-3 rounded-md px-2 py-1 font-mono text-[0.6875rem] shadow-sm">
+                {demoSize}
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
       <section aria-labelledby="tools-heading" class="tools-section">
         <h2 id="tools-heading" class="sr-only">
           {' '}
@@ -78,58 +258,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           ))}
         </ul>
       </section>
-      <ul
-        aria-label={t('whyImagefold')}
-        class="bg-surface border-line text-ink mt-6 grid gap-3 rounded-2xl border p-4 text-sm font-medium sm:mt-8 sm:grid-cols-3 sm:gap-4 sm:p-5"
-      >
-        <li class="flex items-center gap-3 sm:justify-center">
-          <svg
-            class="bg-accent-soft text-accent size-9 shrink-0 rounded-full p-2"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="4" width="18" height="13" rx="2" />
-            <path d="M8 21h8m-4-4v4" />
-          </svg>{' '}
-          {t('noUploads')}{' '}
-        </li>
-        <li class="flex items-center gap-3 sm:justify-center">
-          <svg
-            class="bg-accent-soft text-accent size-9 shrink-0 rounded-full p-2"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m5 12 4 4L19 6" />
-          </svg>{' '}
-          {t('freeToUse')}{' '}
-        </li>
-        <li class="flex items-center gap-3 sm:justify-center">
-          <svg
-            class="bg-accent-soft text-accent size-9 shrink-0 rounded-full p-2"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="8" r="3" />
-            <path d="M5 20v-2a7 7 0 0 1 14 0v2" />
-          </svg>{' '}
-          {t('noSignUp')}{' '}
-        </li>
-      </ul>
     </div>
   </div>
 
@@ -280,6 +408,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </dt>
             <dd class="text-muted mt-1">{t('gifHomeDescription')}</dd>
           </div>
+          <div>
+            <dt class="font-semibold">
+              <a
+                class="hover:text-accent underline underline-offset-4"
+                href={localePath('/screenshot-beautifier/', locale)}
+              >
+                {t('screenshotHomeHeading')}
+              </a>
+            </dt>
+            <dd class="text-muted mt-1">{t('screenshotHomeDescription')}</dd>
+          </div>
         </dl>
       </details>
 
@@ -384,6 +523,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
+  /* The back cards fan out a little when the spotlight is hovered. */
+  @media (prefers-reduced-motion: no-preference) {
+    .spot-card {
+      transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .group\/spot:hover .spot-card:first-child {
+      transform: rotate(-10deg) translateX(-1rem);
+    }
+    .group\/spot:hover .spot-card:nth-child(2) {
+      transform: rotate(9deg) translateX(1rem);
+    }
+  }
   .tools-section:has(input[value='optimize']:checked) li:not([data-category='optimize']),
   .tools-section:has(input[value='edit']:checked) li:not([data-category='edit']),
   .tools-section:has(input[value='convert']:checked) li:not([data-category='convert']),

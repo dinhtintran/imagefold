@@ -10,7 +10,7 @@ for (const locale of ['en', 'fr'] as const)
       const labels =
         locale === 'fr'
           ? {
-              select: 'Sélectionner une image',
+              select: /^Sélectionner (une image|des images)$/,
               rotate: 'Faire pivoter une image',
               group: 'Faire pivoter ou retourner l’image source',
               right: 'Pivoter de 90° à droite',
@@ -18,7 +18,7 @@ for (const locale of ['en', 'fr'] as const)
               restore: 'Rétablir l’orientation',
             }
           : {
-              select: 'Select image',
+              select: /^Select images?$/,
               rotate: 'Rotate image',
               group: 'Rotate and flip input',
               right: 'Rotate right 90°',
@@ -57,7 +57,7 @@ test('French validation covers file limits, animated formats and high bit depth 
 }) => {
   await page.goto('/fr/compress-image/');
   await expect(
-    page.getByRole('button', { name: 'Sélectionner une image', exact: true }),
+    page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
   const png = await fixture(page, 'image/png', 2, 2);
   const huge = Buffer.from(png.buffer);
@@ -114,7 +114,7 @@ test('French compressor original fallback preserves the exact original name and 
 }) => {
   await page.goto('/fr/compress-image/');
   await expect(
-    page.getByRole('button', { name: 'Sélectionner une image', exact: true }),
+    page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
   const file = await fixture(page, 'image/png', 20, 10);
   file.name = 'été.à.Paris.png';
@@ -149,7 +149,7 @@ test('French unsupported encoder includes format and unknown browser exceptions 
 }) => {
   await page.goto('/fr/rotate-image/');
   await expect(
-    page.getByRole('button', { name: 'Sélectionner une image', exact: true }),
+    page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
   await page.locator('input[type=file]').setInputFiles(await fixture(page, 'image/jpeg', 200, 100));
   await page.getByRole('button', { name: 'Pivoter de 90 degrés à droite', exact: true }).click();
@@ -179,7 +179,7 @@ test('French logo watermark errors recover and logo bytes are baked into the dow
 }) => {
   await page.goto('/fr/watermark-image/');
   await expect(
-    page.getByRole('button', { name: 'Sélectionner une image', exact: true }),
+    page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
   await page
     .locator('input[type=file]')
@@ -210,7 +210,7 @@ test('opening the footer language link in a new tab preserves the source session
 }) => {
   await page.goto('/fr/crop-image/');
   await expect(
-    page.getByRole('button', { name: 'Sélectionner une image', exact: true }),
+    page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
   await page.locator('input[type=file]').setInputFiles(await fixture(page));
   await page.locator('[data-language-selector] summary').click();

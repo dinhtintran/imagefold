@@ -16,6 +16,13 @@ const identicalAllowed = new Set([
   'heicShortName',
   'svgShortName',
   'gifShortName',
+  'screenshotAuto',
+  'screenshotTransparent',
+  'screenshotSizePortrait',
+  'screenshotSizeWide',
+  'screenshotSizeFourK',
+  'screenshotSizeStory',
+  'screenshotSizeStoryReels',
   'formatConvertOutputSize',
   'blogNavLabel',
   'blogGuideLabel',
@@ -69,6 +76,7 @@ const tools = [
   'Heic',
   'Svg',
   'Gif',
+  'Screenshot',
 ];
 function keysFor(name) {
   const file = `src/components/tool/${name}.tsx`;
@@ -154,7 +162,11 @@ const selections = Object.fromEntries(
           ? keysFor('CropSelection')
           : name === 'Watermark'
             ? keysFor('WatermarkPreview')
-            : []),
+            : name === 'Compressor'
+              ? [...keysFor('BatchWorkspace'), ...keysFor('CompressBatch')]
+              : name === 'Converter'
+                ? [...keysFor('BatchWorkspace'), ...keysFor('ConvertBatch')]
+                : []),
         ...(name === 'Meme'
           ? [
               ...keysFor('MemePreview'),

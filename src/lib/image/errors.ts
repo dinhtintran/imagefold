@@ -82,6 +82,8 @@ export const imageErrorMessages = {
   svg_render_failed:
     'This SVG could not be drawn. It may use features your browser does not support. Try another file.',
   gif_bmp_unsupported_file: 'This file is not a GIF or BMP image. Choose a .gif or .bmp file.',
+  convert_unsupported_file:
+    'This file is not a supported image. Choose a JPG, PNG, WebP, HEIC, SVG, GIF or BMP file.',
   bmp_decode_failed:
     'This BMP image could not be opened. It may use a rare variant; save it again as a 24-bit BMP or PNG and try again.',
 } as const;

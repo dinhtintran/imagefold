@@ -15,6 +15,7 @@ export const routes = {
   heic: '/heic-to-jpg/',
   svg: '/svg-to-png/',
   gif: '/gif-to-jpg/',
+  screenshot: '/screenshot-beautifier/',
   pngToJpg: '/png-to-jpg/',
   webpToPng: '/webp-to-png/',
   webpToJpg: '/webp-to-jpg/',

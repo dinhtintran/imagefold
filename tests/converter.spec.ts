@@ -8,7 +8,7 @@ const label = (type: string) =>
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/convert-image/');
-  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeEnabled();
 });
 
 for (const source of types) {
@@ -163,9 +163,11 @@ test('rejects invalid, animated and oversized inputs then recovers; drop require
     return transfer;
   });
   await page
-    .getByRole('button', { name: 'Select image', exact: true })
+    .getByRole('button', { name: /^Select images?$/ })
     .dispatchEvent('drop', { dataTransfer: drop });
-  await expect(page.getByRole('alert')).toContainText('Choose one image at a time');
+  // Several files open the batch list, where each unreadable file reports its own error.
+  await expect(page.getByRole('heading', { name: '2 images selected' })).toBeVisible();
+  await expect(page.locator('[data-batch-state=error]')).toHaveCount(2);
   await page.locator('input[type=file]').setInputFiles(await fixture(page));
   await page.getByRole('button', { name: 'Convert to PNG', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Download PNG' })).toBeVisible();
@@ -230,7 +232,7 @@ test('reset during conversion discards stale results and releases URLs and bitma
   });
   await page.getByRole('button', { name: 'Convert to PNG', exact: true }).click();
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeFocused();
   await page.locator('input[type=file]').setInputFiles({ ...file, name: 'replacement.jpg' });
   await expect(page.getByRole('button', { name: 'Convert to PNG', exact: true })).toBeEnabled();
   await expect(page.getByRole('link', { name: 'Download PNG' })).toHaveCount(0);

@@ -21,12 +21,12 @@ Không tự làm cả đợt: mỗi công cụ phải được giao việc → t
 
 **Nhóm sáng tạo được chủ dự án yêu cầu ghi nhớ** — muốn có trên Imagefold, chưa duyệt bắt đầu triển khai:
 
-- [ ] **Beautiful Screenshot — D3-23:** làm đẹp ảnh chụp màn hình với nền, khoảng đệm, bo góc và bố cục xuất gọn; dùng lại mục đã có, không tạo backlog trùng.
+- [x] **Beautiful Screenshot — D3-23:** (bản đầu local 19/11 tại `/screenshot-beautifier/`, xem master plan) làm đẹp ảnh chụp màn hình với nền, khoảng đệm, bo góc và bố cục xuất gọn; dùng lại mục đã có, không tạo backlog trùng.
 - [ ] **App Mockup Image — D3-47:** nhập nội dung để tạo ảnh mockup giao diện app, mẫu đầu theo hướng Notes trên macOS. Đây là công cụ tạo nội dung mới, khác với bọc một screenshot có sẵn.
 - [ ] **Progress Card — D3-48:** tạo thẻ tiến độ với thanh %, giá trị hiện tại/mục tiêu và nhãn.
 - [ ] **Progress / Before–After Image — D3-49:** tạo ảnh so sánh trước–sau hoặc nhiều mốc tiến trình. Chủ dự án đã xác nhận muốn **cả hai** loại progress; mục này xuất bố cục ảnh chia sẻ, khác D3-22 là công cụ xem/slider so sánh hai ảnh.
 
-Nhóm sáng tạo được xếp đợt thực thi 3, sau nhóm tương ứng iLoveIMG; chỉ đổi ưu tiên khi chủ dự án yêu cầu. Mã mục giữ nguyên để tra cứu. Không có nghiên cứu volume/KD hoặc cam kết traffic cho các ý tưởng mới; giới hạn bản đầu sẽ được chốt trước khi thực thi.
+**Đổi ưu tiên 19/11/2026 (chủ dự án):** nhóm sáng tạo (đợt 3) được làm **tiếp theo**, trước phần còn lại của 2B (TIFF D3-05, tạo/xử lý GIF D3-33/D3-34), 2C và 2D. Thứ tự trong nhóm giữ nguyên: Beautiful Screenshot → App Mockup Notes → Progress Card → Progress/Before–After. Vẫn làm từng tool một khi chủ dự án giao. Mã mục giữ nguyên để tra cứu. Không có nghiên cứu volume/KD hoặc cam kết traffic cho các ý tưởng mới; giới hạn bản đầu sẽ được chốt trước khi thực thi.
 
 ## Phân bổ đợt thực thi — ưu tiên mới theo chủ dự án
 
@@ -475,16 +475,16 @@ Phụ thuộc decode và canvas; không cần mở rộng thành trình chỉnh 
 
 Đây là mốc quyết định, chưa phải một công cụ. Batch và ZIP vẫn bị giới hạn bởi `AGENTS.md` cho tới khi được duyệt.
 
-- [ ] Chọn công cụ đầu tiên được chạy batch, giới hạn số file/tổng byte/tổng pixel và chính sách lỗi từng file; không mặc định batch cả bốn công cụ.
+- [x] Chọn công cụ đầu tiên được chạy batch, giới hạn số file/tổng byte/tổng pixel và chính sách lỗi từng file; không mặc định batch cả bốn công cụ. Chốt 19/11: Compressor, 20 ảnh / 200 MB, mỗi ảnh vẫn ≤ 25 MiB / 64 MP, lỗi một file không chặn file khác.
 - [ ] Chốt Cropper dùng một vùng cắt chung theo tỉ lệ hay vùng riêng từng ảnh; không áp toạ độ tuyệt đối lên các ảnh khác kích thước.
-- [ ] Hoàn tất quyết định phạm vi được ghi lại; chưa tạo queue, dịch vụ hay UI batch trước thời điểm này.
+- [x] Hoàn tất quyết định phạm vi được ghi lại; chưa tạo queue, dịch vụ hay UI batch trước thời điểm này. Cropper chưa chọn, chưa quyết định vùng cắt.
 
 ##### D2-20 — Batch và tải ZIP
 
 Phụ thuộc D2-19 và công cụ một file tương ứng. Không gộp ảnh vào bộ nhớ không giới hạn.
 
-- [ ] Thêm danh sách file, áp cấu hình rõ ràng, tiến độ từng file, huỷ và tải từng kết quả; xử lý tuần tự hoặc giới hạn đồng thời theo benchmark.
-- [ ] Tạo ZIP thật với tên không trùng, danh sách lỗi và giới hạn bộ nhớ; giữ các kết quả đã thành công khi một file khác lỗi.
+- [x] (Compressor, local 19/11) Thêm danh sách file, áp cấu hình rõ ràng, tiến độ từng file, huỷ và tải từng kết quả; xử lý tuần tự hoặc giới hạn đồng thời theo benchmark.
+- [x] (Compressor, local 19/11) Tạo ZIP thật với tên không trùng, danh sách lỗi và giới hạn bộ nhớ; giữ các kết quả đã thành công khi một file khác lỗi.
 - [ ] Hoàn thành khi bộ file hỗn hợp, file trùng tên, lỗi giữa chừng, huỷ/reset hoạt động; ZIP giải nén đúng và pass checklist chung. Mỗi công cụ batch tiếp theo cần một lượt kiểm chứng riêng.
 
 **Kết thúc đợt 2 theo phạm vi đã chọn:**

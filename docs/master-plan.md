@@ -17,6 +17,33 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## Screenshot Beautifier (D3-23) — 19/11/2026, local
+
+- [x] Chủ dự án chuyển nhóm sáng tạo lên trước và chọn D3-23 (19/11), tham khảo shotmesh.com nhưng làm dần. URL `/screenshot-beautifier/` (EN/FR), tool thứ 11, nhóm `create`.
+- [x] Home làm nổi tool mới (19/11, chủ dự án yêu cầu): pill "New" trên tiêu đề, chip 11 tools / không tải lên / miễn phí / không đăng ký trong hero (thay dải bên dưới lưới), khối spotlight trước lưới tool với demo dựng từ mesh preset thật, badge "New" trên thẻ và menu, link nổi bật trên header từ 1280 px. Cờ `isNew` trong `tools.ts`.
+- [x] Mở trang là thấy ngay trình chỉnh: chọn nền, cỡ, khung trước rồi mới thêm ảnh (nút chọn ảnh / dán nằm giữa preview, `ImageFileWorkspace` có `promptInPreview`); thanh "Bo góc nền" 0–15% cạnh ngắn, ngoài góc trong suốt ở PNG, trắng ở JPG.
+- [x] Bản đầu: nền chia 3 nhóm: 24 gradient (17 chéo, 7 dọc kiểu trời đêm/hoàng hôn), 20 mesh (6 rực, 7 bokeh tối, 7 pastel sáng; màu nền + vệt sáng loang vẽ bằng canvas, không tải ảnh, preset ở `src/lib/image/screenshot-backgrounds.ts`), 5 màu đơn, trong suốt, màu tự chọn và Auto (gradient từ màu nổi bật của ảnh); lề 0–20%, bo góc 0–48 px, bóng Không/Nhẹ/Đậm; khung macOS hoặc trình duyệt sáng/tối; cỡ Vừa ảnh hoặc 31 cỡ chia nhóm (Chung, Instagram, Facebook, Threads, X, LinkedIn, TikTok, YouTube, Pinterest, Portfolio/Product Hunt; chọn theo id vì nhiều nền tảng trùng cỡ); báo khi ảnh bị phóng to. Dán bằng Ctrl/⌘+V, tải PNG/JPG (JPG nền trong suốt thành trắng), Copy ảnh khi trình duyệt cho phép. Preview và file tải dùng chung hàm vẽ `src/lib/image/screenshot.ts`.
+- [x] Chưa làm (để sau): khung thiết bị 3D, chú thích/mũi tên, ghép nhiều ảnh, làm mờ thông tin riêng, GIF/MP4, nhiều ảnh cùng lúc.
+- [x] Test `tests/screenshot.spec.ts` (6 ca); sitemap 43 URL, Home 11 card.
+- [ ] Commit/deploy khi chủ dự án yêu cầu; chủ dự án duyệt giao diện và chất lượng ảnh.
+
+## Convert mở mọi định dạng — 19/11/2026, local
+
+- [x] Chủ dự án duyệt gộp (19/11): `/convert-image/` mở JPG, PNG, WebP, HEIC, SVG, GIF, BMP, nhận dạng từ byte đầu file (`src/lib/image/source.ts`, dùng lại decoder của ba tool riêng). Ba trang HEIC/SVG/GIF giữ nguyên cho SEO. Trang PNG→JPG… vẫn chỉ nhận định dạng của mình; file khác được chỉ sang Convert.
+- [x] Ra JPG, PNG hoặc WebP. SVG có chọn 1×/2×/4× và mặc định PNG; GIF động báo chỉ lấy khung đầu; HEIC dùng libheif chỉ khi trình duyệt không tự đọc, link giấy phép trên trang Convert. Menu xoay chỉ có với JPG/PNG/WebP.
+- [x] Test `tests/convert-any.spec.ts` (6 ca).
+- [x] Bước 2 (19/11): Convert nhiều ảnh trên `/convert-image/` (không áp cho trang PNG→JPG…, các trang này chỉ sang Convert). Tối đa 20 ảnh / 200 MB, trộn định dạng, một định dạng ra + chất lượng + màu nền; ảnh đã đúng định dạng giữ nguyên; SVG vẽ ở kích thước gốc. Phần danh sách/Dừng/ZIP/thêm ảnh tách thành `BatchWorkspace.tsx` dùng chung với Nén ảnh (`CompressBatch`, `ConvertBatch` chỉ còn thiết lập và xử lý từng file). Thêm 3 ca test.
+- [ ] Commit/deploy khi chủ dự án yêu cầu.
+
+## Nén nhiều ảnh (D2-19/D2-20) — 19/11/2026, local
+
+- [x] Chủ dự án chốt D2-19 (19/11): batch chỉ cho Image Compressor; tối đa 20 ảnh / 200 MB mỗi lượt; nằm ngay trong trang `/compress-image/`, không thêm URL. AGENTS.md cập nhật phạm vi; các tool khác vẫn một ảnh.
+- [x] Chọn/kéo thả nhiều file chuyển sang danh sách (`CompressBatch.tsx`): nén lần lượt từng ảnh với một mức chất lượng (PNG không mất dữ liệu), giải phóng bitmap sau mỗi ảnh; trạng thái từng file; lỗi một file không chặn file khác; ảnh không nhỏ hơn giữ nguyên bản gốc như chế độ một ảnh; nút Dừng giữ các ảnh đã xong; đổi chất lượng xoá kết quả và chạy lại.
+- [x] Tải từng file hoặc "Tải tất cả (ZIP)": ZIP kiểu stored tự viết ở `src/lib/zip.ts` (CRC-32, tên UTF-8, tên trùng thêm " (2)"), không thêm dependency; EN/FR.
+- [x] Kiểm thử: `tests/compress-batch.spec.ts` (5 ca) + cập nhật ca kéo thả nhiều file trong `compressor.spec.ts`. `pnpm validate` đạt.
+- [x] Cho người dùng thấy batch (yêu cầu chủ dự án 19/11): nút "Select images", nhãn "Up to 20 images at once · 200 MiB total" ngay dưới nút, tóm tắt trang/meta description/bước 1 nhắc tới 20 ảnh. Nút "Add more images" ở chế độ một ảnh và trong danh sách: thêm ảnh vào lựa chọn hiện tại (dùng lại ô chọn file chung với cờ append), giữ mức chất lượng đang chọn; kéo thả vẫn thay thế.
+- [ ] Commit/deploy khi chủ dự án yêu cầu; UAT trên điện thoại thật với 10–20 ảnh chụp thật.
+
 ## SVG → PNG và GIF/BMP → JPG — 18/11/2026, đã deploy 19/11
 
 - [x] Chủ dự án duyệt làm D2-12 và D2-13 (18/11). AGENTS.md cập nhật phạm vi: SVG tự chứa chỉ cho tool SVG; GIF/BMP chỉ cho tool GIF; xuất GIF động, PDF, AVIF vẫn ngoài phạm vi.

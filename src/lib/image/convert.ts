@@ -1,4 +1,4 @@
-import { encodeImage, ImageProcessingError, type ImageFormat, type LoadedImage } from './image';
+import type { ImageFormat } from './image';
 
 export async function supportedOutputFormats(): Promise<ImageFormat[]> {
   const canvas = document.createElement('canvas');
@@ -13,17 +13,6 @@ export async function supportedOutputFormats(): Promise<ImageFormat[]> {
   } finally {
     canvas.width = canvas.height = 0;
   }
-}
-
-export function convertImage(
-  image: LoadedImage,
-  format: ImageFormat,
-  quality: number,
-  background: string,
-) {
-  if (image.format === format)
-    throw new ImageProcessingError('choose_a_different_output_format_your_image');
-  return encodeImage(image, format, quality, background);
 }
 
 export function convertedFilename(name: string, format: ImageFormat, suffix = 'converted'): string {

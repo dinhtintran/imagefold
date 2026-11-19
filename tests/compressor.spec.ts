@@ -7,7 +7,7 @@ import { fixture, pngChunk, downloadImage, inspectDownload } from './image-fixtu
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/compress-image/');
-  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeEnabled();
 });
 
 test('compresses JPEG, compares previews, downloads correct bytes and dimensions without upload', async ({
@@ -215,7 +215,7 @@ test('rejects oversized dimensions before decoding and animated PNG/WebP without
   await expect(page.getByRole('alert')).toContainText('Animated WebP');
 });
 
-test('supports dropping a file and rejects a multi-file drop', async ({ page }) => {
+test('supports dropping a file, and a multi-file drop opens the batch list', async ({ page }) => {
   const file = await fixture(page);
   const transfer = await page.evaluateHandle(
     ({ bytes }) => {
@@ -226,7 +226,7 @@ test('supports dropping a file and rejects a multi-file drop', async ({ page }) 
     { bytes: Array.from(file.buffer) },
   );
   await page
-    .getByRole('button', { name: 'Select image', exact: true })
+    .getByRole('button', { name: /^Select images?$/ })
     .dispatchEvent('drop', { dataTransfer: transfer });
   await expect(page.getByRole('link', { name: 'Download compressed image' })).toBeVisible();
   await page.evaluate(
@@ -236,7 +236,8 @@ test('supports dropping a file and rejects a multi-file drop', async ({ page }) 
   await page
     .getByRole('button', { name: 'Reset', exact: true })
     .dispatchEvent('drop', { dataTransfer: transfer });
-  await expect(page.getByRole('alert')).toContainText('one image at a time');
+  await expect(page.getByRole('heading', { name: '2 images selected' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download compressed image' })).toHaveCount(0);
 });
 
 test('reset and selecting the same file again work; stale asynchronous results cannot return', async ({
@@ -252,7 +253,7 @@ test('reset and selecting the same file again work; stale asynchronous results c
   await page.locator('input[type=file]').setInputFiles(file);
   await expect(page.getByRole('button', { name: 'Compressing…', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeFocused();
   await page.locator('input[type=file]').setInputFiles({ ...file, name: 'second.jpg' });
   await expect(page.getByRole('link', { name: 'Download compressed image' })).toBeVisible();
   await expect(
@@ -316,7 +317,7 @@ test('all routes remain readable and tool workspaces are available', async ({ pa
     await expect(page.locator('h1')).toHaveCount(1);
     if (route.endsWith('-image/')) {
       await expect(page.locator('meta[name=robots][content=noindex]')).toHaveCount(0);
-      await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+      await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeEnabled();
     }
   }
 });
@@ -441,7 +442,7 @@ test('local high-resolution photo compresses at original dimensions', async ({ p
     `Local photo: ${original.length} → ${result.bytes.length} bytes; output ${dimensions.width} × ${dimensions.height}`,
   );
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeFocused();
 });
 
 test('comparison divider follows pointer dragging, clamps at edges and supports touch taps', async ({
@@ -483,7 +484,7 @@ test('comparison divider follows pointer dragging, clamps at edges and supports 
   try {
     const mobile = await context.newPage();
     await mobile.goto('/compress-image/');
-    await expect(mobile.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+    await expect(mobile.getByRole('button', { name: /^Select images?$/ })).toBeEnabled();
     await mobile.locator('input[type=file]').setInputFiles(await fixture(mobile));
     const touchDivider = mobile.getByRole('slider', { name: 'Image comparison' });
     await expect(touchDivider).toBeVisible();

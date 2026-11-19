@@ -1,5 +1,10 @@
 import { imageErrorMessages, type ImageErrorCode } from './errors';
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
+// Batch limits keep a whole run within phone memory: images are decoded one at a time and
+// only the encoded files are kept, so the total input size bounds what stays in memory.
+export const MAX_BATCH_FILES = 20;
+export const MAX_BATCH_BYTES = 200 * 1024 * 1024;
+
 export const MAX_PIXELS = 64_000_000;
 export const MAX_EDGE = 16_383;
 const LARGE_IMAGE_PIXELS = 16_000_000;

@@ -226,7 +226,7 @@ for (const tool of tools) {
       'Orientation adjusted',
     );
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeFocused();
+    await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeFocused();
     expect(await tracking.evaluate((state) => state.urls.size)).toBe(0);
     expect(await tracking.evaluate((state) => state.closed)).toBeGreaterThanOrEqual(2);
   });

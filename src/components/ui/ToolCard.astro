@@ -21,6 +21,11 @@ const { tool, headingLevel: Heading = 'h3' } = Astro.props;
   <div class="min-w-0 sm:mt-6">
     <Heading class="group-hover:text-accent text-[1.0625rem] font-semibold tracking-[-0.01em] transition-colors [overflow-wrap:anywhere] sm:text-lg">
       {tool.name}
+      {tool.isNew && (
+        <span class="bg-accent text-surface ml-1.5 inline-block rounded-full px-2 py-0.5 align-middle font-sans text-[0.6875rem] leading-4 font-semibold tracking-normal">
+          {t('newBadge')}
+        </span>
+      )}
     </Heading>
     <p class="text-muted mt-1.5 text-sm leading-6 sm:mt-2">{tool.summary}</p>
   </div>

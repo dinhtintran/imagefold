@@ -11,7 +11,8 @@ export type ToolId =
   | 'meme'
   | 'heic'
   | 'svg'
-  | 'gif';
+  | 'gif'
+  | 'screenshot';
 
 export type ToolCategory = 'optimize' | 'edit' | 'convert' | 'create';
 
@@ -50,6 +51,8 @@ export interface Tool {
    * "Coming soon", marked noindex, and left out of the sitemap.
    */
   isAvailable: boolean;
+  /** Marks the most recent tool with a "New" badge on cards and in the header menu. */
+  isNew?: boolean;
 }
 
 export function getTools(locale: Locale = 'en'): readonly Tool[] {
@@ -65,7 +68,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       summary: t('reduceFileSizeKeepTheSameDimensions'),
       description: t('compressJpgPngAndWebpImagesForFree'),
       steps: [
-        { title: t('selectAnImage'), text: t('chooseAJpgPngOrWebpFileFrom') },
+        { title: t('compressStepSelect'), text: t('compressStepSelectText') },
         { title: t('setTheQuality'), text: t('compareTheOriginalAndCompressedFileSizes') },
         { title: t('download'), text: t('saveTheSmallerFileTheDimensionsStayThe') },
       ],
@@ -74,6 +77,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('adjustableQualityWhereTheFormatSupportsIt'),
         t('originalAndCompressedSizeSideBySide'),
         t('originalDimensionsPreservedByDefault'),
+        t('compressBatchFeature'),
       ],
       faq: [
         { question: t('faqCompressQ1'), answer: t('faqCompressA1') },
@@ -146,7 +150,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       summary: t('switchBetweenJpgPngAndWebp'),
       description: t('convertJpgPngAndWebpImagesOnlineFor'),
       steps: [
-        { title: t('selectAnImage'), text: t('chooseAJpgPngOrWebpFileFrom') },
+        { title: t('selectAnImage'), text: t('convertStepSelectText') },
         { title: t('pickAFormat'), text: t('chooseJpgPngOrWebpAsTheOutput') },
         { title: t('download'), text: t('previewTheResultAndSaveTheConvertedFile') },
       ],
@@ -155,6 +159,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('automaticDetectionOfTheOriginalFormat'),
         t('backgroundColorChoiceWhenConvertingTransparentImagesTo'),
         t('previewBeforeDownload'),
+        t('convertBatchFeature'),
       ],
       faq: [
         { question: t('faqConvertQ1'), answer: t('faqConvertA1') },
@@ -336,6 +341,34 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         { question: t('faqGifQ3'), answer: t('faqGifA3') },
       ],
       isAvailable: true,
+    },
+    {
+      id: 'screenshot',
+      category: 'create',
+      name: t('screenshotToolName'),
+      seoTitle: t('screenshotSeoTitle'),
+      shortName: t('screenshotShortName'),
+      path: routes.screenshot,
+      summary: t('screenshotSummary'),
+      description: t('screenshotDescription'),
+      steps: [
+        { title: t('screenshotStepAdd'), text: t('screenshotStepAddText') },
+        { title: t('screenshotStepStyle'), text: t('screenshotStepStyleText') },
+        { title: t('screenshotStepSave'), text: t('screenshotStepSaveText') },
+      ],
+      plannedFeatures: [
+        t('screenshotFeatureBackgrounds'),
+        t('screenshotFeatureFrames'),
+        t('screenshotFeatureSizes'),
+        t('screenshotFeaturePrivacy'),
+      ],
+      faq: [
+        { question: t('faqScreenshotQ1'), answer: t('faqScreenshotA1') },
+        { question: t('faqScreenshotQ2'), answer: t('faqScreenshotA2') },
+        { question: t('faqScreenshotQ3'), answer: t('faqScreenshotA3') },
+      ],
+      isAvailable: true,
+      isNew: true,
     },
   ];
   return localized.map((tool) => ({ ...tool, path: localePath(tool.path, locale) }));

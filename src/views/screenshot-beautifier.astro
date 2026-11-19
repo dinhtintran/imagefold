@@ -1,0 +1,41 @@
+---
+import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
+import { toolMessageKeys } from '../i18n/tool-keys';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import ScreenshotWorkspace from '../components/tool/ScreenshotWorkspace';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+const questions = [
+  ['screenshotWhatIs', 'screenshotWhatIsText'],
+  ['screenshotWhichSize', 'screenshotWhichSizeText'],
+  ['screenshotSharp', 'screenshotSharpText'],
+  ['screenshotLimits', 'screenshotLimitsText'],
+] as const;
+---
+
+<ToolLayout tool={getTool('screenshot', locale)}>
+  <ScreenshotWorkspace
+    client:load
+    locale={locale}
+    messages={getToolMessages(locale, toolMessageKeys.screenshot)}
+  />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">
+      {t('screenshotEnableJavascript')}
+    </p>
+  </noscript>
+  <section slot="details" aria-labelledby="screenshot-help" class="mx-auto max-w-4xl pt-3">
+    <h2 id="screenshot-help" class="text-base font-semibold tracking-tight">
+      {t('screenshotHelpHeading')}
+    </h2>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      {questions.map(([question, answer]) => (
+        <div>
+          <dt class="font-semibold">{t(question)}</dt>
+          <dd class="text-muted mt-2 text-sm leading-6">{t(answer)}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</ToolLayout>

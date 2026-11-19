@@ -195,6 +195,13 @@ export async function loadSvgImage(file: File): Promise<SvgImage> {
   }
 }
 
+/** Draws the SVG at a chosen width, checked against the canvas limits first. */
+export async function renderSvgBitmap(image: SvgImage, width: number) {
+  validateSvgWidth(image, width);
+  const height = svgOutputHeight(image, width);
+  return { bitmap: await renderSvg(image.markup, width, height), width, height };
+}
+
 export async function convertSvg(
   image: SvgImage,
   format: Exclude<ImageFormat, 'image/webp'>,
@@ -202,9 +209,7 @@ export async function convertSvg(
   background: string,
   width: number,
 ) {
-  validateSvgWidth(image, width);
-  const height = svgOutputHeight(image, width);
-  const bitmap = await renderSvg(image.markup, width, height);
+  const { bitmap, height } = await renderSvgBitmap(image, width);
   try {
     return await encodeImage({ bitmap, width, height }, format, quality, background);
   } finally {

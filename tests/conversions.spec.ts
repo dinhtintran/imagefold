@@ -37,7 +37,7 @@ async function source(page: Page, format: string) {
 
 async function open(page: Page, path: string) {
   await page.goto(path);
-  await expect(page.getByRole('button', { name: 'Select image', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeEnabled();
 }
 
 for (const preset of pages) {
@@ -172,7 +172,7 @@ test('conversion pages are linked from the converter, link to each other and sta
   await expect(siblings.getByRole('link', { name: 'PNG to JPG', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Common questions' })).toBeVisible();
   await page.goto('/');
-  await expect(page.locator('section[aria-labelledby=tools-heading] a')).toHaveCount(10);
+  await expect(page.locator('section[aria-labelledby=tools-heading] a')).toHaveCount(11);
   await expect(page.locator('a[href="/png-to-jpg/"]')).toHaveCount(0);
 });
 
@@ -182,7 +182,7 @@ test('French conversion page is translated and its wrong-source link stays in Fr
   await page.goto('/fr/webp-to-jpg/');
   await expect(page.locator('h1')).toHaveText('WebP en JPG');
   await expect(
-    page.getByRole('button', { name: 'Sélectionner une image', exact: true }),
+    page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
   await page.locator('input[type=file]').setInputFiles(await fixture(page, 'image/png', 40, 30));
   const alert = page.getByRole('alert');

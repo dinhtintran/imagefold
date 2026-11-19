@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
+import { crc32 } from 'node:zlib';
 
 export async function fixture(
   page: Page,
@@ -83,4 +84,32 @@ export async function inspectDownload(page: Page, bytes: Buffer, type: string) {
     },
     { data: Array.from(bytes), type },
   );
+}
+
+/** Reads a stored (uncompressed) ZIP and checks every entry's CRC. */
+export function readZip(bytes: Buffer) {
+  const entries: { name: string; data: Buffer }[] = [];
+  let offset = 0;
+  while (bytes.readUInt32LE(offset) === 0x04034b50) {
+    expect(bytes.readUInt16LE(offset + 8)).toBe(0);
+    const crc = bytes.readUInt32LE(offset + 14);
+    const size = bytes.readUInt32LE(offset + 18);
+    const nameLength = bytes.readUInt16LE(offset + 26);
+    const extraLength = bytes.readUInt16LE(offset + 28);
+    const start = offset + 30 + nameLength + extraLength;
+    const name = bytes.subarray(offset + 30, offset + 30 + nameLength).toString('utf8');
+    const data = bytes.subarray(start, start + size);
+    expect(crc32(data) >>> 0, name).toBe(crc);
+    entries.push({ name, data });
+    offset = start + size;
+  }
+  expect(bytes.readUInt32LE(offset)).toBe(0x02014b50);
+  return entries;
+}
+
+export async function downloadZip(page: Page, label = 'Download all (ZIP)') {
+  const pending = page.waitForEvent('download');
+  await page.getByRole('link', { name: label, exact: true }).click();
+  const download = await pending;
+  return { name: download.suggestedFilename(), bytes: await readFile((await download.path())!) };
 }
