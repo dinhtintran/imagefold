@@ -17,7 +17,9 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
-## Screenshot Beautifier (D3-23) — 19/11/2026, local
+## Screenshot Beautifier (D3-23) — 19/11/2026, deployed (`ab44bbd`)
+
+- [x] Chủ dự án yêu cầu commit/deploy (19/11). Commit `c88c2c0` + hai sửa test CI (`5574e78`: WebKit Linux đổi dấu cách trong tên file tải; `ab44bbd`: Firefox CI đôi khi bỏ qua hộp chọn file mở lại sau 0,3 s). [CI main](https://github.com/dinhtintran/imagefold/actions/runs/44495929196): Chromium 278, Firefox 275, WebKit 275 đạt, deploy thành công. Kiểm tra live: beautifier tải PNG Story, nén 3 ảnh ra ZIP, convert 2 ảnh; không lỗi JS. UAT thiết bị thật còn chờ.
 
 - [x] Chủ dự án chuyển nhóm sáng tạo lên trước và chọn D3-23 (19/11), tham khảo shotmesh.com nhưng làm dần. URL `/screenshot-beautifier/` (EN/FR), tool thứ 11, nhóm `create`.
 - [x] Home làm nổi tool mới (19/11, chủ dự án yêu cầu): pill "New" trên tiêu đề, chip 11 tools / không tải lên / miễn phí / không đăng ký trong hero (thay dải bên dưới lưới), khối spotlight trước lưới tool với demo dựng từ mesh preset thật, badge "New" trên thẻ và menu, link nổi bật trên header từ 1280 px. Cờ `isNew` trong `tools.ts`.
@@ -27,7 +29,7 @@
 - [x] Test `tests/screenshot.spec.ts` (6 ca); sitemap 43 URL, Home 11 card.
 - [ ] Commit/deploy khi chủ dự án yêu cầu; chủ dự án duyệt giao diện và chất lượng ảnh.
 
-## Convert mở mọi định dạng — 19/11/2026, local
+## Convert mở mọi định dạng — 19/11/2026, deployed (`ab44bbd`)
 
 - [x] Chủ dự án duyệt gộp (19/11): `/convert-image/` mở JPG, PNG, WebP, HEIC, SVG, GIF, BMP, nhận dạng từ byte đầu file (`src/lib/image/source.ts`, dùng lại decoder của ba tool riêng). Ba trang HEIC/SVG/GIF giữ nguyên cho SEO. Trang PNG→JPG… vẫn chỉ nhận định dạng của mình; file khác được chỉ sang Convert.
 - [x] Ra JPG, PNG hoặc WebP. SVG có chọn 1×/2×/4× và mặc định PNG; GIF động báo chỉ lấy khung đầu; HEIC dùng libheif chỉ khi trình duyệt không tự đọc, link giấy phép trên trang Convert. Menu xoay chỉ có với JPG/PNG/WebP.
@@ -35,7 +37,7 @@
 - [x] Bước 2 (19/11): Convert nhiều ảnh trên `/convert-image/` (không áp cho trang PNG→JPG…, các trang này chỉ sang Convert). Tối đa 20 ảnh / 200 MB, trộn định dạng, một định dạng ra + chất lượng + màu nền; ảnh đã đúng định dạng giữ nguyên; SVG vẽ ở kích thước gốc. Phần danh sách/Dừng/ZIP/thêm ảnh tách thành `BatchWorkspace.tsx` dùng chung với Nén ảnh (`CompressBatch`, `ConvertBatch` chỉ còn thiết lập và xử lý từng file). Thêm 3 ca test.
 - [ ] Commit/deploy khi chủ dự án yêu cầu.
 
-## Nén nhiều ảnh (D2-19/D2-20) — 19/11/2026, local
+## Nén nhiều ảnh (D2-19/D2-20) — 19/11/2026, deployed (`ab44bbd`)
 
 - [x] Chủ dự án chốt D2-19 (19/11): batch chỉ cho Image Compressor; tối đa 20 ảnh / 200 MB mỗi lượt; nằm ngay trong trang `/compress-image/`, không thêm URL. AGENTS.md cập nhật phạm vi; các tool khác vẫn một ảnh.
 - [x] Chọn/kéo thả nhiều file chuyển sang danh sách (`CompressBatch.tsx`): nén lần lượt từng ảnh với một mức chất lượng (PNG không mất dữ liệu), giải phóng bitmap sau mỗi ảnh; trạng thái từng file; lỗi một file không chặn file khác; ảnh không nhỏ hơn giữ nguyên bản gốc như chế độ một ảnh; nút Dừng giữ các ảnh đã xong; đổi chất lượng xoá kết quả và chạy lại.

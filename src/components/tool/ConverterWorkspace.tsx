@@ -186,7 +186,12 @@ function Workspace({ preset }: { preset?: ConversionPreset }) {
       setBatch({
         files,
         id: (batch?.id ?? 0) + 1,
-        settings: startSettings ?? { format: 'image/jpeg', quality: 90, background: '#ffffff' },
+        settings: startSettings ?? {
+          // Like a single image: a batch of JPGs starts on PNG, so nothing is left unchanged.
+          format: files.every((item) => item.type === 'image/jpeg') ? 'image/png' : 'image/jpeg',
+          quality: 90,
+          background: '#ffffff',
+        },
       });
       return;
     }

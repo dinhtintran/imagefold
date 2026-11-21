@@ -193,6 +193,16 @@ test('several images of mixed formats convert to one format and download as a ZI
   expect(outside).toEqual([]);
 });
 
+test('a batch of JPGs starts on PNG, so every image is converted', async ({ page }) => {
+  await open(page);
+  const jpeg = await fixture(page, 'image/jpeg', 64, 48);
+  await page.locator('input[type=file]').setInputFiles([jpeg, { ...jpeg, name: 'second.jpg' }]);
+  await expect(page.getByRole('radio', { name: 'PNG', exact: true })).toBeChecked();
+  await expect(page.locator('p[role=status]')).toContainText('2 of 2 images ready');
+  const names = readZip((await downloadZip(page)).bytes).map((entry) => entry.name);
+  expect(names).toEqual(['holiday.photo-converted.png', 'second-converted.png']);
+});
+
 test('images can be added to a single conversion, keeping the chosen format', async ({ page }) => {
   await open(page);
   await page.locator('input[type=file]').setInputFiles(svg);

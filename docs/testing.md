@@ -8,16 +8,16 @@ Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp 
 - Sửa `CropSelection.tsx`: không huỷ kéo khi resize, đo lại khung ảnh ở mỗi lần di chuyển; chặn cuộn/zoom bằng listener `touchstart`/`touchmove` không passive chỉ trên tay cầm và khung crop.
 - Test mới trong `tests/crop.spec.ts` (Chromium, chạm qua CDP, đổi viewport giữa cú kéo): code cũ lệch 85 px, code mới đạt. Crop/inline rotation/interface: 82 đạt trên Chromium + WebKit. Chưa kiểm tra trên iPhone/Android thật.
 
-## Screenshot Beautifier — local 19/11/2026
+## Screenshot Beautifier — deployed 19/11/2026 (release `ab44bbd`, CI run 44495929196: Chromium 278, Firefox 275, WebKit 275 passed; live check: beautifier download, batch compress ZIP, batch convert)
 
 - `tests/screenshot.spec.ts` (9 ca): cỡ theo nền tảng chia nhóm (Instagram 4 cỡ, Story 1080×1920, chọn Facebook vuông vẫn giữ Facebook, file 1080×1080); chọn nền và bo góc nền trước khi có ảnh (nút Download bị khoá đến khi có ảnh), góc file tải trong suốt, cạnh đúng màu nền; ảnh 400×300 ra 458×358 với lề 8%, góc đúng màu nền đã chọn, tâm đúng màu ảnh, không request ra ngoài; nền Mesh 2 có vệt sáng #ff2d78 đúng tâm trong file tải; cỡ X 1600×900 có thanh tiêu đề macOS ở đúng vị trí và cảnh báo phóng to 2,3×; nền trong suốt giữ alpha 0 ở PNG, thành trắng ở JPG; dán bằng bàn phím và Copy ra clipboard đúng kích thước (chỉ Chromium); FR dịch nhãn và từ chối nhiều file; có trên Home và sitemap.
 
-## Convert mở mọi định dạng — local 19/11/2026
+## Convert mở mọi định dạng — deployed 19/11/2026 (release `ab44bbd`, CI run 44495929196: Chromium 278, Firefox 275, WebKit 275 passed; live check: beautifier download, batch compress ZIP, batch convert)
 
 - `tests/convert-any.spec.ts` (6 ca): HEIC → JPG 320×240 không request ra ngoài, không có menu xoay; SVG 2× → PNG 200×100 giữ alpha; SVG trỏ ảnh ngoài bị từ chối và không tải; GIF động báo 3 khung → JPG 40×30; BMP → PNG 48×32; FR liệt kê đủ định dạng khi file không hỗ trợ; trang PNG→JPG chỉ sang Convert khi nhận SVG.
 - Convert nhiều ảnh (3 ca): HEIC + SVG + GIF + BMP + JPG → JPG, ZIP đúng tên/thứ tự, JPG giữ nguyên byte, kích thước từng ảnh đúng; đổi sang PNG xoá kết quả và chạy lại; thêm ảnh từ chế độ một ảnh giữ định dạng đã chọn; trang PNG→JPG thả nhiều file được chỉ sang Convert. Helper đọc ZIP chuyển vào `tests/image-fixtures.ts`.
 
-## Nén nhiều ảnh — local 19/11/2026
+## Nén nhiều ảnh — deployed 19/11/2026 (release `ab44bbd`, CI run 44495929196: Chromium 278, Firefox 275, WebKit 275 passed; live check: beautifier download, batch compress ZIP, batch convert)
 
 - `tests/compress-batch.spec.ts` (5 ca): JPG + PNG + WebP + file hỏng + file trùng tên → 4/5 sẵn sàng, file hỏng báo lỗi riêng; ZIP đọc lại bằng Node, kiểm CRC từng entry, tên trùng thành " (2)", JPG/WebP giữ kích thước; tải từng file; không request ra ngoài. FR: tiêu đề, trạng thái, tên ZIP/tệp. Dừng giữa chừng giữ ảnh đã xong và ZIP chỉ chứa chúng; đổi chất lượng rồi chạy lại đủ 4. 21 ảnh bị từ chối. Reset quay về ô chọn ảnh.
 - Thêm 2 ca: ô chọn trống hiện giới hạn và input `multiple`; thêm ảnh từ chế độ một ảnh (giữ chất lượng 55%) rồi thêm tiếp vào danh sách, ZIP đủ 4 file theo thứ tự. Test chung đổi nhãn nút sang regex vì Compressor dùng "Select images".
