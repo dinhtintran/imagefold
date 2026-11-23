@@ -58,6 +58,8 @@ for (const locale of ['en', 'fr'] as const) {
   test(`${locale}: 50%, decimals and 200% use source dimensions, not the previous result`, async ({
     page,
   }, info) => {
+    // Five resizes and saved files in one test; Firefox on CI has run past the default 30 s.
+    test.slow();
     await open(page, locale);
     const uploads: string[] = [],
       errors: string[] = [];
