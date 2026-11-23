@@ -3,6 +3,7 @@ title: 'Image file formats explained: JPG, PNG, WebP, AVIF and more'
 seoTitle: 'Image File Formats Explained: Which to Use and Why'
 description: 'A complete guide to image file formats: how JPG, PNG, GIF, WebP, AVIF, HEIC and SVG work, what each is best for, and how to choose, with real size tests.'
 publishedAt: 2026-11-17
+updatedAt: 2026-11-23
 cover: ../../assets/blog/image-formats/cover.png
 coverAlt: 'Imagefold guide cover with the image formats JPG, PNG, WebP, AVIF, GIF, SVG, HEIC and JXL shown as labelled tiles'
 relatedTools: [convert, compress, resize, heic]
@@ -19,6 +20,10 @@ faq:
     answer: 'No. Detail lost when the JPG was saved cannot come back, and the PNG simply stores those same pixels without further loss. The file becomes larger and the picture looks the same. Convert to PNG only when you need transparency or a lossless copy to edit.'
   - question: 'Which image format is best for logos?'
     answer: 'Use SVG when the logo is made of shapes and text, because it stays sharp at every size and is usually tiny. Use PNG with transparency when you need a ready-made bitmap, for example in an email signature or an app that does not accept SVG. Avoid JPG for logos: it cannot be transparent and it smudges sharp edges.'
+  - question: 'What are the most common image file extensions?'
+    answer: 'On the web and on phones you will mostly meet .jpg (also written .jpeg), .png, .gif, .webp, .avif, .heic and .svg. Older and specialist files use .bmp, .tif or .tiff, .ico, and camera RAW extensions such as .cr3, .nef, .arw and .dng. The extensions table on this page lists each one with its format and MIME type.'
+  - question: 'Can I change an image format by renaming the file extension?'
+    answer: 'No. The extension is only a label, and the data inside stays in its original format. A HEIC photo renamed to .jpg is still HEIC, and many apps will refuse to open it. Convert the file instead: a converter decodes the pixels and saves them again in the new format.'
 sources:
   - title: 'Google: WebP compression study (WebP vs JPEG at equal SSIM)'
     url: 'https://developers.google.com/speed/webp/docs/webp_study'
@@ -40,6 +45,10 @@ sources:
     url: 'https://caniuse.com/avif'
   - title: 'Can I use: JPEG XL'
     url: 'https://caniuse.com/jpegxl'
+  - title: 'MDN: Image file type and format guide (extensions and MIME types)'
+    url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types'
+  - title: 'IANA: Image media types registry'
+    url: 'https://www.iana.org/assignments/media-types/media-types.xhtml#image'
 ---
 
 import Figure from '../../components/blog/Figure.astro';
@@ -368,6 +377,28 @@ This table puts the main formats side by side. "First released" is when the form
 | HEIC    | 2017 on iPhone | Lossy                | Yes          | Image sequences   | Storing photos on Apple devices      |
 | SVG     | 2001           | Text (vector)        | Yes          | Via CSS or script | Logos, icons, diagrams               |
 | JPEG XL | 2022           | Lossy or lossless    | Full alpha   | Yes               | Future archives, progressive loading |
+
+## Common image file extensions
+
+The extension is the label at the end of a file name, such as `.jpg`. It tells your computer which app should open the file, but the format itself is set by the data inside. This table lists the extensions you are most likely to meet, with the MIME type that browsers and servers use for each format.
+
+| Extension                | Format        | MIME type                |
+| ------------------------ | ------------- | ------------------------ |
+| .jpg, .jpeg, .jpe, .jfif | JPEG          | image/jpeg               |
+| .png                     | PNG           | image/png                |
+| .apng, .png              | Animated PNG  | image/apng               |
+| .gif                     | GIF           | image/gif                |
+| .webp                    | WebP          | image/webp               |
+| .avif                    | AVIF          | image/avif               |
+| .heic, .heif             | HEIC and HEIF | image/heic, image/heif   |
+| .svg                     | SVG           | image/svg+xml            |
+| .jxl                     | JPEG XL       | image/jxl                |
+| .bmp                     | BMP           | image/bmp                |
+| .tif, .tiff              | TIFF          | image/tiff               |
+| .ico                     | ICO           | image/vnd.microsoft.icon |
+| .cr3, .nef, .arw, .dng   | Camera RAW    | None registered          |
+
+**Renaming a file does not convert it.** Changing `photo.heic` to `photo.jpg` only changes the label: the data is still HEIC, so many apps refuse to open it or show an error. To change the format, convert the file, for example with [HEIC to JPG](/heic-to-jpg/) or the [image converter](/convert-image/). The converter identifies a file from its first bytes, not from its name.
 
 ## What our tests show
 

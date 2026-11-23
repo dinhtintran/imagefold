@@ -1,0 +1,58 @@
+{
+  "generator": {
+    "sharp": "0.35.5",
+    "libvips": "8.18.7",
+    "jpegQuality": 85
+  },
+  "photo": {
+    "width": 3072,
+    "height": 3072,
+    "originalBytes": 7757745
+  },
+  "steps": [
+    {
+      "width": 3072,
+      "height": 3072,
+      "bytes": 1163927
+    },
+    {
+      "width": 2048,
+      "height": 2048,
+      "bytes": 503545
+    },
+    {
+      "width": 1536,
+      "height": 1536,
+      "bytes": 279843
+    },
+    {
+      "width": 1080,
+      "height": 1080,
+      "bytes": 143962
+    },
+    {
+      "width": 768,
+      "height": 768,
+      "bytes": 77451
+    }
+  ],
+  "versus": {
+    "viewWidth": 1080,
+    "resized": {
+      "quality": 85,
+      "bytes": 143962,
+      "psnr": 36.6
+    },
+    "compressed": {
+      "quality": 16,
+      "bytes": 138708,
+      "psnr": 34.7
+    }
+  },
+  "crop": {
+    "left": 560,
+    "top": 250,
+    "width": 170,
+    "height": 170
+  }
+}

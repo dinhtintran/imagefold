@@ -110,6 +110,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         { question: t('faqResizeQ1'), answer: t('faqResizeA1') },
         { question: t('faqResizeQ2'), answer: t('faqResizeA2') },
         { question: t('faqResizeQ3'), answer: t('faqResizeA3') },
+        { question: t('faqResizeQ4'), answer: t('faqResizeA4') },
       ],
       isAvailable: true,
     },

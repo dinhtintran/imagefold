@@ -14,7 +14,7 @@ function Workspace() {
   const { t } = useToolLocale();
   const source = useMemo<FormatSource<HeicImage>>(
     () => ({
-      accept: 'image/heic,image/heif,.heic,.heif',
+      accept: 'image/heic,image/heif,.heic,.heif,.hif',
       formatsHint: t('heicFormatsHint'),
       readingStatus: t('heicDecodingOnYourDevice'),
       load: loadHeicImage,

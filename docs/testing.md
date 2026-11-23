@@ -2,6 +2,12 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## SEO theo Search Console, `.hif` và bài blog 3 — 23/11/2026
+
+- `tests/heic.spec.ts`: ca mới, ô chọn file nhận `.hif`; HEIC đổi tên `camera.HIF` (không có MIME type) chuyển ra `camera.jpg` 320×240.
+- `tests/blog.spec.ts`: ca mới cho `/blog/reduce-image-pixel-size/` (một H1, tiêu đề ≤ 65 ký tự, canonical; năm dung lượng và bản nén q16 hiện đúng trên trang, kể cả các số FAQ lặp lại; dung lượng giảm dần theo cỡ; bản nén không lớn hơn bản resize và PSNR thấp hơn; link tool trả 200; BlogPosting/FAQPage/BreadcrumbList). Thẻ "Latest guide" ở Home giờ là bài này; `lastmod` của bài định dạng ảnh lấy `updatedAt` 23/11.
+- Local: blog, HEIC, Resize, Resize %, SEO content, Convert, Home: Chromium + WebKit 117 đạt. Firefox không khởi động được trên máy này (57 ca lỗi khởi chạy trình duyệt), chạy trên CI.
+
 ## Sửa kéo khung Crop trên điện thoại — local 18/11/2026
 
 - Lỗi chủ dự án báo: trên điện thoại không kéo/đổi cỡ được khung crop. Nguyên nhân tái hiện được: thao tác kéo bị huỷ khi cửa sổ đổi kích thước (thanh địa chỉ mobile ẩn/hiện); ngoài ra trình duyệt trong app có thể bỏ qua `touch-action` và cuộn trang thay vì kéo.

@@ -68,7 +68,8 @@ export const imageErrorMessages = {
   meme_add_caption: 'Add a top or bottom caption first.',
   meme_template_unavailable:
     'This template could not be loaded. Try again or choose your own image.',
-  heic_unsupported_file: 'This file is not a HEIC or HEIF photo. Choose a .heic or .heif file.',
+  heic_unsupported_file:
+    'This file is not a HEIC or HEIF photo. Choose a .heic, .heif or .hif file.',
   heic_decode_failed:
     'This HEIC photo could not be decoded. It may be damaged or use an unsupported encoding. Try another photo.',
   heic_decoder_unavailable: 'The HEIC decoder could not load. Check your connection and try again.',

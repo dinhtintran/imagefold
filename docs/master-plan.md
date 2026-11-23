@@ -17,6 +17,16 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## SEO theo Search Console, `.hif` và bài blog 3 — 23/11/2026
+
+Dữ liệu Search Console 11–21/11 (khoảng 150 lượt hiển thị, 3 click): Google thử bài blog HEIC cho các từ khoá "heic to jpg" (vị trí ~81) thay vì trang tool; Resize đứng 18–30 cho nhóm "reduce pixels"; bài định dạng ảnh đứng 67–99 cho "image file extensions/types".
+
+- [x] HEIC: tiêu đề "HEIC to JPG Converter — iPhone Photos to JPG or PNG", mô tả nhắc Windows/Mac (EN + FR); trang tool EN link sang bài hướng dẫn HEIC (bản FR không có vì blog chỉ có tiếng Anh).
+- [x] Resize: thêm FAQ "How do I reduce the pixels of an image?" và mô tả có "reduce their pixel size" (EN + FR).
+- [x] Bài "Image file formats": mục "Common image file extensions" (13 dòng đuôi file, định dạng, MIME type; đối chiếu MDN và danh sách IANA, thêm hai nguồn), đoạn "đổi tên không phải chuyển đổi", 2 câu FAQ, `updatedAt` 23/11.
+- [x] Chủ dự án yêu cầu nhận `.hif` (ảnh HEIF từ máy ảnh): HEIC to JPG và Convert thêm `.hif` vào ô chọn file; nhận diện vẫn theo byte đầu file. Chưa thử file `.hif` thật từ máy ảnh (thường là HEVC 10-bit; libheif có thể không giải mã được một số file, khi đó tool báo lỗi thật).
+- [x] Bài blog 3 `/blog/reduce-image-pixel-size/` "How to reduce the pixel size of an image (and shrink the file)": pixel và DPI, cách giảm pixel bằng Resize, dung lượng theo 5 cỡ, thử nghiệm resize so với nén cùng dung lượng (ảnh cắt phóng 2×), bảng chọn cỡ, lỗi thường gặp, FAQ 6 câu, 5 nguồn. Số liệu từ `scripts/generate-blog-reduce-pixels.mjs`: ảnh NASA public domain 3072×3072 tải từ Wikimedia Commons bằng curl, sharp JPG q85; 1536 px = 273 KiB (−76%), 1080 px = 141 KiB (−88%); cùng ~140 KiB, bản resize PSNR 36,6 dB, bản nén q16 34,7 dB. Script chụp tool Resize trên site live và tạo ảnh bìa.
+
 ## Screenshot Beautifier (D3-23) — 19/11/2026, deployed (`ab44bbd`)
 
 - [x] Chủ dự án yêu cầu commit/deploy (19/11). Commit `c88c2c0` + hai sửa test CI (`5574e78`: WebKit Linux đổi dấu cách trong tên file tải; `ab44bbd`: Firefox CI đôi khi bỏ qua hộp chọn file mở lại sau 0,3 s). [CI main](https://github.com/dinhtintran/imagefold/actions/runs/44495929196): Chromium 278, Firefox 275, WebKit 275 đạt, deploy thành công. Kiểm tra live: beautifier tải PNG Story, nén 3 ảnh ra ZIP, convert 2 ảnh; không lỗi JS. UAT thiết bị thật còn chờ.

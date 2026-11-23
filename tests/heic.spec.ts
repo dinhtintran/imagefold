@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { Buffer } from 'node:buffer';
+import { readFile } from 'node:fs/promises';
 import { fixture, downloadImage, inspectDownload } from './image-fixtures';
 
 const sample = 'tests/fixtures/sample.heic';
@@ -30,6 +31,23 @@ for (const [locale, path, select, convert, download] of [
     expect(uploads).toEqual([]);
   });
 }
+
+test('a camera .hif file is offered by the picker and converts like HEIC', async ({ page }) => {
+  await page.goto('/heic-to-jpg/');
+  await expect(page.locator('input[type=file]')).toHaveAttribute('accept', /\.hif/);
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'camera.HIF',
+    mimeType: '',
+    buffer: await readFile(sample),
+  });
+  await page.getByRole('button', { name: 'Convert to JPG', exact: true }).click();
+  const { bytes, name } = await downloadImage(page, 'Download JPG');
+  expect(name).toBe('camera.jpg');
+  expect(await inspectDownload(page, bytes, 'image/jpeg')).toMatchObject({
+    width: 320,
+    height: 240,
+  });
+});
 
 test('PNG output keeps the dimensions and changing settings clears the old download', async ({
   page,

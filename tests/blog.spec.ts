@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import measurements from '../src/assets/blog/image-formats/measurements.json' with { type: 'json' };
 import heicMeasurements from '../src/assets/blog/heic-to-jpg/measurements.json' with { type: 'json' };
+import pixelMeasurements from '../src/assets/blog/reduce-pixels/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -224,10 +225,9 @@ test('Blog is linked from the English header, footer and Home but not shown in F
   ).toHaveAttribute('href', '/blog/');
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
-  await expect(latest.getByRole('link', { name: /How to convert HEIC to JPG/ })).toHaveAttribute(
-    'href',
-    '/blog/heic-to-jpg/',
-  );
+  await expect(
+    latest.getByRole('link', { name: /How to reduce the pixel size of an image/ }),
+  ).toHaveAttribute('href', '/blog/reduce-image-pixel-size/');
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
   await expect(page.getByText('Dernier guide')).toHaveCount(0);
@@ -236,7 +236,8 @@ test('Blog is linked from the English header, footer and Home but not shown in F
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).toContain(
-    '<loc>https://imagefold.site/blog/image-file-formats/</loc><lastmod>2026-11-17T00:00:00.000Z</lastmod>',
+    // The article's updatedAt date, which replaces its publishedAt date once set.
+    '<loc>https://imagefold.site/blog/image-file-formats/</loc><lastmod>2026-11-23T00:00:00.000Z</lastmod>',
   );
   expect(sitemap).toContain('<loc>https://imagefold.site/blog/</loc>');
   const llms = await (await request.get('/llms.txt')).text();
@@ -276,6 +277,39 @@ test('HEIC guide: measured sizes, official sources, working tool links and its o
     ]),
   );
   for (const href of ['/heic-to-jpg/', '/compress-image/', '/resize-image/'])
+    expect((await request.get(href)).status(), href).toBe(200);
+  const graph = (await jsonLd(page)).map((item) => item['@type']);
+  expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  expect(errors).toEqual([]);
+});
+
+test('pixel size guide: measured sizes, the resize-versus-compress test and working links', async ({
+  page,
+  request,
+}) => {
+  const pixelPost = '/blog/reduce-image-pixel-size/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(pixelPost);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    `https://imagefold.site${pixelPost}`,
+  );
+  const text = await page.locator('article').innerText();
+  const { steps, versus } = pixelMeasurements;
+  // The FAQ repeats three of these sizes as plain text, so they are checked here too.
+  for (const value of [...steps.map((step) => step.bytes), versus.compressed.bytes])
+    expect(text, `missing ${kib(value)}`).toContain(kib(value));
+  for (const score of [versus.resized.psnr, versus.compressed.psnr])
+    expect(text).toContain(`${score} dB`);
+  // The article's claims depend on these relationships staying true.
+  for (let index = 1; index < steps.length; index++)
+    expect(steps[index]!.bytes).toBeLessThan(steps[index - 1]!.bytes);
+  expect(versus.compressed.bytes).toBeLessThanOrEqual(versus.resized.bytes);
+  expect(versus.resized.psnr).toBeGreaterThan(versus.compressed.psnr);
+  for (const href of ['/resize-image/', '/compress-image/', '/crop-image/'])
     expect((await request.get(href)).status(), href).toBe(200);
   const graph = (await jsonLd(page)).map((item) => item['@type']);
   expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));

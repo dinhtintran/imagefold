@@ -1,0 +1,206 @@
+---
+title: 'How to reduce the pixel size of an image (and shrink the file)'
+seoTitle: 'How to Reduce Image Pixel Size (and Shrink the File)'
+description: 'Reduce the pixels of a photo by width, height or percentage, see how much smaller the file gets, and why resizing beats heavy compression. Measured.'
+publishedAt: 2026-11-23
+cover: ../../assets/blog/reduce-pixels/cover.png
+coverAlt: 'Imagefold guide cover showing a 3072 pixel frame with a 1536 pixel frame inside it, titled How to reduce the pixel size of an image'
+relatedTools: [resize, compress, crop]
+faq:
+  - question: 'How do I reduce the pixels of an image without losing quality?'
+    answer: 'Resize it to the size it will actually be shown at, not smaller, and keep the aspect ratio locked. You remove pixels the screen could not display anyway, so the picture looks the same where people see it. Start from the original file, and save at a high quality, around 85 to 90 percent for JPG.'
+  - question: 'Does reducing the pixels make the file smaller?'
+    answer: 'Yes, roughly in proportion to the pixel count. Halving the width and height leaves a quarter of the pixels. In our test, a 3072 × 3072 photo saved as JPG at quality 85 fell from 1.11 MiB to 273 KiB at 1536 × 1536, and to 141 KiB at 1080 × 1080.'
+  - question: 'What is the difference between pixel size and DPI?'
+    answer: 'Pixel size is how many dots the image has, such as 3072 × 3072. DPI or PPI is only a note in the file that tells a printer how many of those dots to fit in an inch. Changing the DPI does not remove any pixels or make the file smaller; resizing does.'
+  - question: 'Can I make the file smaller without changing the pixel size?'
+    answer: 'Yes. Compress the image instead: a lower JPG or WebP quality keeps the same width and height but stores less detail. If the image is much larger than where it will be shown, resizing first gives a better-looking result at the same file size.'
+  - question: 'Can I get the pixels back by making the image bigger again?'
+    answer: 'No. Enlarging adds new pixels by guessing between the old ones, so the picture gets bigger but not sharper. Keep the original file and always resize from it, rather than enlarging a copy you already reduced.'
+  - question: 'Is it safe to resize photos online?'
+    answer: 'It depends on the site. Many online resizers upload your photo to their server. Imagefold resizes on your own device, in the browser, and never uploads the file. It also does not copy EXIF metadata such as the location into the resized copy.'
+sources:
+  - title: 'Chrome for Developers: Lighthouse, Properly size images'
+    url: 'https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images'
+  - title: 'MDN: Responsive images (higher-resolution images for high-density screens)'
+    url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images'
+  - title: 'web.dev: Serve images with correct dimensions'
+    url: 'https://web.dev/articles/serve-images-with-correct-dimensions'
+  - title: 'sharp: resize API (the library used for the measurements)'
+    url: 'https://sharp.pixelplumbing.com/api-resize'
+  - title: 'Wikimedia Commons: Bruce McCandless II during EVA in 1984 (NASA, public domain)'
+    url: 'https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg'
+---
+
+import Figure from '../../components/blog/Figure.astro';
+import Compare from '../../components/blog/Compare.astro';
+import SizeBars from '../../components/blog/SizeBars.astro';
+import Callout from '../../components/blog/Callout.astro';
+import UseCases from '../../components/blog/UseCases.astro';
+import { kib, percentSmaller } from '../../lib/blog';
+import m from '../../assets/blog/reduce-pixels/measurements.json';
+import toolShot from '../../assets/blog/reduce-pixels/resize-tool.png';
+import detailResized from '../../assets/blog/reduce-pixels/detail-resized.png';
+import detailCompressed from '../../assets/blog/reduce-pixels/detail-compressed.png';
+
+export const s = m.steps;
+export const v = m.versus;
+export const full = s[0];
+export const half = s[2];
+export const view = s[3];
+export const megapixels = (step) => ((step.width * step.height) / 1e6).toFixed(1);
+export const share = (step) =>
+  Math.round(((step.width * step.height) / (full.width * full.height)) * 100);
+
+A photo straight from a phone or camera has millions of pixels. That is great for printing or cropping, but it makes the file heavy: upload forms reject it, emails crawl, and web pages load slowly. Most of the time nobody will ever see all those pixels, because the screen showing the photo is far smaller.
+
+Reducing the pixel size fixes that. You make the image narrower and shorter, the file shrinks with it, and at the size people actually look at, the picture is just as sharp. This guide shows how to do it, how much smaller the file gets, and how to pick the right size. The numbers come from a real {m.photo.width} × {m.photo.height} pixel photo, not from estimates.
+
+## The short answer
+
+Pick the size from where the image is going, then resize once from the original.
+
+<UseCases
+  items={[
+    {
+      scenario: 'An image for a web page',
+      formats: ['Display width × 2'],
+      why: 'Use the widest size the page shows it at, doubled for high-density screens. Anything larger is downloaded and thrown away.',
+    },
+    {
+      scenario: 'A form with a size limit',
+      formats: ['The stated maximum'],
+      why: 'Type the largest width or height the form allows, with the aspect ratio locked, so the photo is accepted first time.',
+    },
+    {
+      scenario: 'Email, chat or a quick share',
+      formats: ['Percentage'],
+      why: 'Scale to 50 or 25 percent. The file becomes a fraction of the size and still fills a phone or laptop screen.',
+    },
+    {
+      scenario: 'Printing',
+      formats: ['Keep the pixels'],
+      why: 'Print needs many more pixels than a screen. Keep the original, or ask the print service how many pixels it needs.',
+    },
+  ]}
+/>
+
+## Pixels, file size and DPI: what actually changes
+
+An image is a grid of coloured dots called pixels. Its pixel size, also called its dimensions or resolution, is the number of dots across and down, such as {m.photo.width} × {m.photo.height}. Multiply the two and you get the total: our test photo has {megapixels(full)} million pixels.
+
+The total is what drives the file size, and it shrinks faster than you might expect. Halving the width and the height does not halve the pixels, it leaves a **quarter** of them: {half.width} × {half.height} is {megapixels(half)} million pixels. Every pixel the file no longer has to store is a saving.
+
+<Callout title="DPI does not change the pixels" kind="tip">
+  DPI or PPI (dots or pixels per inch) is only a note inside the file for printers. Changing it from
+  300 to 72 leaves every pixel in place and the file the same size. To make the image smaller,
+  change its width and height.
+</Callout>
+
+## How to reduce the pixels of an image in your browser
+
+This works on Windows, Mac, Linux, Chromebooks and phones, with JPG, PNG and WebP files.
+
+1. Open [Resize image](/resize-image/) on Imagefold.
+2. Choose a photo, or drop it onto the page.
+3. Pick **By pixels** and type a smaller width or height. Keep **Lock aspect ratio** on, and the other side is calculated for you, so nothing is stretched.
+4. Or pick **By percentage** and type a value below 100. At 50 percent both sides are halved.
+5. Check the output dimensions, then select **Resize image** and **Download resized image**.
+
+<Figure
+  src={toolShot}
+  alt={`The Imagefold Resize tool scaling a ${m.photo.width} by ${m.photo.height} pixel JPG photo of an astronaut to 50 percent, with the output shown as ${half.width} by ${half.height} pixels and a Download resized image button`}
+/>
+
+The photo never leaves your device: it is resized in your browser, and no file is uploaded to a server. The resized copy keeps the original's orientation but not its EXIF metadata, so the location and camera details stay behind.
+
+## How much smaller does the file get?
+
+We took a public-domain NASA photo of astronaut Bruce McCandless II at its full {m.photo.width} × {m.photo.height} pixels, resized it to four smaller widths, and saved every copy as JPG at the same quality, {m.generator.jpegQuality}. Only the pixel count changes between the bars.
+
+<SizeBars
+  items={s.map((step, index) => ({
+    label: `${step.width} × ${step.height}`,
+    note: index === 0 ? 'full size' : `${share(step)}% of the pixels`,
+    bytes: step.bytes,
+    highlight: step.width === view.width,
+  }))}
+>
+  File size of the same photo saved as JPG at quality {m.generator.jpegQuality}. Percentages show
+  how much smaller each copy is than the full-size one.
+</SizeBars>
+
+- **The file shrinks almost in step with the pixels.** At {half.width} × {half.height} the photo keeps {share(half)} percent of its pixels, and the file fell from {kib(full.bytes)} to {kib(half.bytes)}, {percentSmaller(half.bytes, full.bytes)} percent smaller.
+- **Sized for the screen, it is a fraction of the original.** At {view.width} × {view.height}, a typical width for a photo shown on a web page, the file was {kib(view.bytes)}: {percentSmaller(view.bytes, full.bytes)} percent smaller than the full-size JPG.
+- **The original download was much larger still.** The file from Wikimedia Commons is {kib(m.photo.originalBytes)}, because it is saved at a very high quality. Re-saving it at quality {m.generator.jpegQuality} accounts for part of the drop, which is why every bar above uses the same quality.
+
+This is one photo, and a busier picture or a different quality gives different sizes. The pattern holds, though: fewer pixels, a smaller file.
+
+## Resize or compress: which gives a better picture?
+
+There are two ways to make an image file smaller. You can **resize** it, keeping fewer pixels, or **compress** it, keeping every pixel but storing each one with less detail. When a photo is far larger than the place it will be shown, resizing wins.
+
+To test this, we made two files of about the same size and compared them at {v.viewWidth} pixels wide, the size a reader would see:
+
+- **Resized:** {v.viewWidth} pixels wide at quality {v.resized.quality}, {kib(v.resized.bytes)}.
+- **Compressed:** still {m.photo.width} pixels wide, with the quality lowered until the file was no larger, which took quality {v.compressed.quality}: {kib(v.compressed.bytes)}.
+
+<Compare
+  items={[
+    {
+      src: detailResized,
+      alt: 'Close-up of the astronaut’s chest strap and NASA logo from the resized copy, with clean edges and smooth colours',
+      label: 'Resized',
+      note: `${v.viewWidth} px · quality ${v.resized.quality} · ${kib(v.resized.bytes)}`,
+    },
+    {
+      src: detailCompressed,
+      alt: 'The same close-up from the heavily compressed full-size copy, with softer edges and blotchy colour on the strap and logo',
+      label: 'Compressed',
+      note: `${m.photo.width} px · quality ${v.compressed.quality} · ${kib(v.compressed.bytes)}`,
+    },
+  ]}
+>
+  The same detail from both files, shown at {v.viewWidth} pixels wide and enlarged 2× so the
+  difference is visible. Look at the edges of the strap and the red NASA logo.
+</Compare>
+
+Measured against the original photo at the same viewing size, the resized copy scored {v.resized.psnr} dB and the compressed one {v.compressed.psnr} dB on PSNR, a similarity score where higher means closer to the original. The compressed file spent its bytes on pixels nobody sees at that size, and had to drop detail everywhere to fit.
+
+<Callout title="Resize first, then compress" kind="note">
+  Reduce the pixels to the size you need, then lower the quality only if the file is still too big.
+  Doing it in that order gives the sharpest picture for the bytes. Imagefold's [image
+  compressor](/compress-image/) handles the second step.
+</Callout>
+
+## Which pixel size should you choose?
+
+There is no single right size; it depends on where the image ends up.
+
+| Where the image goes | Pixel size to aim for                                              | Why                                                                                         |
+| -------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| A web page or blog   | The widest size it is shown at, about twice that for sharp screens | High-density screens draw each CSS pixel with two or more device pixels, so they need more. |
+| An upload form       | The maximum width, height or file size the form states             | Larger files are rejected or shrunk by the site anyway.                                     |
+| Social media         | The size the platform recommends in its help pages                 | Platforms resize what you upload, so a huge file only makes the upload slower.              |
+| Email or chat        | 50 percent or less of a phone photo                                | Still fills a screen, and the message stays light.                                          |
+| Printing             | Print width in inches × the PPI your printer asks for              | Print needs far more pixels than a screen, so do not reduce photos meant for print.         |
+
+For websites, the numbers come from how browsers work. MDN's guide to [responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images) explains that a screen with two device pixels per CSS pixel needs an image twice as wide to look sharp. Going further than that is waste: Google's Lighthouse audit, [Properly size images](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images), flags images that are bigger than the size they are rendered at, counting the device pixel ratio, because the extra bytes are wasted and slow the page down.
+
+## Mistakes to avoid
+
+- **Enlarging a reduced copy.** Making an image bigger invents pixels by blending the old ones, so it gets larger without getting sharper. Always go back to the original.
+- **Stretching the picture.** Typing a new width and height without the aspect ratio lock squashes or stretches faces and text. Lock the ratio, or [crop](/crop-image/) first if you need a different shape.
+- **Resizing again and again.** Each time you save a JPG it loses a little detail. Resize from the original once, at the final size, instead of shrinking a copy of a copy.
+- **Changing only the DPI.** It does not remove pixels, so the file stays the same size.
+- **Going too small for text.** Screenshots and graphics with small text blur quickly. Reduce them less, and keep them as PNG.
+
+## Key takeaways
+
+- Pixel size is the width × height in pixels. Halving both sides leaves a quarter of the pixels.
+- In our test, the file shrank almost in step with the pixels: {kib(full.bytes)} at full size, {kib(half.bytes)} at half the width, {kib(view.bytes)} at {view.width} pixels wide.
+- Resize to where the image will be shown, about twice the display width for sharp screens on websites, and never enlarge a reduced copy.
+- At the same file size, a resized photo looked better than a full-size one compressed to fit.
+- DPI is a printing note; it does not change the pixels or the file size.
+
+To shrink a file further without changing its pixels, read how formats compare in [Image file formats explained](/blog/image-file-formats/), or use the [image compressor](/compress-image/).

@@ -12,7 +12,7 @@ import {
 import { defaultSvgWidth, loadSvgImage, renderSvgBitmap, type SvgImage } from './svg';
 
 export const anyImageAccept =
-  'image/jpeg,image/png,image/webp,image/heic,image/heif,image/svg+xml,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.heic,.heif,.svg,.gif,.bmp';
+  'image/jpeg,image/png,image/webp,image/heic,image/heif,image/svg+xml,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.heic,.heif,.hif,.svg,.gif,.bmp';
 
 export interface SourceImage {
   /** Shown to people: JPG, PNG, WebP, HEIC, SVG, GIF or BMP. */
