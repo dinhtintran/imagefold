@@ -4,6 +4,7 @@ import { toolMessageKeys } from '../i18n/tool-keys';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
 const conversion = getConversion('pngToJpg', locale);
+import ConversionDetails from '../components/tool/ConversionDetails.astro';
 import ConverterWorkspace from '../components/tool/ConverterWorkspace';
 import { getConversion } from '../config/conversions';
 import { getTool } from '../config/tools';
@@ -22,4 +23,5 @@ import ToolLayout from '../layouts/ToolLayout.astro';
       {t('enableJavascriptToConvertImagesInYourBrowser')}
     </p>
   </noscript>
+  <ConversionDetails slot="details" conversionId="pngToJpg" locale={locale} />
 </ToolLayout>

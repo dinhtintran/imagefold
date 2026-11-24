@@ -1,0 +1,50 @@
+---
+import type { ConversionId } from '../../config/conversions';
+import type { Locale } from '../../config/locales';
+import { getTranslator } from '../../i18n/server';
+
+interface Props {
+  conversionId: ConversionId;
+  locale: Locale;
+}
+const { conversionId, locale } = Astro.props;
+const t = getTranslator(locale);
+// Each conversion page has the same message keys under its own prefix.
+const text = (suffix: string) => t(`${conversionId}${suffix}` as Parameters<typeof t>[0]);
+const items = [1, 2, 3, 4].map((n) => ({ term: text(`AboutQ${n}`), detail: text(`AboutA${n}`) }));
+// The formats guide section for the format that is new to most people on each page.
+const guideSection: Record<ConversionId, string> = {
+  pngToJpg: 'png',
+  webpToPng: 'webp',
+  webpToJpg: 'webp',
+  jpgToWebp: 'webp',
+};
+const headingId = `${conversionId}-help`;
+---
+
+<section aria-labelledby={headingId} class="mx-auto max-w-4xl pt-3">
+  <h2 id={headingId} class="text-base font-semibold tracking-tight">
+    {text('AboutHeading')}
+  </h2>
+  <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+    {items.map((item) => (
+      <div>
+        <dt class="font-semibold">{item.term}</dt>
+        <dd class="text-muted mt-2 text-sm leading-6">{item.detail}</dd>
+      </div>
+    ))}
+  </dl>
+  {
+    // Articles are written in English only, so French pages do not link to the guide.
+    locale === 'en' && (
+      <p class="mt-6 text-sm leading-6">
+        <a
+          href={`/blog/image-file-formats/#${guideSection[conversionId]}`}
+          class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+        >
+          {text('Guide')}
+        </a>
+      </p>
+    )
+  }
+</section>
