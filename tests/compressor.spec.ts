@@ -500,6 +500,27 @@ test('comparison divider follows pointer dragging, clamps at edges and supports 
       touchBounds.y + touchBounds.height / 2,
     );
     await expect(touchDivider).toHaveAttribute('aria-valuenow', '75');
+    // The strip around the divider must not hand a drag to page scrolling.
+    await expect(mobile.getByTestId('comparison-handle')).toHaveCSS('touch-action', 'none');
+    if (browserName === 'chromium') {
+      // A real thumb drifts down a little before it moves sideways. With pan-y alone the
+      // browser took that drag as a scroll and the divider stopped after a few pixels.
+      const cdp = await context.newCDPSession(mobile);
+      const startX = touchBounds.x + touchBounds.width * 0.75;
+      const y = touchBounds.y + touchBounds.height / 2;
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number, dy = 0) =>
+        cdp.send('Input.dispatchTouchEvent', {
+          type,
+          touchPoints: x === undefined ? [] : [{ x, y: y + dy }],
+        });
+      await touch('touchStart', startX);
+      await touch('touchMove', startX - 2, 6);
+      await touch('touchMove', startX - 4, 12);
+      for (let step = 1; step <= 10; step++)
+        await touch('touchMove', startX - 4 - step * touchBounds.width * 0.05, 14);
+      await touch('touchEnd');
+      expect(Number(await touchDivider.getAttribute('aria-valuenow'))).toBeLessThanOrEqual(26);
+    }
     expect(
       await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);

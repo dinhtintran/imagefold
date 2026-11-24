@@ -140,12 +140,18 @@ export default function ImagePreview({
               }}
               onKeyDown={moveWithKeyboard}
             >
+              {/* On phones a thumb rarely moves perfectly sideways, and pan-y lets the browser
+                  claim a slightly vertical drag as a page scroll. A strip around the divider
+                  turns scrolling off so a drag that starts there always moves it; the rest of
+                  the image still scrolls the page. */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-surface shadow-[0_0_0_1px_rgb(17_26_46/0.3)]"
+                data-testid="comparison-handle"
+                className="absolute inset-y-0 w-14 -translate-x-1/2 touch-none"
                 style={{ left: `${position}%` }}
               >
-                <span className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink bg-ink text-surface shadow-lift">
+                <span className="pointer-events-none absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-surface shadow-[0_0_0_1px_rgb(17_26_46/0.3)]" />
+                <span className="pointer-events-none absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink bg-ink text-surface shadow-lift">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"

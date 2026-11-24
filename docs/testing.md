@@ -2,10 +2,18 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Sửa kéo thanh so sánh trước/sau trên điện thoại — local 24/11/2026
+
+- Lỗi chủ dự án gặp khi test Compressor trên điện thoại: thanh so sánh không kéo được. Tái hiện trên Pixel 7 giả lập (live): kéo thẳng ngang chạy 50 → 76, nhưng kéo hơi lệch xuống trước (như ngón cái thật) chỉ tới 53 vì `touch-pan-y` để trình duyệt nhận cử chỉ thành cuộn trang và hủy pointer.
+- Sửa `ImagePreview.tsx` (dùng chung Compressor, Converter, bốn trang cặp chuyển đổi, HEIC/SVG/GIF): dải rộng 56 px quanh đường chia là `touch-action: none`, phần còn lại của ảnh vẫn cuộn trang và chạm để nhảy vạch.
+- `tests/compressor.spec.ts`: ca thanh so sánh kiểm tra dải có `touch-action: none` (Chromium + WebKit) và, trên Chromium, kéo touch thật qua CDP lệch 14 px xuống trước khi sang ngang phải đưa vạch về ≤ 26%. Local: compressor, converter, conversions, HEIC: Chromium + WebKit 99 đạt, 3 bỏ qua. Cần thử lại trên điện thoại thật sau deploy.
+
 ## SEO theo Search Console, `.hif` và bài blog 3 — 23/11/2026
 
 - `tests/heic.spec.ts`: ca mới, ô chọn file nhận `.hif`; HEIC đổi tên `camera.HIF` (không có MIME type) chuyển ra `camera.jpg` 320×240.
 - `tests/blog.spec.ts`: ca mới cho `/blog/reduce-image-pixel-size/` (một H1, tiêu đề ≤ 65 ký tự, canonical; năm dung lượng và bản nén q16 hiện đúng trên trang, kể cả các số FAQ lặp lại; dung lượng giảm dần theo cỡ; bản nén không lớn hơn bản resize và PSNR thấp hơn; link tool trả 200; BlogPosting/FAQPage/BreadcrumbList). Thẻ "Latest guide" ở Home giờ là bài này; `lastmod` của bài định dạng ảnh lấy `updatedAt` 23/11.
+- `tests/conversions.spec.ts`: ca mới, bốn trang cặp chuyển đổi đều có mục "About converting …" 4 ý với tiêu đề khác nhau; link hướng dẫn trỏ tới `/blog/image-file-formats/` và anchor có thật; trang FR có 4 ý nhưng không link blog. Local: conversions, SEO content, blog, localization: Chromium + WebKit 83 đạt, 1 bỏ qua; ca mới đạt trên cả hai.
+- `tests/resize-percentage.spec.ts`: ca 50%/thập phân/200% đánh dấu `test.slow()` sau khi Firefox CI một lần vượt 30 s.
 - Local: blog, HEIC, Resize, Resize %, SEO content, Convert, Home: Chromium + WebKit 117 đạt. Firefox không khởi động được trên máy này (57 ca lỗi khởi chạy trình duyệt), chạy trên CI.
 
 ## Sửa kéo khung Crop trên điện thoại — local 18/11/2026
