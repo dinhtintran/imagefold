@@ -17,7 +17,7 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
-## Xem và xoá metadata (D2-05 + D2-06) — 25/11/2026, local
+## Xem và xoá metadata (D2-05 + D2-06) — deployed 25/11/2026 (`88cbfd4`)
 
 Chủ dự án gộp D2-05 (xoá metadata) và D2-06 (xem EXIF) thành một tool, làm trước nhóm sáng tạo. Tool thứ 12, `/remove-metadata/` và `/fr/remove-metadata/`, nhóm Edit.
 

@@ -2,7 +2,9 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
-## Kiểm tra trên điện thoại giả lập và spotlight metadata — 25/11/2026
+## Kiểm tra trên điện thoại giả lập và spotlight metadata — deployed 25/11/2026 (`88cbfd4`)
+
+- Release qua CI local: lần 1 Firefox trượt ca cũ "reset khi đang nén" của Compressor (cú bấm Reset rơi đúng lúc kết quả nén hiện ra, không liên quan thay đổi); chạy lại: Chromium 298, Firefox 285, WebKit 295 đạt, 28 phút. Wrangler version `9cf73f6c-6d58-4e56-a9b1-4224dca255d9`. Live trên iPhone 13/Pixel 7 giả lập: 15 trang (gồm `/remove-metadata/`) trả 200, không lỗi JS, không cuộn ngang, nút chọn ảnh bật.
 
 Chủ dự án báo mấy hôm trước vào site trên điện thoại "không tương thích gì hết", nhưng chưa nói rõ máy, trình duyệt hay màn hình nào lỗi.
 
@@ -12,7 +14,7 @@ Chủ dự án báo mấy hôm trước vào site trên điện thoại "không 
 - `isNew` chuyển sang Remove metadata; spotlight có chữ và demo riêng (ảnh minh hoạ phẳng, ba dòng EXIF bị gạch, "Pixels unchanged"). Đã xem ở 320 px. FAQ Home sửa câu "All ten tools" thành không ghi số, nêu cả Compressor và Converter xử lý tối đa 20 ảnh.
 - Chưa có kết quả trên điện thoại thật; giả lập không tái hiện giới hạn bộ nhớ canvas của iOS Safari, trình duyệt trong app hay iOS cũ.
 
-## Xem và xoá metadata — local 25/11/2026
+## Xem và xoá metadata — deployed 25/11/2026 (`88cbfd4`)
 
 - `tests/metadata.spec.ts` (fixture do sharp tạo, file tải về cũng kiểm bằng sharp): JPG có EXIF máy ảnh/ngày/GPS, XMP, ICC P3, Orientation 6, comment và dữ liệu sau EOI: giao diện hiện máy ảnh, ngày kèm múi giờ, thông số, toạ độ, cảnh báo vị trí; bản sạch không còn XMP/IPTC, EXIF ≤ 32 byte chỉ có Orientation 6, ICC giữ nguyên, không còn chuỗi Apple/Jane Doe/comment/dữ liệu thừa, kết thúc bằng FFD9, pixel giải mã giống hệt, dung lượng nhỏ hơn; bảng mọi trường có GPSLatitude và XMP; không có request ngoài GET, không lỗi trang. PNG: tEXt/tIME/iTXt bị bỏ, iCCP còn, eXIf chỉ còn hướng xoay, các chunk IDAT giống từng byte. WebP: không còn EXIF/XMP, kích thước RIFF đúng, pixel giống hệt. EXIF hỏng: vẫn liệt kê và xoá được (bắt được lỗi: EXIF không đọc được trường nào từng bị coi là "chỉ có orientation"). Ảnh không metadata: "Nothing to remove". GIF bị từ chối. Trang FR và tên file `-sans-metadonnees`.
 - Số tool trên Home 11 → 12 (`interface`, `conversions`, `seo-content`), sitemap 44 → 46 URL (`localization`); Home "Which image tool should I use?" có link tool mới.
