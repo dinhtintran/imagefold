@@ -17,6 +17,19 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## Xem và xoá metadata (D2-05 + D2-06) — 25/11/2026, local
+
+Chủ dự án gộp D2-05 (xoá metadata) và D2-06 (xem EXIF) thành một tool, làm trước nhóm sáng tạo. Tool thứ 12, `/remove-metadata/` và `/fr/remove-metadata/`, nhóm Edit.
+
+- [x] Đọc metadata không dùng thư viện (`src/lib/image/exif.ts`, `metadata.ts`): EXIF (IFD0, Exif, GPS, Interop, IFD1/thumbnail), XMP, IPTC, profile màu (tên từ thẻ `desc`), comment JPG, tEXt/zTXt/iTXt/tIME của PNG, khối APP lạ, dữ liệu sau điểm kết thúc ảnh (ví dụ video của motion photo), MPF. Mọi offset được kiểm biên, mỗi IFD đọc một lần.
+- [x] Hiển thị: cảnh báo khi có GPS; máy ảnh, ống kính, ngày chụp (kèm múi giờ chỉ khi file có), thông số, vị trí (độ thập phân, độ cao), serial, chủ máy, tác giả, bản quyền, mô tả, phần mềm, ngày sửa, thumbnail; danh sách khối metadata; bảng mọi trường EXIF và nội dung XMP trong mục mở rộng. Không gửi vị trí ra bản đồ hay dịch vụ nào.
+- [x] Xoá không encode lại: JPG/PNG/WebP chỉ chép lại dữ liệu ảnh, bỏ các khối metadata, nên pixel giữ nguyên. Giữ profile màu và ghi lại một EXIF tối thiểu chỉ có Orientation khi ảnh có xoay. File sạch được đọc lại; còn khối nào cần xoá thì không cho tải.
+- [x] Một ảnh JPG/PNG/WebP tĩnh mỗi lần, giới hạn như các tool khác; HEIC hướng dẫn dùng HEIC to JPG. Tên file `-no-metadata` / `-sans-metadonnees`.
+- [x] `tests/metadata.spec.ts`, kiểm bằng sharp độc lập: JPG có EXIF/GPS/XMP/ICC/comment/dữ liệu thừa, PNG có tEXt/tIME/eXIf/iTXt, WebP có EXIF/XMP, EXIF hỏng, ảnh không có metadata, GIF bị từ chối, trang FR.
+- [x] Chủ dự án duyệt deploy và chuyển `isNew` sang tool này (25/11); spotlight Home có chữ và demo mới cho metadata.
+- [x] Kiểm tra điện thoại giả lập cho chín tool và Home (`tests/mobile.spec.ts`); menu popover header được ẩn trên trình duyệt không hỗ trợ popover. Xem testing.
+- [ ] Chưa thử ảnh thật từ iPhone/Android/máy ảnh.
+
 ## SEO theo Search Console, `.hif` và bài blog 3 — 23/11/2026
 
 Dữ liệu Search Console 11–21/11 (khoảng 150 lượt hiển thị, 3 click): Google thử bài blog HEIC cho các từ khoá "heic to jpg" (vị trí ~81) thay vì trang tool; Resize đứng 18–30 cho nhóm "reduce pixels"; bài định dạng ảnh đứng 67–99 cho "image file extensions/types".

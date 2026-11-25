@@ -46,6 +46,6 @@ export const messageParameters = {
   screenshotSolidColor: ['color'],
   screenshotEnlarged: ['scale'],
   homeToolCount: ['count'],
-  spotlightBackgrounds: ['count'],
-  spotlightSizes: ['count'],
+  metaKeptList: ['items'],
+  metaAllFields: ['count'],
 } as const;

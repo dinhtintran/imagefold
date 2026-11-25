@@ -134,6 +134,13 @@ const linkClass =
 </header>
 
 <style>
+  /* Without popover support (iOS before 17) the menu would stay on screen as an invisible
+     layer over the page and swallow taps, so hide it there; All tools still links to every tool. */
+  @supports not selector(:popover-open) {
+    .more-tools {
+      display: none;
+    }
+  }
   /* The menu fades down from the header; closing reverses it. */
   @media (prefers-reduced-motion: no-preference) {
     .more-tools {

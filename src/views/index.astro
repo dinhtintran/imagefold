@@ -16,14 +16,19 @@ const latestPost =
 const newTool = tools.find((tool) => tool.isNew && tool.isAvailable);
 const availableCount = tools.filter((tool) => tool.isAvailable).length;
 const check = 'm5 12 4 4L19 6';
-// The demo is drawn in the tool's X post shape; its label is that real preset.
-const xPost = sizePresets.find((size) => size.id === 'x')!;
-const demoSize = `${xPost.width} × ${xPost.height} · X`;
+// The spotlight copy and demo describe the metadata tool; replace both when `isNew` moves.
 const spotlightFeatures = [
-  t('spotlightBackgrounds', { count: gradientPresets.length + meshPresets.length }),
-  t('spotlightFrames'),
-  t('spotlightSizes', { count: sizePresets.length }),
-  t('spotlightPaste'),
+  t('spotlightLocation'),
+  t('spotlightBlocks'),
+  t('spotlightLossless'),
+  t('spotlightFormats'),
+];
+// Example values in the shape the tool shows them (they match the test fixture).
+const demoFile = 'IMG_2041.jpg';
+const demoFacts = [
+  { label: t('metaCamera'), value: 'Apple iPhone 15 Pro' },
+  { label: t('metaDateTaken'), value: '2026-11-20 14:30:05' },
+  { label: t('metaLocation'), value: '10.775000, 106.686667' },
 ];
 const categories = [
   { id: 'all', label: t('categoryAll') },
@@ -34,8 +39,6 @@ const categories = [
 ];
 import PostCard from '../components/blog/PostCard.astro';
 import ToolIcon from '../components/ui/ToolIcon.astro';
-import { sizePresets, trafficLights } from '../lib/image/screenshot';
-import { gradientPresets, meshCss, meshPresets } from '../lib/image/screenshot-backgrounds';
 import ToolCard from '../components/ui/ToolCard.astro';
 import { getTools } from '../config/tools';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -156,7 +159,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               href={newTool.path}
               class="bg-accent text-surface hover:bg-accent-strong mt-8 inline-flex min-h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors"
             >
-              {t('screenshotHomeHeading')}
+              {t('metadataHomeHeading')}
               <svg
                 class="size-4"
                 viewBox="0 0 24 24"
@@ -171,54 +174,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </svg>
             </a>
           </div>
-          {/* A live-looking example built from the tool's own presets, not a stock image. */}
-          <div role="img" aria-label={t('spotlightDemoLabel')} class="relative px-3 py-4 sm:px-6">
+          {/* An example of what the tool shows, drawn with flat shapes rather than a stock photo. */}
+          <div role="img" aria-label={t('spotlightDemoLabel')} class="relative sm:px-4">
             <div
               aria-hidden="true"
-              class="spot-card absolute inset-x-10 inset-y-6 -rotate-[7deg] rounded-2xl shadow-lg sm:inset-x-16"
-              style={`background:${meshCss(meshPresets[5]!)}`}
+              class="spot-card border-line bg-canvas absolute inset-x-6 inset-y-4 -rotate-[4deg] rounded-2xl border sm:inset-x-10"
             />
             <div
               aria-hidden="true"
-              class="spot-card absolute inset-x-10 inset-y-6 rotate-[6deg] rounded-2xl shadow-lg sm:inset-x-16"
-              style={`background:${meshCss(meshPresets[1]!)}`}
-            />
-            <div
-              aria-hidden="true"
-              class="relative aspect-video rounded-2xl p-[7%] shadow-xl"
-              style={`background:${meshCss(meshPresets[0]!)}`}
+              class="border-line bg-surface relative grid gap-4 rounded-2xl border p-4 shadow-xl sm:grid-cols-[0.85fr_1.15fr] sm:items-center sm:p-5"
             >
-              <div class="bg-surface flex size-full flex-col overflow-hidden rounded-lg shadow-2xl">
-                <div class="border-line bg-canvas flex h-5 shrink-0 items-center gap-1.5 border-b px-2.5 sm:h-6">
-                  {trafficLights.map((color) => (
-                    <span class="size-2 rounded-full" style={`background:${color}`} />
-                  ))}
-                </div>
-                <div class="grid min-h-0 flex-1 grid-cols-[1fr_3fr] gap-3 p-3">
-                  <div class="bg-canvas space-y-1.5 rounded-md p-2">
-                    <div class="bg-accent h-1.5 w-3/4 rounded-full" />
-                    <div class="bg-line h-1.5 w-full rounded-full" />
-                    <div class="bg-line h-1.5 w-2/3 rounded-full" />
-                    <div class="bg-line h-1.5 w-5/6 rounded-full" />
-                  </div>
-                  <div class="flex min-h-0 flex-col gap-2">
-                    <div class="bg-ink h-2 w-1/3 rounded-full" />
-                    <div class="grid grid-cols-3 gap-2">
-                      <div class="border-line h-7 rounded-md border" />
-                      <div class="border-line h-7 rounded-md border" />
-                      <div class="bg-accent-soft h-7 rounded-md" />
-                    </div>
-                    <div class="border-line flex min-h-0 flex-1 items-end gap-1.5 rounded-md border p-2">
-                      {[40, 65, 50, 80, 60, 95, 75].map((height) => (
-                        <div class="bg-accent/80 flex-1 rounded-sm" style={`height:${height}%`} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
+              <div class="bg-accent-soft relative aspect-[4/3] overflow-hidden rounded-xl">
+                <span class="bg-accent absolute top-[16%] right-[18%] aspect-square w-[16%] rounded-full" />
+                <span class="bg-ink/70 absolute -bottom-[42%] -left-[12%] aspect-square w-[60%] rotate-45 rounded-2xl" />
+                <span class="bg-ink absolute -right-[8%] -bottom-[48%] aspect-square w-[56%] rotate-45 rounded-2xl" />
+                <span class="bg-surface text-ink absolute top-2 left-2 rounded-md px-1.5 py-0.5 font-mono text-[0.6875rem] shadow-sm">
+                  {demoFile}
+                </span>
               </div>
-              <span class="bg-surface text-ink absolute right-3 bottom-3 rounded-md px-2 py-1 font-mono text-[0.6875rem] shadow-sm">
-                {demoSize}
-              </span>
+              <dl class="min-w-0 space-y-2.5">
+                {demoFacts.map((fact) => (
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <dt class="text-muted text-xs">{fact.label}</dt>
+                      <dd class="text-muted decoration-accent truncate text-sm font-medium line-through decoration-2">
+                        {fact.value}
+                      </dd>
+                    </div>
+                    <span class="bg-accent-soft text-accent shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold">
+                      {t('spotlightRemoved')}
+                    </span>
+                  </div>
+                ))}
+                <div class="border-line text-ink flex items-center gap-2 border-t pt-2.5 text-sm font-semibold">
+                  <svg
+                    class="bg-accent text-surface size-5 shrink-0 rounded-full p-1"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d={check} />
+                  </svg>
+                  {t('spotlightPixels')}
+                </div>
+              </dl>
             </div>
           </div>
         </section>
@@ -419,6 +421,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </dt>
             <dd class="text-muted mt-1">{t('screenshotHomeDescription')}</dd>
           </div>
+          <div>
+            <dt class="font-semibold">
+              <a
+                class="hover:text-accent underline underline-offset-4"
+                href={localePath('/remove-metadata/', locale)}
+              >
+                {t('metadataHomeHeading')}
+              </a>
+            </dt>
+            <dd class="text-muted mt-1">{t('metadataHomeDescription')}</dd>
+          </div>
         </dl>
       </details>
 
@@ -528,11 +541,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .spot-card {
       transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .group\/spot:hover .spot-card:first-child {
-      transform: rotate(-10deg) translateX(-1rem);
-    }
-    .group\/spot:hover .spot-card:nth-child(2) {
-      transform: rotate(9deg) translateX(1rem);
+    .group\/spot:hover .spot-card {
+      transform: rotate(-7deg) translateX(-0.75rem);
     }
   }
   .tools-section:has(input[value='optimize']:checked) li:not([data-category='optimize']),

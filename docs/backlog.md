@@ -349,19 +349,21 @@ Phụ thuộc Cropper và Converter.
 
 ##### D2-05 — Xoá metadata / EXIF
 
+**25/11/2026:** gộp với D2-06 thành tool `/remove-metadata/` (local, xem master plan). Bản thật xoá không encode lại, nên pixel giữ nguyên; chưa deploy, chưa thử ảnh thật từ thiết bị.
+
 Phụ thuộc decode/encode. Bản đầu mô tả đúng là xuất lại ảnh qua pipeline, có thể đổi chất lượng/màu; không tuyên bố xoá dấu nhận dạng nằm trong pixel.
 
-- [ ] Chốt loại metadata sẽ loại bỏ và cách kiểm chứng; preview hướng ảnh đúng sau khi bỏ EXIF orientation.
-- [ ] Hiển thị ảnh hưởng tới chất lượng, profile màu và dung lượng; không quảng bá như thao tác giữ nguyên byte/pixel nếu không đúng.
-- [ ] Hoàn thành khi bộ đọc metadata độc lập xác minh không còn các trường đã cam kết, đặc biệt GPS; file vẫn mở/hướng đúng và pass checklist chung.
+- [x] Chốt loại metadata sẽ loại bỏ và cách kiểm chứng; preview hướng ảnh đúng sau khi bỏ EXIF orientation.
+- [x] Hiển thị ảnh hưởng tới chất lượng, profile màu và dung lượng; không quảng bá như thao tác giữ nguyên byte/pixel nếu không đúng.
+- [x] Hoàn thành khi bộ đọc metadata độc lập xác minh không còn các trường đã cam kết, đặc biệt GPS; file vẫn mở/hướng đúng và pass checklist chung.
 
 ##### D2-06 — Xem EXIF và thông tin ảnh
 
 Phụ thuộc bộ đọc metadata được đánh giá giấy phép/dung lượng; đọc file gốc, không file đã encode lại.
 
-- [ ] Hiển thị kích thước, dung lượng, định dạng và trường EXIF có thật; không có dữ liệu thì ghi rõ, không suy đoán ngày chụp.
-- [ ] Phân biệt DateTimeOriginal, múi giờ khi có, GPS và ngày sửa file; hiển thị văn bản an toàn, không render HTML từ metadata.
-- [ ] Hoàn thành khi ảnh có/không EXIF và metadata hỏng được xử lý đúng, không gửi GPS ra dịch vụ ngoài và pass checklist chung.
+- [x] Hiển thị kích thước, dung lượng, định dạng và trường EXIF có thật; không có dữ liệu thì ghi rõ, không suy đoán ngày chụp.
+- [x] Phân biệt DateTimeOriginal, múi giờ khi có, GPS và ngày sửa file; hiển thị văn bản an toàn, không render HTML từ metadata.
+- [x] Hoàn thành khi ảnh có/không EXIF và metadata hỏng được xử lý đúng, không gửi GPS ra dịch vụ ngoài và pass checklist chung.
 
 #### 2C — Kích thước theo mục đích
 

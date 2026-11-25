@@ -12,7 +12,8 @@ export type ToolId =
   | 'heic'
   | 'svg'
   | 'gif'
-  | 'screenshot';
+  | 'screenshot'
+  | 'metadata';
 
 export type ToolCategory = 'optimize' | 'edit' | 'convert' | 'create';
 
@@ -367,6 +368,33 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         { question: t('faqScreenshotQ1'), answer: t('faqScreenshotA1') },
         { question: t('faqScreenshotQ2'), answer: t('faqScreenshotA2') },
         { question: t('faqScreenshotQ3'), answer: t('faqScreenshotA3') },
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'metadata',
+      category: 'edit',
+      name: t('metadataToolName'),
+      seoTitle: t('metadataSeoTitle'),
+      shortName: t('metadataShortName'),
+      path: routes.metadata,
+      summary: t('metadataSummary'),
+      description: t('metadataDescription'),
+      steps: [
+        { title: t('metadataStepSelectTitle'), text: t('metadataStepSelectText') },
+        { title: t('metadataStepReviewTitle'), text: t('metadataStepReviewText') },
+        { title: t('download'), text: t('metadataStepSaveText') },
+      ],
+      plannedFeatures: [
+        t('metadataFeatureView'),
+        t('metadataFeatureLossless'),
+        t('metadataFeatureKeeps'),
+        t('metadataFeaturePrivate'),
+      ],
+      faq: [
+        { question: t('faqMetadataQ1'), answer: t('faqMetadataA1') },
+        { question: t('faqMetadataQ2'), answer: t('faqMetadataA2') },
+        { question: t('faqMetadataQ3'), answer: t('faqMetadataA3') },
       ],
       isAvailable: true,
       isNew: true,

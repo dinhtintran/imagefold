@@ -2,9 +2,25 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Kiểm tra trên điện thoại giả lập và spotlight metadata — 25/11/2026
+
+Chủ dự án báo mấy hôm trước vào site trên điện thoại "không tương thích gì hết", nhưng chưa nói rõ máy, trình duyệt hay màn hình nào lỗi.
+
+- Site live trên iPhone 13 (WebKit) và Pixel 7 (Chromium) giả lập, 15 trang: tất cả trả 200, không lỗi JS, không cuộn ngang, nút chọn ảnh bật được. Lỗi 404 duy nhất là beacon `/cdn-cgi/rum/` của Cloudflare, không ảnh hưởng trang.
+- Rà bundle: CSS Tailwind v4 cần Safari 16.4+; menu "More tools" trên header dùng popover (Safari 17+). Trên trình duyệt không hỗ trợ popover, menu sẽ là một lớp trong suốt cố định trên trang và chặn chạm. Đã ẩn bằng `@supports not selector(:popover-open)`; điện thoại vẫn dùng nút All tools.
+- `tests/mobile.spec.ts` mới (Chromium + WebKit; Firefox không giả lập mobile được): màn 390 px có cảm ứng, thao tác bằng tap, ảnh 4032×3024 có EXIF Orientation 6 và GPS. Compress, Resize, Crop, Convert, Rotate, Watermark, Meme, Metadata và Screenshot đều chạy hết luồng tới file tải về, không cuộn ngang ở 390/320 px, không lỗi trang. Spotlight Home dẫn tới tool metadata, menu header bị ẩn trên điện thoại. Local: 20 đạt.
+- `isNew` chuyển sang Remove metadata; spotlight có chữ và demo riêng (ảnh minh hoạ phẳng, ba dòng EXIF bị gạch, "Pixels unchanged"). Đã xem ở 320 px. FAQ Home sửa câu "All ten tools" thành không ghi số, nêu cả Compressor và Converter xử lý tối đa 20 ảnh.
+- Chưa có kết quả trên điện thoại thật; giả lập không tái hiện giới hạn bộ nhớ canvas của iOS Safari, trình duyệt trong app hay iOS cũ.
+
+## Xem và xoá metadata — local 25/11/2026
+
+- `tests/metadata.spec.ts` (fixture do sharp tạo, file tải về cũng kiểm bằng sharp): JPG có EXIF máy ảnh/ngày/GPS, XMP, ICC P3, Orientation 6, comment và dữ liệu sau EOI: giao diện hiện máy ảnh, ngày kèm múi giờ, thông số, toạ độ, cảnh báo vị trí; bản sạch không còn XMP/IPTC, EXIF ≤ 32 byte chỉ có Orientation 6, ICC giữ nguyên, không còn chuỗi Apple/Jane Doe/comment/dữ liệu thừa, kết thúc bằng FFD9, pixel giải mã giống hệt, dung lượng nhỏ hơn; bảng mọi trường có GPSLatitude và XMP; không có request ngoài GET, không lỗi trang. PNG: tEXt/tIME/iTXt bị bỏ, iCCP còn, eXIf chỉ còn hướng xoay, các chunk IDAT giống từng byte. WebP: không còn EXIF/XMP, kích thước RIFF đúng, pixel giống hệt. EXIF hỏng: vẫn liệt kê và xoá được (bắt được lỗi: EXIF không đọc được trường nào từng bị coi là "chỉ có orientation"). Ảnh không metadata: "Nothing to remove". GIF bị từ chối. Trang FR và tên file `-sans-metadonnees`.
+- Số tool trên Home 11 → 12 (`interface`, `conversions`, `seo-content`), sitemap 44 → 46 URL (`localization`); Home "Which image tool should I use?" có link tool mới.
+- Local: metadata Chromium + WebKit 12 đạt; seo-content, interface, home, localization, conversions đạt trên Chromium (và seo/interface/home trên WebKit). Thử bằng Node trên fixture sharp: JPG/PNG/WebP đều bỏ hết metadata, giữ ICC và Orientation, pixel giống hệt.
+
 ## CI local — 25/11/2026
 
-- Release đầu tiên bằng CI local: `d3eda8a` (gồm thanh so sánh lần 2), Chromium 282, Firefox 279, WebKit 279 đạt, 23 phút; deploy Wrangler version `1eca3bab-22b8-4446-927f-ab17b54d61b6`, đẩy lên `main` không kích hoạt GitHub Actions. Hai lần chạy trước bị chặn bởi timeout WebKit: đã cho test 60 s trong CI local và sửa ca ảnh blog (ảnh lazy bị bỏ sót được chuyển sang tải ngay). Live (Pixel 7 giả lập): kéo ngang có rung từ ngoài vạch 50 → 91; vuốt dọc cuộn trang 151 px, vạch đứng yên. Chờ thử trên điện thoại thật.
+- Release đầu tiên bằng CI local: `d3eda8a` (gồm thanh so sánh lần 2), Chromium 282, Firefox 279, WebKit 279 đạt, 23 phút; deploy Wrangler version `1eca3bab-22b8-4446-927f-ab17b54d61b6`, đẩy lên `main` không kích hoạt GitHub Actions. Hai lần chạy trước bị chặn bởi timeout WebKit: đã cho test 60 s trong CI local và sửa ca ảnh blog (ảnh lazy bị bỏ sót được chuyển sang tải ngay). Live (Pixel 7 giả lập): kéo ngang có rung từ ngoài vạch 50 → 91; vuốt dọc cuộn trang 151 px, vạch đứng yên. 25/11/2026: chủ dự án xác nhận trên điện thoại thật đã kéo được thanh so sánh.
 - GitHub Actions hết 2.000 phút/tháng của repo private (mỗi release ~115 phút: develop + main, 3 trình duyệt). `scripts/local-ci.sh` chạy cùng kiểm tra trên máy: `pnpm validate`, rồi Chromium, Firefox, WebKit song song trong container Linux (image Playwright đúng phiên bản + Node `.nvmrc` + pnpm ghim), mỗi container clone `HEAD` đủ lịch sử, 1 worker; `--deploy` chỉ deploy khi cả ba đạt. Firefox chạy được trong container dù không mở được trên macOS 27 ("Could not find profile folder").
 - Lần chạy thử trên `9c99743` (24 phút): Chromium 281 đạt, Firefox 277, WebKit 277; chỉ `meme.spec.ts` "captions are baked into full PNG output" quá 30 s (ba lần chuyển ~1 triệu giá trị pixel mất 6–11 s mỗi lần khi ba container chạy cùng lúc). Đã thêm `test.slow()` cho ca đó.
 

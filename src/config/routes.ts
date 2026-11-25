@@ -16,6 +16,7 @@ export const routes = {
   svg: '/svg-to-png/',
   gif: '/gif-to-jpg/',
   screenshot: '/screenshot-beautifier/',
+  metadata: '/remove-metadata/',
   pngToJpg: '/png-to-jpg/',
   webpToPng: '/webp-to-png/',
   webpToJpg: '/webp-to-jpg/',

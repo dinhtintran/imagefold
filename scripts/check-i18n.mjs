@@ -77,6 +77,7 @@ const tools = [
   'Svg',
   'Gif',
   'Screenshot',
+  'Metadata',
 ];
 function keysFor(name) {
   const file = `src/components/tool/${name}.tsx`;
