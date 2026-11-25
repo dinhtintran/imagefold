@@ -17,7 +17,11 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
-## Notes app mockup (D3-47) — local 25/11/2026, chưa deploy
+## Tiếng Tây Ban Nha — local 26/11/2026, chưa deploy
+
+Chủ dự án tạm dừng làm tool để thêm tiếng Tây Ban Nha (`/es/`) làm ngôn ngữ thứ ba; chi tiết và checklist ở [kế hoạch ngôn ngữ](language-plan.md#tiếng-tây-ban-nha-es--local-26112026-chưa-deploy). Progress Card (D3-48) chờ chủ dự án giao lại.
+
+## Notes app mockup (D3-47) — commit `2cfc255` 25/11/2026, chưa deploy
 
 Chủ dự án chọn App Mockup làm tool tiếp theo của nhóm sáng tạo và duyệt phạm vi bản đầu ngày 25/11. Tool thứ 13, `/notes-app-mockup/` và `/fr/notes-app-mockup/`, nhóm Create.
 

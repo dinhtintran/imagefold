@@ -166,7 +166,7 @@ function Workspace() {
 
   function filename(output: OutputFormat) {
     const base = shot!.file.name.replace(/\.[^.]*$/, '') || 'screenshot';
-    return `${base}-${locale === 'fr' ? 'embellie' : 'beautified'}.${output === 'image/png' ? 'png' : 'jpg'}`;
+    return `${base}-${t('fileSuffixBeautified')}.${output === 'image/png' ? 'png' : 'jpg'}`;
   }
 
   async function download() {

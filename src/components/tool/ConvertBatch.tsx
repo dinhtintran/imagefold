@@ -47,7 +47,7 @@ export default function ConvertBatch({ files, settings: start, supported, action
       const { blob } = await convertSourceImage(image, format, quality, background);
       return {
         blob,
-        name: convertedFilename(file.name, format, locale === 'fr' ? 'convertie' : 'converted'),
+        name: convertedFilename(file.name, format, t('fileSuffixConverted')),
         kept: false,
         note: `${image.label} → ${formatLabel(format)}`,
       };
@@ -67,7 +67,7 @@ export default function ConvertBatch({ files, settings: start, supported, action
         start: t('convertBatchStart', { count: files.length, format: formatLabel(format) }),
         working: t('converting'),
         outputTotal: t('converted'),
-        zipName: locale === 'fr' ? 'imagefold-converties.zip' : 'imagefold-converted.zip',
+        zipName: t('zipNameConverted'),
         details: t('convertBatchDetails'),
         statusLabel: t('conversionStatus'),
       }}

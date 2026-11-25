@@ -1281,5 +1281,14 @@
   "mockupTooLong": "It wraps to more than {max} lines. Shorten it or split it into two images.",
   "mockupSmallText": "At this size the note text is only about {size} px tall. Choose Fit or a taller size, or shorten the note.",
   "mockupTypeFirst": "Type a title or a note to download the image.",
-  "mockupStatus": "Mockup status"
+  "mockupStatus": "Mockup status",
+  "fileSuffixCompressed": "compressed",
+  "fileSuffixRotated": "rotated",
+  "fileSuffixConverted": "converted",
+  "fileSuffixCropped": "cropped",
+  "fileSuffixWatermarked": "watermarked",
+  "fileSuffixBeautified": "beautified",
+  "fileNameMockup": "note-mockup",
+  "zipNameCompressed": "imagefold-compressed.zip",
+  "zipNameConverted": "imagefold-converted.zip"
 }

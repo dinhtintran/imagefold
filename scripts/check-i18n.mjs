@@ -3,30 +3,13 @@ import console from 'node:console';
 import fs from 'node:fs';
 import ts from 'typescript';
 const en = JSON.parse(fs.readFileSync('src/i18n/en.json', 'utf8'));
-const fr = JSON.parse(fs.readFileSync('src/i18n/fr.json', 'utf8'));
+const translations = {
+  fr: JSON.parse(fs.readFileSync('src/i18n/fr.json', 'utf8')),
+  es: JSON.parse(fs.readFileSync('src/i18n/es.json', 'utf8')),
+};
 const issues = [];
-// These words/product names have the same spelling in both languages.
-// Requested meme titles keep their established names in both locales for recognition/search.
-const identicalAllowed = new Set([
-  'contact',
-  'logo',
-  'position',
-  'cloudflareWebAnalytics',
-  'facebook',
-  'heicShortName',
-  'svgShortName',
-  'gifShortName',
-  'mockupBody',
-  'screenshotAuto',
-  'screenshotTransparent',
-  'screenshotSizePortrait',
-  'screenshotSizeWide',
-  'screenshotSizeFourK',
-  'screenshotSizeStory',
-  'screenshotSizeStoryReels',
-  'formatConvertOutputSize',
-  'blogNavLabel',
-  'blogGuideLabel',
+// Requested meme titles keep their established English names in every locale for recognition/search.
+const memeTitles = [
   'memeTemplateDrakeHotlineBling',
   'memeTemplateTwoButtons',
   'memeTemplateDistractedBoyfriend',
@@ -53,17 +36,70 @@ const identicalAllowed = new Set([
   'memeTemplateTheyReTheSamePicture',
   'memeTemplateExpandingBrain',
   'memeTemplateThisIsWhereIDPutMyTrophyIfIHadOne',
-]);
+];
+// These words and product names are spelled the same as in English in that language.
+const identicalAllowed = {
+  fr: new Set([
+    ...memeTitles,
+    'contact',
+    'logo',
+    'position',
+    'cloudflareWebAnalytics',
+    'facebook',
+    'heicShortName',
+    'svgShortName',
+    'gifShortName',
+    'mockupBody',
+    'screenshotAuto',
+    'screenshotTransparent',
+    'screenshotSizePortrait',
+    'screenshotSizeWide',
+    'screenshotSizeFourK',
+    'screenshotSizeStory',
+    'screenshotSizeStoryReels',
+    'formatConvertOutputSize',
+    'blogNavLabel',
+    'blogGuideLabel',
+  ]),
+  es: new Set([
+    ...memeTitles,
+    'legal',
+    'original',
+    'horizontal',
+    'vertical',
+    'color',
+    'error404',
+    'cloudflareWebAnalytics',
+    'memeShortName',
+    'memeRegionLabel',
+    'facebook',
+    'heicShortName',
+    'svgShortName',
+    'gifShortName',
+    'blogNavLabel',
+    'formatConvertOutputSize',
+    'screenshotSizeGeneral',
+    'screenshotSizeFourK',
+    'screenshotSizePin',
+    'screenshotSizeWide',
+    'screenshotAuto',
+    'metaSoftware',
+  ]),
+};
 const parameters = (s) =>
   [...s.matchAll(/\{(\w+)\}/g)]
     .map((m) => m[1])
     .sort()
     .join(',');
-for (const key of new Set([...Object.keys(en), ...Object.keys(fr)])) {
-  if (!en[key]?.trim() || !fr[key]?.trim()) issues.push(`Missing translation: ${key}`);
-  else if (en[key] === fr[key] && !identicalAllowed.has(key))
-    issues.push(`Unreviewed identical translation: ${key}`);
-  else if (parameters(en[key]) !== parameters(fr[key])) issues.push(`Parameter mismatch: ${key}`);
+for (const [code, messages] of Object.entries(translations)) {
+  for (const key of new Set([...Object.keys(en), ...Object.keys(messages)])) {
+    if (!en[key]?.trim() || !messages[key]?.trim())
+      issues.push(`Missing ${code} translation: ${key}`);
+    else if (en[key] === messages[key] && !identicalAllowed[code].has(key))
+      issues.push(`Unreviewed identical ${code} translation: ${key}`);
+    else if (parameters(en[key]) !== parameters(messages[key]))
+      issues.push(`Parameter mismatch in ${code}: ${key}`);
+  }
 }
 const shared = ['ImageFileWorkspace', 'ImagePreview', 'ImageOrientationMenu', 'FileDetails'];
 const tools = [
@@ -228,5 +264,5 @@ if (issues.length) {
   process.exitCode = 1;
 } else
   console.log(
-    `i18n: ${Object.keys(en).length} matching EN/FR messages; ${tools.length} scoped tool dictionaries.`,
+    `i18n: ${Object.keys(en).length} messages matching in EN, ${Object.keys(translations).join(', ').toUpperCase()}; ${tools.length} scoped tool dictionaries.`,
   );

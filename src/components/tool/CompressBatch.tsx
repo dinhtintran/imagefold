@@ -34,11 +34,7 @@ export default function CompressBatch({ files, quality: startQuality, actions, o
     const saved = (1 - blob.size / file.size) * 100;
     return {
       blob,
-      name: compressedFilename(
-        file.name,
-        image.format,
-        locale === 'fr' ? 'compressee' : 'compressed',
-      ),
+      name: compressedFilename(file.name, image.format, t('fileSuffixCompressed')),
       kept: false,
       note: t('compressBatchSmaller', {
         percent: saved < 1 ? t('lessThan1') : Math.floor(saved).toLocaleString(locale),
@@ -57,7 +53,7 @@ export default function CompressBatch({ files, quality: startQuality, actions, o
         start: t('compressBatchStart', { count: files.length }),
         working: t('compressing'),
         outputTotal: t('compressed'),
-        zipName: locale === 'fr' ? 'imagefold-compressees.zip' : 'imagefold-compressed.zip',
+        zipName: t('zipNameCompressed'),
         details: t('compressBatchDetails'),
         statusLabel: t('compressionStatus'),
         done: (ready, original, output) => {

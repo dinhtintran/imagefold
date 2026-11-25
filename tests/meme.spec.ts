@@ -354,7 +354,7 @@ test('responsive navigation, SEO, templates and footer warning work in both lang
     await upload(page, locale);
     await page.getByRole('textbox', { name: labels[locale].top, exact: true }).fill('Local only');
     await page.locator('[data-language-selector] summary').click();
-    await page.locator('[data-language-link]').click();
+    await page.locator('[data-language-link]').first().click();
     await expect(page.locator('[data-language-confirm]')).toBeVisible();
     await page.locator('[data-language-cancel]').click();
     await expect(page.getByRole('textbox', { name: labels[locale].top, exact: true })).toHaveValue(

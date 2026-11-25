@@ -11,6 +11,7 @@ import '../styles/global.css';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import { site } from '../config/site';
+import { localeCodes, locales } from '../config/locales';
 
 interface Props {
   /** Page-specific title. Omit on the homepage to use the brand title. */
@@ -44,7 +45,7 @@ const homePath = localePath('/', locale);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImageUrl =
   image?.url ??
-  new URL(locale === 'fr' ? '/og-image-fr.png' : site.socialImage.path, site.url).href;
+  new URL(locale === 'en' ? site.socialImage.path : `/og-image-${locale}.png`, site.url).href;
 const socialImage = {
   width: image?.width ?? site.socialImage.width,
   height: image?.height ?? site.socialImage.height,
@@ -91,16 +92,13 @@ const websiteSchema = {
     <link rel="canonical" href={canonicalUrl} />
     {!noindex && isPublicRoute(Astro.url.pathname) && (
       <>
-        <link
-          rel="alternate"
-          hreflang="en"
-          href={new URL(localePath(Astro.url.pathname, 'en'), site.url)}
-        />
-        <link
-          rel="alternate"
-          hreflang="fr"
-          href={new URL(localePath(Astro.url.pathname, 'fr'), site.url)}
-        />
+        {localeCodes.map((code) => (
+          <link
+            rel="alternate"
+            hreflang={locales[code].languageTag}
+            href={new URL(localePath(Astro.url.pathname, code), site.url)}
+          />
+        ))}
         <link
           rel="alternate"
           hreflang="x-default"
@@ -126,8 +124,12 @@ const websiteSchema = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f7f8fa" />
 
-    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_US'} />
-    <meta property="og:locale:alternate" content={locale === 'fr' ? 'en_US' : 'fr_FR'} />
+    <meta property="og:locale" content={locales[locale].ogLocale} />
+    {localeCodes
+      .filter((code) => code !== locale)
+      .map((code) => (
+        <meta property="og:locale:alternate" content={locales[code].ogLocale} />
+      ))}
     <meta property="og:type" content={article ? 'article' : 'website'} />
     {article && (
       <>

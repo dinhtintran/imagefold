@@ -1281,5 +1281,14 @@
   "mockupTooLong": "Elle dépasse {max} lignes. Raccourcissez-la ou répartissez-la sur deux images.",
   "mockupSmallText": "À cette taille, le texte de la note ne mesure qu’environ {size} px. Choisissez Ajustée ou une taille plus haute, ou raccourcissez la note.",
   "mockupTypeFirst": "Saisissez un titre ou une note pour télécharger l’image.",
-  "mockupStatus": "État de la maquette"
+  "mockupStatus": "État de la maquette",
+  "fileSuffixCompressed": "compressee",
+  "fileSuffixRotated": "pivotee",
+  "fileSuffixConverted": "convertie",
+  "fileSuffixCropped": "recadree",
+  "fileSuffixWatermarked": "filigrane",
+  "fileSuffixBeautified": "embellie",
+  "fileNameMockup": "maquette-note",
+  "zipNameCompressed": "imagefold-compressees.zip",
+  "zipNameConverted": "imagefold-converties.zip"
 }

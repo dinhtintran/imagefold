@@ -397,7 +397,7 @@ function Workspace() {
                       download={rotatedFilename(
                         selected.file.name,
                         selected.format,
-                        locale === 'fr' ? 'pivotee' : 'rotated',
+                        t('fileSuffixRotated'),
                       )}
                     >
                       {' '}

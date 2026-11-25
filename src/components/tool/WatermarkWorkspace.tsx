@@ -425,7 +425,7 @@ function Workspace() {
                       download={watermarkedFilename(
                         source.file.name,
                         source.image.format,
-                        locale === 'fr' ? 'filigrane' : 'watermarked',
+                        t('fileSuffixWatermarked'),
                       )}
                       className={`${primaryButton} mt-4 w-full`}
                     >

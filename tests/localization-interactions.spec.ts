@@ -214,7 +214,7 @@ test('opening the footer language link in a new tab preserves the source session
   ).toBeEnabled();
   await page.locator('input[type=file]').setInputFiles(await fixture(page));
   await page.locator('[data-language-selector] summary').click();
-  const link = page.locator('[data-language-link]');
+  const link = page.locator('[data-language-link]').first();
   const popup = page.context().waitForEvent('page');
   await link.click({ modifiers: ['ControlOrMeta'] });
   const other = await popup;
@@ -233,17 +233,17 @@ test('language switch keeps a valid section and campaign query, discarding other
 }) => {
   await page.goto('/fr/?utm_source=demo&filename=secret.jpg#home-guide-heading');
   await page.locator('[data-language-selector] summary').click();
-  await expect(page.locator('[data-language-link]')).toHaveAttribute(
+  await expect(page.locator('[data-language-link]').first()).toHaveAttribute(
     'href',
     '/?utm_source=demo#home-guide-heading',
   );
-  await page.locator('[data-language-link]').click();
+  await page.locator('[data-language-link]').first().click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   expect(new URL(page.url()).searchParams.has('filename')).toBe(false);
   expect(new URL(page.url()).hash).toBe('#home-guide-heading');
   await page.goto('/fr/?utm_campaign=launch#unknown-section');
   await page.locator('[data-language-selector] summary').click();
-  await expect(page.locator('[data-language-link]')).toHaveAttribute(
+  await expect(page.locator('[data-language-link]').first()).toHaveAttribute(
     'href',
     '/?utm_campaign=launch',
   );

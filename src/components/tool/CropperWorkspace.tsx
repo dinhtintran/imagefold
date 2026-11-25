@@ -484,7 +484,7 @@ function Workspace() {
                       download={croppedFilename(
                         selected.file.name,
                         selected.format,
-                        locale === 'fr' ? 'recadree' : 'cropped',
+                        t('fileSuffixCropped'),
                       )}
                       className={`${primaryButton} mt-4 w-full`}
                     >

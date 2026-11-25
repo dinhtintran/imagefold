@@ -461,13 +461,13 @@ function Workspace() {
                               ? rotatedFilename(
                                   selected.file.name,
                                   selected.format,
-                                  locale === 'fr' ? 'pivotee' : 'rotated',
+                                  t('fileSuffixRotated'),
                                 )
                               : result.url
                                 ? compressedFilename(
                                     selected.file.name,
                                     selected.format,
-                                    locale === 'fr' ? 'compressee' : 'compressed',
+                                    t('fileSuffixCompressed'),
                                   )
                                 : selected.file.name
                           }

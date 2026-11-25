@@ -1,5 +1,15 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
+## Tiếng Tây Ban Nha (`es`) — local 26/11/2026, chưa deploy
+
+Chủ dự án chọn tiếng Tây Ban Nha làm ngôn ngữ thứ ba ngày 25/11, sau khi so với Việt, Bồ Đào Nha (Brazil), Đức và Nhật (lý do: lượng tìm kiếm công cụ ảnh lớn nhất, trải trên nhiều nước). Văn phong trung tính, xưng `tú`, tránh từ chỉ dùng ở một nước; tiêu đề SEO dùng "online" như người dùng hay gõ.
+
+- [x] Hạ tầng nhiều ngôn ngữ: `src/config/locales.ts` là danh sách duy nhất (tên bản địa, `ogLocale`, tiền tố); `localePath`, `pageLocale`, hreflang, `og:locale`, ảnh chia sẻ, sitemap, `finalize-locales.mjs` và `check-i18n.mjs` đọc từ đó. Tên file tải về chuyển từ `locale === 'fr'` sang message (`fileSuffix…`, `zipName…`, `fileNameMockup`).
+- [x] `src/i18n/es.json`: đủ 1.292 message, tham số khớp; các chữ giữ nguyên như tiếng Anh được liệt kê riêng cho `es` (tên meme, Legal, Original, Color, 4K…). 22 trang `/es/` (13 tool, 4 trang chuyển đổi, Home, All tools, About, Privacy, Contact, 404 + `dist/es/404.html`). Blog vẫn chỉ tiếng Anh.
+- [x] `public/og-image-es.png` (script nhận tham số ngôn ngữ, giữ bảy tool đầu cho vừa một hàng); `llms.txt` có mục Español, đồng thời bổ sung Metadata và Mockup còn thiếu ở mục EN/FR.
+- [x] Test: kiểm tra toàn trang không JavaScript chạy cho cả FR và ES (lang, canonical, hreflang EN/FR/ES/x-default, ảnh chia sẻ, không lộ chữ tiếng Anh, chỉ link chuyển ngôn ngữ mới ra khỏi `/es/`); sitemap 70 URL; tải file thật bằng tiếng Tây Ban Nha (`-recortada.png`, `maqueta-nota.png`).
+- [ ] Người bản ngữ đọc lại bản dịch; deploy khi chủ dự án duyệt; gửi sitemap lên Search Console.
+
 ## Resize theo phần trăm — production 16/11/2026
 
 - [x] Nhãn mode, field %, forecast, validation, chú thích 100%, hướng dẫn/SEO/Home/About/llms dịch EN/FR. Giá trị phần trăm hỗ trợ chấm/phẩy; số output dùng Intl theo locale. Không tạo route hoặc locale mới.

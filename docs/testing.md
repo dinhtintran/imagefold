@@ -2,6 +2,13 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Tiếng Tây Ban Nha — local 26/11/2026
+
+- `localization.spec.ts`: kiểm tra toàn bộ trang không JavaScript nay chạy riêng cho `fr` và `es` (22 trang mỗi ngôn ngữ: `lang`, canonical, hreflang EN/FR/ES/x-default, `og-image-<code>.png`, không lộ message tiếng Anh, chỉ link chuyển ngôn ngữ mới trỏ ra ngoài tiền tố); test sitemap riêng 70 URL; test ES tải ảnh crop `-recortada.png` và mockup `maqueta-nota.png`, trạng thái "Imagen guardada". Các test bấm link ngôn ngữ dùng link đầu tiên vì menu nay có hai ngôn ngữ khác.
+- Local: Chromium toàn bộ 306 đạt, 1 bỏ qua (8,1 phút). WebKit: localization, localization-interactions, meme, mockup, mobile, interface, seo-content 78 đạt.
+- Rà `dist/es`: không câu tiếng Anh nào trùng với trang EN ngoài tên riêng (tên meme, Legal, Memes, Full HD). 22 trang ES không cuộn ngang ở 320/390 px trên WebKit và Chromium; nút "Todas las herramientas" ở header xuống hai dòng ở 320 px nhưng vẫn đọc được.
+- Chưa có người bản ngữ đọc lại, chưa chạy Firefox (CI local) và chưa deploy.
+
 ## Notes app mockup — local 25/11/2026
 
 - `tests/mockup.spec.ts`: gõ tiêu đề/nội dung tiếng Việt và ngày → PNG 1700 × 1122 (cửa sổ 760 × 471 ở 2×, khoảng trống 8%), góc là màu nền đã chọn, giữa cửa sổ trắng, vùng tiêu đề có chữ; không có request ngoài GET; trạng thái "Image saved"; Remove date xoá ngày. Chưa gõ gì: nút tải bị khoá, không đánh dấu có dữ liệu cục bộ. Nền tối + Story + JPG → 1080 × 1920, giữa cửa sổ #1e1e1f. 40 dòng ở Header X → cảnh báo chữ nhỏ; 125 dòng, một đoạn rất dài, hay từ rất dài → báo quá dài (gắn với ô nhập qua `aria-describedby`) và khoá tải; 400 ký tự liền nhau vẫn tải được. Trang FR: tên file `maquette-note.png`, nền trong suốt giữ alpha 0.

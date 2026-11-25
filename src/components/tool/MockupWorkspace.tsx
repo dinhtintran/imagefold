@@ -123,7 +123,7 @@ function Workspace() {
 
   const canSave = hasText && !tooLong && !saving;
   const saved = (output: OutputFormat) =>
-    `${locale === 'fr' ? 'maquette-note' : 'note-mockup'}.${output === 'image/png' ? 'png' : 'jpg'}`;
+    `${t('fileNameMockup')}.${output === 'image/png' ? 'png' : 'jpg'}`;
 
   async function download() {
     if (!canSave) return;

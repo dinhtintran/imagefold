@@ -10,6 +10,9 @@ import { URL } from 'node:url';
 
 import { site } from './src/config/site.ts';
 import { tools } from './src/config/tools.ts';
+import { prefixedLocales } from './src/config/locales.ts';
+
+const localePrefix = new RegExp(`^/(${prefixedLocales.join('|')})(?=/)`);
 
 const unavailableToolUrls = tools
   .filter((tool) => !tool.isAvailable)
@@ -58,7 +61,7 @@ function blogLastmod(path) {
 
 /** @param {string} url */
 function viewFile(url) {
-  const path = new URL(url).pathname.replace(/^\/fr(?=\/)/, '');
+  const path = new URL(url).pathname.replace(localePrefix, '');
   const slug = path === '/' ? 'index' : path.replace(/^\/|\/$/g, '');
   return `src/views/${slug}.astro`;
 }
@@ -77,7 +80,9 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/404/') &&
         !unavailableToolUrls.some(
-          (url) => page === url || page === url.replace(site.url, site.url + '/fr'),
+          (url) =>
+            page === url ||
+            prefixedLocales.some((code) => page === url.replace(site.url, `${site.url}/${code}`)),
         ),
       serialize(item) {
         const pathname = new URL(item.url).pathname;

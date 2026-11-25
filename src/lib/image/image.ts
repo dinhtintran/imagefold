@@ -1,4 +1,5 @@
 import { imageErrorMessages, type ImageErrorCode } from './errors';
+import type { Locale } from '../../config/locales';
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 // Batch limits keep a whole run within phone memory: images are decoded one at a time and
 // only the encoded files are kept, so the total input size bounds what stays in memory.
@@ -346,7 +347,7 @@ export function formatLabel(format: ImageFormat): string {
   return format === 'image/jpeg' ? 'JPG' : format === 'image/png' ? 'PNG' : 'WebP';
 }
 
-export function formatBytes(bytes: number, locale: 'en' | 'fr' = 'en'): string {
+export function formatBytes(bytes: number, locale: Locale = 'en'): string {
   const divisor = bytes < 1024 ? 1 : bytes < 1024 * 1024 ? 1024 : 1024 * 1024;
   const units = locale === 'fr' ? ['o', 'Kio', 'Mio'] : ['B', 'KiB', 'MiB'];
   const unit = units[divisor === 1 ? 0 : divisor === 1024 ? 1 : 2];

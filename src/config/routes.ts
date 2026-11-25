@@ -1,4 +1,4 @@
-import type { Locale } from './locales';
+import { prefixedLocales, type Locale } from './locales';
 export const routes = {
   home: '/',
   tools: '/tools/',
@@ -23,9 +23,10 @@ export const routes = {
   webpToJpg: '/webp-to-jpg/',
   jpgToWebp: '/jpg-to-webp/',
 } as const;
+const localePrefix = new RegExp(`^/(${prefixedLocales.join('|')})(?=/|$)`);
 export function localePath(path: string, locale: Locale): string {
-  const unprefixed = path.replace(/^\/fr(?=\/|$)/, '') || '/';
-  return locale === 'fr' ? `/fr${unprefixed}` : unprefixed;
+  const unprefixed = path.replace(localePrefix, '') || '/';
+  return locale === 'en' ? unprefixed : `/${locale}${unprefixed}`;
 }
 export function isPublicRoute(path: string): boolean {
   return Object.values(routes).some((route) => route === localePath(path, 'en'));

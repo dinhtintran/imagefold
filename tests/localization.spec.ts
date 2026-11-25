@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import fr from '../src/i18n/fr.json' with { type: 'json' };
+import es from '../src/i18n/es.json' with { type: 'json' };
 import { routes } from '../src/config/routes';
 import { fixture, downloadImage, inspectDownload } from './image-fixtures';
 
@@ -12,9 +13,9 @@ async function open(page: Page, tool: (typeof tools)[number]) {
     page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
 }
-async function noEnglish(page: Page) {
+async function noEnglish(page: Page, messages: Record<string, string> = fr) {
   const words = Object.entries(en)
-    .filter(([key, value]) => value !== fr[key as keyof typeof fr] && value.length >= 5)
+    .filter(([key, value]) => value !== messages[key] && value.length >= 5)
     .map(([, value]) => value);
   const leaks = await page.evaluate((words) => {
     const dictionary = new Set(words);
@@ -39,75 +40,90 @@ async function noEnglish(page: Page) {
   expect(leaks).toEqual([]);
 }
 
-test('all French pages are complete in server HTML with reciprocal SEO and local navigation', async ({
-  browser,
-  request,
-}) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  try {
-    for (const path of Object.values(routes)) {
-      await page.goto(`/fr${path}`);
-      await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-      await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-      await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
-        'href',
-        `https://imagefold.site/fr${path}`,
-      );
-      for (const [lang, target] of [
-        ['en', path],
-        ['fr', `/fr${path}`],
-        ['x-default', path],
-      ]) {
-        await expect(page.locator(`link[hreflang="${lang}"]`)).toHaveAttribute(
+for (const [code, messages] of [
+  ['fr', fr],
+  ['es', es],
+] as const) {
+  test(`all ${code} pages are complete in server HTML with reciprocal SEO and local navigation`, async ({
+    browser,
+  }) => {
+    test.slow();
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    try {
+      for (const path of Object.values(routes)) {
+        await page.goto(`/${code}${path}`);
+        await expect(page.locator('html')).toHaveAttribute('lang', code);
+        await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+        await expect(page.locator('h1')).toHaveCount(1);
+        await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
           'href',
-          `https://imagefold.site${target}`,
+          `https://imagefold.site/${code}${path}`,
+        );
+        for (const [lang, target] of [
+          ['en', path],
+          ['fr', `/fr${path}`],
+          ['es', `/es${path}`],
+          ['x-default', path],
+        ]) {
+          await expect(page.locator(`link[hreflang="${lang}"]`)).toHaveAttribute(
+            'href',
+            `https://imagefold.site${target}`,
+          );
+        }
+        await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+          'content',
+          `https://imagefold.site/og-image-${code}.png`,
+        );
+        await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+          'content',
+          'summary_large_image',
+        );
+        await expect(page.locator('meta[name=robots]')).toHaveCount(0);
+        expect(await page.locator('main').innerText()).not.toMatch(
+          /Coming soon|Before you|All image tools/,
+        );
+        const unlocalizedLinks = await page
+          .locator('a[href^="/"]')
+          .evaluateAll(
+            (links, prefix) =>
+              links.map((a) => a.getAttribute('href')!).filter((href) => !href.startsWith(prefix)),
+            `/${code}/`,
+          );
+        // The only links to other locales are the labelled language switches.
+        for (const href of unlocalizedLinks)
+          await expect(page.locator(`a[href="${href}"]`).first()).toHaveAttribute(
+            'data-language-link',
+            '',
+          );
+        await noEnglish(page, messages);
+        await page.locator('[data-language-selector] summary').click();
+        const english = page.locator('[data-language-link][lang=en]');
+        await expect(english).toHaveAttribute('href', path);
+        await english.click();
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+        await expect(page.locator(`link[hreflang=${code}]`)).toHaveAttribute(
+          'href',
+          `https://imagefold.site/${code}${path}`,
         );
       }
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
-        'content',
-        'https://imagefold.site/og-image-fr.png',
-      );
-      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
-        'content',
-        'summary_large_image',
-      );
-      await expect(page.locator('meta[name=robots]')).toHaveCount(0);
-      expect(await page.locator('main').innerText()).not.toMatch(
-        /Coming soon|Before you|All image tools/,
-      );
-      const unlocalizedLinks = await page
-        .locator('a[href^="/"]')
-        .evaluateAll((links) =>
-          links.map((a) => a.getAttribute('href')!).filter((href) => !href.startsWith('/fr/')),
-        );
-      // The only EN link is the explicitly labelled English language switch.
-      for (const href of unlocalizedLinks)
-        await expect(page.locator(`a[href="${href}"]`).first()).toHaveAttribute('lang', 'en');
-      await noEnglish(page);
-      await page.locator('[data-language-selector] summary').click();
-      const english = page.locator('[data-language-link]');
-      await expect(english).toHaveAttribute('href', path);
-      await english.click();
-      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-      await expect(page.locator('link[hreflang=fr]')).toHaveAttribute(
-        'href',
-        `https://imagefold.site/fr${path}`,
-      );
+    } finally {
+      await context.close();
     }
-    const xml = await (await request.get('/sitemap-0.xml')).text();
-    const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    // 44 EN/FR tool and info pages, the blog index and three English articles.
-    expect(locations).toHaveLength(48);
-    for (const path of Object.values(routes)) {
-      expect(locations).toContain(`https://imagefold.site${path}`);
-      expect(locations).toContain(`https://imagefold.site/fr${path}`);
-    }
-    expect(locations.join()).not.toContain('404');
-  } finally {
-    await context.close();
+  });
+}
+
+test('the sitemap lists every page in English, French and Spanish', async ({ request }) => {
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  // 66 EN/FR/ES tool and info pages, the blog index and three English articles.
+  expect(locations).toHaveLength(70);
+  for (const path of Object.values(routes)) {
+    expect(locations).toContain(`https://imagefold.site${path}`);
+    expect(locations).toContain(`https://imagefold.site/fr${path}`);
+    expect(locations).toContain(`https://imagefold.site/es${path}`);
   }
+  expect(locations.join()).not.toContain('404');
 });
 
 for (const tool of tools) {
@@ -234,17 +250,17 @@ test('footer warns before losing local edits, cancel preserves result, reset rem
   await expect(result).toBeVisible();
   const url = await result.getAttribute('href');
   await page.locator('[data-language-selector] summary').click();
-  await page.locator('[data-language-link]').click();
+  await page.locator('[data-language-link]').first().click();
   await expect(page.locator('[data-language-confirm]')).toBeVisible();
   await expect(page).toHaveURL(/\/fr\/compress-image\/$/);
   await page.getByRole('button', { name: 'Rester ici', exact: true }).click();
   await expect(result).toHaveAttribute('href', url!);
-  await expect(page.locator('[data-language-link]')).toBeFocused();
+  await expect(page.locator('[data-language-link]').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-language-selector] summary')).toBeFocused();
   await page.getByRole('button', { name: 'Réinitialiser', exact: true }).click();
   await page.locator('[data-language-selector] summary').click();
-  await page.locator('[data-language-link]').click();
+  await page.locator('[data-language-link]').first().click();
   await expect(page).toHaveURL(/(?<!fr)\/compress-image\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await page.goto('/fr/resize-image/');
@@ -253,7 +269,7 @@ test('footer warns before losing local edits, cancel preserves result, reset rem
   ).toBeEnabled();
   await page.locator('input[type=file]').setInputFiles(await fixture(page));
   await page.locator('[data-language-selector] summary').click();
-  await page.locator('[data-language-link]').click();
+  await page.locator('[data-language-link]').first().click();
   await page.locator('[data-language-continue]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('button', { name: /^Select images?$/ })).toBeVisible();
@@ -320,7 +336,32 @@ test('French layouts and footer stay usable at mobile widths and enlarged text',
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.locator('[data-language-selector] summary').scrollIntoViewIfNeeded();
   await page.locator('[data-language-selector] summary').press('Space');
-  await expect(page.locator('[data-language-link]')).toBeVisible();
+  await expect(page.locator('[data-language-link]').first()).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-language-selector] details')).not.toHaveAttribute('open');
+});
+
+test('Spanish tools work on the device and name downloads in Spanish', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/es/crop-image/');
+  await expect(page.getByRole('button', { name: 'Seleccionar imagen', exact: true })).toBeEnabled();
+  const file = await fixture(page, 'image/png', 640, 480);
+  await page.locator('input[type=file]').setInputFiles(file);
+  await page.getByRole('button', { name: 'Recortar imagen', exact: true }).click();
+  const download = await downloadImage(page, 'Descargar imagen recortada');
+  expect(download.name).toMatch(/-recortada\.png$/);
+  await noEnglish(page, es);
+
+  await page.goto('/es/notes-app-mockup/');
+  await page.getByLabel('Título', { exact: true }).fill('Lista de la compra');
+  await page.getByLabel('Fecha (opcional)').fill('2026-11-25T14:30');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Descargar PNG', exact: true }).click();
+  expect((await pending).suggestedFilename()).toBe('maqueta-nota.png');
+  await expect(page.getByRole('status', { name: 'Estado de la maqueta' })).toContainText(
+    'Imagen guardada',
+  );
+  await noEnglish(page, es);
+  expect(errors).toEqual([]);
 });

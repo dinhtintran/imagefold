@@ -643,7 +643,7 @@ function Workspace({ preset }: { preset?: ConversionPreset }) {
                         download={convertedFilename(
                           selected.file.name,
                           result.format,
-                          locale === 'fr' ? 'convertie' : 'converted',
+                          t('fileSuffixConverted'),
                         )}
                         className={`${primaryButton} mt-4 w-full`}
                       >

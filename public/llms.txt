@@ -20,6 +20,8 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 - [SVG to PNG](https://imagefold.site/svg-to-png/): Convert one self-contained SVG to PNG or JPG at any width up to 16,383 px. SVGs that load outside files or contain foreignObject are refused; nothing is fetched.
 - [Screenshot beautifier](https://imagefold.site/screenshot-beautifier/): Put a screenshot on a gradient, solid or transparent background with padding, rounded corners, a shadow and an optional macOS or browser frame; sizes for X, link previews, square and portrait; paste, download or copy. Nothing is uploaded.
 - [GIF to JPG](https://imagefold.site/gif-to-jpg/): Convert one GIF or BMP image to JPG or PNG. Animated GIFs are flagged and only their first frame is converted.
+- [Remove image metadata](https://imagefold.site/remove-metadata/): View EXIF, GPS location, XMP, IPTC and comments in a JPG, PNG or WebP photo and remove them without re-encoding; the color profile and orientation are kept.
+- [Notes app mockup](https://imagefold.site/notes-app-mockup/): Turn a typed title, note and optional date into a PNG or JPG of a macOS-style notes window, light or dark, on a background with social sizes. Up to 120 wrapped lines.
 
 ## Single-format conversions
 
@@ -46,10 +48,10 @@ These pages use the same converter with both formats fixed. They check the file 
 
 ## Français
 
-La version française comprend les mêmes huit outils, traités dans le navigateur sans téléversement.
+La version française comprend les mêmes outils, traités dans le navigateur sans téléversement.
 
 - [Accueil](https://imagefold.site/fr/): Outils d’image gratuits.
-- [Tous les outils](https://imagefold.site/fr/tools/): Les huit outils disponibles.
+- [Tous les outils](https://imagefold.site/fr/tools/): Tous les outils disponibles.
 - [Compresser une image](https://imagefold.site/fr/compress-image/): Réduire la taille du fichier.
 - [Redimensionner une image](https://imagefold.site/fr/resize-image/): Modifier les dimensions en pixels ou redimensionner en pourcentage.
 - [Recadrer une image](https://imagefold.site/fr/crop-image/): Conserver une partie de l’image.
@@ -61,7 +63,33 @@ La version française comprend les mêmes huit outils, traités dans le navigate
 - [SVG en PNG](https://imagefold.site/fr/svg-to-png/): Fichiers SVG en PNG ou JPG à la largeur voulue.
 - [Embellir une capture d’écran](https://imagefold.site/fr/screenshot-beautifier/): Fond, marges, coins, ombre et cadre macOS ou navigateur.
 - [GIF en JPG](https://imagefold.site/fr/gif-to-jpg/): Images GIF ou BMP en JPG ou PNG ; première image des GIF animés.
+- [Supprimer les métadonnées](https://imagefold.site/fr/remove-metadata/): Voir puis retirer EXIF, position GPS, XMP et commentaires sans réencodage.
+- [Maquette d’app de notes](https://imagefold.site/fr/notes-app-mockup/): Un titre et une note en image, dans une fenêtre de notes façon macOS.
 - [PNG en JPG](https://imagefold.site/fr/png-to-jpg/), [WebP en PNG](https://imagefold.site/fr/webp-to-png/), [WebP en JPG](https://imagefold.site/fr/webp-to-jpg/), [JPG en WebP](https://imagefold.site/fr/jpg-to-webp/) : conversions à format fixe.
 - [À propos](https://imagefold.site/fr/about/): Présentation d’Imagefold.
 - [Confidentialité](https://imagefold.site/fr/privacy/): Traitement des données et mesure d’audience.
 - [Contact](https://imagefold.site/fr/contact/): Assistance et questions de confidentialité.
+
+## Español
+
+La versión en español incluye las mismas herramientas, que procesan las imágenes en el navegador sin subirlas.
+
+- [Inicio](https://imagefold.site/es/): Herramientas de imagen gratis.
+- [Todas las herramientas](https://imagefold.site/es/tools/): Directorio de herramientas.
+- [Comprimir imagen](https://imagefold.site/es/compress-image/): Reducir el peso de una imagen o de hasta 20 a la vez.
+- [Redimensionar imagen](https://imagefold.site/es/resize-image/): Cambiar las dimensiones en píxeles o por porcentaje.
+- [Recortar imagen](https://imagefold.site/es/crop-image/): Quedarse con una parte de la imagen.
+- [Convertir imagen](https://imagefold.site/es/convert-image/): JPG, PNG, WebP, HEIC, SVG, GIF y BMP a JPG, PNG o WebP.
+- [Girar imagen](https://imagefold.site/es/rotate-image/): Giro y volteo.
+- [Añadir marca de agua](https://imagefold.site/es/watermark-image/): Texto o logotipo.
+- [Generador de memes](https://imagefold.site/es/meme-generator/): 30 plantillas con zonas de texto propias; texto arriba y abajo para tus imágenes.
+- [HEIC a JPG](https://imagefold.site/es/heic-to-jpg/): Fotos HEIC o HEIF de iPhone a JPG o PNG.
+- [SVG a PNG](https://imagefold.site/es/svg-to-png/): Archivos SVG a PNG o JPG al ancho que quieras.
+- [Mejorar capturas de pantalla](https://imagefold.site/es/screenshot-beautifier/): Fondo, márgenes, esquinas, sombra y marco de macOS o navegador.
+- [GIF a JPG](https://imagefold.site/es/gif-to-jpg/): Imágenes GIF o BMP a JPG o PNG; primer fotograma de los GIF animados.
+- [Quitar metadatos](https://imagefold.site/es/remove-metadata/): Ver y quitar EXIF, ubicación GPS, XMP y comentarios sin volver a codificar.
+- [Maqueta de app de notas](https://imagefold.site/es/notes-app-mockup/): Un título y una nota en imagen, en una ventana de notas estilo macOS.
+- [PNG a JPG](https://imagefold.site/es/png-to-jpg/), [WebP a PNG](https://imagefold.site/es/webp-to-png/), [WebP a JPG](https://imagefold.site/es/webp-to-jpg/), [JPG a WebP](https://imagefold.site/es/jpg-to-webp/): conversiones de formato fijo.
+- [Acerca de](https://imagefold.site/es/about/): Presentación de Imagefold.
+- [Privacidad](https://imagefold.site/es/privacy/): Tratamiento de datos y analítica.
+- [Contacto](https://imagefold.site/es/contact/): Soporte y preguntas de privacidad.
