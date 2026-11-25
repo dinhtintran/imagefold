@@ -121,14 +121,25 @@ imagefold/
 
 The site uses **Cloudflare Workers Static Assets**, Worker `imagefold`, account `b44d488e5898f241c3923ad02ddf779a`. `wrangler.jsonc` serves `dist/` and binds the custom domain `imagefold.site`; there is no SSR/backend. Canonical URLs and sitemap derive from `src/config/site.ts`; `public/robots.txt` uses the same production domain.
 
-### GitHub Actions
+### Local CI and deploy (default)
 
-[CI and deploy](.github/workflows/ci.yml) runs for pushes and PRs targeting `main`/`develop`, plus manual dispatch:
+The repository is private, so GitHub Actions has 2,000 minutes a month and one release (develop + main runs) used about 115. Since 25 November 2026 releases run on this machine:
+
+```sh
+scripts/local-ci.sh            # validate + Chromium, Firefox and WebKit tests
+scripts/local-ci.sh --deploy   # the same, then pnpm run deploy with the local Wrangler login
+```
+
+The script refuses uncommitted changes and tests the committed `HEAD`. It runs `pnpm validate`, then the three browser suites in parallel Linux containers built from the Playwright image matching the lockfile (with Node from `.nvmrc` and the pinned pnpm), each on a fresh clone with full history and one worker. Logs and failed traces go to `test-results/local-ci/`. It deploys only if all three pass. Needs Docker running and `pnpm exec wrangler login`. A run takes about 25 minutes. Push the released commit to `main` afterwards so `main` matches production.
+
+### GitHub Actions (manual)
+
+[CI and deploy](.github/workflows/ci.yml) runs only on manual dispatch (Actions → CI and deploy → Run workflow), since pushes stopped triggering it on 25 November 2026:
 
 1. Install the pinned pnpm version and Node from `.nvmrc`, using the frozen lockfile.
 2. Run three independent jobs for Chromium, Firefox and WebKit. Each validates/builds the same commit and tests one engine with one worker, so large-image encoders do not compete on one runner. Failed browser traces are retained for three days.
 3. Dry-run the Wrangler configuration.
-4. A separate deploy job builds and deploys only on `main` push or manual dispatch on `main`, after all three browser jobs pass. `develop` and PRs never deploy production.
+4. A separate deploy job builds and deploys only when dispatched on `main`, after all three browser jobs pass.
 
 Actions have read-only repository permissions. Production runs are serialized; outdated non-production runs can be cancelled. The deployment uses the repository's locked Wrangler version. Tests do not receive Cloudflare credentials.
 

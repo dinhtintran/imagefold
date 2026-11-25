@@ -1,5 +1,16 @@
 import { useToolLocale } from '../../i18n/ToolLocale';
-import { useId, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
+
+// Finger travel before a touch counts as a drag or a page scroll.
+const TOUCH_DECISION_DISTANCE = 8;
 
 interface Props {
   actions: ReactNode;
@@ -29,14 +40,83 @@ export default function ImagePreview({
         : t('processed');
   const helpId = useId();
   const [position, setPosition] = useState(50);
+  const slider = useRef<HTMLDivElement>(null);
+  const hasComparison = !!compressed;
 
-  function moveDivider(event: PointerEvent<HTMLDivElement>) {
-    const bounds = event.currentTarget.getBoundingClientRect();
+  function placeDivider(element: HTMLElement, clientX: number) {
+    const bounds = element.getBoundingClientRect();
     if (!bounds.width) return;
     setPosition(
-      Math.max(0, Math.min(100, Math.round(((event.clientX - bounds.left) / bounds.width) * 100))),
+      Math.max(0, Math.min(100, Math.round(((clientX - bounds.left) / bounds.width) * 100))),
     );
   }
+
+  function moveDivider(event: PointerEvent<HTMLDivElement>) {
+    placeDivider(event.currentTarget, event.clientX);
+  }
+
+  // Fingers are handled with touch events rather than pointer events. Phone browsers,
+  // in-app browsers in particular, may ignore touch-action and turn a drag that drifts
+  // a little downwards into a page scroll, which cancels the pointer. A non-passive
+  // touchmove listener can refuse that scroll. A drag from the divider always moves it;
+  // elsewhere a mostly sideways drag moves it, a clearly vertical one scrolls the page,
+  // and a tap jumps the divider there.
+  useEffect(() => {
+    const element = slider.current;
+    if (!element) return;
+    let touch: { id: number; x: number; y: number; dragging: boolean | null } | null = null;
+    const find = (list: TouchList) =>
+      touch ? Array.from(list).find((item) => item.identifier === touch!.id) : undefined;
+    const start = (event: TouchEvent) => {
+      const point = event.changedTouches[0];
+      if (touch || event.touches.length > 1 || !point) {
+        touch = null;
+        return;
+      }
+      const onHandle = !!(event.target as Element).closest('[data-comparison-handle]');
+      touch = {
+        id: point.identifier,
+        x: point.clientX,
+        y: point.clientY,
+        dragging: onHandle || null,
+      };
+      element.focus({ preventScroll: true });
+      if (onHandle) event.preventDefault();
+    };
+    const move = (event: TouchEvent) => {
+      const point = find(event.changedTouches);
+      if (!touch || !point) return;
+      if (touch.dragging === null) {
+        const dx = Math.abs(point.clientX - touch.x);
+        const dy = Math.abs(point.clientY - touch.y);
+        if (dx + dy < TOUCH_DECISION_DISTANCE) return;
+        // Too late to refuse once the browser has started scrolling.
+        if (dy > dx * 1.5 || !event.cancelable) {
+          touch = null;
+          return;
+        }
+        touch.dragging = true;
+      }
+      if (event.cancelable) event.preventDefault();
+      placeDivider(element, point.clientX);
+    };
+    const end = (event: TouchEvent) => {
+      const point = find(event.changedTouches);
+      if (!touch || !point) return;
+      if (event.type === 'touchend') placeDivider(element, point.clientX);
+      touch = null;
+    };
+    element.addEventListener('touchstart', start, { passive: false });
+    element.addEventListener('touchmove', move, { passive: false });
+    element.addEventListener('touchend', end);
+    element.addEventListener('touchcancel', end);
+    return () => {
+      element.removeEventListener('touchstart', start);
+      element.removeEventListener('touchmove', move);
+      element.removeEventListener('touchend', end);
+      element.removeEventListener('touchcancel', end);
+    };
+  }, [hasComparison]);
 
   function moveWithKeyboard(event: KeyboardEvent<HTMLDivElement>) {
     const step = event.shiftKey ? 10 : 1;
@@ -124,14 +204,18 @@ export default function ImagePreview({
                 label: label.toLocaleLowerCase(locale),
               })}
               aria-describedby={helpId}
+              ref={slider}
               className="absolute inset-0 cursor-ew-resize touch-pan-y select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
               onPointerDown={(event) => {
-                if (event.button !== 0 || !event.isPrimary) return;
+                // Touch is handled by the touch listeners above.
+                if (event.pointerType === 'touch' || event.button !== 0 || !event.isPrimary) return;
                 event.currentTarget.focus({ preventScroll: true });
                 event.currentTarget.setPointerCapture(event.pointerId);
                 moveDivider(event);
               }}
               onPointerMove={(event) => {
+                // A touch has implicit capture, so it would pass the check below.
+                if (event.pointerType === 'touch') return;
                 if (event.currentTarget.hasPointerCapture(event.pointerId)) moveDivider(event);
               }}
               onPointerUp={(event) => {
@@ -140,12 +224,10 @@ export default function ImagePreview({
               }}
               onKeyDown={moveWithKeyboard}
             >
-              {/* On phones a thumb rarely moves perfectly sideways, and pan-y lets the browser
-                  claim a slightly vertical drag as a page scroll. A strip around the divider
-                  turns scrolling off so a drag that starts there always moves it; the rest of
-                  the image still scrolls the page. */}
+              {/* A strip around the divider where a drag never scrolls the page. */}
               <span
                 aria-hidden="true"
+                data-comparison-handle
                 data-testid="comparison-handle"
                 className="absolute inset-y-0 w-14 -translate-x-1/2 touch-none"
                 style={{ left: `${position}%` }}

@@ -1,10 +1,8 @@
 name: CI and deploy
 
+# Manual only since 25 November 2026 (owner's choice): each release used about 115 of
+# the private repo's 2,000 monthly minutes. Releases run scripts/local-ci.sh --deploy.
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
   workflow_dispatch:
 
 permissions:

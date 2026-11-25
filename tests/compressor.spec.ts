@@ -506,20 +506,38 @@ test('comparison divider follows pointer dragging, clamps at edges and supports 
       // A real thumb drifts down a little before it moves sideways. With pan-y alone the
       // browser took that drag as a scroll and the divider stopped after a few pixels.
       const cdp = await context.newCDPSession(mobile);
-      const startX = touchBounds.x + touchBounds.width * 0.75;
-      const y = touchBounds.y + touchBounds.height / 2;
-      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number, dy = 0) =>
+      const value = async () => Number(await touchDivider.getAttribute('aria-valuenow'));
+      const at = (share: number) => touchBounds.x + touchBounds.width * share;
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number, y = 0) =>
         cdp.send('Input.dispatchTouchEvent', {
           type,
-          touchPoints: x === undefined ? [] : [{ x, y: y + dy }],
+          touchPoints: x === undefined ? [] : [{ x, y: touchBounds.y + y }],
         });
-      await touch('touchStart', startX);
-      await touch('touchMove', startX - 2, 6);
-      await touch('touchMove', startX - 4, 12);
+      const middle = touchBounds.height / 2;
+      // From the divider (75%), drifting 14 px down first.
+      await touch('touchStart', at(0.75), middle);
+      await touch('touchMove', at(0.75) - 2, middle + 6);
+      await touch('touchMove', at(0.75) - 4, middle + 12);
       for (let step = 1; step <= 10; step++)
-        await touch('touchMove', startX - 4 - step * touchBounds.width * 0.05, 14);
+        await touch('touchMove', at(0.75) - 4 - step * touchBounds.width * 0.05, middle + 14);
       await touch('touchEnd');
-      expect(Number(await touchDivider.getAttribute('aria-valuenow'))).toBeLessThanOrEqual(26);
+      expect(await value()).toBeLessThanOrEqual(26);
+      // Away from the divider, a mostly sideways drag with some wobble still moves it.
+      await touch('touchStart', at(0.6), middle);
+      await touch('touchMove', at(0.6) + 8, middle + 5);
+      for (let step = 1; step <= 10; step++)
+        await touch('touchMove', at(0.6) + 8 + step * touchBounds.width * 0.02, middle + 9);
+      await touch('touchEnd');
+      expect(await value()).toBeGreaterThanOrEqual(78);
+      // A vertical swipe on the image scrolls the page and leaves the divider alone.
+      const before = await value();
+      const scrollBefore = await mobile.evaluate(() => window.scrollY);
+      await touch('touchStart', at(0.3), middle + 60);
+      for (let step = 1; step <= 10; step++)
+        await touch('touchMove', at(0.3) + step * 0.5, middle + 60 - step * 12);
+      await touch('touchEnd');
+      expect(await value()).toBe(before);
+      await expect.poll(() => mobile.evaluate(() => window.scrollY)).toBeGreaterThan(scrollBefore);
     }
     expect(
       await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),

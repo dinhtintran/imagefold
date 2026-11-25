@@ -80,6 +80,9 @@ for (const locale of ['en', 'fr'] as const) {
   test(`${locale} meme captions are baked into full PNG output and match live preview`, async ({
     page,
   }, info) => {
+    // Three full-image pixel transfers; they ran past 30 s with three browser suites in
+    // parallel containers on the local CI.
+    test.slow();
     await open(page, locale);
     const uploads: string[] = [],
       errors: string[] = [];

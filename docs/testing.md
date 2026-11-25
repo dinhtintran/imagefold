@@ -2,7 +2,18 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
-## Sửa kéo thanh so sánh trước/sau trên điện thoại — local 24/11/2026
+## CI local — 25/11/2026
+
+- GitHub Actions hết 2.000 phút/tháng của repo private (mỗi release ~115 phút: develop + main, 3 trình duyệt). `scripts/local-ci.sh` chạy cùng kiểm tra trên máy: `pnpm validate`, rồi Chromium, Firefox, WebKit song song trong container Linux (image Playwright đúng phiên bản + Node `.nvmrc` + pnpm ghim), mỗi container clone `HEAD` đủ lịch sử, 1 worker; `--deploy` chỉ deploy khi cả ba đạt. Firefox chạy được trong container dù không mở được trên macOS 27 ("Could not find profile folder").
+- Lần chạy thử trên `9c99743` (24 phút): Chromium 281 đạt, Firefox 277, WebKit 277; chỉ `meme.spec.ts` "captions are baked into full PNG output" quá 30 s (ba lần chuyển ~1 triệu giá trị pixel mất 6–11 s mỗi lần khi ba container chạy cùng lúc). Đã thêm `test.slow()` cho ca đó.
+
+## Thanh so sánh trên điện thoại, lần 2 — local 24/11/2026
+
+- Sau deploy `9c99743`, chủ dự án thử trên điện thoại thật: vẫn không kéo được. Bản đó chỉ dựa vào `touch-action`, mà trình duyệt trong app có thể bỏ qua (như lỗi Crop 18/11).
+- Sửa `ImagePreview.tsx` theo cách của Crop: ngón tay dùng listener `touchstart`/`touchmove` không passive thay cho pointer event. Kéo từ dải quanh đường chia luôn kéo vạch; chỗ khác trên ảnh, sau 8 px quyết định: nghiêng ngang thì kéo vạch (chặn cuộn), rõ ràng dọc (dy > 1,5·dx) thì cuộn trang; chạm thì vạch nhảy tới chỗ chạm. Pointer handler bỏ qua `pointerType === 'touch'` (touch có implicit capture nên trước đây vuốt dọc cũng kéo vạch).
+- `tests/compressor.spec.ts` (Chromium, touch qua CDP): kéo từ vạch lệch 14 px xuống; kéo ngang có rung từ chỗ khác trên ảnh; vuốt dọc thì trang cuộn và vạch đứng yên. Local: compressor, converter, conversions, HEIC: Chromium + WebKit 99 đạt, 3 bỏ qua. Chưa kiểm tra trên điện thoại thật.
+
+## Sửa kéo thanh so sánh trước/sau trên điện thoại — deployed 24/11/2026 (`9c99743`, chưa đủ trên điện thoại thật)
 
 - Lỗi chủ dự án gặp khi test Compressor trên điện thoại: thanh so sánh không kéo được. Tái hiện trên Pixel 7 giả lập (live): kéo thẳng ngang chạy 50 → 76, nhưng kéo hơi lệch xuống trước (như ngón cái thật) chỉ tới 53 vì `touch-pan-y` để trình duyệt nhận cử chỉ thành cuộn trang và hủy pointer.
 - Sửa `ImagePreview.tsx` (dùng chung Compressor, Converter, bốn trang cặp chuyển đổi, HEIC/SVG/GIF): dải rộng 56 px quanh đường chia là `touch-action: none`, phần còn lại của ảnh vẫn cuộn trang và chạm để nhảy vạch.
