@@ -112,6 +112,10 @@ test('all images have alt text and dimensions, and every one actually loads', as
       window.scrollTo(0, y);
       await new Promise((resolve) => setTimeout(resolve, 60));
     }
+    // A busy WebKit can skip lazy images the quick scroll passed, and those never
+    // start loading. Ask for any that are left; the checks below still need every load.
+    for (const img of document.querySelectorAll<HTMLImageElement>('article img'))
+      if (!img.complete) img.loading = 'eager';
   });
   await page.waitForFunction(() =>
     [...document.querySelectorAll('article img')].every(
