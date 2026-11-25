@@ -48,4 +48,6 @@ export const messageParameters = {
   homeToolCount: ['count'],
   metaKeptList: ['items'],
   metaAllFields: ['count'],
+  mockupTooLong: ['max'],
+  mockupSmallText: ['size'],
 } as const;

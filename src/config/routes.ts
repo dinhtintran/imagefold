@@ -17,6 +17,7 @@ export const routes = {
   gif: '/gif-to-jpg/',
   screenshot: '/screenshot-beautifier/',
   metadata: '/remove-metadata/',
+  mockup: '/notes-app-mockup/',
   pngToJpg: '/png-to-jpg/',
   webpToPng: '/webp-to-png/',
   webpToJpg: '/webp-to-jpg/',

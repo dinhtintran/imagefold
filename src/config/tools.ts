@@ -13,7 +13,8 @@ export type ToolId =
   | 'svg'
   | 'gif'
   | 'screenshot'
-  | 'metadata';
+  | 'metadata'
+  | 'mockup';
 
 export type ToolCategory = 'optimize' | 'edit' | 'convert' | 'create';
 
@@ -398,6 +399,33 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       ],
       isAvailable: true,
       isNew: true,
+    },
+    {
+      id: 'mockup',
+      category: 'create',
+      name: t('mockupToolName'),
+      seoTitle: t('mockupSeoTitle'),
+      shortName: t('mockupShortName'),
+      path: routes.mockup,
+      summary: t('mockupSummary'),
+      description: t('mockupDescription'),
+      steps: [
+        { title: t('mockupStepWriteTitle'), text: t('mockupStepWriteText') },
+        { title: t('mockupStepStyleTitle'), text: t('mockupStepStyleText') },
+        { title: t('screenshotStepSave'), text: t('mockupStepSaveText') },
+      ],
+      plannedFeatures: [
+        t('mockupFeatureWindow'),
+        t('mockupFeatureText'),
+        t('mockupFeatureSizes'),
+        t('mockupFeaturePrivate'),
+      ],
+      faq: [
+        { question: t('faqMockupQ1'), answer: t('faqMockupA1') },
+        { question: t('faqMockupQ2'), answer: t('faqMockupA2') },
+        { question: t('faqMockupQ3'), answer: t('faqMockupA3') },
+      ],
+      isAvailable: true,
     },
   ];
   return localized.map((tool) => ({ ...tool, path: localePath(tool.path, locale) }));

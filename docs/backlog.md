@@ -22,7 +22,7 @@ Không tự làm cả đợt: mỗi công cụ phải được giao việc → t
 **Nhóm sáng tạo được chủ dự án yêu cầu ghi nhớ** — muốn có trên Imagefold, chưa duyệt bắt đầu triển khai:
 
 - [x] **Beautiful Screenshot — D3-23:** (deploy 19/11, release `ab44bbd`, tại `/screenshot-beautifier/`, xem master plan) làm đẹp ảnh chụp màn hình với nền, khoảng đệm, bo góc và bố cục xuất gọn; dùng lại mục đã có, không tạo backlog trùng.
-- [ ] **App Mockup Image — D3-47:** nhập nội dung để tạo ảnh mockup giao diện app, mẫu đầu theo hướng Notes trên macOS. Đây là công cụ tạo nội dung mới, khác với bọc một screenshot có sẵn.
+- [x] **App Mockup Image — D3-47:** (bản đầu Notes kiểu macOS làm local 25/11/2026, `/notes-app-mockup/`; xem master plan) nhập nội dung để tạo ảnh mockup giao diện app, mẫu đầu theo hướng Notes trên macOS. Đây là công cụ tạo nội dung mới, khác với bọc một screenshot có sẵn.
 - [ ] **Progress Card — D3-48:** tạo thẻ tiến độ với thanh %, giá trị hiện tại/mục tiêu và nhãn.
 - [ ] **Progress / Before–After Image — D3-49:** tạo ảnh so sánh trước–sau hoặc nhiều mốc tiến trình. Chủ dự án đã xác nhận muốn **cả hai** loại progress; mục này xuất bố cục ảnh chia sẻ, khác D3-22 là công cụ xem/slider so sánh hai ảnh.
 

@@ -1,5 +1,5 @@
 import { ToolLocaleProvider, type ToolLocaleProps, useToolLocale } from '../../i18n/ToolLocale';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ImageFileWorkspace, { primaryButton, secondaryButton } from './ImageFileWorkspace';
 import { formatBytes, formatLabel, loadImage, type ImageFormat } from '../../lib/image/image';
 import {
@@ -8,19 +8,10 @@ import {
   drawScreenshot,
   exportScreenshot,
   screenshotLayout,
-  sizeGroups,
-  sizePresets,
-  type SizeLabel,
-  solidPresets,
   type ScreenshotStyle,
 } from '../../lib/image/screenshot';
-import {
-  gradientCss,
-  gradientPresets,
-  meshCss,
-  meshPresets,
-  type GradientStops,
-} from '../../lib/image/screenshot-backgrounds';
+import { gradientPresets, type GradientStops } from '../../lib/image/screenshot-backgrounds';
+import { BackgroundPicker, Choice, SizeSelect, Slider, backgroundFor } from './StyleControls';
 
 interface Screenshot {
   file: File;
@@ -45,96 +36,8 @@ export default function ScreenshotWorkspace(props: ToolLocaleProps) {
   );
 }
 
-/** A labeled group of mutually exclusive buttons. */
-function Choice<T extends string>({
-  legend,
-  value,
-  options,
-  disabled,
-  onChange,
-}: {
-  legend: string;
-  value: T;
-  options: readonly { value: T; label: string }[];
-  disabled: boolean;
-  onChange: (value: T) => void;
-}) {
-  const name = useId();
-  return (
-    <fieldset disabled={disabled}>
-      <legend className="text-sm font-medium">{legend}</legend>
-      <div className="mt-2 grid auto-cols-fr grid-flow-col gap-1 rounded-lg bg-canvas p-1">
-        {options.map((option) => (
-          <label
-            key={option.value}
-            className={`relative flex min-h-10 cursor-pointer items-center justify-center rounded-md px-2 text-sm transition-colors ${value === option.value ? 'bg-surface font-semibold text-ink shadow-sm' : 'text-muted hover:text-ink'}`}
-          >
-            <input
-              type="radio"
-              name={name}
-              checked={value === option.value}
-              className="peer absolute inset-0 size-full cursor-pointer opacity-0"
-              onChange={() => onChange(option.value)}
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-md peer-focus-visible:outline-2 peer-focus-visible:outline-accent"
-            />
-            <span className="pointer-events-none">{option.label}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
-function Slider({
-  label,
-  value,
-  min,
-  max,
-  unit,
-  disabled,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  unit: string;
-  disabled: boolean;
-  onChange: (value: number) => void;
-}) {
-  const id = useId();
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-sm font-medium">
-          {label}
-        </label>
-        <output htmlFor={id} className="font-mono text-sm text-ink tabular-nums">
-          {`${value}${unit}`}
-        </output>
-      </div>
-      <input
-        id={id}
-        type="range"
-        min={min}
-        max={max}
-        step="1"
-        value={value}
-        disabled={disabled}
-        className="mt-1 block min-h-11 w-full cursor-pointer accent-accent"
-        onChange={(event) => onChange(Number(event.target.value))}
-      />
-    </div>
-  );
-}
-
 function Workspace() {
   const { t, locale, errorText } = useToolLocale();
-  const backgroundName = useId();
-  const sizeId = useId();
   const canvas = useRef<HTMLCanvasElement>(null);
   const operation = useRef(0);
   const current = useRef<Screenshot | null>(null);
@@ -143,7 +46,6 @@ function Workspace() {
   const [style, setStyle] = useState<ScreenshotStyle>(defaultScreenshotStyle);
   const [background, setBackground] = useState('auto');
   const [custom, setCustom] = useState('#e7ecfc');
-  // Several platforms share a size, so the chosen item is kept by id rather than by size.
   const [sizeChoice, setSizeChoice] = useState('auto');
   const [format, setFormat] = useState<OutputFormat>('image/png');
   const [busy, setBusy] = useState<'reading' | 'saving' | null>(null);
@@ -173,25 +75,7 @@ function Workspace() {
   }
   function chooseBackground(choice: string, auto = shot?.auto) {
     setBackground(choice);
-    const gradient = choice.startsWith('gradient-')
-      ? gradientPresets[Number(choice.slice(9))]
-      : null;
-    const solid = choice.startsWith('solid-') ? solidPresets[Number(choice.slice(6))] : null;
-    const mesh = choice.startsWith('mesh-') ? meshPresets[Number(choice.slice(5))] : null;
-    update({
-      background:
-        choice === 'transparent'
-          ? { kind: 'transparent' }
-          : choice === 'custom'
-            ? { kind: 'solid', color: custom }
-            : solid
-              ? { kind: 'solid', color: solid }
-              : mesh
-                ? { kind: 'mesh', mesh }
-                : gradient
-                  ? { kind: 'gradient', ...gradient }
-                  : { kind: 'gradient', colors: auto ?? gradientPresets[0]!.colors },
-    });
+    update({ background: backgroundFor(choice, custom, auto) });
     // Transparency only survives in PNG.
     if (choice === 'transparent') setFormat('image/png');
   }
@@ -332,64 +216,7 @@ function Workspace() {
     }
   }
 
-  const swatch = (value: string, label: string, css: string) =>
-    backgroundOption(
-      value,
-      label,
-      <span
-        className="pointer-events-none size-8 rounded-md border border-line"
-        style={{ background: css }}
-      />,
-    );
-  const sizeLabels: Record<SizeLabel, string> = {
-    link: t('screenshotSizeLink'),
-    wide: t('screenshotSizeWide'),
-    fourK: t('screenshotSizeFourK'),
-    square: t('screenshotSizeSquare'),
-    portrait: t('screenshotSizePortrait'),
-    slide: t('screenshotSizeSlide'),
-    post: t('screenshotSizePost'),
-    postSquare: t('screenshotSizePostSquare'),
-    postPortrait: t('screenshotSizePostPortrait'),
-    postLandscape: t('screenshotSizePostLandscape'),
-    story: t('screenshotSizeStory'),
-    storyReels: t('screenshotSizeStoryReels'),
-    cover: t('screenshotSizeCover'),
-    header: t('screenshotSizeHeader'),
-    thumbnail: t('screenshotSizeThumbnail'),
-    banner: t('screenshotSizeBanner'),
-    pin: t('screenshotSizePin'),
-    videoCover: t('screenshotSizeVideoCover'),
-    dribbble: t('screenshotSizeDribbble'),
-    productHunt: t('screenshotSizeProductHunt'),
-  };
-  const groupNames: Record<string, string> = {
-    general: t('screenshotSizeGeneral'),
-    showcase: t('screenshotSizeShowcase'),
-  };
   const disabled = busy !== null;
-
-  const backgroundOption = (value: string, label: string, swatch: ReactNode) => (
-    <label
-      key={value}
-      title={label}
-      className={`relative flex size-10 cursor-pointer items-center justify-center rounded-lg border-2 ${background === value ? 'border-ink' : 'border-transparent'}`}
-    >
-      <input
-        type="radio"
-        name={backgroundName}
-        aria-label={label}
-        checked={background === value}
-        className="peer absolute inset-0 size-full cursor-pointer opacity-0"
-        onChange={() => chooseBackground(value)}
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-0.5 rounded-lg peer-focus-visible:outline-2 peer-focus-visible:outline-accent"
-      />
-      {swatch}
-    </label>
-  );
 
   return (
     <ImageFileWorkspace
@@ -435,109 +262,26 @@ function Workspace() {
               <div className="mt-3">{imageInfo}</div>
             </div>
             <div className="min-w-0 space-y-5 p-5 sm:p-6">
-              <fieldset disabled={disabled}>
-                <legend className="text-sm font-medium">{t('screenshotBackground')}</legend>
-                <p className="mt-2 text-xs font-medium text-muted">{t('screenshotGradients')}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {backgroundOption(
-                    'auto',
-                    t('screenshotAutoBackground'),
-                    <span
-                      className="pointer-events-none flex size-8 items-center justify-center rounded-md text-[10px] font-semibold text-surface"
-                      style={{
-                        background: gradientCss({
-                          colors: shot?.auto ?? gradientPresets[0]!.colors,
-                        }),
-                      }}
-                    >
-                      {t('screenshotAuto')}
-                    </span>,
-                  )}
-                  {gradientPresets.map((gradient, index) =>
-                    swatch(
-                      `gradient-${index}`,
-                      t('screenshotGradientNumber', { number: index + 1 }),
-                      gradientCss(gradient),
-                    ),
-                  )}
-                </div>
-                <p className="mt-3 text-xs font-medium text-muted">{t('screenshotMeshes')}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {meshPresets.map((mesh, index) =>
-                    swatch(
-                      `mesh-${index}`,
-                      t('screenshotMeshNumber', { number: index + 1 }),
-                      meshCss(mesh),
-                    ),
-                  )}
-                </div>
-                <p className="mt-3 text-xs font-medium text-muted">{t('screenshotSolids')}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {solidPresets.map((color, index) =>
-                    swatch(`solid-${index}`, t('screenshotSolidColor', { color }), color),
-                  )}
-                  {backgroundOption(
-                    'transparent',
-                    t('screenshotTransparent'),
-                    <span className="pointer-events-none size-8 rounded-md border border-line bg-checker" />,
-                  )}
-                  {backgroundOption(
-                    'custom',
-                    t('screenshotCustomColor'),
-                    <span
-                      className="pointer-events-none size-8 rounded-md border border-line"
-                      style={{ background: custom }}
-                    />,
-                  )}
-                </div>
-                {background === 'custom' && (
-                  <label className="mt-3 flex items-center gap-3 text-sm">
-                    <input
-                      type="color"
-                      value={custom}
-                      aria-label={t('screenshotCustomColor')}
-                      className="h-11 w-14 cursor-pointer rounded-lg border border-line bg-surface p-1"
-                      onChange={(event) => {
-                        setCustom(event.target.value);
-                        update({ background: { kind: 'solid', color: event.target.value } });
-                      }}
-                    />
-                    <span className="font-mono uppercase">{custom}</span>
-                  </label>
-                )}
-              </fieldset>
-              <div>
-                <label htmlFor={sizeId} className="text-sm font-medium">
-                  {t('screenshotSize')}
-                </label>
-                <select
-                  id={sizeId}
-                  value={sizeChoice}
-                  disabled={disabled}
-                  className="mt-2 block min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm"
-                  onChange={(event) => {
-                    const preset = sizePresets.find((item) => item.id === event.target.value);
-                    setSizeChoice(preset ? preset.id : 'auto');
-                    update({
-                      size: preset ? { width: preset.width, height: preset.height } : null,
-                    });
-                  }}
-                >
-                  <option value="auto">{t('screenshotSizeAuto')}</option>
-                  {sizeGroups.map((group) => (
-                    <optgroup
-                      key={group.id}
-                      label={'name' in group ? group.name : groupNames[group.id]}
-                    >
-                      {group.sizes.map((item) => (
-                        <option key={item.id} value={item.id}>
-                          {`${sizeLabels[item.label]} · ${item.width} × ${item.height}`}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
-              </div>
+              <BackgroundPicker
+                choice={background}
+                custom={custom}
+                auto={shot?.auto ?? gradientPresets[0]!.colors}
+                disabled={disabled}
+                onChoose={(choice) => chooseBackground(choice)}
+                onCustom={(color) => {
+                  setCustom(color);
+                  update({ background: { kind: 'solid', color } });
+                }}
+              />
+              <SizeSelect
+                value={sizeChoice}
+                fitLabel={t('screenshotSizeAuto')}
+                disabled={disabled}
+                onChange={(id, size) => {
+                  setSizeChoice(id);
+                  update({ size });
+                }}
+              />
               <Slider
                 label={t('screenshotPadding')}
                 value={style.padding}

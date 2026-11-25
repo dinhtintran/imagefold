@@ -17,6 +17,17 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## Notes app mockup (D3-47) — local 25/11/2026, chưa deploy
+
+Chủ dự án chọn App Mockup làm tool tiếp theo của nhóm sáng tạo và duyệt phạm vi bản đầu ngày 25/11. Tool thứ 13, `/notes-app-mockup/` và `/fr/notes-app-mockup/`, nhóm Create.
+
+- [x] Nhập tiêu đề, nội dung và ngày (không bắt buộc, chỉ hiện khi người dùng chọn; định dạng theo ngôn ngữ trang). Chưa nhập gì thì preview hiện chữ ví dụ màu xám và không cho tải.
+- [x] Một mẫu cửa sổ notes kiểu macOS, sáng/tối: nút cửa sổ, thanh công cụ đơn giản, ngày canh giữa, tiêu đề đậm, nội dung; không logo hay tên Apple. Font Geist (có bộ chữ tiếng Việt) được tải trước khi đo và vẽ chữ.
+- [x] Xuống dòng như trình soạn thảo: giữ nguyên từ, từ quá dài (URL) tách theo ký tự (grapheme); giữ dòng trống. Quá 120 dòng sau khi xuống dòng thì báo rõ và không cho tải, không cắt âm thầm. Với kích thước cố định, cả cửa sổ được thu nhỏ; chữ nội dung dưới 11 px thì có cảnh báo.
+- [x] Dùng lại nền, kích thước mạng xã hội, khoảng trống, đổ bóng, PNG/JPG và sao chép ảnh của Screenshot Beautifier. Các nút này tách sang `StyleControls.tsx`; phần vẽ dùng chung trong `screenshot.ts` (`ScreenshotWorkspace.tsx` 688 → 432 dòng). Fit xuất cửa sổ ở 2× cho chữ nét.
+- [x] `tests/mockup.spec.ts` và một ca trong `tests/mobile.spec.ts`; số tool trên Home 12 → 13, sitemap 46 → 48 URL.
+- [ ] Chủ dự án duyệt deploy, quyết định có chuyển `isNew`/spotlight Home sang tool này không; kiểm tra trên điện thoại thật.
+
 ## Xem và xoá metadata (D2-05 + D2-06) — deployed 25/11/2026 (`88cbfd4`)
 
 Chủ dự án gộp D2-05 (xoá metadata) và D2-06 (xem EXIF) thành một tool, làm trước nhóm sáng tạo. Tool thứ 12, `/remove-metadata/` và `/fr/remove-metadata/`, nhóm Edit.

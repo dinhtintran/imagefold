@@ -16,6 +16,7 @@ const identicalAllowed = new Set([
   'heicShortName',
   'svgShortName',
   'gifShortName',
+  'mockupBody',
   'screenshotAuto',
   'screenshotTransparent',
   'screenshotSizePortrait',
@@ -78,6 +79,7 @@ const tools = [
   'Gif',
   'Screenshot',
   'Metadata',
+  'Mockup',
 ];
 function keysFor(name) {
   const file = `src/components/tool/${name}.tsx`;
@@ -177,6 +179,7 @@ const selections = Object.fromEntries(
             ]
           : []),
         ...(['Heic', 'Svg', 'Gif'].includes(name) ? keysFor('FormatConvertWorkspace') : []),
+        ...(['Screenshot', 'Mockup'].includes(name) ? keysFor('StyleControls') : []),
         ...keysFor(name + 'Workspace'),
       ]),
     ].sort(),

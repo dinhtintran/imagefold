@@ -2,6 +2,13 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Notes app mockup — local 25/11/2026
+
+- `tests/mockup.spec.ts`: gõ tiêu đề/nội dung tiếng Việt và ngày → PNG 1700 × 1122 (cửa sổ 760 × 471 ở 2×, khoảng trống 8%), góc là màu nền đã chọn, giữa cửa sổ trắng, vùng tiêu đề có chữ; không có request ngoài GET; trạng thái "Image saved"; Remove date xoá ngày. Chưa gõ gì: nút tải bị khoá, không đánh dấu có dữ liệu cục bộ. Nền tối + Story + JPG → 1080 × 1920, giữa cửa sổ #1e1e1f. 40 dòng ở Header X → cảnh báo chữ nhỏ; 125 dòng, một đoạn rất dài, hay từ rất dài → báo quá dài (gắn với ô nhập qua `aria-describedby`) và khoá tải; 400 ký tự liền nhau vẫn tải được. Trang FR: tên file `maquette-note.png`, nền trong suốt giữ alpha 0.
+- `tests/mobile.spec.ts`: thêm luồng mockup trên điện thoại (gõ, chọn Dark và Story, tải PNG, không cuộn ngang).
+- Local Chromium + WebKit: mockup, mobile, screenshot, interface, seo-content, localization, localization-interactions, conversions: 158 đạt, 2 bỏ qua. `pnpm validate` đạt. Xem ảnh chụp desktop 1280 px và iPhone 13 giả lập: chữ tiếng Việt, emoji, URL dài xuống dòng đúng; sửa ô ngày trên WebKit bị đẩy chữ lên trên.
+- Chưa chạy Firefox (chỉ chạy được trong CI local) và chưa thử trên điện thoại thật.
+
 ## Kiểm tra trên điện thoại giả lập và spotlight metadata — deployed 25/11/2026 (`88cbfd4`)
 
 - Release qua CI local: lần 1 Firefox trượt ca cũ "reset khi đang nén" của Compressor (cú bấm Reset rơi đúng lúc kết quả nén hiện ra, không liên quan thay đổi); chạy lại: Chromium 298, Firefox 285, WebKit 295 đạt, 28 phút. Wrangler version `9cf73f6c-6d58-4e56-a9b1-4224dca255d9`. Live trên iPhone 13/Pixel 7 giả lập: 15 trang (gồm `/remove-metadata/`) trả 200, không lỗi JS, không cuộn ngang, nút chọn ảnh bật.

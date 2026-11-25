@@ -228,7 +228,7 @@ export function screenshotLayout(
   };
 }
 
-function roundedRect(
+export function roundedRect(
   context: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -246,7 +246,7 @@ function roundedRect(
 }
 
 /** The background on its own: the full output area, before any rounding. */
-function drawBackground(
+export function drawBackground(
   context: CanvasRenderingContext2D,
   width: number,
   height: number,
@@ -288,6 +288,45 @@ function drawBackground(
   }
 }
 
+/** A shadow under a window, sized to it, so the window floats above the background. */
+export function drawWindowShadow(
+  context: CanvasRenderingContext2D,
+  window: { x: number; y: number; width: number; height: number; radius: number },
+  shadow: ShadowLevel,
+  fill: string,
+) {
+  if (shadow === 'none') return;
+  const size = Math.max(window.width, window.height);
+  context.save();
+  context.shadowColor = shadow === 'soft' ? 'rgb(0 0 0 / 0.22)' : 'rgb(0 0 0 / 0.42)';
+  context.shadowBlur = size * (shadow === 'soft' ? 0.035 : 0.06);
+  context.shadowOffsetY = size * (shadow === 'soft' ? 0.012 : 0.022);
+  context.fillStyle = fill;
+  roundedRect(context, window.x, window.y, window.width, window.height, window.radius);
+  context.fill();
+  context.restore();
+}
+
+/** Encodes a finished canvas, then frees its memory. JPG uses quality 0.92. */
+export async function encodeCanvas(
+  canvas: HTMLCanvasElement,
+  format: Extract<ImageFormat, 'image/png' | 'image/jpeg'>,
+): Promise<Blob> {
+  try {
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, format, format === 'image/jpeg' ? 0.92 : undefined),
+    );
+    if (!blob?.size) throw new ImageProcessingError('your_browser_could_not_save_this_image');
+    if (blob.type !== format)
+      throw new ImageProcessingError('your_browser_cannot_encode_format_images_try', {
+        format: formatLabel(format),
+      });
+    return blob;
+  } finally {
+    canvas.width = canvas.height = 0;
+  }
+}
+
 /**
  * Draws the finished screenshot. `context` may be scaled down for a preview; all positions
  * are in output pixels. `source` may be a smaller copy of the screenshot, or null for the
@@ -321,17 +360,12 @@ export function drawScreenshot(
   }
 
   const colors = frameColors[style.theme];
-  if (style.shadow !== 'none') {
-    const size = Math.max(windowWidth, windowHeight);
-    context.save();
-    context.shadowColor = style.shadow === 'soft' ? 'rgb(0 0 0 / 0.22)' : 'rgb(0 0 0 / 0.42)';
-    context.shadowBlur = size * (style.shadow === 'soft' ? 0.035 : 0.06);
-    context.shadowOffsetY = size * (style.shadow === 'soft' ? 0.012 : 0.022);
-    context.fillStyle = bar ? colors.bar : '#ffffff';
-    roundedRect(context, x, y, windowWidth, windowHeight, radius);
-    context.fill();
-    context.restore();
-  }
+  drawWindowShadow(
+    context,
+    { x, y, width: windowWidth, height: windowHeight, radius },
+    style.shadow,
+    bar ? colors.bar : '#ffffff',
+  );
 
   context.save();
   roundedRect(context, x, y, windowWidth, windowHeight, radius);
@@ -382,22 +416,13 @@ export async function exportScreenshot(
   const canvas = document.createElement('canvas');
   canvas.width = layout.width;
   canvas.height = layout.height;
-  try {
-    const context = canvas.getContext('2d');
-    if (!context) throw new ImageProcessingError('there_is_not_enough_memory_to_process');
-    drawScreenshot(context, bitmap, layout, style, format === 'image/jpeg' ? '#ffffff' : undefined);
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, format, format === 'image/jpeg' ? 0.92 : undefined),
-    );
-    if (!blob?.size) throw new ImageProcessingError('your_browser_could_not_save_this_image');
-    if (blob.type !== format)
-      throw new ImageProcessingError('your_browser_cannot_encode_format_images_try', {
-        format: formatLabel(format),
-      });
-    return blob;
-  } finally {
+  const context = canvas.getContext('2d');
+  if (!context) {
     canvas.width = canvas.height = 0;
+    throw new ImageProcessingError('there_is_not_enough_memory_to_process');
   }
+  drawScreenshot(context, bitmap, layout, style, format === 'image/jpeg' ? '#ffffff' : undefined);
+  return encodeCanvas(canvas, format);
 }
 
 function toHex(r: number, g: number, b: number) {

@@ -149,6 +149,23 @@ test('screenshot beautifier works on a phone', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('notes mockup works on a phone', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/notes-app-mockup/');
+  await expect(page.getByRole('img', { name: /^Notes mockup preview/ })).toBeVisible();
+  await fitsScreen(page);
+  await page.getByLabel('Title', { exact: true }).fill('Kế hoạch cuối tuần');
+  await page.getByLabel('Note', { exact: true }).fill('Thứ Bảy: đi chợ sớm.\nChủ Nhật: đọc sách.');
+  await page.getByRole('radio', { name: 'Dark' }).tap();
+  await page.getByLabel('Output size').selectOption('igStory');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download PNG', exact: true }).tap();
+  expect((await pending).suggestedFilename()).toBe('note-mockup.png');
+  await fitsScreen(page);
+  expect(errors).toEqual([]);
+});
+
 test('the Home spotlight leads to the newest tool on a phone', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
