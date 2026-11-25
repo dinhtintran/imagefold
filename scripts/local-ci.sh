@@ -44,6 +44,8 @@ started=$SECONDS
 pids=()
 for browser in chromium firefox webkit; do
   # A fresh clone of HEAD with full history: the sitemap dates pages by their last commit.
+  # The three suites share this machine instead of one runner each, so a slow test gets
+  # 60 s instead of 30 s; WebKit hit 30 s on different heavy tests from run to run.
   docker run --rm --ipc=host -e CI=true \
     -v "$PWD:/repo:ro" -v "$PWD/$logs:/out" -v imagefold-pnpm-store:/pnpm-store \
     "$image" bash -c "
@@ -54,7 +56,7 @@ for browser in chromium firefox webkit; do
       pnpm install --frozen-lockfile --reporter=silent
       pnpm build > /dev/null
       status=0
-      pnpm exec playwright test --project=$browser --workers=1 --reporter=line || status=\$?
+      pnpm exec playwright test --project=$browser --workers=1 --timeout=60000 --reporter=line || status=\$?
       [ \$status -eq 0 ] || cp -r test-results /out/$browser-results
       exit \$status
     " > "$logs/$browser.log" 2>&1 &

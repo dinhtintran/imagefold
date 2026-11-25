@@ -130,7 +130,7 @@ scripts/local-ci.sh            # validate + Chromium, Firefox and WebKit tests
 scripts/local-ci.sh --deploy   # the same, then pnpm run deploy with the local Wrangler login
 ```
 
-The script refuses uncommitted changes and tests the committed `HEAD`. It runs `pnpm validate`, then the three browser suites in parallel Linux containers built from the Playwright image matching the lockfile (with Node from `.nvmrc` and the pinned pnpm), each on a fresh clone with full history and one worker. Logs and failed traces go to `test-results/local-ci/`. It deploys only if all three pass. Needs Docker running and `pnpm exec wrangler login`. A run takes about 25 minutes. Push the released commit to `main` afterwards so `main` matches production.
+The script refuses uncommitted changes and tests the committed `HEAD`. It runs `pnpm validate`, then the three browser suites in parallel Linux containers built from the Playwright image matching the lockfile (with Node from `.nvmrc` and the pinned pnpm), each on a fresh clone with full history and one worker. Each test gets 60 s instead of 30 s because the three suites share one machine. Logs and failed traces go to `test-results/local-ci/`. It deploys only if all three pass. Needs Docker running and `pnpm exec wrangler login`. A run takes about 25 minutes. Push the released commit to `main` afterwards so `main` matches production.
 
 ### GitHub Actions (manual)
 
