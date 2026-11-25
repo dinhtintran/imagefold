@@ -4,6 +4,7 @@ Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp 
 
 ## CI local — 25/11/2026
 
+- Release đầu tiên bằng CI local: `d3eda8a` (gồm thanh so sánh lần 2), Chromium 282, Firefox 279, WebKit 279 đạt, 23 phút; deploy Wrangler version `1eca3bab-22b8-4446-927f-ab17b54d61b6`, đẩy lên `main` không kích hoạt GitHub Actions. Hai lần chạy trước bị chặn bởi timeout WebKit: đã cho test 60 s trong CI local và sửa ca ảnh blog (ảnh lazy bị bỏ sót được chuyển sang tải ngay). Live (Pixel 7 giả lập): kéo ngang có rung từ ngoài vạch 50 → 91; vuốt dọc cuộn trang 151 px, vạch đứng yên. Chờ thử trên điện thoại thật.
 - GitHub Actions hết 2.000 phút/tháng của repo private (mỗi release ~115 phút: develop + main, 3 trình duyệt). `scripts/local-ci.sh` chạy cùng kiểm tra trên máy: `pnpm validate`, rồi Chromium, Firefox, WebKit song song trong container Linux (image Playwright đúng phiên bản + Node `.nvmrc` + pnpm ghim), mỗi container clone `HEAD` đủ lịch sử, 1 worker; `--deploy` chỉ deploy khi cả ba đạt. Firefox chạy được trong container dù không mở được trên macOS 27 ("Could not find profile folder").
 - Lần chạy thử trên `9c99743` (24 phút): Chromium 281 đạt, Firefox 277, WebKit 277; chỉ `meme.spec.ts` "captions are baked into full PNG output" quá 30 s (ba lần chuyển ~1 triệu giá trị pixel mất 6–11 s mỗi lần khi ba container chạy cùng lúc). Đã thêm `test.slow()` cho ca đó.
 
