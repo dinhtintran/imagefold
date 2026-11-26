@@ -2,26 +2,33 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Phát hành Mockup + tiếng Tây Ban Nha + Bồ Đào Nha — deployed 26/11/2026 (`13c836b`)
+
+- CI local `scripts/local-ci.sh --deploy` trên `13c836b`: validate đạt; Chromium 308, Firefox 294, WebKit 305 đạt. Wrangler version `2ea3ff32-c806-4a50-8f51-80cc3e57f2cd`.
+- Live: `/`, `/notes-app-mockup/`, `/fr/notes-app-mockup/`, `/es/`, `/es/notes-app-mockup/`, `/pt-br/`, `/pt-br/compress-image/`, `/pt-br/notes-app-mockup/`, `og-image-es.png`, `og-image-pt-br.png` trả 200; `/pt-br/` có `lang="pt-BR"` và hreflang en/es/fr/pt-BR/x-default; sitemap 92 URL.
+- Tải file thật trên production (Chromium): Compressor PT-BR và ES → `live-comprimida.jpg` (634.888 → 234.083 byte), Mockup PT-BR → `mockup-nota.png`, Mockup EN → `note-mockup.png`.
+- Còn chờ: người bản ngữ đọc lại ES/PT-BR, điện thoại thật, chủ dự án gửi lại sitemap trên Search Console.
+
 ## Tiếng Bồ Đào Nha (Brazil) — local 26/11/2026
 
 - `localization.spec.ts` thêm `pt-br` vào vòng kiểm tra toàn trang (`lang="pt-BR"`, hreflang `pt-BR`, `og-image-pt-br.png`, không lộ message tiếng Anh); sitemap 92 URL; test tải file `-recortada.png` và `mockup-nota.png`.
 - Local: Chromium toàn bộ 308 đạt, 1 bỏ qua (7,9 phút). WebKit: localization, localization-interactions, meme, mockup, mobile, interface, seo-content 80 đạt. 22 trang `/pt-br/` không cuộn ngang ở 320/390 px trên WebKit và Chromium; đã xem ảnh Home và Compress ở 320 px.
 - Rà `dist/pt-br`: câu trùng với trang EN chỉ là tên ngôn ngữ, tên hoạ sĩ và nhãn kích thước "Post"/"Story" (dùng nguyên ở Brazil).
-- Chưa có người bản ngữ đọc lại, chưa chạy Firefox và chưa deploy.
+- Chưa có người bản ngữ đọc lại. Firefox và deploy: xem mục phát hành phía trên.
 
 ## Tiếng Tây Ban Nha — local 26/11/2026
 
 - `localization.spec.ts`: kiểm tra toàn bộ trang không JavaScript nay chạy riêng cho `fr` và `es` (22 trang mỗi ngôn ngữ: `lang`, canonical, hreflang EN/FR/ES/x-default, `og-image-<code>.png`, không lộ message tiếng Anh, chỉ link chuyển ngôn ngữ mới trỏ ra ngoài tiền tố); test sitemap riêng 70 URL; test ES tải ảnh crop `-recortada.png` và mockup `maqueta-nota.png`, trạng thái "Imagen guardada". Các test bấm link ngôn ngữ dùng link đầu tiên vì menu nay có hai ngôn ngữ khác.
 - Local: Chromium toàn bộ 306 đạt, 1 bỏ qua (8,1 phút). WebKit: localization, localization-interactions, meme, mockup, mobile, interface, seo-content 78 đạt.
 - Rà `dist/es`: không câu tiếng Anh nào trùng với trang EN ngoài tên riêng (tên meme, Legal, Memes, Full HD). 22 trang ES không cuộn ngang ở 320/390 px trên WebKit và Chromium; nút "Todas las herramientas" ở header xuống hai dòng ở 320 px nhưng vẫn đọc được.
-- Chưa có người bản ngữ đọc lại, chưa chạy Firefox (CI local) và chưa deploy.
+- Chưa có người bản ngữ đọc lại. Firefox và deploy: xem mục phát hành phía trên.
 
 ## Notes app mockup — local 25/11/2026
 
 - `tests/mockup.spec.ts`: gõ tiêu đề/nội dung tiếng Việt và ngày → PNG 1700 × 1122 (cửa sổ 760 × 471 ở 2×, khoảng trống 8%), góc là màu nền đã chọn, giữa cửa sổ trắng, vùng tiêu đề có chữ; không có request ngoài GET; trạng thái "Image saved"; Remove date xoá ngày. Chưa gõ gì: nút tải bị khoá, không đánh dấu có dữ liệu cục bộ. Nền tối + Story + JPG → 1080 × 1920, giữa cửa sổ #1e1e1f. 40 dòng ở Header X → cảnh báo chữ nhỏ; 125 dòng, một đoạn rất dài, hay từ rất dài → báo quá dài (gắn với ô nhập qua `aria-describedby`) và khoá tải; 400 ký tự liền nhau vẫn tải được. Trang FR: tên file `maquette-note.png`, nền trong suốt giữ alpha 0.
 - `tests/mobile.spec.ts`: thêm luồng mockup trên điện thoại (gõ, chọn Dark và Story, tải PNG, không cuộn ngang).
 - Local Chromium + WebKit: mockup, mobile, screenshot, interface, seo-content, localization, localization-interactions, conversions: 158 đạt, 2 bỏ qua. `pnpm validate` đạt. Xem ảnh chụp desktop 1280 px và iPhone 13 giả lập: chữ tiếng Việt, emoji, URL dài xuống dòng đúng; sửa ô ngày trên WebKit bị đẩy chữ lên trên.
-- Chưa chạy Firefox (chỉ chạy được trong CI local) và chưa thử trên điện thoại thật.
+- Firefox đạt trong CI local lúc phát hành `13c836b`; chưa thử trên điện thoại thật.
 
 ## Kiểm tra trên điện thoại giả lập và spotlight metadata — deployed 25/11/2026 (`88cbfd4`)
 

@@ -1,15 +1,16 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
-## Tiếng Bồ Đào Nha – Brazil (`pt-br`) — local 26/11/2026, chưa deploy
+## Tiếng Bồ Đào Nha – Brazil (`pt-br`) — deployed 26/11/2026 (`13c836b`)
 
 Chủ dự án chọn tiếp tiếng Bồ Đào Nha (Brazil) ngày 26/11, sau khi commit tiếng Tây Ban Nha (`3771bb6`). Văn phong Brazil, xưng `você`, từ quen dùng ở Brazil (baixar, celular, upload, print, cadastro).
 
 - [x] Mã trong config và tiền tố URL là `pt-br` (`/pt-br/`); `languageTag` `pt-BR` dùng cho `<html lang>`, hreflang, link chuyển ngôn ngữ và `inLanguage`; `og:locale` `pt_BR`. Không cần đổi code nào khác ngoài config, dictionary, trang và các danh sách trong script.
 - [x] `src/i18n/pt-br.json` đủ 1.292 message, tham số khớp; 22 trang `/pt-br/` và `dist/pt-br/404.html`; `public/og-image-pt-br.png`; mục Português (Brasil) trong `llms.txt`.
 - [x] Test: kiểm tra toàn trang không JavaScript chạy cho `fr`, `es`, `pt-br` (hreflang thêm `pt-BR`); sitemap 92 URL; tải ảnh crop `-recortada.png` và mockup `mockup-nota.png`, `lang="pt-BR"`.
-- [ ] Người bản ngữ đọc lại; deploy khi chủ dự án duyệt; gửi sitemap lên Search Console.
+- [x] Deploy 26/11 cùng Mockup và tiếng Tây Ban Nha (release `13c836b`); bằng chứng ở [testing](testing.md).
+- [ ] Người bản ngữ đọc lại; chủ dự án gửi lại sitemap lên Search Console.
 
-## Tiếng Tây Ban Nha (`es`) — commit `3771bb6` 26/11/2026, chưa deploy
+## Tiếng Tây Ban Nha (`es`) — deployed 26/11/2026 (`13c836b`)
 
 Chủ dự án chọn tiếng Tây Ban Nha làm ngôn ngữ thứ ba ngày 25/11, sau khi so với Việt, Bồ Đào Nha (Brazil), Đức và Nhật (lý do: lượng tìm kiếm công cụ ảnh lớn nhất, trải trên nhiều nước). Văn phong trung tính, xưng `tú`, tránh từ chỉ dùng ở một nước; tiêu đề SEO dùng "online" như người dùng hay gõ.
 
@@ -17,7 +18,8 @@ Chủ dự án chọn tiếng Tây Ban Nha làm ngôn ngữ thứ ba ngày 25/11
 - [x] `src/i18n/es.json`: đủ 1.292 message, tham số khớp; các chữ giữ nguyên như tiếng Anh được liệt kê riêng cho `es` (tên meme, Legal, Original, Color, 4K…). 22 trang `/es/` (13 tool, 4 trang chuyển đổi, Home, All tools, About, Privacy, Contact, 404 + `dist/es/404.html`). Blog vẫn chỉ tiếng Anh.
 - [x] `public/og-image-es.png` (script nhận tham số ngôn ngữ, giữ bảy tool đầu cho vừa một hàng); `llms.txt` có mục Español, đồng thời bổ sung Metadata và Mockup còn thiếu ở mục EN/FR.
 - [x] Test: kiểm tra toàn trang không JavaScript chạy cho cả FR và ES (lang, canonical, hreflang EN/FR/ES/x-default, ảnh chia sẻ, không lộ chữ tiếng Anh, chỉ link chuyển ngôn ngữ mới ra khỏi `/es/`); sitemap 70 URL; tải file thật bằng tiếng Tây Ban Nha (`-recortada.png`, `maqueta-nota.png`).
-- [ ] Người bản ngữ đọc lại bản dịch; deploy khi chủ dự án duyệt; gửi sitemap lên Search Console.
+- [x] Commit `3771bb6`, deploy 26/11 trong release `13c836b`.
+- [ ] Người bản ngữ đọc lại bản dịch; chủ dự án gửi lại sitemap lên Search Console.
 
 ## Resize theo phần trăm — production 16/11/2026
 

@@ -17,15 +17,15 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
-## Tiếng Bồ Đào Nha (Brazil) — local 26/11/2026, chưa deploy
+## Tiếng Bồ Đào Nha (Brazil) — deployed 26/11/2026 (`13c836b`)
 
-Ngôn ngữ thứ tư (`/pt-br/`), làm ngay sau tiếng Tây Ban Nha theo yêu cầu chủ dự án; chi tiết ở [kế hoạch ngôn ngữ](language-plan.md#tiếng-bồ-đào-nha--brazil-pt-br--local-26112026-chưa-deploy).
+Ngôn ngữ thứ tư (`/pt-br/`), làm ngay sau tiếng Tây Ban Nha theo yêu cầu chủ dự án; chi tiết ở [kế hoạch ngôn ngữ](language-plan.md#tiếng-bồ-đào-nha--brazil-pt-br--deployed-26112026-13c836b).
 
-## Tiếng Tây Ban Nha — commit `3771bb6` 26/11/2026, chưa deploy
+## Tiếng Tây Ban Nha — deployed 26/11/2026 (`13c836b`, commit `3771bb6`)
 
-Chủ dự án tạm dừng làm tool để thêm tiếng Tây Ban Nha (`/es/`) làm ngôn ngữ thứ ba; chi tiết và checklist ở [kế hoạch ngôn ngữ](language-plan.md#tiếng-tây-ban-nha-es--local-26112026-chưa-deploy). Progress Card (D3-48) chờ chủ dự án giao lại.
+Chủ dự án tạm dừng làm tool để thêm tiếng Tây Ban Nha (`/es/`) làm ngôn ngữ thứ ba; chi tiết và checklist ở [kế hoạch ngôn ngữ](language-plan.md#tiếng-tây-ban-nha-es--deployed-26112026-13c836b). Progress Card (D3-48) chờ chủ dự án giao lại.
 
-## Notes app mockup (D3-47) — commit `2cfc255` 25/11/2026, chưa deploy
+## Notes app mockup (D3-47) — deployed 26/11/2026 (`13c836b`, commit `2cfc255`)
 
 Chủ dự án chọn App Mockup làm tool tiếp theo của nhóm sáng tạo và duyệt phạm vi bản đầu ngày 25/11. Tool thứ 13, `/notes-app-mockup/` và `/fr/notes-app-mockup/`, nhóm Create.
 
@@ -34,7 +34,8 @@ Chủ dự án chọn App Mockup làm tool tiếp theo của nhóm sáng tạo v
 - [x] Xuống dòng như trình soạn thảo: giữ nguyên từ, từ quá dài (URL) tách theo ký tự (grapheme); giữ dòng trống. Quá 120 dòng sau khi xuống dòng thì báo rõ và không cho tải, không cắt âm thầm. Với kích thước cố định, cả cửa sổ được thu nhỏ; chữ nội dung dưới 11 px thì có cảnh báo.
 - [x] Dùng lại nền, kích thước mạng xã hội, khoảng trống, đổ bóng, PNG/JPG và sao chép ảnh của Screenshot Beautifier. Các nút này tách sang `StyleControls.tsx`; phần vẽ dùng chung trong `screenshot.ts` (`ScreenshotWorkspace.tsx` 688 → 432 dòng). Fit xuất cửa sổ ở 2× cho chữ nét.
 - [x] `tests/mockup.spec.ts` và một ca trong `tests/mobile.spec.ts`; số tool trên Home 12 → 13, sitemap 46 → 48 URL.
-- [ ] Chủ dự án duyệt deploy, quyết định có chuyển `isNew`/spotlight Home sang tool này không; kiểm tra trên điện thoại thật.
+- [x] Chủ dự án yêu cầu deploy; lên production 26/11 cùng tiếng Tây Ban Nha và Bồ Đào Nha (release `13c836b`), bằng chứng ở [testing](testing.md).
+- [ ] Chủ dự án quyết định có chuyển `isNew`/spotlight Home sang tool này không; kiểm tra trên điện thoại thật.
 
 ## Xem và xoá metadata (D2-05 + D2-06) — deployed 25/11/2026 (`88cbfd4`)
 
