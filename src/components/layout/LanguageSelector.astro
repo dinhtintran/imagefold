@@ -42,7 +42,7 @@ const path = isPublicRoute(Astro.url.pathname) ? Astro.url.pathname : '/';
         <li>
           {code === locale ? (
             <span
-              lang={code}
+              lang={locales[code as keyof typeof locales].languageTag}
               aria-current="true"
               class="bg-canvas flex min-h-11 items-center justify-between gap-6 rounded-md px-3"
             >
@@ -52,8 +52,8 @@ const path = isPublicRoute(Astro.url.pathname) ? Astro.url.pathname : '/';
           ) : (
             <a
               data-language-link
-              lang={code}
-              hreflang={code}
+              lang={locales[code as keyof typeof locales].languageTag}
+              hreflang={locales[code as keyof typeof locales].languageTag}
               href={localePath(path, code as keyof typeof locales)}
               class="hover:bg-canvas flex min-h-11 items-center rounded-md px-3"
             >

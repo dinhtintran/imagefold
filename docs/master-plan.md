@@ -17,7 +17,11 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
-## Tiếng Tây Ban Nha — local 26/11/2026, chưa deploy
+## Tiếng Bồ Đào Nha (Brazil) — local 26/11/2026, chưa deploy
+
+Ngôn ngữ thứ tư (`/pt-br/`), làm ngay sau tiếng Tây Ban Nha theo yêu cầu chủ dự án; chi tiết ở [kế hoạch ngôn ngữ](language-plan.md#tiếng-bồ-đào-nha--brazil-pt-br--local-26112026-chưa-deploy).
+
+## Tiếng Tây Ban Nha — commit `3771bb6` 26/11/2026, chưa deploy
 
 Chủ dự án tạm dừng làm tool để thêm tiếng Tây Ban Nha (`/es/`) làm ngôn ngữ thứ ba; chi tiết và checklist ở [kế hoạch ngôn ngữ](language-plan.md#tiếng-tây-ban-nha-es--local-26112026-chưa-deploy). Progress Card (D3-48) chờ chủ dự án giao lại.
 

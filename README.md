@@ -182,6 +182,7 @@ pnpm exec playwright install chromium
 node scripts/generate-social-image.mjs
 node scripts/generate-social-image.mjs fr
 node scripts/generate-social-image.mjs es
+node scripts/generate-social-image.mjs pt-br
 ```
 
 The generator reads the brand mark, custom tool icons, Geist font and global color tokens. The PNG is committed as a static asset; the generator is not run during site builds or user visits. See [testing](docs/testing.md#seo-ngày-2--kiểm-chứng-14112026) for the SEO/mobile audit evidence and limits.

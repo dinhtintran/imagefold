@@ -6,6 +6,7 @@ const en = JSON.parse(fs.readFileSync('src/i18n/en.json', 'utf8'));
 const translations = {
   fr: JSON.parse(fs.readFileSync('src/i18n/fr.json', 'utf8')),
   es: JSON.parse(fs.readFileSync('src/i18n/es.json', 'utf8')),
+  'pt-br': JSON.parse(fs.readFileSync('src/i18n/pt-br.json', 'utf8')),
 };
 const issues = [];
 // Requested meme titles keep their established English names in every locale for recognition/search.
@@ -84,6 +85,31 @@ const identicalAllowed = {
     'screenshotSizeWide',
     'screenshotAuto',
     'metaSoftware',
+  ]),
+  'pt-br': new Set([
+    ...memeTitles,
+    'legal',
+    'original',
+    'horizontal',
+    'vertical',
+    'cloudflareWebAnalytics',
+    'comparisonValue',
+    'memeShortName',
+    'memeRegionLabel',
+    'facebook',
+    'heicShortName',
+    'svgShortName',
+    'gifShortName',
+    'blogNavLabel',
+    'formatConvertOutputSize',
+    'screenshotSizeFourK',
+    'screenshotSizePost',
+    'screenshotSizeStory',
+    'screenshotSizePin',
+    'screenshotSizeWide',
+    'screenshotAuto',
+    'metaSoftware',
+    'mockupShortName',
   ]),
 };
 const parameters = (s) =>

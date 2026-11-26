@@ -19,6 +19,10 @@ const copy = {
     heading: 'Cada imagen,<br>más fácil.',
     text: 'Herramientas gratis. Sin subidas. Sin registro.',
   },
+  'pt-br': {
+    heading: 'Cada imagem,<br>mais simples.',
+    text: 'Ferramentas grátis. Sem upload. Sem cadastro.',
+  },
 }[locale];
 if (!copy) throw new Error(`Unknown locale: ${locale}`);
 const compact = locale !== 'en';

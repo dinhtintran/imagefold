@@ -93,3 +93,27 @@ La versión en español incluye las mismas herramientas, que procesan las imáge
 - [Acerca de](https://imagefold.site/es/about/): Presentación de Imagefold.
 - [Privacidad](https://imagefold.site/es/privacy/): Tratamiento de datos y analítica.
 - [Contacto](https://imagefold.site/es/contact/): Soporte y preguntas de privacidad.
+
+## Português (Brasil)
+
+A versão em português do Brasil tem as mesmas ferramentas, que processam as imagens no navegador, sem upload.
+
+- [Início](https://imagefold.site/pt-br/): Ferramentas de imagem grátis.
+- [Todas as ferramentas](https://imagefold.site/pt-br/tools/): Lista de ferramentas.
+- [Comprimir imagem](https://imagefold.site/pt-br/compress-image/): Reduzir o tamanho de uma imagem ou de até 20 de uma vez.
+- [Redimensionar imagem](https://imagefold.site/pt-br/resize-image/): Mudar as dimensões em pixels ou por porcentagem.
+- [Recortar imagem](https://imagefold.site/pt-br/crop-image/): Ficar com uma parte da imagem.
+- [Converter imagem](https://imagefold.site/pt-br/convert-image/): JPG, PNG, WebP, HEIC, SVG, GIF e BMP para JPG, PNG ou WebP.
+- [Girar imagem](https://imagefold.site/pt-br/rotate-image/): Rotação e espelhamento.
+- [Adicionar marca d’água](https://imagefold.site/pt-br/watermark-image/): Texto ou logotipo.
+- [Gerador de memes](https://imagefold.site/pt-br/meme-generator/): 30 modelos com áreas de texto próprias; legendas em cima e embaixo para suas imagens.
+- [HEIC para JPG](https://imagefold.site/pt-br/heic-to-jpg/): Fotos HEIC ou HEIF do iPhone em JPG ou PNG.
+- [SVG para PNG](https://imagefold.site/pt-br/svg-to-png/): Arquivos SVG em PNG ou JPG na largura desejada.
+- [Embelezador de prints](https://imagefold.site/pt-br/screenshot-beautifier/): Fundo, margens, cantos, sombra e moldura de macOS ou navegador.
+- [GIF para JPG](https://imagefold.site/pt-br/gif-to-jpg/): Imagens GIF ou BMP em JPG ou PNG; primeiro quadro dos GIFs animados.
+- [Remover metadados](https://imagefold.site/pt-br/remove-metadata/): Ver e remover EXIF, localização GPS, XMP e comentários sem recodificar.
+- [Mockup de app de notas](https://imagefold.site/pt-br/notes-app-mockup/): Um título e uma nota em imagem, numa janela de notas estilo macOS.
+- [PNG para JPG](https://imagefold.site/pt-br/png-to-jpg/), [WebP para PNG](https://imagefold.site/pt-br/webp-to-png/), [WebP para JPG](https://imagefold.site/pt-br/webp-to-jpg/), [JPG para WebP](https://imagefold.site/pt-br/jpg-to-webp/): conversões de formato fixo.
+- [Sobre](https://imagefold.site/pt-br/about/): Apresentação do Imagefold.
+- [Privacidade](https://imagefold.site/pt-br/privacy/): Tratamento de dados e análise.
+- [Contato](https://imagefold.site/pt-br/contact/): Suporte e dúvidas de privacidade.

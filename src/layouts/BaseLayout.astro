@@ -57,12 +57,12 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: site.name,
   url: new URL(homePath, site.url).href,
-  inLanguage: locale,
+  inLanguage: locales[locale].languageTag,
 };
 ---
 
 <!doctype html>
-<html lang={locale} dir="ltr">
+<html lang={locales[locale].languageTag} dir="ltr">
   <head>
     <meta charset="utf-8" />
     <script

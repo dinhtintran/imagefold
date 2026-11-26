@@ -2,6 +2,13 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Tiếng Bồ Đào Nha (Brazil) — local 26/11/2026
+
+- `localization.spec.ts` thêm `pt-br` vào vòng kiểm tra toàn trang (`lang="pt-BR"`, hreflang `pt-BR`, `og-image-pt-br.png`, không lộ message tiếng Anh); sitemap 92 URL; test tải file `-recortada.png` và `mockup-nota.png`.
+- Local: Chromium toàn bộ 308 đạt, 1 bỏ qua (7,9 phút). WebKit: localization, localization-interactions, meme, mockup, mobile, interface, seo-content 80 đạt. 22 trang `/pt-br/` không cuộn ngang ở 320/390 px trên WebKit và Chromium; đã xem ảnh Home và Compress ở 320 px.
+- Rà `dist/pt-br`: câu trùng với trang EN chỉ là tên ngôn ngữ, tên hoạ sĩ và nhãn kích thước "Post"/"Story" (dùng nguyên ở Brazil).
+- Chưa có người bản ngữ đọc lại, chưa chạy Firefox và chưa deploy.
+
 ## Tiếng Tây Ban Nha — local 26/11/2026
 
 - `localization.spec.ts`: kiểm tra toàn bộ trang không JavaScript nay chạy riêng cho `fr` và `es` (22 trang mỗi ngôn ngữ: `lang`, canonical, hreflang EN/FR/ES/x-default, `og-image-<code>.png`, không lộ message tiếng Anh, chỉ link chuyển ngôn ngữ mới trỏ ra ngoài tiền tố); test sitemap riêng 70 URL; test ES tải ảnh crop `-recortada.png` và mockup `maqueta-nota.png`, trạng thái "Imagen guardada". Các test bấm link ngôn ngữ dùng link đầu tiên vì menu nay có hai ngôn ngữ khác.

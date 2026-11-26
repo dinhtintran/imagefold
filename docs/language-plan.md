@@ -1,6 +1,15 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
-## Tiếng Tây Ban Nha (`es`) — local 26/11/2026, chưa deploy
+## Tiếng Bồ Đào Nha – Brazil (`pt-br`) — local 26/11/2026, chưa deploy
+
+Chủ dự án chọn tiếp tiếng Bồ Đào Nha (Brazil) ngày 26/11, sau khi commit tiếng Tây Ban Nha (`3771bb6`). Văn phong Brazil, xưng `você`, từ quen dùng ở Brazil (baixar, celular, upload, print, cadastro).
+
+- [x] Mã trong config và tiền tố URL là `pt-br` (`/pt-br/`); `languageTag` `pt-BR` dùng cho `<html lang>`, hreflang, link chuyển ngôn ngữ và `inLanguage`; `og:locale` `pt_BR`. Không cần đổi code nào khác ngoài config, dictionary, trang và các danh sách trong script.
+- [x] `src/i18n/pt-br.json` đủ 1.292 message, tham số khớp; 22 trang `/pt-br/` và `dist/pt-br/404.html`; `public/og-image-pt-br.png`; mục Português (Brasil) trong `llms.txt`.
+- [x] Test: kiểm tra toàn trang không JavaScript chạy cho `fr`, `es`, `pt-br` (hreflang thêm `pt-BR`); sitemap 92 URL; tải ảnh crop `-recortada.png` và mockup `mockup-nota.png`, `lang="pt-BR"`.
+- [ ] Người bản ngữ đọc lại; deploy khi chủ dự án duyệt; gửi sitemap lên Search Console.
+
+## Tiếng Tây Ban Nha (`es`) — commit `3771bb6` 26/11/2026, chưa deploy
 
 Chủ dự án chọn tiếng Tây Ban Nha làm ngôn ngữ thứ ba ngày 25/11, sau khi so với Việt, Bồ Đào Nha (Brazil), Đức và Nhật (lý do: lượng tìm kiếm công cụ ảnh lớn nhất, trải trên nhiều nước). Văn phong trung tính, xưng `tú`, tránh từ chỉ dùng ở một nước; tiêu đề SEO dùng "online" như người dùng hay gõ.
 

@@ -3,6 +3,8 @@ import { Buffer } from 'node:buffer';
 import en from '../src/i18n/en.json' with { type: 'json' };
 import fr from '../src/i18n/fr.json' with { type: 'json' };
 import es from '../src/i18n/es.json' with { type: 'json' };
+import ptBr from '../src/i18n/pt-br.json' with { type: 'json' };
+import { locales } from '../src/config/locales';
 import { routes } from '../src/config/routes';
 import { fixture, downloadImage, inspectDownload } from './image-fixtures';
 
@@ -43,6 +45,7 @@ async function noEnglish(page: Page, messages: Record<string, string> = fr) {
 for (const [code, messages] of [
   ['fr', fr],
   ['es', es],
+  ['pt-br', ptBr],
 ] as const) {
   test(`all ${code} pages are complete in server HTML with reciprocal SEO and local navigation`, async ({
     browser,
@@ -53,7 +56,7 @@ for (const [code, messages] of [
     try {
       for (const path of Object.values(routes)) {
         await page.goto(`/${code}${path}`);
-        await expect(page.locator('html')).toHaveAttribute('lang', code);
+        await expect(page.locator('html')).toHaveAttribute('lang', locales[code].languageTag);
         await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
         await expect(page.locator('h1')).toHaveCount(1);
         await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
@@ -64,6 +67,7 @@ for (const [code, messages] of [
           ['en', path],
           ['fr', `/fr${path}`],
           ['es', `/es${path}`],
+          ['pt-BR', `/pt-br${path}`],
           ['x-default', path],
         ]) {
           await expect(page.locator(`link[hreflang="${lang}"]`)).toHaveAttribute(
@@ -102,7 +106,7 @@ for (const [code, messages] of [
         await expect(english).toHaveAttribute('href', path);
         await english.click();
         await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-        await expect(page.locator(`link[hreflang=${code}]`)).toHaveAttribute(
+        await expect(page.locator(`link[hreflang="${locales[code].languageTag}"]`)).toHaveAttribute(
           'href',
           `https://imagefold.site/${code}${path}`,
         );
@@ -113,15 +117,16 @@ for (const [code, messages] of [
   });
 }
 
-test('the sitemap lists every page in English, French and Spanish', async ({ request }) => {
+test('the sitemap lists every page in every language', async ({ request }) => {
   const xml = await (await request.get('/sitemap-0.xml')).text();
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  // 66 EN/FR/ES tool and info pages, the blog index and three English articles.
-  expect(locations).toHaveLength(70);
+  // 22 tool and info pages in each of four languages, the blog index and three English articles.
+  expect(locations).toHaveLength(92);
   for (const path of Object.values(routes)) {
     expect(locations).toContain(`https://imagefold.site${path}`);
     expect(locations).toContain(`https://imagefold.site/fr${path}`);
     expect(locations).toContain(`https://imagefold.site/es${path}`);
+    expect(locations).toContain(`https://imagefold.site/pt-br${path}`);
   }
   expect(locations.join()).not.toContain('404');
 });
@@ -363,5 +368,26 @@ test('Spanish tools work on the device and name downloads in Spanish', async ({ 
     'Imagen guardada',
   );
   await noEnglish(page, es);
+  expect(errors).toEqual([]);
+});
+
+test('Brazilian Portuguese tools name downloads in Portuguese', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/pt-br/crop-image/');
+  await expect(page.getByRole('button', { name: 'Selecionar imagem', exact: true })).toBeEnabled();
+  await page.locator('input[type=file]').setInputFiles(await fixture(page, 'image/png', 640, 480));
+  await page.getByRole('button', { name: 'Recortar imagem', exact: true }).click();
+  const download = await downloadImage(page, 'Baixar imagem recortada');
+  expect(download.name).toMatch(/-recortada\.png$/);
+  await noEnglish(page, ptBr);
+
+  await page.goto('/pt-br/notes-app-mockup/');
+  await page.getByLabel('Título', { exact: true }).fill('Lista de compras');
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Baixar PNG', exact: true }).click();
+  expect((await pending).suggestedFilename()).toBe('mockup-nota.png');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await noEnglish(page, ptBr);
   expect(errors).toEqual([]);
 });
