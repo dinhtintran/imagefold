@@ -1,5 +1,6 @@
 ---
-import { kib, percentSmaller } from '../../lib/blog';
+import { pageLocale } from '../../i18n/server';
+import { kib, percent, percentSmaller } from '../../lib/blog';
 
 interface Item {
   label: string;
@@ -14,6 +15,7 @@ interface Props {
   reference?: number;
 }
 const { items } = Astro.props;
+const locale = pageLocale(Astro.url.pathname);
 const reference = Astro.props.reference ?? items[0]!.bytes;
 const largest = Math.max(...items.map((item) => item.bytes));
 ---
@@ -30,10 +32,12 @@ const largest = Math.max(...items.map((item) => item.bytes));
               {item.note && <span class="text-muted ml-1.5 font-normal">{item.note}</span>}
             </span>
             <span class="font-mono tabular-nums">
-              {kib(item.bytes)}
+              {kib(item.bytes, locale)}
               {item.bytes !== reference && (
                 <span class:list={['ml-2 text-xs', change > 0 ? 'text-accent' : 'text-muted']}>
-                  {change > 0 ? `−${change}%` : `+${Math.abs(change)}%`}
+                  {change > 0
+                    ? `−${percent(change, locale)}`
+                    : `+${percent(Math.abs(change), locale)}`}
                 </span>
               )}
             </span>

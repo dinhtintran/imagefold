@@ -120,14 +120,16 @@ for (const [code, messages] of [
 test('the sitemap lists every page in every language', async ({ request }) => {
   const xml = await (await request.get('/sitemap-0.xml')).text();
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  // 22 tool and info pages in each of four languages, the blog index and three English articles.
-  expect(locations).toHaveLength(92);
+  // 22 tool and info pages and 4 blog pages (index and three articles) in each of four languages.
+  expect(locations).toHaveLength(104);
   for (const path of Object.values(routes)) {
     expect(locations).toContain(`https://imagefold.site${path}`);
     expect(locations).toContain(`https://imagefold.site/fr${path}`);
     expect(locations).toContain(`https://imagefold.site/es${path}`);
     expect(locations).toContain(`https://imagefold.site/pt-br${path}`);
   }
+  for (const code of ['fr', 'es', 'pt-br'])
+    expect(locations).toContain(`https://imagefold.site/${code}/blog/heic-to-jpg/`);
   expect(locations.join()).not.toContain('404');
 });
 

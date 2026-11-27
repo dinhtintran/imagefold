@@ -28,6 +28,9 @@ export function localePath(path: string, locale: Locale): string {
   const unprefixed = path.replace(localePrefix, '') || '/';
   return locale === 'en' ? unprefixed : `/${locale}${unprefixed}`;
 }
+// The blog index and its articles exist in every language too (enforced in lib/blog-posts.ts).
+const blogPath = /^\/blog\/([a-z0-9-]+\/)?$/;
 export function isPublicRoute(path: string): boolean {
-  return Object.values(routes).some((route) => route === localePath(path, 'en'));
+  const englishPath = localePath(path, 'en');
+  return Object.values(routes).some((route) => route === englishPath) || blogPath.test(englishPath);
 }

@@ -1,0 +1,239 @@
+// Builds the blog covers in every language, and the tool screenshots for translated articles.
+// Covers are 1200×630 PNGs: the article header and its sharing image. English screenshots and
+// all measurements come from the per-article generate-blog-*.mjs scripts; this script measures
+// nothing. Screenshots are taken from the live site, or SITE if set, with the same input files.
+// The HEIC file is made by Apple's encoder through `sips`, so screenshots need macOS.
+//   node scripts/generate-blog-covers.mjs              covers for every language
+//   node scripts/generate-blog-covers.mjs --screenshots  covers and translated screenshots
+import { execFileSync } from 'node:child_process';
+import console from 'node:console';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import process from 'node:process';
+import { URL } from 'node:url';
+import sharp from 'sharp';
+import { chromium } from '@playwright/test';
+
+const root = new URL('../', import.meta.url);
+const site = process.env.SITE ?? 'https://imagefold.site';
+const asset = (folder, name) => new URL(`src/assets/blog/${folder}/${name}`, root).pathname;
+const json = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
+const pixelWidth = (await json('src/assets/blog/reduce-pixels/measurements.json')).photo.width;
+
+/** Cover text per article and language. Titles shrink to fit three lines. */
+const covers = {
+  'heic-to-jpg': {
+    en: [
+      'STEP-BY-STEP GUIDE',
+      'How to convert HEIC to JPG',
+      'Open iPhone photos anywhere: on iPhone, Windows, Mac or in the browser.',
+    ],
+    fr: [
+      'GUIDE PAS À PAS',
+      'Convertir un HEIC en JPG',
+      'Ouvrez vos photos d’iPhone partout : sur iPhone, Windows, Mac ou dans le navigateur.',
+    ],
+    es: [
+      'GUÍA PASO A PASO',
+      'Cómo convertir HEIC a JPG',
+      'Abre las fotos del iPhone en cualquier sitio: en iPhone, Windows, Mac o en el navegador.',
+    ],
+    'pt-br': [
+      'GUIA PASSO A PASSO',
+      'Como converter HEIC para JPG',
+      'Abra fotos do iPhone em qualquer lugar: no iPhone, no Windows, no Mac ou no navegador.',
+    ],
+  },
+  'reduce-pixels': {
+    en: [
+      'MEASURED GUIDE',
+      'How to reduce the pixel size of an image',
+      'Fewer pixels, a much smaller file, and no visible loss at the size people see.',
+    ],
+    fr: [
+      'GUIDE AVEC MESURES',
+      'Réduire la taille en pixels d’une image',
+      'Moins de pixels, un fichier bien plus léger, sans perte visible à la taille où on la regarde.',
+    ],
+    es: [
+      'GUÍA CON MEDICIONES',
+      'Cómo reducir los píxeles de una imagen',
+      'Menos píxeles, un archivo mucho más pequeño y sin pérdida visible al tamaño en que se ve.',
+    ],
+    'pt-br': [
+      'GUIA COM MEDIÇÕES',
+      'Como reduzir os pixels de uma imagem',
+      'Menos pixels, um arquivo muito menor e nenhuma perda visível no tamanho em que a imagem é vista.',
+    ],
+  },
+  'image-formats': {
+    en: [
+      'THE COMPLETE GUIDE',
+      'Image file formats, explained',
+      'What each format is for, how it works, and which to choose.',
+    ],
+    fr: [
+      'LE GUIDE COMPLET',
+      'Les formats d’image expliqués',
+      'À quoi sert chaque format, comment il fonctionne et lequel choisir.',
+    ],
+    es: [
+      'LA GUÍA COMPLETA',
+      'Formatos de imagen, explicados',
+      'Para qué sirve cada formato, cómo funciona y cuál elegir.',
+    ],
+    'pt-br': [
+      'O GUIA COMPLETO',
+      'Formatos de imagem explicados',
+      'Para que serve cada formato, como funciona e qual escolher.',
+    ],
+  },
+};
+
+/** The picture on the right of each cover; the text column is the same for all three. */
+const art = {
+  'heic-to-jpg': {
+    columns: '1.2fr 1fr',
+    css: `p { max-width: 540px; }
+      .flow { position: relative; display: grid; gap: 18px; justify-items: center; }
+      .file { width: 250px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 46px Jakarta; letter-spacing: -1px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .file.to { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }
+      .arrow { font: 700 44px Jakarta; color: #1f4fe0; line-height: 1; }
+      .platforms { display: flex; gap: 10px; margin-top: 6px; }
+      .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
+    html: `<div class="flow"><div class="file">HEIC</div><div class="arrow">↓</div><div class="file to">JPG</div>
+      <div class="platforms"><span>iPhone</span><span>Windows</span><span>Mac</span></div></div>`,
+  },
+  'reduce-pixels': {
+    columns: '1.25fr 1fr',
+    css: `body { gap: 40px; } h1 { font-size: 64px; }
+      .frames { position: relative; height: 330px; }
+      .frame { position: absolute; left: 0; bottom: 0; border-radius: 18px; border: 2px solid #1f4fe0; display: flex; align-items: flex-start; justify-content: flex-end; padding: 12px 14px; box-sizing: border-box; font: 700 19px Geist; }
+      .big { width: 400px; height: 330px; background: #fff; border-color: #dfe3ea; color: #5b6475; }
+      .small { width: 200px; height: 165px; background: #1f4fe0; color: #fff; }`,
+    html: `<div class="frames"><div class="frame big">${pixelWidth} px</div><div class="frame small">${Math.round(pixelWidth / 2)} px</div></div>`,
+  },
+  'image-formats': {
+    columns: '1.15fr 1fr',
+    css: `* { box-sizing: border-box; } body { gap: 56px; } h1 { font-size: 70px; letter-spacing: -2.6px; } p { max-width: 520px; }
+      .blob { right: -140px; top: -170px; width: 560px; height: 560px; }
+      .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; position: relative; }
+      .chip { height: 92px; border-radius: 18px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 32px Jakarta; letter-spacing: -0.6px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .chip:nth-child(even) { transform: translateY(18px); }
+      .chip.hot { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }`,
+    html: `<div class="chips">${['JPG', 'PNG', 'WebP', 'AVIF', 'GIF', 'SVG', 'HEIC', 'JXL']
+      .map((name, i) => `<div class="chip${i === 0 ? ' hot' : ''}">${name}</div>`)
+      .join('')}</div>`,
+  },
+};
+
+const font = async (name) =>
+  (await readFile(new URL(`node_modules/@fontsource-variable/${name}`, root))).toString('base64');
+const fonts = `
+  @font-face { font-family: Jakarta; src: url(data:font/woff2;base64,${await font('plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')}) format('woff2'); font-weight: 200 800; }
+  @font-face { font-family: Geist; src: url(data:font/woff2;base64,${await font('geist/files/geist-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 900; }`;
+const logoMark = (await readFile(new URL('src/assets/branding/logo-mark.png', root))).toString(
+  'base64',
+);
+
+async function renderCover(page, folder, locale) {
+  const [eyebrow, title, subtitle] = covers[folder][locale];
+  const { columns, css, html } = art[folder];
+  await page.setContent(`<!doctype html><html lang="${locale}"><head><style>${fonts}
+    body { margin: 0; width: 1200px; height: 630px; padding: 56px 72px; box-sizing: border-box; background: #f6f7f9; color: #111a2e; font-family: Geist, sans-serif; display: grid; grid-template-columns: ${columns}; gap: 48px; align-items: center; position: relative; overflow: hidden; }
+    .blob { position: absolute; right: -150px; top: -180px; width: 580px; height: 580px; border-radius: 50%; background: #e7ecfc; }
+    .brand { position: absolute; left: 72px; top: 52px; display: flex; align-items: center; gap: 12px; font: 700 26px Jakarta; }
+    .brand img { width: 38px; height: 38px; }
+    .eyebrow { font: 600 20px Geist; color: #1f4fe0; letter-spacing: 0.4px; margin-bottom: 18px; }
+    h1 { margin: 0; font: 800 66px/1.06 Jakarta; letter-spacing: -2.4px; }
+    p { margin: 22px 0 0; font-size: 25px; line-height: 1.4; color: #5b6475; max-width: 560px; }
+    .url { position: absolute; left: 72px; bottom: 44px; font-size: 20px; color: #5b6475; }
+    ${css}
+  </style></head><body>
+    <div class="blob"></div>
+    <div class="brand"><img src="data:image/png;base64,${logoMark}" alt="">Imagefold</div>
+    <div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${subtitle}</p></div>
+    ${html}
+    <div class="url">imagefold.site/${locale === 'en' ? '' : `${locale}/`}blog</div>
+  </body></html>`);
+  await page.evaluate(() => globalThis.document.fonts.ready);
+  // Longer translations keep the layout: the title shrinks until it fits in three lines.
+  await page.evaluate(() => {
+    const heading = globalThis.document.querySelector('h1');
+    let size = parseFloat(globalThis.getComputedStyle(heading).fontSize);
+    while (heading.getBoundingClientRect().height > 3 * 1.06 * size + 2 && size > 44) {
+      size -= 2;
+      heading.style.fontSize = `${size}px`;
+    }
+  });
+  const name = locale === 'en' ? 'cover.png' : `cover-${locale}.png`;
+  await page.screenshot({ path: asset(folder, name), type: 'png' });
+  console.log(`${folder}/${name}`);
+}
+
+const messages = {};
+for (const locale of ['fr', 'es', 'pt-br'])
+  messages[locale] = await json(`src/i18n/${locale}.json`);
+
+async function screenshots(browser, work) {
+  // The same inputs as the English screenshots: the NASA photo as HEIC, and the full-size original.
+  const source = join(work, 'source.png');
+  await sharp(new URL('public/meme-templates/astronaut.jpg', root).pathname).png().toFile(source);
+  const heic = join(work, 'photo.heic');
+  execFileSync('sips', ['-s', 'format', 'heic', source, '--out', heic], { stdio: 'ignore' });
+  const photo = join(work, 'astronaut.jpg');
+  execFileSync('curl', [
+    '-sfL',
+    '-A',
+    'blog-figure-script/1.0',
+    '-o',
+    photo,
+    'https://upload.wikimedia.org/wikipedia/commons/9/91/Bruce_McCandless_II_during_EVA_in_1984.jpg',
+  ]);
+
+  for (const [locale, t] of Object.entries(messages)) {
+    const page = await browser.newPage({ viewport: { width: 1180, height: 900 } });
+    await page.goto(`${site}/${locale}/heic-to-jpg/`);
+    await page.getByRole('button', { name: t.selectImage, exact: true }).waitFor();
+    await page.waitForLoadState('networkidle');
+    await page.locator('input[type=file]').setInputFiles(heic);
+    const convert = t.convertToFormat.replace('{format}', 'JPG');
+    await page.getByRole('button', { name: convert, exact: true }).click();
+    await page.getByRole('link', { name: `${t.download} JPG`, exact: true }).waitFor();
+    await page.mouse.move(0, 0);
+    await page
+      .locator('[data-has-local-work]')
+      .screenshot({ path: asset('heic-to-jpg', `heic-tool-${locale}.png`) });
+
+    await page.goto(`${site}/${locale}/resize-image/`);
+    await page.getByRole('button', { name: t.selectImage, exact: true }).waitFor();
+    await page.waitForLoadState('networkidle');
+    await page.locator('input[type=file]').setInputFiles(photo);
+    await page.getByRole('radio', { name: t.resizeByPercentage, exact: true }).check();
+    await page.getByRole('textbox', { name: t.resizePercentage, exact: true }).fill('50');
+    await page.getByRole('button', { name: t.resizeImage, exact: true }).click();
+    await page.getByRole('link', { name: t.downloadResizedImage, exact: true }).waitFor();
+    await page.mouse.move(0, 0);
+    await page
+      .locator('[data-has-local-work]')
+      .screenshot({ path: asset('reduce-pixels', `resize-tool-${locale}.png`) });
+    await page.close();
+    console.log(`screenshots ${locale}`);
+  }
+}
+
+const browser = await chromium.launch();
+const work = await mkdtemp(join(tmpdir(), 'imagefold-covers-'));
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1200, height: 630 },
+    deviceScaleFactor: 1,
+  });
+  for (const folder of Object.keys(covers))
+    for (const locale of Object.keys(covers[folder])) await renderCover(page, folder, locale);
+  if (process.argv.includes('--screenshots')) await screenshots(browser, work);
+} finally {
+  await browser.close();
+  await rm(work, { recursive: true, force: true });
+}

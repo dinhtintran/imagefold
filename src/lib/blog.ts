@@ -21,11 +21,47 @@ export function formatPostDate(date: Date, locale: Locale = 'en'): string {
   }).format(date);
 }
 
-/** File sizes in the article, in the same binary units the tools show. */
-export function kib(bytes: number): string {
+/** Fixed decimals in the page's number style, without thousands separators. */
+function decimal(value: number, digits: number, locale: Locale): string {
+  return new Intl.NumberFormat(locales[locale].numberLocale, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: false,
+  }).format(value);
+}
+
+/** File sizes in the article, in the same binary units the tools show (Kio/Mio in French). */
+export function kib(bytes: number, locale: Locale = 'en'): string {
+  const [kibUnit, mibUnit] = locale === 'fr' ? ['Kio', 'Mio'] : ['KiB', 'MiB'];
   return bytes >= 1024 * 1024
-    ? `${(bytes / 1024 / 1024).toFixed(2)} MiB`
-    : `${(bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0)} KiB`;
+    ? `${decimal(bytes / 1024 / 1024, 2, locale)} ${mibUnit}`
+    : `${decimal(bytes / 1024, bytes < 10 * 1024 ? 1 : 0, locale)} ${kibUnit}`;
+}
+
+/** A whole percentage written the way the page's language writes it: "39%", "39 %". */
+export function percent(value: number, locale: Locale = 'en'): string {
+  return new Intl.NumberFormat(locales[locale].numberLocale, {
+    style: 'percent',
+    maximumFractionDigits: 0,
+  }).format(value / 100);
+}
+
+/**
+ * Number helpers for a translated article, so its figures use the reader's decimal comma
+ * and units: `export const f = formatters('fr')`, then `{f.kib(bytes)}` in the text.
+ */
+export function formatters(locale: Locale) {
+  return {
+    kib: (bytes: number) => kib(bytes, locale),
+    percent: (value: number) => percent(value, locale),
+    /** A measured score such as a PSNR in dB, with up to one decimal. */
+    score: (value: number) =>
+      new Intl.NumberFormat(locales[locale].numberLocale, { maximumFractionDigits: 1 }).format(
+        value,
+      ),
+    times: (bytes: number, reference: number, digits = 0) =>
+      decimal(bytes / reference, digits, locale),
+  };
 }
 
 /** "39% smaller" style comparison between two byte counts. */

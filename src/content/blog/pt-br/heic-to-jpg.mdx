@@ -1,0 +1,213 @@
+---
+title: 'Como converter HEIC para JPG no iPhone, Windows e Mac'
+seoTitle: 'Como converter HEIC para JPG no iPhone, Windows e Mac'
+description: 'Por que as fotos HEIC do iPhone não abrem e quatro jeitos de transformá-las em JPG: no navegador, no iPhone, no Windows e no Mac. Com tamanhos medidos.'
+publishedAt: 2026-11-26
+cover: ../../../assets/blog/heic-to-jpg/cover-pt-br.png
+coverAlt: 'Capa do guia do Imagefold mostrando um arquivo HEIC virando um arquivo JPG, com as etiquetas iPhone, Windows e Mac'
+relatedTools: [heic, compress, convert, resize]
+faq:
+  - question: 'Converter HEIC para JPG perde qualidade?'
+    answer: 'Um pouco, porque o JPG também é um formato com perda e a foto é salva de novo. Com qualidade alta, a diferença é muito difícil de ver. No nosso teste, um JPG salvo com qualidade 90 a partir de uma foto HEIC ficou quase tão próximo do original quanto o próprio HEIC, mas o arquivo ficou cerca de um quinto maior.'
+  - question: 'Por que meu JPG ficou maior que o arquivo HEIC?'
+    answer: 'O HEIC usa um método de compressão mais novo que o JPG, então precisa de menos bytes para a mesma imagem. Na conversão, o JPG precisa guardar o mesmo detalhe com um método mais antigo, por isso o arquivo costuma crescer. Diminua a qualidade do JPG se precisar de um arquivo menor, ou comprima depois.'
+  - question: 'Como faço o iPhone parar de tirar fotos em HEIC?'
+    answer: 'Abra Ajustes, toque em Câmera, toque em Formatos e escolha Mais Compatível. Daí em diante, as fotos novas são salvas em JPEG e os vídeos em H.264. As fotos que você já tirou continuam em HEIC, então converta essas separadamente.'
+  - question: 'Dá para abrir arquivos HEIC de graça no Windows?'
+    answer: 'As Extensões de Imagem HEIF são gratuitas na Microsoft Store, mas a Microsoft diz que você também precisa das Extensões de Vídeo HEVC, listadas por US$ 0,99, para o aplicativo Fotos mostrar imagens HEIC. Se você só precisa de algumas cópias em JPG, converter no navegador não custa nada.'
+  - question: 'É seguro converter fotos HEIC online?'
+    answer: 'Depende do site. Muitos conversores online enviam suas fotos para os servidores deles. O Imagefold converte HEIC no seu próprio aparelho, no navegador, e nunca envia o arquivo. Confira se o conversor diz isso claramente antes de entregar fotos pessoais a ele.'
+  - question: 'O JPG mantém minha Live Photo e a localização?'
+    answer: 'Não. Um JPG guarda uma única imagem parada, então só a imagem principal de uma Live Photo é mantida. O Imagefold também não copia os metadados EXIF, como a localização e os dados da câmera, para o novo arquivo, o que normalmente é o que você quer antes de compartilhar.'
+sources:
+  - title: 'Suporte da Apple: Como usar mídias HEIF ou HEVC em dispositivos Apple'
+    url: 'https://support.apple.com/pt-br/116944'
+  - title: 'Suporte da Apple: Converter tipos de arquivo de imagem na Pré-Visualização do Mac'
+    url: 'https://support.apple.com/pt-br/guide/preview/prvw1012/mac'
+  - title: 'Suporte da Microsoft: erro do aplicativo Fotos, não é possível exibir este tipo de arquivo'
+    url: 'https://support.microsoft.com/pt-br/windows/apps/photos/photos-app-video-editor-error-can-t-view-this-file-type'
+  - title: 'Microsoft Store: Extensões de Imagem HEIF'
+    url: 'https://apps.microsoft.com/detail/9pmmsr1cgpwg'
+  - title: 'Can I use: formato de imagem HEIF/HEIC (em inglês)'
+    url: 'https://caniuse.com/heif'
+  - title: 'libheif: decodificador HEIF e AVIF de código aberto, usado pelo Imagefold quando o navegador não lê HEIC (em inglês)'
+    url: 'https://github.com/strukturag/libheif'
+---
+
+import Figure from '../../../components/blog/Figure.astro';
+import SizeBars from '../../../components/blog/SizeBars.astro';
+import Callout from '../../../components/blog/Callout.astro';
+import UseCases from '../../../components/blog/UseCases.astro';
+import { formatters, percentLarger, percentSmaller } from '../../../lib/blog';
+import m from '../../../assets/blog/heic-to-jpg/measurements.json';
+import toolShot from '../../../assets/blog/heic-to-jpg/heic-tool-pt-br.png';
+
+export const f = formatters('pt-br');
+export const b = m.photo.bytes;
+export const q = m.photo.psnr;
+
+Você tirou uma foto no iPhone, mandou para o computador e agora ela não abre. Ou um site recusa o upload, ou um amigo que usa Windows só vê um ícone em branco. O nome do arquivo termina em `.heic`, e o problema todo está aí: HEIC é o formato de foto que o iPhone usa por padrão, e muitos programas ainda não conseguem ler esse formato.
+
+A solução é transformar a foto em JPG, que abre em praticamente qualquer lugar. Este guia mostra quatro jeitos de fazer isso, do mais rápido ao mais definitivo, e explica o que você ganha e o que perde ao converter. Os tamanhos de arquivo abaixo vêm de uma foto real que codificamos com o próprio codificador HEIC da Apple, não de estimativas.
+
+## A resposta curta
+
+Escolha o método que combina com o que você precisa agora.
+
+<UseCases
+  items={[
+    {
+      scenario: 'Algumas fotos, em qualquer computador ou celular',
+      formats: ['Navegador'],
+      why: 'Converta no navegador com uma ferramenta de HEIC para JPG que roda no seu aparelho. Nada para instalar, nada enviado.',
+    },
+    {
+      scenario: 'Fazer o iPhone parar de criar arquivos HEIC',
+      formats: ['iPhone'],
+      why: 'Mude a câmera para Mais Compatível. A partir daí, as fotos novas são salvas em JPEG; as antigas continuam em HEIC.',
+    },
+    {
+      scenario: 'Abrir fotos HEIC no Windows',
+      formats: ['Windows'],
+      why: 'Instale as extensões HEIF e HEVC pela Microsoft Store, ou converta as fotos para JPG antes.',
+    },
+    {
+      scenario: 'Converter no Mac',
+      formats: ['Mac'],
+      why: 'Abra a foto na Pré-Visualização, escolha Arquivo e depois Exportar, e selecione JPEG como formato.',
+    },
+  ]}
+/>
+
+## Por que as fotos HEIC não abrem
+
+HEIC é o nome que a Apple dá às fotos guardadas no contêiner HEIF e comprimidas com HEVC, o mesmo codec usado em vídeos modernos. Desde o iOS 11, iPhones e iPads salvam fotos assim por padrão, porque esse formato precisa de menos bytes que o JPG para a mesma imagem, e cabem mais fotos no celular.
+
+O problema é o licenciamento. O HEVC é protegido por patentes, e pagar por elas é complicado e caro, então a maioria dos fabricantes de software não adotou o formato. Segundo o [Can I use](https://caniuse.com/heif), o Safari 17 e versões posteriores é o único grande navegador que consegue mostrar imagens HEIC; Chrome, Edge, Firefox e Samsung Internet não conseguem. É por isso que formulários de upload costumam recusar HEIC, e por isso o Windows precisa de componentes extras para exibir essas fotos.
+
+<Callout title="Sua foto não está corrompida" kind="tip">
+  Um arquivo HEIC que não abre quase nunca está danificado. O programa que você está usando
+  simplesmente não entende o formato. Converter para JPG mantém a imagem e faz ela abrir em qualquer
+  lugar.
+</Callout>
+
+## Método 1: converter HEIC para JPG no navegador
+
+Funciona no Windows, Mac, Linux, Chromebook e celular, e é o jeito mais rápido quando você tem poucas fotos.
+
+1. Abra [HEIC para JPG](/pt-br/heic-to-jpg/) no Imagefold.
+2. Escolha uma foto `.heic` ou `.heif`, ou arraste para a página.
+3. Deixe **JPG** selecionado e a qualidade em 90%, ou diminua para ter um arquivo menor. Escolha **PNG** só se precisar de uma cópia sem perda para editar.
+4. Selecione **Converter para JPG**, compare o antes e o depois e clique em **Baixar JPG**.
+
+<Figure
+  src={toolShot}
+  alt="A ferramenta HEIC para JPG do Imagefold com uma foto HEIC de um astronauta de 960 × 960 pixels convertida em JPG com qualidade 90, os tamanhos do arquivo original e do convertido e um botão Baixar JPG"
+/>
+
+A foto nunca sai do seu aparelho. O Safari decodifica HEIC sozinho; nos outros navegadores, o Imagefold carrega o [libheif](https://github.com/strukturag/libheif), um decodificador de código aberto, e roda ele dentro do navegador. Nos dois casos, nenhum arquivo é enviado para um servidor.
+
+O arquivo convertido mantém as dimensões em pixels e a orientação que você vê na prévia. Ele não copia os metadados EXIF, então a localização e os dados da câmera ficam para trás. Isso costuma ser bom na hora de compartilhar, mas guarde o original se quiser manter essas informações.
+
+## Método 2: fazer o iPhone salvar em JPEG
+
+Se o HEIC vive atrapalhando, mude o ajuste da câmera uma vez. A Apple descreve os passos em [Como usar mídias HEIF ou HEVC em dispositivos Apple](https://support.apple.com/pt-br/116944):
+
+1. Abra **Ajustes** e toque em **Câmera**.
+2. Toque em **Formatos**.
+3. Escolha **Mais Compatível**.
+
+A partir daí, as fotos novas são salvas em JPEG e os vídeos novos em H.264. Duas coisas para saber antes de mudar:
+
+- **As fotos antigas não mudam.** Tudo o que já está na sua fototeca continua em HEIC. Converta essas fotos com um dos outros métodos.
+- **Os arquivos ficam maiores.** O JPEG precisa de mais espaço para a mesma imagem, então a fototeca e o armazenamento do iCloud enchem mais rápido. Se o espaço estiver apertado, mantenha o HEIC e converta só as fotos que você compartilha.
+
+### Quando o iPhone converte para você
+
+Nem sempre você vai precisar fazer alguma coisa. Segundo a Apple, quando você compartilha por AirDrop, Mensagens ou e-mail e o aparelho que recebe não é compatível com HEIF, a foto pode ser enviada automaticamente em um formato mais compatível, como JPEG. Quando você copia fotos para um computador por cabo USB, elas também podem ser convertidas em JPEG. Se preferir receber os arquivos HEIC originais, abra **Ajustes**, toque em **Apps**, toque em **Fotos**, role para baixo e toque em **Manter Originais**.
+
+Essas conversões dependem do aparelho que recebe a foto, então não são garantidas. Se você precisa de um JPG para um upload específico, converta você mesmo.
+
+## Método 3: abrir e converter HEIC no Windows
+
+O Windows consegue ler HEIC depois que duas extensões da Microsoft Store são instaladas. De acordo com [a página de suporte da Microsoft](https://support.microsoft.com/pt-br/windows/apps/photos/photos-app-video-editor-error-can-t-view-this-file-type):
+
+1. Instale as **Extensões de Imagem HEIF**, que a Microsoft lista como gratuitas.
+2. Instale as **Extensões de Vídeo HEVC**, que a Microsoft lista por US$ 0,99. Você precisa das duas, mesmo que só vá usar fotos.
+3. Reinicie o aplicativo Fotos. Suas fotos HEIC devem abrir agora.
+
+Quando o Windows já consegue ler as fotos, você pode salvar uma cópia em JPG em um editor de imagens. No Paint, por exemplo, abra a foto, escolha **Salvar como** e depois uma imagem JPEG. Se o Paint não abrir o arquivo, as extensões não foram instaladas corretamente.
+
+Se você não quer comprar uma extensão por causa de algumas fotos, use o método do navegador. Ele funciona no Windows sem instalar nada.
+
+## Método 4: converter HEIC para JPG no Mac
+
+Todo Mac desde o macOS High Sierra abre HEIC, então converter leva poucos cliques na Pré-Visualização, como descreve o [manual da Pré-Visualização](https://support.apple.com/pt-br/guide/preview/prvw1012/mac) da Apple:
+
+1. Abra a foto na **Pré-Visualização**.
+2. Escolha **Arquivo** e depois **Exportar**.
+3. Abra o menu **Formato** e escolha **JPEG**. Ajuste o controle de qualidade se quiser um arquivo menor.
+4. Dê um nome à cópia e selecione **Salvar**.
+
+A Pré-Visualização salva um novo JPEG e não mexe no HEIC. Se a foto estiver no app Fotos, selecione-a lá e escolha **Arquivo** e depois **Exportar** para salvar uma cópia JPEG do mesmo jeito.
+
+<Callout title="Renomear não é converter" kind="warning">
+  Trocar `foto.heic` por `foto.jpg` no nome do arquivo não converte nada. Os dados lá dentro
+  continuam sendo HEIC, e a maioria dos programas vai recusar o arquivo ou mostrar um erro. Sempre
+  exporte ou converta.
+</Callout>
+
+## Qual método usar?
+
+| Situação                                            | Melhor método                                 | Precisa instalar algo?                           |
+| --------------------------------------------------- | --------------------------------------------- | ------------------------------------------------ |
+| Algumas fotos para enviar hoje                      | Conversor no navegador                        | Não                                              |
+| Você não quer mais saber de HEIC                    | Câmera do iPhone em Mais Compatível           | Não, mas as fotos antigas continuam em HEIC      |
+| Você vê muitas fotos do iPhone em um PC com Windows | Extensões HEIF e HEVC                         | Sim, duas extensões da Microsoft Store, uma paga |
+| Você usa Mac                                        | Pré-Visualização ou Fotos, Arquivo e Exportar | Não                                              |
+| As fotos são particulares                           | Qualquer método que rode no seu aparelho      | Evite conversores que enviam seus arquivos       |
+
+## Converter HEIC para JPG reduz a qualidade?
+
+HEIC e JPG são formatos com perda: economizam espaço descartando detalhes que o olho mal percebe. Converter significa salvar a foto uma segunda vez com outro método, então uma quantidade mínima de detalhe extra se perde. Para ver quanto, pegamos uma foto da NASA de domínio público com {m.photo.width} × {m.photo.height} pixels, salvamos em HEIC com o codificador da Apple no ajuste padrão e depois convertemos esse HEIC para JPG e PNG.
+
+<SizeBars
+  reference={b.heic}
+  items={[
+    { label: 'HEIC', note: 'padrão da Apple', bytes: b.heic, highlight: true },
+    { label: 'JPG', note: 'qualidade 90', bytes: b.jpeg90 },
+    { label: 'JPG', note: 'qualidade 80', bytes: b.jpeg80 },
+    { label: 'PNG', note: 'sem perda', bytes: b.png },
+  ]}
+>
+  Tamanho do arquivo da mesma foto. O HEIC é a referência; as porcentagens mostram quanto cada cópia
+  convertida ficou maior ou menor.
+</SizeBars>
+
+Na prática, os números querem dizer o seguinte:
+
+- **JPG com qualidade 90 é a escolha segura.** Ficou com {f.kib(b.jpeg90)}, {f.percent(percentLarger(b.jpeg90, b.heic))} maior que o HEIC de {f.kib(b.heic)}. Comparado com a foto original, ficou quase tão próximo quanto o próprio HEIC: uma nota de semelhança (PSNR) de {f.score(q.jpeg90)} dB contra {f.score(q.heic)} dB, em que um valor mais alto significa mais perto do original. No tamanho normal de visualização, você não veria diferença.
+- **JPG com qualidade 80 fica menor que o HEIC**, com {f.kib(b.jpeg80)}, {f.percent(percentSmaller(b.jpeg80, b.heic))} a menos, mas a nota cai para {f.score(q.jpeg80)} dB. Serve bem para chat e redes sociais, e dá para notar se você der zoom nos detalhes finos.
+- **PNG é a escolha errada para fotos.** Ficou com {f.kib(b.png)}, cerca de {f.times(b.png, b.heic)} vezes o tamanho do HEIC, sem parecer melhor que o JPG com qualidade 90. Escolha PNG só quando um app de edição precisar de uma cópia sem perda.
+
+É uma única foto de {m.photo.width} × {m.photo.height} pixels. Uma foto do iPhone em tamanho original tem muito mais pixels, então todos os arquivos ficam maiores, e os resultados variam conforme a imagem. A direção é a mesma: converter HEIC para JPG em alta qualidade custa um pouco de espaço, não qualidade visível. Para diminuir ainda mais o JPG, [comprima](/pt-br/compress-image/) ou [redimensione](/pt-br/resize-image/) para o tamanho de que você realmente precisa.
+
+## O que você perde ao converter
+
+Um JPG é uma imagem parada simples, então algumas coisas que um HEIC pode carregar ficam pelo caminho:
+
+- **O movimento da Live Photo.** Só a imagem parada principal é convertida.
+- **Dados de profundidade e HDR.** Os mapas de profundidade do modo Retrato são descartados, e fotos HDR viram imagens comuns de 8 bits.
+- **Localização e dados da câmera,** quando você converte com uma ferramenta que não copia os metadados EXIF, como o Imagefold. Outros conversores podem manter esses dados, então confira antes de compartilhar uma foto tirada em casa.
+
+Guarde o HEIC original se alguma dessas coisas for importante, e use o JPG como a cópia que você envia ou publica.
+
+## Resumo
+
+- HEIC é o formato de foto padrão do iPhone. Ele economiza espaço, mas muitos navegadores, sites e PCs com Windows não conseguem abrir.
+- Para converter algumas fotos sem instalar nada, use um conversor que rode no seu aparelho, no navegador, como o [HEIC para JPG](/pt-br/heic-to-jpg/).
+- Para parar de criar fotos HEIC, coloque **Ajustes › Câmera › Formatos** em **Mais Compatível**. As fotos que você já tem continuam em HEIC.
+- No Windows, o aplicativo Fotos precisa de duas extensões da Microsoft Store; no Mac, a Pré-Visualização exporta JPEG em **Arquivo › Exportar**.
+- Um JPG com qualidade 90 parece igual ao HEIC, mas normalmente fica um pouco maior. Nunca apenas renomeie um arquivo `.heic` para `.jpg`.
+
+Para ver como o HEIC se compara com JPG, PNG, WebP e AVIF, leia [Formatos de imagem explicados](/pt-br/blog/image-file-formats/).

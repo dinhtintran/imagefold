@@ -1,7 +1,8 @@
 // Builds the figures and measurements for the "reduce the pixel size of an image" article.
 // The source is NASA's public-domain 3072 × 3072 photo of Bruce McCandless II, downloaded from
 // Wikimedia Commons. Every size comes from sharp (libvips resize, libjpeg-turbo at quality 85).
-// The tool screenshot is taken from the live Resize page, or SITE if set.
+// The tool screenshot is taken from the live Resize page, or SITE if set. Covers and
+// translated screenshots come from generate-blog-covers.mjs.
 //   node scripts/generate-blog-reduce-pixels.mjs
 import { execFileSync } from 'node:child_process';
 import console from 'node:console';
@@ -105,36 +106,6 @@ try {
   await page.getByRole('link', { name: 'Download resized image', exact: true }).waitFor();
   await page.mouse.move(0, 0);
   await page.locator('[data-has-local-work]').screenshot({ path: file('resize-tool.png') });
-
-  // ------------------------------------------------------------------------ cover
-  const font = async (name) =>
-    (await readFile(new URL(`node_modules/@fontsource-variable/${name}`, root))).toString('base64');
-  const logoMark = await readFile(new URL('src/assets/branding/logo-mark.png', root));
-  const cover = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-  await cover.setContent(`<!doctype html><html><head><style>
-    @font-face { font-family: Jakarta; src: url(data:font/woff2;base64,${await font('plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')}) format('woff2'); font-weight: 200 800; }
-    @font-face { font-family: Geist; src: url(data:font/woff2;base64,${await font('geist/files/geist-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 900; }
-    body { margin: 0; width: 1200px; height: 630px; padding: 56px 72px; box-sizing: border-box; background: #f6f7f9; color: #111a2e; font-family: Geist, sans-serif; display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
-    .blob { position: absolute; right: -150px; top: -180px; width: 580px; height: 580px; border-radius: 50%; background: #e7ecfc; }
-    .brand { position: absolute; left: 72px; top: 52px; display: flex; align-items: center; gap: 12px; font: 700 26px Jakarta; }
-    .brand img { width: 38px; height: 38px; }
-    .eyebrow { font: 600 20px Geist; color: #1f4fe0; letter-spacing: 0.4px; margin-bottom: 18px; }
-    h1 { margin: 0; font: 800 64px/1.06 Jakarta; letter-spacing: -2.4px; }
-    p { margin: 22px 0 0; font-size: 25px; line-height: 1.4; color: #5b6475; max-width: 560px; }
-    .frames { position: relative; height: 330px; }
-    .frame { position: absolute; left: 0; bottom: 0; border-radius: 18px; border: 2px solid #1f4fe0; display: flex; align-items: flex-start; justify-content: flex-end; padding: 12px 14px; box-sizing: border-box; font: 700 19px Geist; }
-    .big { width: 400px; height: 330px; background: #fff; border-color: #dfe3ea; color: #5b6475; }
-    .small { width: 200px; height: 165px; background: #1f4fe0; color: #fff; }
-    .url { position: absolute; left: 72px; bottom: 44px; font-size: 20px; color: #5b6475; }
-  </style></head><body>
-    <div class="blob"></div>
-    <div class="brand"><img src="data:image/png;base64,${logoMark.toString('base64')}" alt="">Imagefold</div>
-    <div><div class="eyebrow">MEASURED GUIDE</div><h1>How to reduce the pixel size of an image</h1><p>Fewer pixels, a much smaller file, and no visible loss at the size people see.</p></div>
-    <div class="frames"><div class="frame big">${width} px</div><div class="frame small">${Math.round(width / 2)} px</div></div>
-    <div class="url">imagefold.site/blog</div>
-  </body></html>`);
-  await cover.evaluate(() => globalThis.document.fonts.ready);
-  await cover.screenshot({ path: file('cover.png'), type: 'png' });
 } finally {
   await browser.close();
   await rm(work, { recursive: true, force: true });

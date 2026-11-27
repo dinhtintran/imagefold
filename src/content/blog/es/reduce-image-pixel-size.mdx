@@ -1,0 +1,207 @@
+---
+title: 'Cómo reducir el tamaño en píxeles de una imagen (y aligerar el archivo)'
+seoTitle: 'Cómo reducir los píxeles de una imagen y su peso'
+description: 'Reduce los píxeles de una foto por ancho, alto o porcentaje, mira cuánto baja el peso y por qué redimensionar es mejor que comprimir mucho. Con mediciones.'
+publishedAt: 2026-11-26
+cover: ../../../assets/blog/reduce-pixels/cover-es.png
+coverAlt: 'Portada de la guía de Imagefold con un marco de 3072 píxeles y otro de 1536 píxeles dentro, con el título Cómo reducir los píxeles de una imagen'
+relatedTools: [resize, compress, crop]
+faq:
+  - question: '¿Cómo reduzco los píxeles de una imagen sin perder calidad?'
+    answer: 'Redimensiónala al tamaño en que se va a mostrar de verdad, no más pequeña, y deja bloqueada la relación de aspecto. Quitas píxeles que la pantalla no podría mostrar de todos modos, así que la imagen se ve igual donde la gente la mira. Parte del archivo original y guarda con una calidad alta, en torno al 85 o 90 % para JPG.'
+  - question: '¿Reducir los píxeles hace que el archivo pese menos?'
+    answer: 'Sí, más o menos en proporción al número de píxeles. Reducir a la mitad el ancho y el alto deja una cuarta parte de los píxeles. En nuestra prueba, una foto de 3072 × 3072 guardada en JPG con calidad 85 pasó de 1,11 MiB a 273 KiB en 1536 × 1536, y a 141 KiB en 1080 × 1080.'
+  - question: '¿Qué diferencia hay entre el tamaño en píxeles y los DPI?'
+    answer: 'El tamaño en píxeles es cuántos puntos tiene la imagen, por ejemplo 3072 × 3072. Los DPI o PPP son solo una nota en el archivo que le dice a una impresora cuántos de esos puntos poner en una pulgada. Cambiar los DPI no elimina ningún píxel ni reduce el archivo; redimensionar sí.'
+  - question: '¿Puedo reducir el peso del archivo sin cambiar el tamaño en píxeles?'
+    answer: 'Sí. Comprime la imagen: una calidad JPG o WebP más baja mantiene el mismo ancho y alto, pero guarda menos detalle. Si la imagen es mucho más grande que el sitio donde se va a mostrar, redimensionarla primero da un resultado más bonito con el mismo peso.'
+  - question: '¿Puedo recuperar los píxeles volviendo a ampliar la imagen?'
+    answer: 'No. Al ampliar se añaden píxeles nuevos adivinando lo que hay entre los antiguos, así que la imagen se hace más grande, pero no más nítida. Conserva el archivo original y redimensiona siempre a partir de él, en lugar de ampliar una copia que ya reduciste.'
+  - question: '¿Es seguro redimensionar fotos en línea?'
+    answer: 'Depende del sitio. Muchas herramientas en línea suben tu foto a su servidor. Imagefold redimensiona en tu propio dispositivo, dentro del navegador, y nunca sube el archivo. Tampoco copia los metadatos EXIF, como la ubicación, en la copia redimensionada.'
+sources:
+  - title: 'Chrome for Developers: Lighthouse, dimensionar correctamente las imágenes (en inglés)'
+    url: 'https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images'
+  - title: 'MDN: imágenes adaptables (imágenes de mayor resolución para pantallas de alta densidad)'
+    url: 'https://developer.mozilla.org/es/docs/Web/HTML/Guides/Responsive_images'
+  - title: 'web.dev: servir imágenes con las dimensiones correctas (en inglés)'
+    url: 'https://web.dev/articles/serve-images-with-correct-dimensions'
+  - title: 'sharp: API de redimensionado, la biblioteca usada para las mediciones (en inglés)'
+    url: 'https://sharp.pixelplumbing.com/api-resize'
+  - title: 'Wikimedia Commons: Bruce McCandless II durante una actividad extravehicular en 1984 (NASA, dominio público)'
+    url: 'https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg'
+---
+
+import Figure from '../../../components/blog/Figure.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import SizeBars from '../../../components/blog/SizeBars.astro';
+import Callout from '../../../components/blog/Callout.astro';
+import UseCases from '../../../components/blog/UseCases.astro';
+import { formatters, percentSmaller } from '../../../lib/blog';
+import m from '../../../assets/blog/reduce-pixels/measurements.json';
+import toolShot from '../../../assets/blog/reduce-pixels/resize-tool-es.png';
+import detailResized from '../../../assets/blog/reduce-pixels/detail-resized.png';
+import detailCompressed from '../../../assets/blog/reduce-pixels/detail-compressed.png';
+
+export const f = formatters('es');
+export const s = m.steps;
+export const v = m.versus;
+export const full = s[0];
+export const half = s[2];
+export const view = s[3];
+export const megapixels = (step) => f.score((step.width * step.height) / 1e6);
+export const share = (step) =>
+  Math.round(((step.width * step.height) / (full.width * full.height)) * 100);
+
+Una foto recién salida de un móvil o una cámara tiene millones de píxeles. Eso es estupendo para imprimir o recortar, pero hace que el archivo pese mucho: los formularios lo rechazan, los correos tardan y las páginas web cargan despacio. La mayoría de las veces nadie verá todos esos píxeles, porque la pantalla donde se muestra la foto es mucho más pequeña.
+
+Reducir el tamaño en píxeles lo soluciona. La imagen se vuelve más estrecha y más baja, el archivo se reduce con ella y, al tamaño en que la gente la mira de verdad, se ve igual de nítida. Esta guía explica cómo hacerlo, cuánto baja el peso del archivo y cómo elegir el tamaño adecuado. Los números salen de una foto real de {m.photo.width} × {m.photo.height} píxeles, no de estimaciones.
+
+## La respuesta corta
+
+Elige el tamaño según dónde va a ir la imagen y redimensiona una sola vez a partir del original.
+
+<UseCases
+  items={[
+    {
+      scenario: 'Una imagen para una página web',
+      formats: ['Ancho mostrado × 2'],
+      why: 'Usa el mayor ancho con el que la página la muestra, duplicado para las pantallas de alta densidad. Todo lo que sobra se descarga para nada.',
+    },
+    {
+      scenario: 'Un formulario con límite de tamaño',
+      formats: ['El máximo indicado'],
+      why: 'Escribe el ancho o el alto máximo que permite el formulario, con la relación de aspecto bloqueada, para que acepte la foto a la primera.',
+    },
+    {
+      scenario: 'Correo, chat o para compartir rápido',
+      formats: ['Porcentaje'],
+      why: 'Reduce al 50 o al 25 %. El archivo pasa a pesar una fracción y sigue llenando la pantalla de un móvil o un portátil.',
+    },
+    {
+      scenario: 'Para imprimir',
+      formats: ['Conserva los píxeles'],
+      why: 'La impresión necesita muchos más píxeles que una pantalla. Guarda el original o pregunta a la imprenta cuántos píxeles necesita.',
+    },
+  ]}
+/>
+
+## Píxeles, peso del archivo y DPI: qué cambia en realidad
+
+Una imagen es una cuadrícula de puntos de color llamados píxeles. Su tamaño en píxeles, también llamado dimensiones o resolución, es el número de puntos a lo ancho y a lo alto, por ejemplo {m.photo.width} × {m.photo.height}. Si multiplicas los dos, obtienes el total: nuestra foto de prueba tiene {megapixels(full)} millones de píxeles.
+
+Ese total es lo que determina el peso del archivo, y baja más rápido de lo que parece. Reducir a la mitad el ancho y el alto no reduce los píxeles a la mitad, sino que deja **una cuarta parte**: {half.width} × {half.height} son {megapixels(half)} millones de píxeles. Cada píxel que el archivo ya no tiene que guardar es un ahorro.
+
+<Callout title="Los DPI no cambian los píxeles" kind="tip">
+  Los DPI o PPP (puntos o píxeles por pulgada) son solo una nota dentro del archivo para las
+  impresoras. Cambiarlos de 300 a 72 deja todos los píxeles en su sitio y el archivo con el mismo
+  peso. Para reducir la imagen, cambia su ancho y su alto.
+</Callout>
+
+## Cómo reducir los píxeles de una imagen en el navegador
+
+Funciona en Windows, Mac, Linux, Chromebook y en el móvil, con archivos JPG, PNG y WebP.
+
+1. Abre [Redimensionar imagen](/es/resize-image/) en Imagefold.
+2. Elige una foto o arrástrala a la página.
+3. Elige **Por píxeles** y escribe un ancho o un alto más pequeño. Deja activado **Bloquear relación de aspecto** y el otro lado se calcula solo, así que nada se deforma.
+4. O elige **Por porcentaje** y escribe un valor menor que 100. Al 50 %, los dos lados se reducen a la mitad.
+5. Comprueba las dimensiones de salida, selecciona **Redimensionar imagen** y después **Descargar imagen redimensionada**.
+
+<Figure
+  src={toolShot}
+  alt={`La herramienta Redimensionar de Imagefold reduciendo al 50 % una foto JPG de un astronauta de ${m.photo.width} × ${m.photo.height} píxeles, con un resultado de ${half.width} × ${half.height} píxeles y un botón Descargar imagen redimensionada`}
+/>
+
+La foto nunca sale de tu dispositivo: se redimensiona en el navegador y ningún archivo se sube a un servidor. La copia redimensionada mantiene la orientación del original, pero no sus metadatos EXIF, así que la ubicación y los datos de la cámara se quedan fuera.
+
+## ¿Cuánto baja el peso del archivo?
+
+Tomamos una foto de dominio público de la NASA del astronauta Bruce McCandless II a su tamaño completo de {m.photo.width} × {m.photo.height} píxeles, la redimensionamos a cuatro anchos menores y guardamos cada copia en JPG con la misma calidad, {m.generator.jpegQuality}. Entre una barra y otra solo cambia el número de píxeles.
+
+<SizeBars
+  items={s.map((step, index) => ({
+    label: `${step.width} × ${step.height}`,
+    note: index === 0 ? 'tamaño completo' : `${f.percent(share(step))} de los píxeles`,
+    bytes: step.bytes,
+    highlight: step.width === view.width,
+  }))}
+>
+  Peso de la misma foto guardada en JPG con calidad {m.generator.jpegQuality}. Los porcentajes
+  muestran cuánto más pequeña es cada copia que la de tamaño completo.
+</SizeBars>
+
+- **El archivo se reduce casi al mismo ritmo que los píxeles.** En {half.width} × {half.height}, la foto conserva el {f.percent(share(half))} de sus píxeles, y el archivo bajó de {f.kib(full.bytes)} a {f.kib(half.bytes)}, un {f.percent(percentSmaller(half.bytes, full.bytes))} menos.
+- **Al tamaño de la pantalla, pesa una fracción del original.** En {view.width} × {view.height}, un ancho habitual para una foto en una página web, el archivo ocupó {f.kib(view.bytes)}: un {f.percent(percentSmaller(view.bytes, full.bytes))} menos que el JPG a tamaño completo.
+- **El archivo descargado al principio pesaba todavía mucho más.** El de Wikimedia Commons ocupa {f.kib(m.photo.originalBytes)}, porque está guardado con una calidad muy alta. Volver a guardarlo con calidad {m.generator.jpegQuality} explica parte de la bajada, y por eso todas las barras usan la misma calidad.
+
+Es una sola foto, y una imagen más recargada o una calidad distinta darían otros tamaños. Pero la regla se mantiene: menos píxeles, archivo más pequeño.
+
+## Redimensionar o comprimir: ¿qué da mejor imagen?
+
+Hay dos formas de reducir el peso de una imagen. Puedes **redimensionarla**, quedándote con menos píxeles, o **comprimirla**, conservando todos los píxeles pero guardando cada uno con menos detalle. Cuando una foto es mucho más grande que el sitio donde se va a mostrar, redimensionar gana.
+
+Para comprobarlo, creamos dos archivos de más o menos el mismo peso y los comparamos a {v.viewWidth} píxeles de ancho, el tamaño que vería un lector:
+
+- **Redimensionado:** {v.viewWidth} píxeles de ancho con calidad {v.resized.quality}, {f.kib(v.resized.bytes)}.
+- **Comprimido:** sigue teniendo {m.photo.width} píxeles de ancho, con la calidad bajada hasta que el archivo no pesara más, lo que exigió calidad {v.compressed.quality}: {f.kib(v.compressed.bytes)}.
+
+<Compare
+  items={[
+    {
+      src: detailResized,
+      alt: 'Primer plano de la correa del pecho y el logotipo de la NASA del astronauta en la copia redimensionada, con bordes limpios y colores suaves',
+      label: 'Redimensionada',
+      note: `${v.viewWidth} px · calidad ${v.resized.quality} · ${f.kib(v.resized.bytes)}`,
+    },
+    {
+      src: detailCompressed,
+      alt: 'El mismo primer plano en la copia a tamaño completo muy comprimida, con bordes más blandos y manchas de color en la correa y el logotipo',
+      label: 'Comprimida',
+      note: `${m.photo.width} px · calidad ${v.compressed.quality} · ${f.kib(v.compressed.bytes)}`,
+    },
+  ]}
+>
+  El mismo detalle de ambos archivos, mostrado a {v.viewWidth} píxeles de ancho y ampliado 2× para
+  que se note la diferencia. Fíjate en los bordes de la correa y en el logotipo rojo de la NASA.
+</Compare>
+
+Comparada con la foto original al mismo tamaño de visualización, la copia redimensionada obtuvo {f.score(v.resized.psnr)} dB y la comprimida {f.score(v.compressed.psnr)} dB en PSNR, una puntuación de similitud en la que un valor más alto significa más parecido al original. El archivo comprimido gastó sus bytes en píxeles que nadie ve a ese tamaño y tuvo que perder detalle en todas partes para caber.
+
+<Callout title="Primero redimensiona, después comprime" kind="note">
+  Reduce los píxeles al tamaño que necesitas y baja la calidad solo si el archivo sigue pesando
+  demasiado. En ese orden obtienes la imagen más nítida para el peso. El [compresor de
+  imágenes](/es/compress-image/) de Imagefold se encarga del segundo paso.
+</Callout>
+
+## ¿Qué tamaño en píxeles elegir?
+
+No hay un único tamaño correcto; depende de adónde va la imagen.
+
+| Adónde va la imagen   | Tamaño en píxeles recomendado                                         | Por qué                                                                                                      |
+| --------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Una página web o blog | El mayor ancho con el que se muestra, el doble para pantallas nítidas | Las pantallas de alta densidad dibujan cada píxel CSS con dos o más píxeles físicos, así que necesitan más.  |
+| Un formulario         | El ancho, alto o peso máximo que indica el formulario                 | Los archivos más grandes se rechazan o el sitio los reduce de todos modos.                                   |
+| Redes sociales        | El tamaño que recomienda la plataforma en sus páginas de ayuda        | Las plataformas redimensionan lo que subes, así que un archivo enorme solo hace más lenta la subida.         |
+| Correo o chat         | El 50 % o menos de una foto del móvil                                 | Sigue llenando una pantalla y el mensaje pesa poco.                                                          |
+| Impresión             | Ancho de impresión en pulgadas × los PPP que pida la impresora        | La impresión necesita muchos más píxeles que una pantalla, así que no reduzcas las fotos que vas a imprimir. |
+
+En las webs, los números salen de cómo funcionan los navegadores. La guía de MDN sobre [imágenes adaptables](https://developer.mozilla.org/es/docs/Web/HTML/Guides/Responsive_images) explica que una pantalla con dos píxeles físicos por píxel CSS necesita una imagen el doble de ancha para verse nítida. Ir más allá es un desperdicio: la auditoría Lighthouse de Google, [Properly size images](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images), señala las imágenes más grandes que el tamaño con el que se muestran, teniendo en cuenta la relación de píxeles del dispositivo, porque los bytes de más se desperdician y ralentizan la página.
+
+## Errores que conviene evitar
+
+- **Ampliar una copia reducida.** Al ampliar una imagen se inventan píxeles mezclando los antiguos, así que se hace más grande sin ganar nitidez. Vuelve siempre al original.
+- **Deformar la imagen.** Escribir un ancho y un alto nuevos sin bloquear la relación de aspecto aplasta o estira caras y textos. Bloquea la relación, o [recorta](/es/crop-image/) antes si necesitas otra forma.
+- **Redimensionar una y otra vez.** Cada vez que guardas un JPG pierde un poco de detalle. Redimensiona una sola vez desde el original, al tamaño final, en lugar de reducir la copia de una copia.
+- **Cambiar solo los DPI.** No elimina píxeles, así que el archivo sigue pesando lo mismo.
+- **Reducir demasiado imágenes con texto.** Las capturas de pantalla y los gráficos con letra pequeña se emborronan enseguida. Redúcelos menos y guárdalos en PNG.
+
+## Ideas clave
+
+- El tamaño en píxeles es el ancho × el alto en píxeles. Si reduces a la mitad los dos lados, queda una cuarta parte de los píxeles.
+- En nuestra prueba, el archivo se redujo casi al mismo ritmo que los píxeles: {f.kib(full.bytes)} a tamaño completo, {f.kib(half.bytes)} a la mitad del ancho y {f.kib(view.bytes)} a {view.width} píxeles de ancho.
+- Redimensiona según dónde se va a mostrar la imagen, unas dos veces el ancho mostrado para las pantallas nítidas en la web, y nunca amplíes una copia reducida.
+- Con el mismo peso, una foto redimensionada se vio mejor que una foto a tamaño completo comprimida para caber.
+- Los DPI son una nota para imprimir; no cambian ni los píxeles ni el peso del archivo.
+
+Para reducir aún más un archivo sin cambiar sus píxeles, mira cómo se comparan los formatos en [Formatos de imagen, explicados](/es/blog/image-file-formats/), o usa el [compresor de imágenes](/es/compress-image/).

@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import ProseTable from '../components/blog/ProseTable.astro';
+import BlogPostLayout from '../layouts/BlogPostLayout.astro';
+import type { Post } from '../lib/blog-posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<BlogPostLayout post={post} headings={headings}>
+  <Content components={{ table: ProseTable }} />
+</BlogPostLayout>

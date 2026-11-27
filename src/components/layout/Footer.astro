@@ -61,13 +61,11 @@ const linkClass =
                 {t('about')}{' '}
               </a>
             </li>
-            {locale === 'en' && (
-              <li>
-                <a href="/blog/" class={linkClass}>
-                  {t('blogNavLabel')}
-                </a>
-              </li>
-            )}
+            <li>
+              <a href={localePath('/blog/', locale)} class={linkClass}>
+                {t('blogNavLabel')}
+              </a>
+            </li>
             <li>
               <a href={localePath('/contact/', locale)} class={linkClass}>
                 {' '}

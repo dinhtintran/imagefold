@@ -1,0 +1,639 @@
+---
+title: 'Formatos de imagen explicados: JPG, PNG, WebP, AVIF y más'
+seoTitle: 'Formatos de imagen explicados: cuál usar y por qué'
+description: 'Guía completa de los formatos de imagen: cómo funcionan JPG, PNG, GIF, WebP, AVIF, HEIC y SVG, para qué sirve cada uno y cómo elegir, con pruebas reales.'
+publishedAt: 2026-11-26
+cover: ../../../assets/blog/image-formats/cover-es.png
+coverAlt: 'Portada de la guía de Imagefold con los formatos de imagen JPG, PNG, WebP, AVIF, GIF, SVG, HEIC y JXL en forma de fichas'
+relatedTools: [convert, compress, resize, heic]
+faq:
+  - question: '¿Qué tiene mejor calidad, PNG o JPG?'
+    answer: 'Ninguno es mejor en todos los casos. PNG es sin pérdida, así que conserva cada píxel exactamente, lo que va bien para capturas de pantalla, texto y gráficos con colores planos. JPG es con pérdida, así que descarta algo de detalle para que las fotos pesen mucho menos. En una fotografía, un JPG bien guardado se ve igual que un PNG con una fracción del peso. Para texto y bordes nítidos, PNG se ve más limpio.'
+  - question: '¿Es WebP mejor que JPG?'
+    answer: 'Para webs, normalmente sí. Con una calidad visual parecida, una foto en WebP suele pesar bastante menos que en JPG, y WebP también admite transparencia y animación. Todos los navegadores actuales lo abren. JPG sigue siendo la opción más segura para correo, impresión y aplicaciones antiguas, así que guarda una copia en JPG cuando el archivo vaya a salir del navegador.'
+  - question: '¿Debo usar AVIF en 2026?'
+    answer: 'En una web, sí, siempre que ofrezcas un formato alternativo. AVIF da los archivos más pequeños para fotos y lo admite alrededor del 93 % de los navegadores del mundo según Can I use. Ofrece primero AVIF, después WebP y por último JPG con el elemento picture. No uses AVIF como única copia de una imagen que quieras compartir.'
+  - question: '¿Por qué mi PNG pesa mucho más que el mismo JPG?'
+    answer: 'PNG guarda cada píxel sin pérdida, y las fotos casi no tienen patrones repetidos que pueda comprimir. Un JPG descarta detalles que el ojo apenas nota. En nuestra prueba, la misma fotografía pesaba más de siete veces más en PNG que en JPG con calidad 80. Convierte las fotos a JPG o WebP y deja PNG para gráficos y capturas de pantalla.'
+  - question: '¿Convertir un JPG a PNG mejora la calidad?'
+    answer: 'No. El detalle que se perdió al guardar el JPG no vuelve, y el PNG simplemente guarda esos mismos píxeles sin más pérdida. El archivo pesa más y la imagen se ve igual. Convierte a PNG solo cuando necesites transparencia o una copia sin pérdida para editar.'
+  - question: '¿Qué formato de imagen es mejor para logotipos?'
+    answer: 'Usa SVG cuando el logotipo esté hecho de formas y texto, porque se ve nítido a cualquier tamaño y suele pesar muy poco. Usa PNG con transparencia cuando necesites un mapa de bits listo para usar, por ejemplo en una firma de correo o en una aplicación que no acepte SVG. Evita JPG para logotipos: no puede ser transparente y emborrona los bordes nítidos.'
+  - question: '¿Cuáles son las extensiones de archivo de imagen más comunes?'
+    answer: 'En la web y en los móviles verás sobre todo .jpg (también escrito .jpeg), .png, .gif, .webp, .avif, .heic y .svg. Los archivos más antiguos o especializados usan .bmp, .tif o .tiff, .ico y extensiones RAW de cámara como .cr3, .nef, .arw y .dng. La tabla de extensiones de esta página indica el formato y el tipo MIME de cada una.'
+  - question: '¿Puedo cambiar el formato de una imagen renombrando la extensión?'
+    answer: 'No. La extensión es solo una etiqueta, y los datos de dentro siguen en su formato original. Una foto HEIC renombrada a .jpg sigue siendo HEIC, y muchas aplicaciones se negarán a abrirla. Convierte el archivo: un conversor decodifica los píxeles y los vuelve a guardar en el formato nuevo.'
+sources:
+  - title: 'Google: estudio de compresión de WebP, WebP frente a JPEG con el mismo SSIM (en inglés)'
+    url: 'https://developers.google.com/speed/webp/docs/webp_study'
+  - title: 'Google: preguntas frecuentes sobre WebP, WebP sin pérdida frente a PNG (en inglés)'
+    url: 'https://developers.google.com/speed/webp/faq'
+  - title: 'Google Search Central: prácticas recomendadas de SEO para imágenes y formatos admitidos (en inglés)'
+    url: 'https://developers.google.com/search/docs/appearance/google-images'
+  - title: 'W3C: especificación Portable Network Graphics (PNG), tercera edición (en inglés)'
+    url: 'https://www.w3.org/TR/png/'
+  - title: 'Chrome for Developers: JPEG XL llega a Chrome (en inglés)'
+    url: 'https://developer.chrome.com/blog/jpeg-xl-in-chrome'
+  - title: 'web.dev: rendimiento de las imágenes (en inglés)'
+    url: 'https://web.dev/learn/performance/image-performance'
+  - title: 'web.dev: carga diferida de imágenes nativa del navegador (en inglés)'
+    url: 'https://web.dev/articles/browser-level-image-lazy-loading'
+  - title: 'Can I use: WebP (en inglés)'
+    url: 'https://caniuse.com/webp'
+  - title: 'Can I use: AVIF (en inglés)'
+    url: 'https://caniuse.com/avif'
+  - title: 'Can I use: JPEG XL (en inglés)'
+    url: 'https://caniuse.com/jpegxl'
+  - title: 'MDN: guía de tipos y formatos de archivo de imagen, extensiones y tipos MIME (en inglés)'
+    url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types'
+  - title: 'IANA: registro de tipos de medios de imagen (en inglés)'
+    url: 'https://www.iana.org/assignments/media-types/media-types.xhtml#image'
+---
+
+import Figure from '../../../components/blog/Figure.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import SizeBars from '../../../components/blog/SizeBars.astro';
+import Callout from '../../../components/blog/Callout.astro';
+import UseCases from '../../../components/blog/UseCases.astro';
+import JpegPipeline from '../../../components/blog/JpegPipeline.astro';
+import ScaleDemo from '../../../components/blog/ScaleDemo.astro';
+import { formatters, percentSmaller, percentLarger } from '../../../lib/blog';
+import m from '../../../assets/blog/image-formats/measurements.json';
+import iconSvg from '../../../assets/blog/image-formats/icon.svg?raw';
+import icon48 from '../../../assets/blog/image-formats/icon-48.png';
+import helmetSource from '../../../assets/blog/image-formats/photo-helmet-source.png';
+import helmetJpeg from '../../../assets/blog/image-formats/photo-helmet-jpeg.png';
+import helmetWebp from '../../../assets/blog/image-formats/photo-helmet-webp.png';
+import helmetAvif from '../../../assets/blog/image-formats/photo-helmet-avif.png';
+import horizonSource from '../../../assets/blog/image-formats/photo-horizon-source.png';
+import horizonGif from '../../../assets/blog/image-formats/photo-horizon-gif.png';
+import textPng from '../../../assets/blog/image-formats/graphic-text-png.png';
+import textJpeg from '../../../assets/blog/image-formats/graphic-text-jpeg.png';
+import textWebp from '../../../assets/blog/image-formats/graphic-text-webp.png';
+import logoPng from '../../../assets/blog/image-formats/logo-png.png';
+import logoBlack from '../../../assets/blog/image-formats/logo-jpeg-black.png';
+import logoWhite from '../../../assets/blog/image-formats/logo-jpeg-white.png';
+import chromaSource from '../../../assets/blog/image-formats/chroma-source.png';
+import chroma420 from '../../../assets/blog/image-formats/chroma-420.png';
+import chroma444 from '../../../assets/blog/image-formats/chroma-444.png';
+
+export const f = formatters('es');
+export const p = m.photo.encodings;
+export const g = m.graphic.encodings;
+export const e = m.photoEqualSize;
+
+Cada imagen de la web es un archivo en algún formato, y ese formato decide cuánto pesa el archivo, lo nítido que se ve, si puede ser transparente o animado, e incluso si la persona a la que se lo envías podrá abrirlo. Si eliges el equivocado, acabas con un logotipo borroso, una foto que tarda diez segundos en cargar o un formulario que rechaza tu archivo.
+
+Esta guía cubre los formatos que de verdad te vas a encontrar: JPG, PNG, GIF, WebP, AVIF, HEIC, SVG y JPEG XL, además de otros más antiguos como BMP y TIFF. Cada sección explica primero, en lenguaje sencillo, para qué sirve el formato y después cómo funciona por dentro, para quien quiera entender por qué se comporta así. Las comparaciones usan archivos reales que codificamos para este artículo, así que cada tamaño que ves está medido, no adivinado.
+
+## La respuesta corta: ¿qué formato debo usar?
+
+Empieza por lo que contiene la imagen y luego piensa en dónde se va a abrir.
+
+<UseCases
+  items={[
+    {
+      scenario: 'Fotos en una web',
+      formats: ['AVIF', 'WebP', 'JPG'],
+      why: 'AVIF y WebP son los más ligeros con una calidad parecida. Deja un JPG como alternativa para lo que no pueda abrirlos.',
+    },
+    {
+      scenario: 'Fotos para correo, chat o un formulario',
+      formats: ['JPG'],
+      why: 'Cualquier aplicación, impresora o web abre JPG. Es la opción segura cuando el archivo sale del navegador.',
+    },
+    {
+      scenario: 'Logotipos, iconos y gráficos',
+      formats: ['SVG', 'PNG'],
+      why: 'SVG se ve nítido a cualquier tamaño y pesa muy poco. Usa PNG cuando una aplicación no acepte SVG.',
+    },
+    {
+      scenario: 'Capturas de pantalla y texto sobre colores planos',
+      formats: ['PNG', 'WebP (sin pérdida)'],
+      why: 'Los formatos sin pérdida mantienen limpios los bordes del texto. JPG deja una especie de neblina alrededor de las letras.',
+    },
+    {
+      scenario: 'Cualquier cosa con transparencia',
+      formats: ['PNG', 'WebP', 'AVIF'],
+      why: 'Tienen un canal alfa de verdad. JPG no puede ser transparente, y GIF solo permite todo o nada.',
+    },
+    {
+      scenario: 'Animaciones cortas',
+      formats: ['Vídeo MP4 o WebM', 'WebP', 'GIF'],
+      why: 'El vídeo pesa muchísimo menos que el GIF. El WebP animado es el término medio. Usa GIF solo donde no funcione nada más.',
+    },
+    {
+      scenario: 'Fotos del iPhone que no se abren en otros sitios',
+      formats: ['JPG'],
+      why: 'El iPhone guarda en HEIC por defecto. Conviértelo a JPG para Windows, aplicaciones antiguas y la mayoría de las webs.',
+    },
+    {
+      scenario: 'Impresión, escaneos y archivos maestros',
+      formats: ['TIFF', 'PNG'],
+      why: 'Los dos son sin pérdida. Guarda el archivo original de la cámara y, si puedes, no edites nunca una copia que ya se guardó como JPG.',
+    },
+  ]}
+/>
+
+<Callout title="La única regla que conviene recordar" kind="tip">
+  Las fotografías van en un formato con pérdida (JPG, WebP o AVIF). Los gráficos, las capturas de
+  pantalla y todo lo que tenga texto nítido van en uno sin pérdida (PNG, SVG o WebP sin pérdida). La
+  mayoría de los problemas con imágenes vienen de usar el tipo equivocado para el contenido.
+</Callout>
+
+## Cómo funcionan los archivos de imagen: las cinco ideas detrás de cada formato
+
+Los formatos parecen complicados, pero solo se diferencian en cinco aspectos. Cuando los conoces, es fácil situar cada formato de la siguiente sección.
+
+### Píxeles o formas: mapa de bits y vectorial
+
+Una imagen de **mapa de bits** (o ráster) es una cuadrícula de puntos de color llamados píxeles. Una foto es un mapa de bits: 12 millones de píxeles, cada uno con su color. La cuadrícula tiene un tamaño fijo, así que ampliarla obliga a inventar píxeles, y el resultado se ve borroso o pixelado. JPG, PNG, GIF, WebP, AVIF y HEIC son formatos de mapa de bits.
+
+Una imagen **vectorial** guarda instrucciones: dibuja un círculo aquí, una curva allí y rellénalo con este color. El navegador dibuja esas formas al tamaño que necesites, así que los bordes se mantienen nítidos desde un favicon hasta una valla publicitaria. SVG es el formato vectorial de la web. Los archivos vectoriales no sirven para describir una fotografía, porque una foto no tiene formas que describir.
+
+<ScaleDemo
+  svg={iconSvg}
+  raster={icon48}
+  svgLabel="SVG, dibujado a 192 px"
+  rasterLabel="PNG de 48 px, ampliado a 192 px"
+>
+  El mismo icono dos veces. El archivo SVG ocupa {m.icon.svgBytes} bytes y se vuelve a dibujar con
+  nitidez al tamaño mayor. El PNG ocupa {m.icon.png48Bytes} bytes con 48 píxeles de ancho, y el
+  navegador tiene que estirarlo, así que se ve borroso.
+</ScaleDemo>
+
+### Con pérdida o sin pérdida
+
+Un formato **sin pérdida** te devuelve exactamente los píxeles que guardaste. PNG, GIF y WebP sin pérdida funcionan así. Piensa en un archivo ZIP: ocupa menos, pero no falta nada al abrirlo.
+
+Un formato **con pérdida** descarta a propósito la información que el ojo tiene menos probabilidades de notar, como diferencias de color mínimas y texturas muy finas, y conserva el resto. JPG, WebP con pérdida y AVIF funcionan así. Los archivos pesan mucho menos, pero el detalle descartado se pierde para siempre.
+
+Guardar con pérdida tiene una trampa: las pérdidas se acumulan. Abre un JPG, edítalo, guárdalo otra vez como JPG y perderás un poco más cada vez; es lo que se llama pérdida generacional. Conserva el original y exporta siempre a partir de él.
+
+### Profundidad de color y paletas
+
+La mayoría de las imágenes usan 8 bits para cada canal rojo, verde y azul, lo que permite unos 16,7 millones de colores. Algunos formatos reducen esto a propósito: GIF y PNG-8 usan una **paleta** de 256 colores como máximo. Eso aligera los gráficos planos, pero convierte los degradados suaves de una foto en escalones visibles.
+
+En el otro extremo, las imágenes de 10 y 12 bits (AVIF, HEIC, TIFF y PNG de 16 bits) guardan degradados más suaves y el rango de brillo ampliado de las pantallas HDR. Si solo publicas en la web con brillo normal, 8 bits son suficientes.
+
+### Transparencia
+
+La transparencia se guarda en un canal adicional llamado **alfa**. Un canal alfa de 8 bits da 256 niveles de opacidad, y es lo que permite que un logotipo con una sombra suave quede bien sobre cualquier fondo. PNG, WebP y AVIF lo tienen. GIF solo tiene un bit: un píxel es totalmente visible o totalmente transparente, así que los bordes se ven dentados sobre otro fondo. JPG no tiene canal alfa.
+
+<Compare
+  columns={3}
+  items={[
+    {
+      src: logoPng,
+      alt: 'El logotipo de Imagefold en PNG, con un patrón de cuadros que se ve a través de las zonas transparentes',
+      label: 'PNG',
+      note: 'Transparencia conservada',
+      checker: true,
+    },
+    {
+      src: logoBlack,
+      alt: 'El mismo logotipo guardado como JPG, con un fondo negro sólido donde estaba la transparencia',
+      label: 'JPG, relleno de negro',
+      note: `${f.kib(m.logo.jpegblackBytes)}`,
+    },
+    {
+      src: logoWhite,
+      alt: 'El mismo logotipo guardado como JPG, con un fondo blanco sólido donde estaba la transparencia',
+      label: 'JPG, relleno de blanco',
+      note: `${f.kib(m.logo.jpegwhiteBytes)}`,
+    },
+  ]}
+>
+  Un logotipo transparente, tres resultados. Un JPG tiene que poner algo detrás de los píxeles
+  transparentes. Cuando un conversor simplemente elimina el canal alfa, aparece el color que estaba
+  escondido detrás, que muchas veces es negro. Por eso un PNG a veces se vuelve negro al
+  convertirlo.
+</Compare>
+
+### Metadatos y perfiles de color
+
+Los archivos de imagen llevan algo más que píxeles. Los metadatos **EXIF** registran la cámara, la fecha, la orientación y a menudo la ubicación GPS donde se hizo la foto. Es útil en una fototeca y un riesgo para la privacidad en una web pública. Una etiqueta de **orientación** que falta o que se ignora también explica por qué algunas fotos aparecen giradas en ciertas aplicaciones.
+
+Un **perfil de color ICC** indica cómo interpretar los números como colores. La web da por hecho el espacio sRGB. Las fotos de móviles y cámaras recientes pueden usar una gama de colores más amplia, como Display P3. Si una aplicación ignora el perfil, esas imágenes se ven apagadas o demasiado saturadas. En caso de duda, exporta para la web en sRGB.
+
+## Los formatos, uno por uno
+
+### JPEG (JPG)
+
+**En resumen:** con pérdida, sin transparencia, sin animación, color de 8 bits, se abre en todas partes. Estandarizado en 1992 y todavía el formato de foto más usado.
+
+JPG se basa en una idea: el ojo humano nota mucho más los cambios de brillo que los de color, y percibe menos el detalle fino que las formas grandes. El codificador aprovecha esto en seis pasos.
+
+<JpegPipeline
+  steps={[
+    {
+      title: 'Separar el brillo del color',
+      text: 'Los valores RGB se convierten en un canal de brillo (Y) y dos canales de color (Cb y Cr).',
+    },
+    {
+      title: 'Submuestrear el color',
+      text: 'El color se guarda con menos resolución. Con el ajuste habitual 4:2:0 hay una muestra de color por cada cuatro muestras de brillo.',
+    },
+    {
+      title: 'Dividir en bloques de 8×8',
+      text: 'La imagen se divide en cuadrados pequeños que se procesan por separado.',
+    },
+    {
+      title: 'Transformar cada bloque',
+      text: 'Una transformada de coseno discreta convierte 64 píxeles en 64 frecuencias, de los patrones amplios al detalle fino.',
+    },
+    {
+      title: 'Cuantificar',
+      text: 'Las frecuencias se dividen y se redondean, de modo que el detalle fino se queda en cero. Es el único paso con pérdida, y el regulador de calidad lo controla.',
+    },
+    {
+      title: 'Codificar la entropía',
+      text: 'Los números restantes se empaquetan con codificación Huffman. Este paso es sin pérdida.',
+    },
+  ]}
+/>
+
+Esos mismos pasos explican todos los defectos del JPG. Trabajar en bloques de 8×8 produce **bloques**, cuadrados visibles con calidad baja. Descartar el detalle fino cerca de los bordes nítidos produce **halos** (ringing), una neblina tenue alrededor de letras y contornos. Submuestrear el color hace que el **color se corra** en líneas finas y saturadas. Y como el ajuste de calidad es una regla de redondeo, su efecto crece rápido: pasar de calidad 80 a 95 no hizo nuestra foto de prueba un poco más grande, sino un {f.percent(percentLarger(p.jpeg95.bytes, p.jpeg80.bytes))} más grande, de {f.kib(p.jpeg80.bytes)} a {f.kib(p.jpeg95.bytes)}, por una diferencia que la mayoría de la gente no ve.
+
+Un JPG **progresivo** guarda la imagen en varias pasadas, así que aparece borrosa al principio y se va definiendo mientras carga. JPG llega como máximo a 8 bits por canal y no tiene canal alfa.
+
+**Úsalo para:** fotografías, todo lo que tenga que abrirse en cualquier dispositivo, adjuntos de correo, formularios e imprentas. **Evítalo para:** logotipos, capturas de pantalla, texto, dibujos de línea y todo lo que necesite transparencia.
+
+### PNG
+
+**En resumen:** sin pérdida, transparencia completa, animación opcional (APNG), de 1 a 16 bits por canal. Creado a mediados de los años noventa como sustituto libre de GIF.
+
+PNG no descarta nada. Antes de comprimir, pasa cada fila de píxeles por un **filtro** que predice un píxel a partir de sus vecinos (las opciones son None, Sub, Up, Average y Paeth) y guarda solo la diferencia. Las zonas planas y los degradados suaves se convierten en largas series de ceros. Después, DEFLATE, la misma compresión que usan los archivos ZIP, empaqueta el resultado.
+
+Por eso PNG es estupendo para gráficos y malo para fotos. Una captura de pantalla tiene enormes zonas de píxeles idénticos y patrones repetidos. Una fotografía tiene ruido del sensor en cada píxel, y la predicción no puede eliminarlo. Nuestra foto de prueba ocupó {f.kib(p.png.bytes)} en PNG y {f.kib(p.jpeg80.bytes)} en JPG con calidad 80, unas {f.times(p.png.bytes, p.jpeg80.bytes, 1)} veces más.
+
+PNG tiene tres organizaciones de color: escala de grises, color verdadero y color **indexado** con una paleta de hasta 256 entradas (a menudo llamado PNG-8). Cualquiera de ellas puede llevar canal alfa. El PNG indexado es lo que usan herramientas como pngquant para aligerar gráficos planos: nuestro gráfico de prueba bajó de {f.kib(g.png.bytes)} a {f.kib(g.png8.bytes)} con una paleta de 64 colores. Ese paso es con pérdida, porque se fusionan colores, pero el formato en sí no cambia.
+
+El PNG animado (APNG) permite que un PNG contenga varios fotogramas, y todos los navegadores importantes lo reproducen. La última edición de la especificación PNG lo incluye de forma oficial, junto con la señalización de color HDR y los metadatos Exif.
+
+**Úsalo para:** capturas de pantalla, gráficos de interfaz, diagramas, texto, logotipos que no puedan ser SVG, imágenes con transparencia y archivos maestros. **Evítalo para:** fotografías en páginas web.
+
+### GIF
+
+**En resumen:** sin pérdida en cada fotograma, pero limitado a 256 colores, transparencia de 1 bit, animación. Creado en 1987 y todavía en todas partes.
+
+GIF comprime con LZW, un método de diccionario, sobre una paleta de 256 colores como máximo por fotograma. La versión 89a añadió la animación y un color transparente. Para un dibujo animado con colores planos, basta. Para una foto, 256 colores son muy pocos, así que el codificador aplica tramado (dithering), es decir, mezcla puntos de colores distintos para simular los tonos intermedios. El resultado es el aspecto granulado que ves abajo.
+
+<Compare
+  columns={2}
+  items={[
+    {
+      src: horizonSource,
+      alt: 'Primer plano del horizonte terrestre con degradados azules suaves y nubes, ampliado tres veces',
+      label: 'Píxeles originales',
+      note: 'ampliado 3×',
+    },
+    {
+      src: horizonGif,
+      alt: 'La misma zona guardada como GIF de 256 colores, con grano de tramado visible en el cielo azul',
+      label: 'GIF, 256 colores',
+      note: 'ampliado 3×',
+    },
+  ]}
+>
+  La misma parte de nuestra foto de prueba, ampliada. El GIF muestra grano visible donde el azul
+  suave tuvo que aproximarse con una paleta limitada.
+</Compare>
+
+Además, el archivo pesa mucho: {f.kib(p.gif.bytes)} en GIF frente a {f.kib(p.jpeg80.bytes)} en JPG. La animación agranda la diferencia, porque GIF guarda cada fotograma casi por separado, mientras que los códecs de vídeo guardan solo lo que cambia entre fotogramas. Un clip corto en MP4 o WebM suele pesar una pequeña fracción del mismo clip en GIF, y el WebP o el AVIF animados también lo superan.
+
+**Úsalo para:** animaciones sencillas con pocos colores y reacciones, cuando la compatibilidad importa más que el peso. **Evítalo para:** fotos, animaciones largas y todo lo que tenga bordes transparentes suaves.
+
+### WebP
+
+**En resumen:** modos con y sin pérdida, transparencia completa, animación, 8 bits. Lanzado por Google en 2010 y compatible hoy con aproximadamente el 96 % de los navegadores.
+
+WebP son en realidad dos formatos en un mismo tipo de archivo. El modo **con pérdida** se basa en la codificación de fotogramas clave del códec de vídeo VP8. En lugar de codificar cada bloque por separado como JPG, primero predice cada bloque a partir de los píxeles vecinos ya decodificados y codifica solo la diferencia restante, que después transforma y cuantifica. Luego, un filtro de desbloqueo suaviza los bordes de los bloques. El modo **sin pérdida** es un diseño aparte, que usa predicción, transformaciones de color y LZ77 con codificación Huffman. Los dos modos pueden guardar transparencia, así que un solo formato puede sustituir a JPG, PNG y GIF.
+
+El propio estudio de Google encontró que los archivos WebP con pérdida eran entre un 25 y un 34 % más pequeños que los JPG con la misma puntuación SSIM, y que WebP sin pérdida era un 26 % más pequeño que PNG. Nuestra única fotografía es una muestra pequeña, pero apunta en la misma dirección: con calidad 80, el WebP ocupó {f.kib(p.webp80.bytes)} frente a {f.kib(p.jpeg80.bytes)} del JPG, un {f.percent(percentSmaller(p.webp80.bytes, p.jpeg80.bytes))} menos.
+
+Los límites son modestos. WebP con pérdida solo usa color 4:2:0, el ancho o alto máximo es de 16 383 píxeles, y algunos editores, clientes de correo y formularios antiguos todavía no lo aceptan. Si un WebP no se abre en algún sitio, puedes [convertir WebP a JPG](/es/webp-to-jpg/) o [WebP a PNG](/es/webp-to-png/). En el sentido contrario, [JPG a WebP](/es/jpg-to-webp/) muestra lado a lado el tamaño original y el convertido, para que compruebes que el WebP pesa menos antes de sustituir una foto en tu web.
+
+**Úsalo para:** casi todo en una web moderna. **Evítalo para:** archivos que vayan a salir del navegador hacia aplicaciones desconocidas.
+
+### AVIF
+
+**En resumen:** con y sin pérdida, transparencia completa, animación, de 8 a 12 bits, HDR. Finalizado en 2019 y compatible con alrededor del 93 % de los navegadores.
+
+AVIF guarda un solo fotograma del códec de vídeo AV1 dentro del mismo tipo de contenedor que usa HEIC. AV1 lo diseñó la Alliance for Open Media para que fuera libre de regalías y superara a los códecs anteriores, y en imágenes fijas suele dar los archivos más pequeños de todos los formatos con amplia compatibilidad. También puede usar color a resolución completa (4:4:4), profundidad de 10 y 12 bits y señalización de color HDR.
+
+Los inconvenientes son el tiempo y la textura. Codificar AVIF es mucho más lento que JPG o WebP, y decodificarlo exige más potencia, algo que se nota en móviles lentos. Con calidad baja, AVIF tiende a suavizar el grano fino en lugar de mostrar bloques, así que la piel y las telas pueden parecer de cera. Los navegadores lo admiten desde Chrome 85, Firefox 93 y Safari 16.4.
+
+**Úsalo para:** fotografías en webs, con WebP o JPG como alternativa. **Evítalo para:** la única copia de una imagen que pienses compartir o editar.
+
+### HEIC y HEIF
+
+**En resumen:** con pérdida, 10 bits, puede contener varias imágenes en un archivo, compatible sobre todo en dispositivos Apple. Formato de foto por defecto del iPhone desde iOS 11, en 2017.
+
+HEIF es un estándar de contenedor para imágenes y secuencias de imágenes. HEIC es HEIF con las imágenes comprimidas con HEVC, también conocido como H.265. HEVC comprime de forma muy eficiente, así que una foto HEIC suele ocupar más o menos la mitad que un JPG equivalente. Un mismo archivo puede guardar además los fotogramas de una Live Photo, el mapa de profundidad del modo Retrato y datos de 10 bits con gama de color amplia.
+
+El problema son las licencias. HEVC está cubierto por grupos de patentes, así que la mayoría de los navegadores no decodifican HEIC y Windows necesita un componente adicional. Por eso una foto que se ve bien en tu iPhone falla en una web o en una aplicación antigua. Tienes dos soluciones: en el iPhone, abre Ajustes, luego Cámara, luego Formatos, y elige Más compatible, o [convierte HEIC a JPG](/es/heic-to-jpg/). La conversión conserva la imagen, pero elimina el movimiento de la Live Photo, los datos de profundidad y la ubicación.
+
+**Úsalo para:** guardar fotos en un dispositivo Apple. **Evítalo para:** webs, correo y compartir con personas que usan otras plataformas.
+
+### SVG
+
+**En resumen:** vectorial, basado en texto, a cualquier tamaño, transparente, animable con CSS. Estándar del W3C desde 2001.
+
+Un archivo SVG es texto plano que describe formas: trazados, círculos, texto, colores y degradados. Un icono sencillo ocupa unos cientos de bytes y se ve nítido tanto en un móvil como en un monitor 5K. Se puede aplicar estilo con CSS, cambiar de color para el modo oscuro y animar, y el texto que contiene sigue siendo seleccionable, lo que ayuda a la accesibilidad. Además, los servidores comprimen muy bien el SVG, porque es texto. Google Search puede indexar imágenes SVG.
+
+SVG no sirve para fotografías. Una foto vectorizada necesita miles de formas diminutas y acaba pesando más que un JPG. Hay dos precauciones: un SVG puede contener scripts, así que nunca insertes un SVG de una fuente que no sea de confianza sin limpiarlo, y el texto de un logotipo puede mostrarse con una fuente alternativa en un ordenador que no tenga la fuente, así que convierte el texto en contornos antes de exportar.
+
+**Úsalo para:** logotipos, iconos, ilustraciones, gráficos y diagramas. **Evítalo para:** fotografías y texturas complejas.
+
+### JPEG XL
+
+**En resumen:** con y sin pérdida, transparencia, animación, HDR, hasta 32 bits, decodificación progresiva. Estandarizado en 2022 como sucesor de JPEG.
+
+JPEG XL aspira a hacerlo todo: mejor compresión que JPG, un modo sin pérdida que compite con PNG y una capacidad única para **recomprimir un JPG existente sin ninguna pérdida**, que normalmente ahorra en torno a una quinta parte del tamaño y permite recuperar el archivo original bit a bit. También se decodifica de forma progresiva y maneja imágenes muy grandes y HDR.
+
+La compatibilidad de los navegadores ha avanzado por etapas. Safari añadió la decodificación en su versión 17. Chrome retiró su compatibilidad experimental en 2023 y luego anunció en octubre de 2026 que la decodificación llega con Chrome 155. Firefox también está añadiendo compatibilidad. Como la situación cambia rápido, consulta Can I use antes de depender de él y mantén una alternativa en otro formato.
+
+**Úsalo para:** archivos de conservación y webs que puedan servir alternativas. **Evítalo para:** archivos que todo el mundo tenga que poder abrir hoy.
+
+### Formatos antiguos y especializados
+
+Todavía te los encontrarás, sobre todo fuera de las páginas web.
+
+| Formato                  | Qué es                                                                                   | Dónde lo encuentras                                                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BMP                      | El formato de mapa de bits de Microsoft, normalmente sin comprimir                       | Programas antiguos de Windows y capturas de pantalla. Los archivos son enormes, así que conviértelos. Google Search puede indexar BMP, pero nadie debería servirlo. |
+| TIFF                     | Un contenedor flexible: compresión sin pérdida o JPEG, 8 o 16 bits, CMYK, varias páginas | Imprenta, escáneres, archivos fotográficos y cartografía. Los navegadores no lo muestran.                                                                           |
+| ICO                      | Un contenedor con varios tamaños de icono                                                | Favicons e iconos de Windows. Las webs modernas suelen usar PNG o SVG para el favicon.                                                                              |
+| RAW (CR3, NEF, ARW, DNG) | Datos del sensor tal como salen de la cámara, normalmente de 12 a 16 bits por píxel      | Fotografía profesional. Se edita y luego se exporta a JPG o TIFF.                                                                                                   |
+| APNG                     | PNG animado                                                                              | Los navegadores lo reproducen. Va dentro de un PNG y usa la misma extensión.                                                                                        |
+
+## Comparativa de formatos de imagen
+
+Esta tabla pone los formatos principales uno al lado del otro. «Primera versión» indica cuándo apareció el formato o su estándar.
+
+| Formato | Primera versión | Compresión               | Transparencia | Animación              | Ideal para                               |
+| ------- | --------------- | ------------------------ | ------------- | ---------------------- | ---------------------------------------- |
+| JPG     | 1992            | Con pérdida              | No            | No                     | Fotos, para compartir en cualquier sitio |
+| PNG     | 1996            | Sin pérdida              | Alfa completo | APNG                   | Capturas de pantalla, gráficos           |
+| GIF     | 1987            | Sin pérdida, 256 colores | 1 bit         | Sí                     | Animaciones sencillas                    |
+| WebP    | 2010            | Con o sin pérdida        | Alfa completo | Sí                     | Fotos y gráficos para la web             |
+| AVIF    | 2019            | Con o sin pérdida        | Alfa completo | Sí                     | Fotos web más ligeras, HDR               |
+| HEIC    | 2017 en iPhone  | Con pérdida              | Sí            | Secuencias de imágenes | Guardar fotos en dispositivos Apple      |
+| SVG     | 2001            | Texto (vectorial)        | Sí            | Con CSS o script       | Logotipos, iconos, diagramas             |
+| JPEG XL | 2022            | Con o sin pérdida        | Alfa completo | Sí                     | Archivos de futuro, carga progresiva     |
+
+## Extensiones de archivo de imagen habituales
+
+La extensión es la etiqueta al final del nombre de un archivo, como `.jpg`. Le dice al ordenador qué aplicación debe abrir el archivo, pero el formato lo determinan los datos de dentro. Esta tabla recoge las extensiones que más probablemente encontrarás, con el tipo MIME que usan navegadores y servidores para cada formato.
+
+| Extensión                | Formato       | Tipo MIME                |
+| ------------------------ | ------------- | ------------------------ |
+| .jpg, .jpeg, .jpe, .jfif | JPEG          | image/jpeg               |
+| .png                     | PNG           | image/png                |
+| .apng, .png              | PNG animado   | image/apng               |
+| .gif                     | GIF           | image/gif                |
+| .webp                    | WebP          | image/webp               |
+| .avif                    | AVIF          | image/avif               |
+| .heic, .heif             | HEIC y HEIF   | image/heic, image/heif   |
+| .svg                     | SVG           | image/svg+xml            |
+| .jxl                     | JPEG XL       | image/jxl                |
+| .bmp                     | BMP           | image/bmp                |
+| .tif, .tiff              | TIFF          | image/tiff               |
+| .ico                     | ICO           | image/vnd.microsoft.icon |
+| .cr3, .nef, .arw, .dng   | RAW de cámara | Ninguno registrado       |
+
+**Cambiar el nombre de un archivo no lo convierte.** Cambiar `foto.heic` por `foto.jpg` solo cambia la etiqueta: los datos siguen siendo HEIC, así que muchas aplicaciones se niegan a abrirlo o muestran un error. Para cambiar el formato, convierte el archivo, por ejemplo con [HEIC a JPG](/es/heic-to-jpg/) o el [conversor de imágenes](/es/convert-image/). El conversor identifica un archivo por sus primeros bytes, no por su nombre.
+
+## Lo que muestran nuestras pruebas
+
+Las especificaciones describen lo que un formato puede hacer. Un archivo real muestra lo que hace. Codificamos dos imágenes con los mismos codificadores que funcionan en muchos navegadores y servidores, y medimos los resultados.
+
+<Callout title="Cómo hicimos las pruebas" kind="note">
+  Usamos libjpeg-turbo, libwebp, libaom y libpng, a través de sharp {m.generator.sharp} (libvips{' '}
+  {m.generator.libvips}), con su esfuerzo por defecto. La fotografía es una imagen de dominio
+  público de la NASA de la biblioteca de memes de Imagefold, y ya estaba en JPG, así que cada
+  codificación de abajo parte de los píxeles decodificados. El gráfico es una tarjeta de interfaz
+  que generamos nosotros. Son dos imágenes, no un banco de pruebas: los resultados cambian con la
+  imagen y el codificador, y un valor de calidad en un formato no significa lo mismo en otro. El
+  script que genera cada figura y cada número de esta página está en el repositorio de Imagefold.
+</Callout>
+
+### Prueba 1: una fotografía
+
+El primer gráfico muestra la misma fotografía de {m.photo.width} × {m.photo.height} píxeles guardada de siete maneras. Los porcentajes comparan cada archivo con el JPG de calidad 80.
+
+<SizeBars
+  reference={p.jpeg80.bytes}
+  items={[
+    { label: 'PNG', note: 'sin pérdida', bytes: p.png.bytes },
+    { label: 'WebP', note: 'sin pérdida', bytes: p.webpLossless.bytes },
+    { label: 'GIF', note: '256 colores', bytes: p.gif.bytes },
+    { label: 'JPG', note: 'calidad 95', bytes: p.jpeg95.bytes },
+    { label: 'JPG', note: 'calidad 80', bytes: p.jpeg80.bytes },
+    { label: 'WebP', note: 'calidad 80', bytes: p.webp80.bytes, highlight: true },
+    { label: 'AVIF', note: 'calidad 60', bytes: p.avif60.bytes, highlight: true },
+  ]}
+>
+  Tamaño de archivo de una fotografía. Los formatos sin pérdida y el GIF pesan varias veces más que
+  los formatos con pérdida. La imagen sin comprimir ocuparía {f.kib(m.photo.uncompressedBytes)}.
+</SizeBars>
+
+Destacan dos cosas. Guardar sin pérdida sale muy caro en una fotografía: el PNG ocupa {f.times(p.png.bytes, p.webp80.bytes)} veces lo que el WebP. Y los formatos modernos con pérdida son claramente más ligeros que JPG con estos ajustes: WebP un {f.percent(percentSmaller(p.webp80.bytes, p.jpeg80.bytes))} y AVIF un {f.percent(percentSmaller(p.avif60.bytes, p.jpeg80.bytes))} más pequeños.
+
+Una objeción razonable es que la calidad 80 de un formato no es la calidad 80 de otro. Por eso la siguiente prueba fija el tamaño del archivo. Guardamos la foto como JPG con calidad 40, que dio {f.kib(m.photoEqualSize.budgetBytes)}, y luego buscamos la calidad más alta de WebP y AVIF que cabía en el mismo tamaño. Esta es la zona del casco, ampliada tres veces para que se vea cada píxel.
+
+<Compare
+  columns={2}
+  items={[
+    {
+      src: helmetSource,
+      alt: 'Primer plano del casco, el visor y el parche de la NASA de un astronauta en la foto original, ampliado tres veces',
+      label: 'Píxeles originales',
+      note: 'la referencia',
+    },
+    {
+      src: helmetJpeg,
+      alt: 'La misma zona guardada como JPG de baja calidad, con cuadrados visibles y el parche de la NASA borroso',
+      label: `JPG, calidad ${e.jpeg.quality}`,
+      note: `${f.kib(e.jpeg.bytes)}`,
+    },
+    {
+      src: helmetWebp,
+      alt: 'La misma zona guardada como WebP con el mismo peso, más suave que el JPG pero con el detalle difuminado',
+      label: `WebP, calidad ${e.webp.quality}`,
+      note: `${f.kib(e.webp.bytes)}`,
+    },
+    {
+      src: helmetAvif,
+      alt: 'La misma zona guardada como AVIF con el mismo peso, con el parche de la NASA todavía legible',
+      label: `AVIF, calidad ${e.avif.quality}`,
+      note: `${f.kib(e.avif.bytes)}`,
+    },
+  ]}
+>
+  Tres formatos con pérdida con el mismo peso, unos 50 KiB. El JPG muestra bloques y ha perdido las
+  letras del parche. WebP es más suave. AVIF conserva más detalle.
+</Compare>
+
+Con el mismo tamaño, el JPG obtiene {f.score(e.jpeg.psnr)} dB en PSNR, WebP {f.score(e.webp.psnr)} dB y AVIF {f.score(e.avif.psnr)} dB. Un valor más alto significa más cerca de los píxeles originales. El PSNR es una herramienta aproximada y no siempre coincide con lo que la gente ve, así que toma las imágenes de arriba como la prueba de verdad.
+
+### Prueba 2: un gráfico con texto
+
+Ahora el tipo de imagen contrario: una tarjeta de interfaz de 960 × 540, con texto nítido, rellenos de color planos y un gráfico. Aquí los porcentajes se miden respecto al PNG.
+
+<SizeBars
+  reference={g.png.bytes}
+  items={[
+    { label: 'JPG', note: 'calidad 95', bytes: g.jpeg95.bytes },
+    { label: 'PNG', note: 'sin pérdida', bytes: g.png.bytes },
+    { label: 'JPG', note: 'calidad 80', bytes: g.jpeg80.bytes },
+    { label: 'GIF', note: '64 colores', bytes: g.gif.bytes },
+    { label: 'WebP', note: 'calidad 80', bytes: g.webp80.bytes },
+    { label: 'PNG', note: 'paleta de 64 colores', bytes: g.png8.bytes },
+    {
+      label: 'WebP',
+      note: 'sin pérdida',
+      bytes: g.webpLossless.bytes,
+      highlight: true,
+    },
+    { label: 'AVIF', note: 'calidad 60', bytes: g.avif60.bytes, highlight: true },
+  ]}
+>
+  Tamaño de archivo de un gráfico de interfaz. Aquí el JPG no pesa mucho más que el PNG, y con
+  calidad 80 incluso pesa menos, por eso hay que mirar la imagen y no solo el tamaño.
+</SizeBars>
+
+Este resultado sorprende a quien ha oído que PNG siempre pesa menos para gráficos. Un JPG con pérdida y calidad 80 pesó, efectivamente, menos que nuestro PNG sin pérdida, pero lo pagó en el texto. Además, el PNG no pasó por un optimizador como oxipng o pngquant, que lo habría reducido. WebP sin pérdida lo hizo mucho mejor que la media que indica Google, con un {f.percent(percentSmaller(g.webpLossless.bytes, g.png.bytes))} menos que el PNG, porque un gráfico con pocos colores le va muy bien.
+
+<Compare
+  columns={3}
+  items={[
+    {
+      src: textPng,
+      alt: 'Las palabras en inglés Revenue gr y quarter en letra negrita oscura sobre blanco, perfectamente nítidas, en el PNG',
+      label: 'PNG',
+      note: `${f.kib(g.png.bytes)}`,
+    },
+    {
+      src: textJpeg,
+      alt: 'Las mismas palabras guardadas como JPG con calidad 80, con una leve neblina gris alrededor de las letras',
+      label: 'JPG, calidad 80',
+      note: `${f.kib(g.jpeg80.bytes)}`,
+    },
+    {
+      src: textWebp,
+      alt: 'Las mismas palabras guardadas como WebP con pérdida y calidad 80, parecidas al PNG con bordes algo más suaves',
+      label: 'WebP, calidad 80',
+      note: `${f.kib(g.webp80.bytes)}`,
+    },
+  ]}
+>
+  Un titular del gráfico, ampliado dos veces. El PNG es exacto. El JPG tiene una leve neblina
+  alrededor de cada letra, que es el halo descrito antes. A tamaño normal es sutil, pero en texto
+  pequeño hace que las letras se vean sucias.
+</Compare>
+
+### Prueba 3: submuestreo de color
+
+JPG suele guardar el color a una cuarta parte de la resolución, y la siguiente prueba lo hace visible. Guardamos el mismo gráfico dos veces con calidad 80: una con submuestreo 4:2:0, el valor por defecto habitual, y otra con color a resolución completa (4:4:4). El recorte muestra un botón azul saturado junto a una etiqueta roja.
+
+<Compare
+  columns={3}
+  items={[
+    {
+      src: chromaSource,
+      alt: 'Un botón azul con texto blanco junto a una etiqueta roja con texto blanco, con bordes perfectamente nítidos',
+      label: 'Píxeles originales',
+      note: 'la referencia',
+    },
+    {
+      src: chroma420,
+      alt: 'El mismo botón y la misma etiqueta guardados con submuestreo 4:2:0, con un leve borde amarillo y rosa en los contornos',
+      label: 'JPG, 4:2:0',
+      note: `${f.kib(m.chroma.jpeg420Bytes)}`,
+    },
+    {
+      src: chroma444,
+      alt: 'El mismo botón y la misma etiqueta guardados con color 4:4:4, con bordes limpios',
+      label: 'JPG, 4:4:4',
+      note: `${f.kib(m.chroma.jpeg444Bytes)}`,
+    },
+  ]}
+>
+  El mismo ajuste de calidad, distinto tratamiento del color. El 4:2:0 deja un borde pálido donde
+  los colores saturados tocan el blanco. El color a resolución completa queda más limpio, pero hace
+  que el archivo pese un {f.percent(percentLarger(m.chroma.jpeg444Bytes, m.chroma.jpeg420Bytes))}{' '}
+  más.
+</Compare>
+
+En las fotografías la diferencia cuesta de ver, y por eso el 4:2:0 se convirtió en el estándar. En el texto y en las líneas finas de color se nota, y es un motivo más para no guardar gráficos en JPG.
+
+## Cómo elegir: un camino de decisión sencillo
+
+Responde a estas preguntas en orden y detente en la primera que se cumpla.
+
+1. **¿Está hecha de formas, como un logotipo, un icono o un gráfico?** Usa SVG. Exporta un PNG como alternativa solo si una aplicación no acepta SVG.
+2. **¿Se mueve?** Usa un vídeo corto MP4 o WebM siempre que puedas. Si tiene que ser una imagen, usa WebP o AVIF animado, y GIF solo como último recurso.
+3. **¿Es una fotografía u otra imagen de tono continuo?** Usa AVIF o WebP en la web, con JPG como alternativa. Usa solo JPG para correo, chat y formularios.
+4. **¿Es una captura de pantalla, un diagrama o algo con texto nítido?** Usa PNG, o WebP sin pérdida en la web.
+5. **¿Necesita transparencia?** Usa PNG, WebP o AVIF. Nunca JPG, ni GIF para bordes suaves.
+6. **¿Se va a abrir fuera de un navegador, en una aplicación de oficina, una imprenta o un formulario?** Usa JPG o PNG. Son los formatos que acepta todo.
+
+Para ofrecer más de un formato en una página web, deja que el navegador elija con el elemento `picture`. Escoge el primer formato que entiende, y el `img` normal de dentro es la alternativa que puede usar cualquier navegador. Google recomienda incluir siempre esa alternativa.
+
+```html
+<picture>
+  <source srcset="puerto.avif" type="image/avif" />
+  <source srcset="puerto.webp" type="image/webp" />
+  <img src="puerto.jpg" alt="Barcos de pesca en el puerto al amanecer" width="1200" height="800" />
+</picture>
+```
+
+## Cómo optimizar las imágenes de una web
+
+Elegir el formato es solo el primer paso. Estos hábitos cambian el peso de los archivos mucho más que cambiar de formato.
+
+1. **Redimensiona antes de comprimir.** El número de píxeles es lo que más pesa. Una foto de 4000 píxeles de ancho mostrada a 800 píxeles lleva 25 veces más píxeles de los que necesita. Usa primero la [herramienta para redimensionar](/es/resize-image/) y después comprime.
+2. **Elige la calidad a ojo.** Para JPG y WebP, prueba entre 75 y 85. Para AVIF, prueba entre 50 y 65, porque su escala es distinta. Haz zoom al 100 % en caras, texto y degradados, baja la calidad hasta que apenas notes una diferencia y luego sube un punto. El [compresor de imágenes](/es/compress-image/) muestra una comparación lado a lado.
+3. **Ajusta el formato al contenido.** Fotos en formatos con pérdida y gráficos en formatos sin pérdida, como en el camino de decisión de arriba.
+4. **Quita los metadatos que no necesites.** El EXIF puede incluir la ubicación exacta donde se hizo una foto. Volver a codificar una imagen en Imagefold lo elimina.
+5. **Sirve el tamaño adecuado a cada pantalla.** Los atributos `srcset` y `sizes` permiten que un móvil descargue un archivo pequeño mientras un ordenador recibe uno grande.
+6. **Indica siempre el ancho y el alto.** Así el navegador reserva el espacio y la página no da saltos mientras cargan las imágenes.
+7. **Usa carga diferida en las imágenes de más abajo, pero no en la principal.** Añade `loading="lazy"` a las imágenes que están más abajo en la página. No uses carga diferida en la imagen más grande de arriba, porque la retrasa, y considera `fetchpriority="high"` para esa imagen.
+8. **No guardes una y otra vez un archivo con pérdida.** Conserva el original y exporta una copia nueva cada vez que cambies algo.
+9. **Pon nombres y texto alternativo pensando en las personas.** Google pide nombres de archivo cortos y descriptivos, un texto alternativo que describa la imagen en su contexto sin rellenarlo de palabras clave y una extensión que coincida con el tipo real.
+
+```html
+<img
+  src="puerto-800.webp"
+  srcset="puerto-480.webp 480w, puerto-800.webp 800w, puerto-1200.webp 1200w"
+  sizes="(min-width: 1024px) 720px, 100vw"
+  width="1200"
+  height="800"
+  loading="lazy"
+  alt="Barcos de pesca en el puerto al amanecer"
+/>
+```
+
+## Problemas habituales con imágenes y cómo solucionarlos
+
+| Problema                                           | Causa probable                                                       | Solución                                                                                    |
+| -------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Un PNG transparente se volvió negro al pasar a JPG | JPG no tiene transparencia y el conversor rellenó el hueco con negro | Elige un color de fondo al convertir, por ejemplo con [PNG a JPG](/es/png-to-jpg/)          |
+| Una foto se ve pixelada o borrosa                  | Calidad demasiado baja, o el JPG se guardó muchas veces              | Vuelve al original y exporta con una calidad más alta                                       |
+| El texto se ve emborronado                         | La imagen se guardó en un formato con pérdida                        | Guarda las capturas de pantalla y el texto en PNG o en WebP sin pérdida                     |
+| El archivo pesa demasiado                          | Demasiados píxeles, o una foto guardada como PNG                     | Redimensiona primero y luego convierte la foto a JPG o WebP                                 |
+| Una foto del iPhone no se abre                     | El archivo es HEIC                                                   | Conviértela con [HEIC a JPG](/es/heic-to-jpg/), o cambia la cámara a Más compatible         |
+| Una aplicación o un formulario rechaza un WebP     | La aplicación no admite WebP                                         | Conviértelo con [WebP a JPG](/es/webp-to-jpg/) o [WebP a PNG](/es/webp-to-png/)             |
+| Una foto aparece girada                            | Una etiqueta de orientación que la aplicación ignora                 | Gírala y vuelve a guardarla, por ejemplo con la [herramienta para girar](/es/rotate-image/) |
+| Los colores se ven apagados al exportar            | Una foto de gama amplia exportada sin perfil                         | Exporta para la web en sRGB                                                                 |
+| Un GIF se ve granulado y pesa mucho                | GIF no puede mostrar bien una foto                                   | Usa un vídeo corto o un WebP animado                                                        |
+
+## Ideas clave
+
+- Elige primero según el contenido: formatos con pérdida para fotografías, sin pérdida para gráficos y SVG para formas.
+- WebP es la opción práctica por defecto para la web. AVIF pesa todavía menos, pero necesita una alternativa. JPG y PNG siguen siendo los formatos universales.
+- HEIC sirve para guardar fotos en dispositivos Apple, no para compartirlas.
+- Redimensionar al tamaño de visualización ahorra más que cualquier cambio de formato.
+- Conserva un original. Cada vez que guardas con pérdida se pierde algo, y convertir un JPG a PNG no lo recupera.

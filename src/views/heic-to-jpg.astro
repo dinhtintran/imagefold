@@ -3,9 +3,8 @@ import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
 import { toolMessageKeys } from '../i18n/tool-keys';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
-// Articles are written in English only, so the French page does not link to the guide.
-const guide = locale === 'en' ? await getEntry('blog', 'heic-to-jpg') : undefined;
-import { getEntry } from 'astro:content';
+const guide = (await getPosts(locale)).find((post) => postSlug(post) === 'heic-to-jpg');
+import { getPosts, postPath, postSlug } from '../lib/blog-posts';
 import HeicWorkspace from '../components/tool/HeicWorkspace';
 import { getTool } from '../config/tools';
 import ToolLayout from '../layouts/ToolLayout.astro';
@@ -52,11 +51,11 @@ import ToolLayout from '../layouts/ToolLayout.astro';
         </dd>
       </div>
     </dl>
-    {guide && !guide.data.draft && (
+    {guide && (
       <p class="text-muted mt-6 text-sm leading-6">
         {t('heicGuideIntro')}{' '}
         <a
-          href={`/blog/${guide.id}/`}
+          href={postPath(guide)}
           class="text-ink hover:text-accent font-semibold underline underline-offset-4"
         >
           {guide.data.title}

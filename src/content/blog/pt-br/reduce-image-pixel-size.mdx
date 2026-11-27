@@ -1,0 +1,207 @@
+---
+title: 'Como reduzir o tamanho em pixels de uma imagem (e diminuir o arquivo)'
+seoTitle: 'Como reduzir os pixels de uma imagem e o arquivo'
+description: 'Reduza os pixels de uma foto por largura, altura ou porcentagem, veja quanto o arquivo encolhe e por que redimensionar é melhor que comprimir demais.'
+publishedAt: 2026-11-26
+cover: ../../../assets/blog/reduce-pixels/cover-pt-br.png
+coverAlt: 'Capa do guia do Imagefold mostrando uma moldura de 3072 pixels com uma de 1536 pixels dentro, com o título Como reduzir os pixels de uma imagem'
+relatedTools: [resize, compress, crop]
+faq:
+  - question: 'Como reduzir os pixels de uma imagem sem perder qualidade?'
+    answer: 'Redimensione para o tamanho em que ela vai realmente aparecer, não menor, e mantenha a proporção travada. Você remove pixels que a tela não conseguiria mostrar de qualquer jeito, então a imagem parece igual onde as pessoas veem. Comece pelo arquivo original e salve com qualidade alta, por volta de 85 a 90% para JPG.'
+  - question: 'Reduzir os pixels deixa o arquivo menor?'
+    answer: 'Sim, mais ou menos na proporção do número de pixels. Cortar a largura e a altura pela metade deixa um quarto dos pixels. No nosso teste, uma foto de 3072 × 3072 salva em JPG com qualidade 85 caiu de 1,11 MiB para 273 KiB em 1536 × 1536, e para 141 KiB em 1080 × 1080.'
+  - question: 'Qual é a diferença entre tamanho em pixels e DPI?'
+    answer: 'O tamanho em pixels é quantos pontos a imagem tem, como 3072 × 3072. O DPI ou PPI é só uma anotação no arquivo que diz à impressora quantos desses pontos colocar em uma polegada. Mudar o DPI não remove nenhum pixel nem diminui o arquivo; redimensionar, sim.'
+  - question: 'Dá para diminuir o arquivo sem mudar o tamanho em pixels?'
+    answer: 'Sim. Comprima a imagem: uma qualidade de JPG ou WebP mais baixa mantém a mesma largura e altura, mas guarda menos detalhe. Se a imagem for muito maior do que o lugar onde vai aparecer, redimensionar primeiro dá um resultado mais bonito com o mesmo tamanho de arquivo.'
+  - question: 'Dá para recuperar os pixels aumentando a imagem de novo?'
+    answer: 'Não. Ampliar cria pixels novos adivinhando o que existe entre os antigos, então a imagem fica maior, mas não mais nítida. Guarde o arquivo original e sempre redimensione a partir dele, em vez de ampliar uma cópia que já foi reduzida.'
+  - question: 'É seguro redimensionar fotos online?'
+    answer: 'Depende do site. Muitas ferramentas online enviam sua foto para o servidor delas. O Imagefold redimensiona no seu próprio aparelho, no navegador, e nunca envia o arquivo. Ele também não copia os metadados EXIF, como a localização, para a cópia redimensionada.'
+sources:
+  - title: 'Chrome for Developers: Lighthouse, dimensionar imagens corretamente (em inglês)'
+    url: 'https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images'
+  - title: 'MDN: imagens responsivas (imagens de alta resolução para telas de alta densidade)'
+    url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTML/Guides/Responsive_images'
+  - title: 'web.dev: servir imagens com as dimensões corretas (em inglês)'
+    url: 'https://web.dev/articles/serve-images-with-correct-dimensions'
+  - title: 'sharp: API de redimensionamento, a biblioteca usada nas medições (em inglês)'
+    url: 'https://sharp.pixelplumbing.com/api-resize'
+  - title: 'Wikimedia Commons: Bruce McCandless II durante uma atividade extraveicular em 1984 (NASA, domínio público)'
+    url: 'https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg'
+---
+
+import Figure from '../../../components/blog/Figure.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import SizeBars from '../../../components/blog/SizeBars.astro';
+import Callout from '../../../components/blog/Callout.astro';
+import UseCases from '../../../components/blog/UseCases.astro';
+import { formatters, percentSmaller } from '../../../lib/blog';
+import m from '../../../assets/blog/reduce-pixels/measurements.json';
+import toolShot from '../../../assets/blog/reduce-pixels/resize-tool-pt-br.png';
+import detailResized from '../../../assets/blog/reduce-pixels/detail-resized.png';
+import detailCompressed from '../../../assets/blog/reduce-pixels/detail-compressed.png';
+
+export const f = formatters('pt-br');
+export const s = m.steps;
+export const v = m.versus;
+export const full = s[0];
+export const half = s[2];
+export const view = s[3];
+export const megapixels = (step) => f.score((step.width * step.height) / 1e6);
+export const share = (step) =>
+  Math.round(((step.width * step.height) / (full.width * full.height)) * 100);
+
+Uma foto que acabou de sair do celular ou da câmera tem milhões de pixels. Isso é ótimo para imprimir ou recortar, mas deixa o arquivo pesado: formulários recusam, e-mails demoram e páginas carregam devagar. Na maioria das vezes, ninguém vai ver todos esses pixels, porque a tela que mostra a foto é bem menor.
+
+Reduzir o tamanho em pixels resolve isso. A imagem fica mais estreita e mais baixa, o arquivo diminui junto e, no tamanho em que as pessoas realmente veem, a foto continua igualmente nítida. Este guia mostra como fazer, quanto o arquivo diminui e como escolher o tamanho certo. Os números vêm de uma foto real de {m.photo.width} × {m.photo.height} pixels, não de estimativas.
+
+## A resposta curta
+
+Escolha o tamanho de acordo com o destino da imagem e redimensione uma única vez a partir do original.
+
+<UseCases
+  items={[
+    {
+      scenario: 'Uma imagem para uma página web',
+      formats: ['Largura exibida × 2'],
+      why: 'Use a maior largura em que a página mostra a imagem, dobrada para telas de alta densidade. Tudo o que passar disso é baixado à toa.',
+    },
+    {
+      scenario: 'Um formulário com limite de tamanho',
+      formats: ['O máximo informado'],
+      why: 'Digite a maior largura ou altura permitida, com a proporção travada, para a foto ser aceita de primeira.',
+    },
+    {
+      scenario: 'E-mail, chat ou um envio rápido',
+      formats: ['Porcentagem'],
+      why: 'Reduza para 50% ou 25%. O arquivo fica com uma fração do tamanho e ainda preenche a tela de um celular ou notebook.',
+    },
+    {
+      scenario: 'Impressão',
+      formats: ['Mantenha os pixels'],
+      why: 'A impressão precisa de muito mais pixels que uma tela. Guarde o original ou pergunte à gráfica quantos pixels ela precisa.',
+    },
+  ]}
+/>
+
+## Pixels, tamanho do arquivo e DPI: o que muda de verdade
+
+Uma imagem é uma grade de pontos coloridos chamados pixels. O tamanho em pixels, também chamado de dimensões ou resolução, é o número de pontos na largura e na altura, como {m.photo.width} × {m.photo.height}. Multiplique os dois e você tem o total: nossa foto de teste tem {megapixels(full)} milhões de pixels.
+
+É esse total que define o tamanho do arquivo, e ele cai mais rápido do que parece. Cortar a largura e a altura pela metade não corta os pixels pela metade, deixa **um quarto** deles: {half.width} × {half.height} são {megapixels(half)} milhões de pixels. Cada pixel que o arquivo não precisa mais guardar é economia.
+
+<Callout title="DPI não muda os pixels" kind="tip">
+  DPI ou PPI (pontos ou pixels por polegada) é só uma anotação dentro do arquivo para impressoras.
+  Mudar de 300 para 72 mantém todos os pixels no lugar e o arquivo do mesmo tamanho. Para diminuir a
+  imagem, mude a largura e a altura.
+</Callout>
+
+## Como reduzir os pixels de uma imagem no navegador
+
+Funciona no Windows, Mac, Linux, Chromebook e celular, com arquivos JPG, PNG e WebP.
+
+1. Abra [Redimensionar imagem](/pt-br/resize-image/) no Imagefold.
+2. Escolha uma foto ou arraste para a página.
+3. Escolha **Por pixels** e digite uma largura ou altura menor. Deixe **Travar proporção** ligado e o outro lado é calculado para você, sem distorcer nada.
+4. Ou escolha **Por porcentagem** e digite um valor abaixo de 100. Em 50%, os dois lados caem pela metade.
+5. Confira as dimensões de saída, selecione **Redimensionar imagem** e depois **Baixar imagem redimensionada**.
+
+<Figure
+  src={toolShot}
+  alt={`A ferramenta Redimensionar do Imagefold reduzindo para 50% uma foto JPG de um astronauta de ${m.photo.width} × ${m.photo.height} pixels, com o resultado em ${half.width} × ${half.height} pixels e um botão Baixar imagem redimensionada`}
+/>
+
+A foto nunca sai do seu aparelho: ela é redimensionada no navegador, e nenhum arquivo é enviado para um servidor. A cópia redimensionada mantém a orientação do original, mas não os metadados EXIF, então a localização e os dados da câmera ficam para trás.
+
+## Quanto o arquivo diminui?
+
+Pegamos uma foto da NASA de domínio público do astronauta Bruce McCandless II no tamanho original de {m.photo.width} × {m.photo.height} pixels, reduzimos para quatro larguras menores e salvamos cada cópia em JPG com a mesma qualidade, {m.generator.jpegQuality}. Entre uma barra e outra, só muda a quantidade de pixels.
+
+<SizeBars
+  items={s.map((step, index) => ({
+    label: `${step.width} × ${step.height}`,
+    note: index === 0 ? 'tamanho original' : `${f.percent(share(step))} dos pixels`,
+    bytes: step.bytes,
+    highlight: step.width === view.width,
+  }))}
+>
+  Tamanho do arquivo da mesma foto salva em JPG com qualidade {m.generator.jpegQuality}. As
+  porcentagens mostram quanto cada cópia ficou menor que a de tamanho original.
+</SizeBars>
+
+- **O arquivo diminui quase no mesmo ritmo que os pixels.** Em {half.width} × {half.height}, a foto fica com {f.percent(share(half))} dos pixels, e o arquivo caiu de {f.kib(full.bytes)} para {f.kib(half.bytes)}, {f.percent(percentSmaller(half.bytes, full.bytes))} menor.
+- **No tamanho da tela, ele vira uma fração do original.** Em {view.width} × {view.height}, uma largura comum para uma foto em uma página web, o arquivo ficou com {f.kib(view.bytes)}: {f.percent(percentSmaller(view.bytes, full.bytes))} menor que o JPG em tamanho original.
+- **O arquivo baixado no começo era ainda bem maior.** O do Wikimedia Commons tem {f.kib(m.photo.originalBytes)}, porque foi salvo com qualidade muito alta. Salvar de novo com qualidade {m.generator.jpegQuality} explica parte da queda, e é por isso que todas as barras acima usam a mesma qualidade.
+
+É uma única foto, e uma imagem mais carregada ou outra qualidade dariam tamanhos diferentes. Mas a regra continua valendo: menos pixels, arquivo menor.
+
+## Redimensionar ou comprimir: o que dá uma imagem melhor?
+
+Existem dois jeitos de deixar um arquivo de imagem menor. Você pode **redimensionar**, ficando com menos pixels, ou **comprimir**, mantendo todos os pixels mas guardando cada um com menos detalhe. Quando a foto é muito maior que o lugar onde vai aparecer, redimensionar vence.
+
+Para testar, criamos dois arquivos com mais ou menos o mesmo tamanho e comparamos os dois em {v.viewWidth} pixels de largura, o tamanho que um leitor veria:
+
+- **Redimensionada:** {v.viewWidth} pixels de largura com qualidade {v.resized.quality}, {f.kib(v.resized.bytes)}.
+- **Comprimida:** ainda com {m.photo.width} pixels de largura, com a qualidade reduzida até o arquivo não ficar maior, o que exigiu qualidade {v.compressed.quality}: {f.kib(v.compressed.bytes)}.
+
+<Compare
+  items={[
+    {
+      src: detailResized,
+      alt: 'Close da alça do peito e do logotipo da NASA do astronauta na cópia redimensionada, com bordas limpas e cores suaves',
+      label: 'Redimensionada',
+      note: `${v.viewWidth} px · qualidade ${v.resized.quality} · ${f.kib(v.resized.bytes)}`,
+    },
+    {
+      src: detailCompressed,
+      alt: 'O mesmo close na cópia em tamanho original muito comprimida, com bordas mais borradas e manchas de cor na alça e no logotipo',
+      label: 'Comprimida',
+      note: `${m.photo.width} px · qualidade ${v.compressed.quality} · ${f.kib(v.compressed.bytes)}`,
+    },
+  ]}
+>
+  O mesmo detalhe dos dois arquivos, exibido com {v.viewWidth} pixels de largura e ampliado 2× para
+  a diferença aparecer. Repare nas bordas da alça e no logotipo vermelho da NASA.
+</Compare>
+
+Comparada com a foto original no mesmo tamanho de visualização, a cópia redimensionada marcou {f.score(v.resized.psnr)} dB e a comprimida {f.score(v.compressed.psnr)} dB em PSNR, uma nota de semelhança em que um valor mais alto significa mais perto do original. O arquivo comprimido gastou seus bytes em pixels que ninguém vê nesse tamanho e precisou perder detalhe em toda a imagem para caber.
+
+<Callout title="Primeiro redimensione, depois comprima" kind="note">
+  Reduza os pixels para o tamanho de que você precisa e só diminua a qualidade se o arquivo ainda
+  estiver grande demais. Nessa ordem, você tem a imagem mais nítida para o tamanho. O [compressor de
+  imagens](/pt-br/compress-image/) do Imagefold cuida da segunda etapa.
+</Callout>
+
+## Qual tamanho em pixels escolher?
+
+Não existe um tamanho certo único; depende de onde a imagem vai parar.
+
+| Para onde vai a imagem  | Tamanho em pixels ideal                                                  | Por quê                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Uma página web ou blog  | A maior largura em que aparece, mais ou menos o dobro para telas nítidas | Telas de alta densidade desenham cada pixel CSS com dois ou mais pixels físicos, então precisam de mais. |
+| Um formulário de upload | A largura, altura ou tamanho máximo que o formulário informa             | Arquivos maiores são recusados ou reduzidos pelo site de qualquer jeito.                                 |
+| Redes sociais           | O tamanho que a plataforma recomenda nas páginas de ajuda                | As plataformas redimensionam o que você envia, então um arquivo enorme só deixa o envio mais lento.      |
+| E-mail ou chat          | 50% ou menos de uma foto de celular                                      | Ainda preenche uma tela, e a mensagem fica leve.                                                         |
+| Impressão               | Largura de impressão em polegadas × o PPI que a gráfica pede             | A impressão precisa de muito mais pixels que uma tela, então não reduza fotos que vão ser impressas.     |
+
+Em sites, os números vêm de como os navegadores funcionam. O guia do MDN sobre [imagens responsivas](https://developer.mozilla.org/pt-BR/docs/Web/HTML/Guides/Responsive_images) explica que uma tela com dois pixels físicos por pixel CSS precisa de uma imagem duas vezes mais larga para parecer nítida. Passar disso é desperdício: a auditoria Lighthouse do Google, [Properly size images](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images), aponta imagens maiores que o tamanho em que são exibidas, considerando a proporção de pixels do aparelho, porque os bytes extras são desperdiçados e deixam a página mais lenta.
+
+## Erros para evitar
+
+- **Ampliar uma cópia reduzida.** Aumentar uma imagem inventa pixels misturando os antigos, então ela fica maior sem ficar mais nítida. Volte sempre ao original.
+- **Distorcer a imagem.** Digitar nova largura e altura sem travar a proporção achata ou estica rostos e textos. Trave a proporção, ou [recorte](/pt-br/crop-image/) antes se precisar de outro formato.
+- **Redimensionar várias vezes.** Cada vez que você salva um JPG, ele perde um pouco de detalhe. Redimensione uma vez a partir do original, no tamanho final, em vez de reduzir a cópia de uma cópia.
+- **Mudar só o DPI.** Isso não remove pixels, então o arquivo continua do mesmo tamanho.
+- **Reduzir demais imagens com texto.** Prints e artes com letras pequenas ficam borrados rápido. Reduza menos e mantenha em PNG.
+
+## Resumo
+
+- Tamanho em pixels é a largura × a altura em pixels. Cortar os dois lados pela metade deixa um quarto dos pixels.
+- No nosso teste, o arquivo diminuiu quase no mesmo ritmo que os pixels: {f.kib(full.bytes)} no tamanho original, {f.kib(half.bytes)} com metade da largura e {f.kib(view.bytes)} com {view.width} pixels de largura.
+- Redimensione de acordo com onde a imagem vai aparecer, cerca de duas vezes a largura exibida para telas nítidas em sites, e nunca amplie uma cópia reduzida.
+- Com o mesmo tamanho de arquivo, uma foto redimensionada ficou melhor que uma foto em tamanho original comprimida para caber.
+- DPI é uma anotação para impressão; não muda os pixels nem o tamanho do arquivo.
+
+Para diminuir ainda mais um arquivo sem mudar os pixels, veja como os formatos se comparam em [Formatos de imagem explicados](/pt-br/blog/image-file-formats/), ou use o [compressor de imagens](/pt-br/compress-image/).

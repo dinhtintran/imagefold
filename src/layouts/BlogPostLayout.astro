@@ -1,16 +1,18 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import ToolIcon from '../components/ui/ToolIcon.astro';
 import TableOfContents from '../components/blog/TableOfContents.astro';
+import { locales } from '../config/locales';
+import { localePath } from '../config/routes';
 import { site } from '../config/site';
 import { getTool } from '../config/tools';
 import { pageLocale, getTranslator } from '../i18n/server';
 import { formatPostDate, postMinutes } from '../lib/blog';
+import { postPath, type Post } from '../lib/blog-posts';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: Post;
   headings: { depth: number; slug: string; text: string }[];
 }
 const { post, headings } = Astro.props;
@@ -18,7 +20,10 @@ const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
 const { data } = post;
 const minutes = postMinutes(post);
-const url = new URL(`/blog/${post.id}/`, site.url).href;
+const path = postPath(post);
+const url = new URL(path, site.url).href;
+const homePath = localePath('/', locale);
+const blogPath = localePath('/blog/', locale);
 const published = data.publishedAt;
 const updated = data.updatedAt;
 
@@ -40,7 +45,7 @@ const schema = {
       image: [sharingUrl],
       datePublished: published.toISOString(),
       dateModified: (updated ?? published).toISOString(),
-      inLanguage: 'en',
+      inLanguage: locales[locale].languageTag,
       author: { '@type': 'Organization', name: site.name, url: site.url },
       publisher: {
         '@type': 'Organization',
@@ -53,9 +58,9 @@ const schema = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { name: t('home'), path: '/' },
-        { name: t('blogNavLabel'), path: '/blog/' },
-        { name: data.title, path: `/blog/${post.id}/` },
+        { name: t('home'), path: homePath },
+        { name: t('blogNavLabel'), path: blogPath },
+        { name: data.title, path },
       ].map((item, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -97,13 +102,13 @@ const schema = {
       <nav aria-label={t('blogBreadcrumb')} class="text-muted mb-5 text-xs">
         <ol class="flex flex-wrap items-center gap-x-2">
           <li class="flex items-center gap-2">
-            <a href="/" class="hover:text-ink inline-flex min-h-11 items-center">
+            <a href={homePath} class="hover:text-ink inline-flex min-h-11 items-center">
               {t('home')}
             </a>
           </li>
           <li class="flex items-center gap-2">
             <span aria-hidden="true">/</span>
-            <a href="/blog/" class="hover:text-ink inline-flex min-h-11 items-center">
+            <a href={blogPath} class="hover:text-ink inline-flex min-h-11 items-center">
               {t('blogNavLabel')}
             </a>
           </li>

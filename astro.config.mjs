@@ -46,14 +46,19 @@ function articleDate(file) {
   return date ? new Date(date).toISOString() : undefined;
 }
 
-/** @param {string} path */
-function blogLastmod(path) {
-  const slug = path.replace(/^\/blog\/|\/$/g, '');
-  if (slug) return articleDate(`src/content/blog/${slug}.mdx`);
-  // The index changes whenever any article does.
-  return readdirSync('src/content/blog')
+/**
+ * English articles are in src/content/blog, translations in a folder named after the locale.
+ * @param {string} pathname
+ */
+function blogLastmod(pathname) {
+  const locale = pathname.match(localePrefix)?.[1];
+  const folder = locale ? `src/content/blog/${locale}` : 'src/content/blog';
+  const slug = pathname.replace(localePrefix, '').replace(/^\/blog\/|\/$/g, '');
+  if (slug) return articleDate(`${folder}/${slug}.mdx`);
+  // The index changes whenever any article in its language does.
+  return readdirSync(folder)
     .filter((name) => name.endsWith('.mdx'))
-    .map((name) => articleDate(`src/content/blog/${name}`))
+    .map((name) => articleDate(`${folder}/${name}`))
     .filter(Boolean)
     .sort()
     .at(-1);
@@ -86,7 +91,7 @@ export default defineConfig({
         ),
       serialize(item) {
         const pathname = new URL(item.url).pathname;
-        const lastmod = pathname.startsWith('/blog/')
+        const lastmod = pathname.replace(localePrefix, '').startsWith('/blog/')
           ? blogLastmod(pathname)
           : lastCommitDate(viewFile(item.url));
         return lastmod ? { ...item, lastmod } : item;

@@ -176,7 +176,7 @@ test('conversion pages are linked from the converter, link to each other and sta
   await expect(page.locator('a[href="/png-to-jpg/"]')).toHaveCount(0);
 });
 
-test('each conversion page explains its own pair, and English pages link to the formats guide', async ({
+test('each conversion page explains its own pair and links to the formats guide in its language', async ({
   page,
   request,
 }) => {
@@ -195,12 +195,15 @@ test('each conversion page explains its own pair, and English pages link to the 
   }
   expect(headings.size).toBe(pages.length);
 
-  // The blog is English only, so the French page explains the pair without linking to it.
+  // The French page links to the French guide, and its anchor exists there too.
+  const frenchGuide = await (await request.get('/fr/blog/image-file-formats/')).text();
   await page.goto('/fr/jpg-to-webp/');
   await page.locator('summary', { hasText: 'Conseils et limites' }).click();
   const about = page.getByRole('region', { name: 'Convertir un JPG en WebP : à savoir' });
   await expect(about.locator('dt')).toHaveCount(4);
-  await expect(about.getByRole('link')).toHaveCount(0);
+  const [path, anchor] = (await about.getByRole('link').getAttribute('href'))!.split('#');
+  expect(path).toBe('/fr/blog/image-file-formats/');
+  expect(frenchGuide).toContain(`id="${anchor}"`);
 });
 
 test('French conversion page is translated and its wrong-source link stays in French', async ({

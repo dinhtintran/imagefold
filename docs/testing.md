@@ -2,6 +2,14 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Blog tiếng Pháp, Tây Ban Nha, Bồ Đào Nha — local 26/11/2026
+
+- `blog.spec.ts`: mỗi ngôn ngữ có test riêng cho trang danh sách và 3 bài: `lang`, một H1, tiêu đề ≤ 65 ký tự, mô tả ≤ 160, canonical, hreflang EN/FR/ES/PT-BR/x-default, ảnh chia sẻ `cover-<locale>`, `inLanguage`, FAQ khớp dữ liệu có cấu trúc, kích thước file từ file đo viết theo kiểu từng nước, link trong bài giữ tiền tố ngôn ngữ và trả 200. Test cũ "không hiện blog ở tiếng Pháp" đổi thành kiểm tra link Blog và thẻ bài mới nhất ở `/fr/`. `conversions.spec.ts`: trang chuyển đổi tiếng Pháp trỏ tới mục `#webp` của bài tiếng Pháp. Sitemap 104 URL.
+- Local: Chromium toàn bộ 311 đạt, 1 bỏ qua (8,0 phút). WebKit: blog, localization, localization-interactions, conversions, interface, mobile, seo-content 85 đạt, 1 bỏ qua. `pnpm validate` đạt.
+- 12 trang blog dịch không cuộn ngang ở 320/390/1440 px; xem ảnh chụp bài tiếng Pháp (máy tính), danh sách tiếng Tây Ban Nha và bài tiếng Bồ Đào Nha, bảng tiếng Pháp trên điện thoại. Rà toàn bộ chữ: chỉ trùng bản tiếng Anh ở tên riêng, phần mở rộng file, kiểu MIME và vài từ giống nhau (Blog, Guide, Contact).
+- Header: thêm link Blog làm nhãn "Más herramientas"/"Todas las herramientas" (và bản Bồ Đào Nha) xuống hai dòng ở 1024–1536 px; thu khoảng đệm link (px-3 → px-2.5, vạch ngăn mx-2 → mx-1), đo lại không còn nhãn nào xuống dòng ở 1024–1536 px cho cả 4 ngôn ngữ.
+- Chưa có người bản ngữ đọc lại, chưa chạy Firefox (CI local) và chưa deploy.
+
 ## Phát hành Mockup + tiếng Tây Ban Nha + Bồ Đào Nha — deployed 26/11/2026 (`13c836b`)
 
 - CI local `scripts/local-ci.sh --deploy` trên `13c836b`: validate đạt; Chromium 308, Firefox 294, WebKit 305 đạt. Wrangler version `2ea3ff32-c806-4a50-8f51-80cc3e57f2cd`.

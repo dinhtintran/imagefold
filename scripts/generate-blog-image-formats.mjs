@@ -1,7 +1,8 @@
 // Builds the figures and measurements for the "image file formats" article.
 // Every number in the article comes from encoding the images below with the
 // encoders bundled in sharp (libjpeg-turbo, libwebp, libaom, libpng), at the settings
-// recorded in measurements.json. Re-run after changing a setting:
+// recorded in measurements.json. The cover comes from generate-blog-covers.mjs.
+// Re-run after changing a setting:
 //   node scripts/generate-blog-image-formats.mjs
 import { Buffer } from 'node:buffer';
 import console from 'node:console';
@@ -270,41 +271,6 @@ measurements.icon = {
   svgBytes: Buffer.byteLength(iconSvg),
   png48Bytes: (await sharp(file('icon-48.png')).toBuffer()).length,
 };
-
-// ------------------------------------------------------------------------ cover
-const formats = ['JPG', 'PNG', 'WebP', 'AVIF', 'GIF', 'SVG', 'HEIC', 'JXL'];
-const cover = await chromium.launch();
-try {
-  const page = await cover.newPage({
-    viewport: { width: 1200, height: 630 },
-    deviceScaleFactor: 1,
-  });
-  await page.setContent(`<!doctype html><html><head><style>${fonts}
-    body { margin: 0; width: 1200px; height: 630px; padding: 56px 72px; background: var(--color-canvas); color: var(--color-ink); font-family: Geist, sans-serif; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; position: relative; overflow: hidden; }
-    .blob { position: absolute; right: -140px; top: -170px; width: 560px; height: 560px; border-radius: 50%; background: var(--color-accent-soft); }
-    .brand { position: absolute; left: 72px; top: 52px; display: flex; align-items: center; gap: 12px; font: 700 26px Jakarta; }
-    .brand img { width: 38px; height: 38px; }
-    .eyebrow { font: 600 20px Geist; color: var(--color-accent); letter-spacing: 0.4px; margin-bottom: 18px; }
-    h1 { margin: 0; font: 800 70px/1.06 Jakarta; letter-spacing: -2.6px; }
-    p { margin: 22px 0 0; font-size: 25px; line-height: 1.4; color: var(--color-muted); max-width: 520px; }
-    .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; position: relative; }
-    .chip { height: 92px; border-radius: 18px; background: #fff; border: 1px solid var(--color-line); display: flex; align-items: center; justify-content: center; font: 800 32px Jakarta; letter-spacing: -0.6px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
-    .chip:nth-child(even) { transform: translateY(18px); }
-    .chip.hot { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
-    .url { position: absolute; left: 72px; bottom: 44px; font-size: 20px; color: var(--color-muted); }
-  </style></head><body>
-    <div class="blob"></div>
-    <div class="brand"><img src="data:image/png;base64,${logoMark.toString('base64')}" alt="">Imagefold</div>
-    <div><div class="eyebrow">THE COMPLETE GUIDE</div><h1>Image file formats, explained</h1><p>What each format is for, how it works, and which to choose.</p></div>
-    <div class="chips">${formats.map((name, i) => `<div class="chip${i === 0 ? ' hot' : ''}">${name}</div>`).join('')}</div>
-    <div class="url">imagefold.site/blog</div>
-  </body></html>`);
-  await page.evaluate(() => globalThis.document.fonts.ready);
-  await page.locator('img').evaluate((img) => img.decode());
-  await page.screenshot({ path: file('cover.png'), type: 'png' });
-} finally {
-  await cover.close();
-}
 
 await writeFile(file('measurements.json'), JSON.stringify(measurements, null, 2) + '\n');
 console.log(JSON.stringify(measurements, null, 2));

@@ -29,7 +29,8 @@ test('blog index lists the article with a real link, one H1 and its own metadata
     'href',
     'https://imagefold.site/blog/',
   );
-  await expect(page.locator('link[hreflang]')).toHaveCount(0);
+  // The index exists in every language: en, fr, es, pt-BR and x-default.
+  await expect(page.locator('link[hreflang]')).toHaveCount(5);
   const card = page.getByRole('link', { name: /Image file formats explained/ });
   await expect(card).toHaveAttribute('href', post);
   await expect(card.getByRole('img')).toBeVisible();
@@ -216,9 +217,7 @@ test('article text links resolve, outside links are safe and tools are offered',
   await expect(tools).toHaveCount(4);
 });
 
-test('Blog is linked from the English header, footer and Home but not shown in French', async ({
-  page,
-}) => {
+test('Blog is linked from the header, footer and Home in every language', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(
@@ -234,7 +233,16 @@ test('Blog is linked from the English header, footer and Home but not shown in F
   ).toHaveAttribute('href', '/blog/reduce-image-pixel-size/');
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
-  await expect(page.getByText('Dernier guide')).toHaveCount(0);
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Navigation principale' })
+      .getByRole('link', { name: 'Blog' }),
+  ).toHaveAttribute('href', '/fr/blog/');
+  await expect(
+    page
+      .getByRole('region', { name: 'Dernier guide' })
+      .getByRole('link', { name: /Réduire la taille en pixels/ }),
+  ).toHaveAttribute('href', '/fr/blog/reduce-image-pixel-size/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -319,3 +327,100 @@ test('pixel size guide: measured sizes, the resize-versus-compress test and work
   expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
   expect(errors).toEqual([]);
 });
+
+const translations = [
+  { code: 'fr', languageTag: 'fr', numberLocale: 'fr-FR', units: ['Kio', 'Mio'] },
+  { code: 'es', languageTag: 'es', numberLocale: 'es-ES', units: ['KiB', 'MiB'] },
+  { code: 'pt-br', languageTag: 'pt-BR', numberLocale: 'pt-BR', units: ['KiB', 'MiB'] },
+];
+/** The same sizes as `kib` above, in the reader's number style and units. */
+function localKib(bytes: number, numberLocale: string, [kibUnit, mibUnit]: string[]) {
+  const mib = bytes >= 1024 * 1024;
+  const digits = mib ? 2 : bytes < 10 * 1024 ? 1 : 0;
+  const value = new Intl.NumberFormat(numberLocale, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: false,
+  }).format(mib ? bytes / 1024 / 1024 : bytes / 1024);
+  return `${value} ${mib ? mibUnit : kibUnit}`;
+}
+const articleSizes = {
+  'heic-to-jpg': Object.values(heicMeasurements.photo.bytes),
+  'image-file-formats': [
+    measurements.photo.encodings.png.bytes,
+    measurements.photo.encodings.jpeg80.bytes,
+    measurements.photo.encodings.webp80.bytes,
+    measurements.graphic.encodings.png.bytes,
+  ],
+  'reduce-image-pixel-size': pixelMeasurements.steps.map((step) => step.bytes),
+};
+
+for (const { code, languageTag, numberLocale, units } of translations) {
+  test(`${code} blog: translated articles with their own metadata, numbers and links`, async ({
+    page,
+    request,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(`/${code}/blog/`);
+    await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
+    // One card per article, linking to the translation.
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(3);
+
+    for (const [slug, sizes] of Object.entries(articleSizes)) {
+      const path = `/${code}/blog/${slug}/`;
+      await page.goto(path);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
+      expect((await page.title()).length, path).toBeLessThanOrEqual(65);
+      const description = await page.locator('meta[name=description]').getAttribute('content');
+      expect(description!.length, path).toBeLessThanOrEqual(160);
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+        'href',
+        `https://imagefold.site${path}`,
+      );
+      // Every translation points to the others and back to English.
+      for (const [tag, prefix] of [
+        ['en', ''],
+        ['fr', '/fr'],
+        ['es', '/es'],
+        ['pt-BR', '/pt-br'],
+        ['x-default', ''],
+      ])
+        await expect(page.locator(`link[hreflang="${tag}"]`)).toHaveAttribute(
+          'href',
+          `https://imagefold.site${prefix}/blog/${slug}/`,
+        );
+      const sharing = await page.locator('meta[property="og:image"]').getAttribute('content');
+      expect(sharing).toMatch(new RegExp(`/_astro/cover-${code}\\..+\\.png$`));
+
+      const graph = await jsonLd(page);
+      const article = graph.find((item) => item['@type'] === 'BlogPosting');
+      expect(article.inLanguage).toBe(languageTag);
+      const faq = graph.find((item) => item['@type'] === 'FAQPage');
+      const visible = await page.locator('#article-faq ~ div summary').allTextContents();
+      expect(visible.map((text) => text.trim())).toEqual(
+        faq.mainEntity.map((question: { name: string }) => question.name),
+      );
+
+      // Sizes come from the measurement files, written with the reader's decimal comma.
+      const text = await page.locator('article').innerText();
+      for (const bytes of sizes) {
+        const size = localKib(bytes, numberLocale, units);
+        expect(text, `${path} missing ${size}`).toContain(size);
+      }
+
+      // Links in the text stay in the same language and work.
+      const links = await page
+        .locator('.article-body a[href^="/"]')
+        .evaluateAll((nodes) => [...new Set(nodes.map((node) => node.getAttribute('href')!))]);
+      expect(links.length, path).toBeGreaterThan(2);
+      for (const href of links) {
+        expect(href, `${path} links to ${href}`).toMatch(new RegExp(`^/${code}/`));
+        expect((await request.get(href.split('#')[0]!)).status(), href).toBe(200);
+      }
+      await expect(page.locator('article img:not([alt])')).toHaveCount(0);
+    }
+    expect(errors).toEqual([]);
+  });
+}

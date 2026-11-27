@@ -1,0 +1,207 @@
+---
+title: 'Réduire la taille en pixels d’une image (et alléger le fichier)'
+seoTitle: 'Réduire la taille en pixels d’une image et son poids'
+description: 'Réduisez les pixels d’une photo en largeur, hauteur ou pourcentage, voyez de combien le fichier s’allège et pourquoi redimensionner vaut mieux que compresser.'
+publishedAt: 2026-11-26
+cover: ../../../assets/blog/reduce-pixels/cover-fr.png
+coverAlt: 'Couverture du guide Imagefold montrant un cadre de 3072 pixels avec un cadre de 1536 pixels à l’intérieur, intitulée Réduire la taille en pixels d’une image'
+relatedTools: [resize, compress, crop]
+faq:
+  - question: 'Comment réduire les pixels d’une image sans perdre en qualité ?'
+    answer: 'Redimensionnez-la à la taille à laquelle elle sera réellement affichée, pas plus petit, en gardant les proportions verrouillées. Vous supprimez des pixels que l’écran ne pourrait de toute façon pas afficher, donc l’image paraît identique là où on la regarde. Partez du fichier d’origine et enregistrez en haute qualité, autour de 85 à 90 % pour un JPG.'
+  - question: 'Réduire les pixels allège-t-il le fichier ?'
+    answer: 'Oui, à peu près en proportion du nombre de pixels. Diviser la largeur et la hauteur par deux laisse un quart des pixels. Dans notre test, une photo de 3072 × 3072 enregistrée en JPG en qualité 85 est passée de 1,11 Mio à 273 Kio en 1536 × 1536, et à 141 Kio en 1080 × 1080.'
+  - question: 'Quelle différence entre la taille en pixels et le DPI ?'
+    answer: 'La taille en pixels, c’est le nombre de points de l’image, par exemple 3072 × 3072. Le DPI ou PPP n’est qu’une indication dans le fichier qui dit à une imprimante combien de ces points placer dans un pouce. Modifier le DPI ne supprime aucun pixel et n’allège pas le fichier ; redimensionner, si.'
+  - question: 'Peut-on alléger le fichier sans changer la taille en pixels ?'
+    answer: 'Oui. Compressez plutôt l’image : une qualité JPG ou WebP plus basse garde la même largeur et la même hauteur, mais stocke moins de détails. Si l’image est bien plus grande que l’endroit où elle sera affichée, la redimensionner d’abord donne un meilleur résultat pour le même poids.'
+  - question: 'Peut-on récupérer les pixels en agrandissant de nouveau l’image ?'
+    answer: 'Non. Agrandir ajoute de nouveaux pixels en devinant ce qu’il y a entre les anciens : l’image devient plus grande, pas plus nette. Gardez le fichier d’origine et redimensionnez toujours à partir de lui, plutôt que d’agrandir une copie déjà réduite.'
+  - question: 'Est-il sûr de redimensionner des photos en ligne ?'
+    answer: 'Tout dépend du site. Beaucoup d’outils en ligne envoient votre photo sur leur serveur. Imagefold redimensionne sur votre propre appareil, dans le navigateur, et n’envoie jamais le fichier. Il ne copie pas non plus les métadonnées EXIF, comme la localisation, dans la copie redimensionnée.'
+sources:
+  - title: 'Chrome for Developers : Lighthouse, dimensionner correctement les images (en anglais)'
+    url: 'https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images'
+  - title: 'MDN : images adaptatives (images haute résolution pour les écrans à forte densité)'
+    url: 'https://developer.mozilla.org/fr/docs/Web/HTML/Guides/Responsive_images'
+  - title: 'web.dev : diffuser des images aux bonnes dimensions (en anglais)'
+    url: 'https://web.dev/articles/serve-images-with-correct-dimensions'
+  - title: 'sharp : API de redimensionnement, la bibliothèque utilisée pour les mesures (en anglais)'
+    url: 'https://sharp.pixelplumbing.com/api-resize'
+  - title: 'Wikimedia Commons : Bruce McCandless II pendant une sortie extravéhiculaire en 1984 (NASA, domaine public)'
+    url: 'https://commons.wikimedia.org/wiki/File:Bruce_McCandless_II_during_EVA_in_1984.jpg'
+---
+
+import Figure from '../../../components/blog/Figure.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import SizeBars from '../../../components/blog/SizeBars.astro';
+import Callout from '../../../components/blog/Callout.astro';
+import UseCases from '../../../components/blog/UseCases.astro';
+import { formatters, percentSmaller } from '../../../lib/blog';
+import m from '../../../assets/blog/reduce-pixels/measurements.json';
+import toolShot from '../../../assets/blog/reduce-pixels/resize-tool-fr.png';
+import detailResized from '../../../assets/blog/reduce-pixels/detail-resized.png';
+import detailCompressed from '../../../assets/blog/reduce-pixels/detail-compressed.png';
+
+export const f = formatters('fr');
+export const s = m.steps;
+export const v = m.versus;
+export const full = s[0];
+export const half = s[2];
+export const view = s[3];
+export const megapixels = (step) => f.score((step.width * step.height) / 1e6);
+export const share = (step) =>
+  Math.round(((step.width * step.height) / (full.width * full.height)) * 100);
+
+Une photo tout droit sortie d’un téléphone ou d’un appareil photo compte des millions de pixels. C’est parfait pour l’impression ou le recadrage, mais le fichier devient lourd : les formulaires le refusent, les e-mails traînent et les pages web se chargent lentement. La plupart du temps, personne ne verra jamais tous ces pixels, parce que l’écran qui affiche la photo est bien plus petit.
+
+Réduire la taille en pixels règle le problème. L’image devient plus étroite et moins haute, le fichier s’allège en même temps, et à la taille où on la regarde vraiment, elle reste tout aussi nette. Ce guide explique comment faire, de combien le fichier s’allège et comment choisir la bonne taille. Les chiffres viennent d’une vraie photo de {m.photo.width} × {m.photo.height} pixels, pas d’estimations.
+
+## La réponse courte
+
+Choisissez la taille selon la destination de l’image, puis redimensionnez une seule fois à partir de l’original.
+
+<UseCases
+  items={[
+    {
+      scenario: 'Une image pour une page web',
+      formats: ['Largeur affichée × 2'],
+      why: 'Prenez la plus grande largeur à laquelle la page l’affiche, doublée pour les écrans à forte densité. Tout ce qui dépasse est téléchargé pour rien.',
+    },
+    {
+      scenario: 'Un formulaire avec une limite de taille',
+      formats: ['Le maximum indiqué'],
+      why: 'Saisissez la plus grande largeur ou hauteur autorisée, proportions verrouillées, pour que la photo soit acceptée du premier coup.',
+    },
+    {
+      scenario: 'E-mail, messagerie ou partage rapide',
+      formats: ['Pourcentage'],
+      why: 'Réduisez à 50 ou 25 %. Le fichier ne pèse plus qu’une fraction de sa taille et remplit toujours l’écran d’un téléphone ou d’un portable.',
+    },
+    {
+      scenario: 'Impression',
+      formats: ['Garder les pixels'],
+      why: 'L’impression demande bien plus de pixels qu’un écran. Gardez l’original, ou demandez à l’imprimeur combien de pixels il lui faut.',
+    },
+  ]}
+/>
+
+## Pixels, poids du fichier et DPI : ce qui change vraiment
+
+Une image est une grille de points colorés appelés pixels. Sa taille en pixels, qu’on appelle aussi ses dimensions ou sa définition, est le nombre de points en largeur et en hauteur, par exemple {m.photo.width} × {m.photo.height}. En multipliant les deux, on obtient le total : notre photo de test compte {megapixels(full)} millions de pixels.
+
+C’est ce total qui détermine le poids du fichier, et il diminue plus vite qu’on ne le pense. Diviser la largeur et la hauteur par deux ne divise pas les pixels par deux, cela en laisse **un quart** : {half.width} × {half.height}, c’est {megapixels(half)} millions de pixels. Chaque pixel que le fichier n’a plus à stocker est un gain.
+
+<Callout title="Le DPI ne change pas les pixels" kind="tip">
+  Le DPI ou PPP (points ou pixels par pouce) n’est qu’une indication dans le fichier, destinée aux
+  imprimantes. Le passer de 300 à 72 laisse chaque pixel en place et le fichier au même poids. Pour
+  réduire l’image, changez sa largeur et sa hauteur.
+</Callout>
+
+## Réduire les pixels d’une image dans le navigateur
+
+Cette méthode fonctionne sur Windows, Mac, Linux, Chromebook et téléphone, avec des fichiers JPG, PNG et WebP.
+
+1. Ouvrez [Redimensionner une image](/fr/resize-image/) sur Imagefold.
+2. Choisissez une photo, ou déposez-la sur la page.
+3. Choisissez **En pixels** et saisissez une largeur ou une hauteur plus petite. Laissez **Conserver les proportions** activé : l’autre côté est calculé pour vous, donc rien n’est déformé.
+4. Ou choisissez **En pourcentage** et saisissez une valeur inférieure à 100. À 50 %, les deux côtés sont divisés par deux.
+5. Vérifiez les dimensions de sortie, puis sélectionnez **Redimensionner une image** et **Télécharger l’image redimensionnée**.
+
+<Figure
+  src={toolShot}
+  alt={`L’outil de redimensionnement d’Imagefold réduisant à 50 % une photo JPG d’astronaute de ${m.photo.width} × ${m.photo.height} pixels, avec un résultat de ${half.width} × ${half.height} pixels et un bouton Télécharger l’image redimensionnée`}
+/>
+
+La photo ne quitte jamais votre appareil : elle est redimensionnée dans votre navigateur, et aucun fichier n’est envoyé sur un serveur. La copie redimensionnée garde l’orientation de l’original, mais pas ses métadonnées EXIF : la localisation et les informations de l’appareil restent dans l’original.
+
+## De combien le fichier s’allège-t-il ?
+
+Nous avons pris une photo de la NASA, du domaine public, montrant l’astronaute Bruce McCandless II, dans sa taille complète de {m.photo.width} × {m.photo.height} pixels. Nous l’avons réduite à quatre largeurs plus petites et avons enregistré chaque copie en JPG avec la même qualité, {m.generator.jpegQuality}. D’une barre à l’autre, seul le nombre de pixels change.
+
+<SizeBars
+  items={s.map((step, index) => ({
+    label: `${step.width} × ${step.height}`,
+    note: index === 0 ? 'taille complète' : `${f.percent(share(step))} des pixels`,
+    bytes: step.bytes,
+    highlight: step.width === view.width,
+  }))}
+>
+  Poids de la même photo enregistrée en JPG en qualité {m.generator.jpegQuality}. Les pourcentages
+  indiquent de combien chaque copie est plus légère que celle en taille complète.
+</SizeBars>
+
+- **Le fichier s’allège presque au même rythme que les pixels.** En {half.width} × {half.height}, la photo garde {f.percent(share(half))} de ses pixels, et le fichier est passé de {f.kib(full.bytes)} à {f.kib(half.bytes)}, soit {f.percent(percentSmaller(half.bytes, full.bytes))} de moins.
+- **À la taille de l’écran, il ne pèse plus qu’une fraction de l’original.** En {view.width} × {view.height}, une largeur courante pour une photo affichée sur une page web, le fichier pesait {f.kib(view.bytes)} : {f.percent(percentSmaller(view.bytes, full.bytes))} de moins que le JPG en taille complète.
+- **Le fichier téléchargé au départ était encore bien plus lourd.** Celui de Wikimedia Commons pèse {f.kib(m.photo.originalBytes)}, parce qu’il est enregistré avec une qualité très élevée. Le réenregistrer en qualité {m.generator.jpegQuality} explique une partie de la baisse, c’est pourquoi toutes les barres ci-dessus utilisent la même qualité.
+
+Il s’agit d’une seule photo : une image plus chargée ou une autre qualité donnerait d’autres tailles. Le principe reste valable : moins de pixels, un fichier plus léger.
+
+## Redimensionner ou compresser : qu’est-ce qui donne la meilleure image ?
+
+Il existe deux façons d’alléger un fichier image. Vous pouvez le **redimensionner**, en gardant moins de pixels, ou le **compresser**, en gardant tous les pixels mais en stockant chacun avec moins de détails. Quand une photo est bien plus grande que l’endroit où elle sera affichée, redimensionner l’emporte.
+
+Pour le vérifier, nous avons créé deux fichiers d’environ le même poids et les avons comparés à {v.viewWidth} pixels de large, la taille que verrait un lecteur :
+
+- **Redimensionné :** {v.viewWidth} pixels de large en qualité {v.resized.quality}, {f.kib(v.resized.bytes)}.
+- **Compressé :** toujours {m.photo.width} pixels de large, avec une qualité baissée jusqu’à ce que le fichier ne soit pas plus lourd, ce qui a demandé la qualité {v.compressed.quality} : {f.kib(v.compressed.bytes)}.
+
+<Compare
+  items={[
+    {
+      src: detailResized,
+      alt: 'Gros plan sur la sangle de poitrine et le logo NASA de l’astronaute dans la copie redimensionnée, avec des contours nets et des couleurs régulières',
+      label: 'Redimensionnée',
+      note: `${v.viewWidth} px · qualité ${v.resized.quality} · ${f.kib(v.resized.bytes)}`,
+    },
+    {
+      src: detailCompressed,
+      alt: 'Le même gros plan dans la copie en taille complète très compressée, avec des contours plus flous et des couleurs en taches sur la sangle et le logo',
+      label: 'Compressée',
+      note: `${m.photo.width} px · qualité ${v.compressed.quality} · ${f.kib(v.compressed.bytes)}`,
+    },
+  ]}
+>
+  Le même détail dans les deux fichiers, affiché à {v.viewWidth} pixels de large puis agrandi 2×
+  pour rendre la différence visible. Regardez les bords de la sangle et le logo rouge de la NASA.
+</Compare>
+
+Comparée à la photo d’origine à la même taille d’affichage, la copie redimensionnée obtient {f.score(v.resized.psnr)} dB et la copie compressée {f.score(v.compressed.psnr)} dB en PSNR, un score de similarité où une valeur plus élevée signifie plus proche de l’original. Le fichier compressé a dépensé ses octets dans des pixels que personne ne voit à cette taille, et a dû sacrifier des détails partout pour tenir dans le même poids.
+
+<Callout title="Redimensionnez d’abord, compressez ensuite" kind="note">
+  Réduisez les pixels à la taille dont vous avez besoin, puis baissez la qualité seulement si le
+  fichier est encore trop lourd. Dans cet ordre, vous obtenez l’image la plus nette pour le poids.
+  Le [compresseur d’images](/fr/compress-image/) d’Imagefold s’occupe de la seconde étape.
+</Callout>
+
+## Quelle taille en pixels choisir ?
+
+Il n’existe pas de taille idéale unique ; tout dépend de la destination de l’image.
+
+| Destination de l’image  | Taille en pixels visée                                                     | Pourquoi                                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Une page web ou un blog | La plus grande largeur d’affichage, environ le double pour les écrans nets | Les écrans à forte densité dessinent chaque pixel CSS avec deux pixels physiques ou plus, il leur en faut donc davantage. |
+| Un formulaire en ligne  | La largeur, la hauteur ou le poids maximum indiqué par le formulaire       | Les fichiers plus grands sont refusés ou réduits par le site de toute façon.                                              |
+| Réseaux sociaux         | La taille recommandée dans les pages d’aide de la plateforme               | Les plateformes redimensionnent ce que vous publiez : un fichier énorme ne fait que ralentir l’envoi.                     |
+| E-mail ou messagerie    | 50 % ou moins d’une photo de téléphone                                     | L’image remplit toujours un écran, et le message reste léger.                                                             |
+| Impression              | Largeur d’impression en pouces × la résolution demandée par l’imprimeur    | L’impression demande bien plus de pixels qu’un écran : ne réduisez pas les photos destinées à être imprimées.             |
+
+Pour les sites web, ces chiffres découlent du fonctionnement des navigateurs. Le guide de MDN sur les [images adaptatives](https://developer.mozilla.org/fr/docs/Web/HTML/Guides/Responsive_images) explique qu’un écran avec deux pixels physiques par pixel CSS a besoin d’une image deux fois plus large pour paraître nette. Aller au-delà est du gaspillage : l’audit Lighthouse de Google, [Properly size images](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images), signale les images plus grandes que leur taille d’affichage, en tenant compte du ratio de pixels de l’appareil, parce que les octets en trop sont perdus et ralentissent la page.
+
+## Les erreurs à éviter
+
+- **Agrandir une copie réduite.** Agrandir une image invente des pixels en mélangeant les anciens : elle devient plus grande sans devenir plus nette. Revenez toujours à l’original.
+- **Déformer l’image.** Saisir une nouvelle largeur et une nouvelle hauteur sans verrouiller les proportions écrase ou étire les visages et le texte. Verrouillez les proportions, ou [recadrez](/fr/crop-image/) d’abord si vous avez besoin d’une autre forme.
+- **Redimensionner encore et encore.** Chaque enregistrement en JPG fait perdre un peu de détail. Redimensionnez une seule fois à partir de l’original, à la taille finale, au lieu de réduire la copie d’une copie.
+- **Ne changer que le DPI.** Cela ne supprime aucun pixel, donc le fichier garde le même poids.
+- **Descendre trop bas pour du texte.** Les captures d’écran et les visuels avec du petit texte deviennent vite flous. Réduisez-les moins, et gardez-les en PNG.
+
+## À retenir
+
+- La taille en pixels, c’est la largeur × la hauteur en pixels. Diviser les deux côtés par deux laisse un quart des pixels.
+- Dans notre test, le fichier s’est allégé presque au même rythme que les pixels : {f.kib(full.bytes)} en taille complète, {f.kib(half.bytes)} à la moitié de la largeur, {f.kib(view.bytes)} à {view.width} pixels de large.
+- Redimensionnez selon l’endroit où l’image sera affichée, environ deux fois la largeur d’affichage pour les écrans nets sur le web, et n’agrandissez jamais une copie réduite.
+- À poids égal, une photo redimensionnée était plus belle qu’une photo en taille complète compressée pour tenir dans le même poids.
+- Le DPI est une indication pour l’impression ; il ne change ni les pixels ni le poids du fichier.
+
+Pour alléger encore un fichier sans toucher à ses pixels, découvrez comment les formats se comparent dans [Les formats d’image expliqués](/fr/blog/image-file-formats/), ou utilisez le [compresseur d’images](/fr/compress-image/).

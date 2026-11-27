@@ -1,5 +1,16 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
+## Blog bằng tiếng Pháp, Tây Ban Nha và Bồ Đào Nha — local 26/11/2026, chưa deploy
+
+Chủ dự án hỏi vì sao blog không có ở các ngôn ngữ khác, rồi yêu cầu làm cho cả ba ngôn ngữ (26/11).
+
+- [x] Ba bài (HEIC sang JPG, các định dạng ảnh, giảm kích thước pixel) dịch đủ sang `fr`, `es`, `pt-br`: nội dung, FAQ, chú thích hình, nhãn biểu đồ, chữ thay thế ảnh, đoạn code mẫu. Bài dịch ở `src/content/blog/<locale>/<slug>.mdx`, URL `/<locale>/blog/<slug>/`, ngày đăng 26/11.
+- [x] Số liệu vẫn lấy từ file đo, viết theo kiểu từng nước qua `formatters()`: dấu phẩy thập phân, `Kio`/`Mio` và `21 %` ở tiếng Pháp, `21 %` ở tiếng Tây Ban Nha, `21%` ở tiếng Bồ Đào Nha.
+- [x] Tên cài đặt iPhone, Windows và Mac lấy theo trang hỗ trợ Apple và Microsoft bản địa (ví dụ Le plus compatible, Más compatible, Mais Compatível; Aperçu, Vista Previa, Pré-Visualização). Nguồn có bản địa thì dẫn bản địa (Apple, Microsoft, MDN); nguồn chỉ có tiếng Anh ghi rõ "(en anglais)", "(en inglés)", "(em inglês)".
+- [x] Ảnh bìa riêng cho từng ngôn ngữ và ảnh chụp tool HEIC và Resize bằng giao diện từng ngôn ngữ (`scripts/generate-blog-covers.mjs`). Ảnh bìa tiếng Anh vẽ lại trùng từng pixel với bản cũ.
+- [x] Link Blog ở header, footer, thẻ "Dernier guide/Última guía/Guia mais recente" trên Home, link hướng dẫn trên trang HEIC và bốn trang chuyển đổi đều hiện ở mọi ngôn ngữ và trỏ tới bản cùng ngôn ngữ. Blog có hreflang EN/FR/ES/PT-BR/x-default; bộ chọn ngôn ngữ chuyển sang đúng bài dịch.
+- [ ] Người bản ngữ đọc lại; deploy khi chủ dự án duyệt; gửi lại sitemap.
+
 ## Tiếng Bồ Đào Nha – Brazil (`pt-br`) — deployed 26/11/2026 (`13c836b`)
 
 Chủ dự án chọn tiếp tiếng Bồ Đào Nha (Brazil) ngày 26/11, sau khi commit tiếng Tây Ban Nha (`3771bb6`). Văn phong Brazil, xưng `você`, từ quen dùng ở Brazil (baixar, celular, upload, print, cadastro).

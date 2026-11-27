@@ -18,7 +18,7 @@ The workspace puts the image first, with small change/reset icons on the preview
 
 ## Blog
 
-An English-only blog lives at `/blog/`. Articles are MDX files in `src/content/blog/` (an Astro content collection), so publishing is a commit: add `src/content/blog/<slug>.mdx` with the required front matter (see `src/content.config.ts`), put images in `src/assets/blog/`, run `pnpm validate`, and deploy as usual. No CMS or database is involved. The first article, [Image file formats explained](https://imagefold.site/blog/image-file-formats/), takes its sizes and figures from `scripts/generate-blog-image-formats.mjs`; run `node scripts/generate-blog-image-formats.mjs` (Chromium installed) to regenerate them.
+The blog lives at `/blog/` in English and at `/fr/blog/`, `/es/blog/` and `/pt-br/blog/`. Articles are MDX files in `src/content/blog/` (an Astro content collection), so publishing is a commit: add `src/content/blog/<slug>.mdx` with the required front matter (see `src/content.config.ts`) and its translations at `src/content/blog/<locale>/<slug>.mdx`, put images in `src/assets/blog/`, run `pnpm validate`, and deploy as usual. The build stops if an article is missing in one language. Covers in every language and the translated tool screenshots come from `node scripts/generate-blog-covers.mjs --screenshots` (macOS, Chromium installed). No CMS or database is involved. The first article, [Image file formats explained](https://imagefold.site/blog/image-file-formats/), takes its sizes and figures from `scripts/generate-blog-image-formats.mjs`; run `node scripts/generate-blog-image-formats.mjs` (Chromium installed) to regenerate them.
 
 ## Documentation
 

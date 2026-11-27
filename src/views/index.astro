@@ -1,17 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import { pageLocale, getTranslator } from '../i18n/server';
 import { localePath } from '../config/routes';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
 const tools = getTools(locale);
-// Articles are written in English only, so the French home page does not promote one.
-const latestPost =
-  locale === 'en'
-    ? (await getCollection('blog', ({ data }) => !data.draft)).sort(
-        (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
-      )[0]
-    : undefined;
+const [latestPost] = await getPosts(locale);
 // The newest tool gets the announcement pill and the spotlight below the hero.
 const newTool = tools.find((tool) => tool.isNew && tool.isAvailable);
 const availableCount = tools.filter((tool) => tool.isAvailable).length;
@@ -38,6 +31,7 @@ const categories = [
   { id: 'create', label: t('categoryCreate') },
 ];
 import PostCard from '../components/blog/PostCard.astro';
+import { getPosts } from '../lib/blog-posts';
 import ToolIcon from '../components/ui/ToolIcon.astro';
 import ToolCard from '../components/ui/ToolCard.astro';
 import { getTools } from '../config/tools';

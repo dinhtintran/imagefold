@@ -1,6 +1,7 @@
 ---
 import type { ConversionId } from '../../config/conversions';
 import type { Locale } from '../../config/locales';
+import { localePath } from '../../config/routes';
 import { getTranslator } from '../../i18n/server';
 
 interface Props {
@@ -34,17 +35,12 @@ const headingId = `${conversionId}-help`;
       </div>
     ))}
   </dl>
-  {
-    // Articles are written in English only, so French pages do not link to the guide.
-    locale === 'en' && (
-      <p class="mt-6 text-sm leading-6">
-        <a
-          href={`/blog/image-file-formats/#${guideSection[conversionId]}`}
-          class="text-ink hover:text-accent font-semibold underline underline-offset-4"
-        >
-          {text('Guide')}
-        </a>
-      </p>
-    )
-  }
+  <p class="mt-6 text-sm leading-6">
+    <a
+      href={`${localePath('/blog/image-file-formats/', locale)}#${guideSection[conversionId]}`}
+      class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+    >
+      {text('Guide')}
+    </a>
+  </p>
 </section>

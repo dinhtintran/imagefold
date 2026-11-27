@@ -1,0 +1,10 @@
+---
+import { blogStaticPaths } from '../../../lib/blog-posts';
+import Page from '../../../views/blog-post.astro';
+
+export function getStaticPaths() {
+  return blogStaticPaths('pt-br');
+}
+---
+
+<Page {...Astro.props} />

@@ -17,6 +17,10 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## Blog đa ngôn ngữ — local 26/11/2026, chưa deploy
+
+Chủ dự án yêu cầu blog có ở cả ba ngôn ngữ còn lại. Ba bài đã dịch sang tiếng Pháp, Tây Ban Nha và Bồ Đào Nha, kèm ảnh bìa và ảnh chụp tool riêng; chi tiết ở [kế hoạch ngôn ngữ](language-plan.md#blog-bằng-tiếng-pháp-tây-ban-nha-và-bồ-đào-nha--local-26112026-chưa-deploy). Sitemap 92 → 104 URL. Header được thu hẹp khoảng đệm để nhãn tiếng Tây Ban Nha và Bồ Đào Nha không xuống dòng khi có thêm link Blog. Menu "More tools" (27/11, theo yêu cầu chủ dự án) chia 9 tool thành các cột theo nhóm của Home (Chỉnh sửa, Chuyển đổi, Tạo), cao khoảng 316 px thay vì khoảng 620 px.
+
 ## Tiếng Bồ Đào Nha (Brazil) — deployed 26/11/2026 (`13c836b`)
 
 Ngôn ngữ thứ tư (`/pt-br/`), làm ngay sau tiếng Tây Ban Nha theo yêu cầu chủ dự án; chi tiết ở [kế hoạch ngôn ngữ](language-plan.md#tiếng-bồ-đào-nha--brazil-pt-br--deployed-26112026-13c836b).
