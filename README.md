@@ -128,9 +128,10 @@ The repository is private, so GitHub Actions has 2,000 minutes a month and one r
 ```sh
 scripts/local-ci.sh            # validate + Chromium, Firefox and WebKit tests
 scripts/local-ci.sh --deploy   # the same, then pnpm run deploy with the local Wrangler login
+scripts/local-ci.sh --deploy --sequential   # one browser after another, when the machine is busy
 ```
 
-The script refuses uncommitted changes and tests the committed `HEAD`. It runs `pnpm validate`, then the three browser suites in parallel Linux containers built from the Playwright image matching the lockfile (with Node from `.nvmrc` and the pinned pnpm), each on a fresh clone with full history and one worker. Each test gets 60 s instead of 30 s because the three suites share one machine. Logs and failed traces go to `test-results/local-ci/`. It deploys only if all three pass. Needs Docker running and `pnpm exec wrangler login`. A run takes about 25 minutes. Push the released commit to `main` afterwards so `main` matches production.
+The script refuses uncommitted changes and tests the committed `HEAD`. It runs `pnpm validate`, then the three browser suites in parallel Linux containers built from the Playwright image matching the lockfile (with Node from `.nvmrc` and the pinned pnpm), each on a fresh clone with full history and one worker. Each test gets 60 s instead of 30 s because the three suites share one machine. Logs and failed traces go to `test-results/local-ci/`. It deploys only if all three pass. Needs Docker running and `pnpm exec wrangler login`. A run takes about 25 minutes. If other apps keep the CPU busy, heavy tests can pass 60 s at random; `--sequential` runs the suites one at a time instead (about three times longer). Push the released commit to `main` afterwards so `main` matches production.
 
 ### GitHub Actions (manual)
 
