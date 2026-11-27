@@ -1,6 +1,6 @@
 # Kế hoạch đa ngôn ngữ — tiếng Pháp trước
 
-## Blog bằng tiếng Pháp, Tây Ban Nha và Bồ Đào Nha — local 26/11/2026, chưa deploy
+## Blog bằng tiếng Pháp, Tây Ban Nha và Bồ Đào Nha — deployed 27/11/2026 (`e71bdb0`)
 
 Chủ dự án hỏi vì sao blog không có ở các ngôn ngữ khác, rồi yêu cầu làm cho cả ba ngôn ngữ (26/11).
 
@@ -9,7 +9,8 @@ Chủ dự án hỏi vì sao blog không có ở các ngôn ngữ khác, rồi y
 - [x] Tên cài đặt iPhone, Windows và Mac lấy theo trang hỗ trợ Apple và Microsoft bản địa (ví dụ Le plus compatible, Más compatible, Mais Compatível; Aperçu, Vista Previa, Pré-Visualização). Nguồn có bản địa thì dẫn bản địa (Apple, Microsoft, MDN); nguồn chỉ có tiếng Anh ghi rõ "(en anglais)", "(en inglés)", "(em inglês)".
 - [x] Ảnh bìa riêng cho từng ngôn ngữ và ảnh chụp tool HEIC và Resize bằng giao diện từng ngôn ngữ (`scripts/generate-blog-covers.mjs`). Ảnh bìa tiếng Anh vẽ lại trùng từng pixel với bản cũ.
 - [x] Link Blog ở header, footer, thẻ "Dernier guide/Última guía/Guia mais recente" trên Home, link hướng dẫn trên trang HEIC và bốn trang chuyển đổi đều hiện ở mọi ngôn ngữ và trỏ tới bản cùng ngôn ngữ. Blog có hreflang EN/FR/ES/PT-BR/x-default; bộ chọn ngôn ngữ chuyển sang đúng bài dịch.
-- [ ] Người bản ngữ đọc lại; deploy khi chủ dự án duyệt; gửi lại sitemap.
+- [x] Deploy 27/11/2026 (release `e71bdb0`).
+- [ ] Người bản ngữ đọc lại; chủ dự án gửi lại sitemap trên Search Console.
 
 ## Tiếng Bồ Đào Nha – Brazil (`pt-br`) — deployed 26/11/2026 (`13c836b`)
 
