@@ -1,8 +1,9 @@
 name: CI and deploy
 
-# Manual only since 25 November 2026 (owner's choice): each release used about 115 of
-# the private repo's 2,000 monthly minutes. Releases run scripts/local-ci.sh --deploy.
+# Run unprivileged checks on PRs. Publishing stays a manual run on main.
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -64,7 +65,7 @@ jobs:
   deploy:
     name: Deploy production
     needs: checks
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
