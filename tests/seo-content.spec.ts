@@ -8,7 +8,7 @@ test('home guidance is server-rendered and disclosures work without JavaScript',
   const page = await context.newPage();
   try {
     await page.goto('/');
-    await expect(page.locator('h1')).toHaveText('Every image, made simple.');
+    await expect(page.locator('h1')).toHaveText('Free image tools that run in your browser');
     const cards = page.locator('section[aria-labelledby="tools-heading"]');
     const guide = page.locator('section[aria-labelledby="home-guide-heading"]');
     const positions = await page.evaluate(() => ({
