@@ -3,6 +3,8 @@ import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
 import { toolMessageKeys } from '../i18n/tool-keys';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
+const guide = (await getPosts(locale)).find((post) => postSlug(post) === 'image-file-formats');
+import { getPosts, postPath, postSlug } from '../lib/blog-posts';
 import ConverterWorkspace from '../components/tool/ConverterWorkspace';
 import { getTool } from '../config/tools';
 import ToolLayout from '../layouts/ToolLayout.astro';
@@ -69,5 +71,16 @@ import ToolLayout from '../layouts/ToolLayout.astro';
         </dd>
       </div>
     </dl>
+    {guide && (
+      <p class="text-muted mt-6 text-sm leading-6">
+        {t('convertGuideIntro')}{' '}
+        <a
+          href={postPath(guide)}
+          class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+        >
+          {guide.data.title}
+        </a>
+      </p>
+    )}
   </section>
 </ToolLayout>
