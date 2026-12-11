@@ -36,7 +36,11 @@ test('home guidance is server-rendered and disclosures work without JavaScript',
     await faq.locator('summary').click();
     await expect(faq.locator('p')).toBeVisible();
     const data = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(data.map((s) => JSON.parse(s)['@type'])).toEqual(['WebSite']);
+    expect(
+      data.flatMap((s) =>
+        JSON.parse(s)['@graph'].map((node: { '@type': string }) => node['@type']),
+      ),
+    ).toEqual(['WebSite', 'Organization']);
   } finally {
     await context.close();
   }

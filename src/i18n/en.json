@@ -400,7 +400,7 @@
   "whichImagesAreSupported": "Which images are supported?",
   "oneStillJpgPngOrWebpUpTo5": "One still JPG, PNG or WebP up to 25 MiB, 64 megapixels and 16,383 pixels per side. Animated images and 16-bit PNG are not supported. The original EXIF orientation is applied before your changes. WebP export depends on your browser's encoder.",
   "allImageTools": "All Image Tools",
-  "compressResizeCropConvertAndRotateJpgPng": "Every Imagefold tool: compress, resize, crop, convert, rotate, watermark, make memes, beautify screenshots and remove metadata. Free and private in your browser.",
+  "compressResizeCropConvertAndRotateJpgPng": "Every Imagefold tool: compress, resize, crop, convert, rotate, watermark, make memes, beautify screenshots and remove metadata. Free, in your browser.",
   "allImageTools2": "All image tools",
   "simpleImageToolsYourImagesStayOnYour": "Simple image tools. Your images stay on your device.",
   "enableJavascriptToWatermarkImagesLocallyYourImages": "Enable JavaScript to watermark images locally. Your images are never uploaded.",
@@ -413,7 +413,7 @@
   "oneStillJpgPngOrWebpUpTo6": "One still JPG, PNG or WebP, up to 25 MiB, 64 megapixels and 16,383 pixels per side. The same limits apply to your logo. Animated images, SVG and 16-bit PNG are not supported. WebP export requires browser encoder support.",
   "isMyImagePrivate": "Is my image private?",
   "bothYourImageAndLogoStayInYour": "Both your image and logo stay in your browser. There are no uploads or accounts. A visible watermark helps identify your work but cannot prevent copying or removal.",
-  "compressJpgPngWebpOnline": "Compress JPG, PNG & WebP Online",
+  "compressJpgPngWebpOnline": "Image Compressor — Reduce JPG, PNG & WebP File Size",
   "compress": "Compress",
   "reduceFileSizeKeepTheSameDimensions": "Reduce file size of one image or up to 20 at once.",
   "compressJpgPngAndWebpImagesForFree": "Compress JPG, PNG and WebP images for free without uploading, one at a time or up to 20 at once as a ZIP. Same dimensions, no sign-up.",
@@ -447,7 +447,7 @@
   "interactiveCropArea": "Interactive crop area",
   "freeformCropping": "Freeform cropping",
   "1143And169Presets": "1:1, 4:3, and 16:9 presets",
-  "convertJpgPngWebpOnline": "Convert JPG, PNG & WebP Online",
+  "convertJpgPngWebpOnline": "Image Converter — JPG, PNG, WebP, HEIC & More",
   "convert": "Convert",
   "switchBetweenJpgPngAndWebp": "Turn JPG, PNG, WebP, HEIC, SVG, GIF or BMP into JPG, PNG or WebP. Up to 20 at once.",
   "convertJpgPngAndWebpImagesOnlineFor": "Convert JPG, PNG, WebP, HEIC, SVG, GIF and BMP to JPG, PNG or WebP for free, right in your browser. No uploads or sign-up.",
@@ -1291,5 +1291,8 @@
   "fileSuffixBeautified": "beautified",
   "fileNameMockup": "note-mockup",
   "zipNameCompressed": "imagefold-compressed.zip",
-  "zipNameConverted": "imagefold-converted.zip"
+  "zipNameConverted": "imagefold-converted.zip",
+  "resizeGuideIntro": "How many pixels do you need, and how much smaller will the file get?",
+  "compressGuideIntro": "Still too large? Fewer pixels can shrink a file more than heavy compression.",
+  "convertGuideIntro": "Not sure which format to pick?"
 }
