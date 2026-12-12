@@ -52,12 +52,27 @@ const socialImage = {
   type: image?.type ?? 'image/png',
   alt: image?.alt ?? t('imagefoldFreePrivateToolsToCompressResizeCrop'),
 };
+// The Organization node gives Google the site's logo and its official social profile.
+const organizationId = `${site.url}/#organization`;
 const websiteSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: site.name,
-  url: new URL(homePath, site.url).href,
-  inLanguage: locales[locale].languageTag,
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: site.name,
+      url: new URL(homePath, site.url).href,
+      inLanguage: locales[locale].languageTag,
+      publisher: { '@id': organizationId },
+    },
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: site.name,
+      url: site.url,
+      logo: { '@type': 'ImageObject', url: new URL('/logo.png', site.url).href },
+      sameAs: [site.facebookUrl],
+    },
+  ],
 };
 ---
 
