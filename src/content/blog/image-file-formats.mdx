@@ -207,7 +207,7 @@ Transparency is stored in an extra channel called **alpha**. An 8-bit alpha chan
 
 ### Metadata and color profiles
 
-Image files carry more than pixels. **EXIF** metadata records the camera, the date, the orientation and often the GPS location where a photo was taken. That is useful in a photo library and a privacy risk on a public website. A missing or ignored **orientation** tag is also why some photos appear sideways in certain apps.
+Image files carry more than pixels. **EXIF** metadata records the camera, the date, the orientation and often the GPS location where a photo was taken. That is useful in a photo library and a privacy risk on a public website. A missing or ignored **orientation** tag is also why some photos appear sideways in certain apps. To see what a photo carries and strip it before sharing, use the [metadata remover](/remove-metadata/).
 
 An **ICC color profile** says how to interpret the numbers as colors. The web assumes sRGB. Photos from newer phones and cameras may use a wider range of colors, such as Display P3. If an app ignores the profile, those images look dull or oversaturated. When in doubt, export for the web in sRGB.
 
@@ -299,6 +299,8 @@ The file is also large: {kib(m.photo.encodings.gif.bytes)} as a GIF against {kib
 
 **Use it for:** simple low-color animations and reactions, where compatibility matters more than size. **Avoid it for:** photos, long animations and anything with soft transparent edges.
 
+To get a still image from a GIF, the [GIF to JPG or PNG converter](/gif-to-jpg/) saves its first frame.
+
 ### WebP
 
 **At a glance:** lossy and lossless modes, full transparency, animation, 8-bit. Released by Google in 2010, and now supported by roughly 96 percent of browsers.
@@ -340,6 +342,8 @@ An SVG file is plain text describing shapes: paths, circles, text, colors and gr
 SVG is wrong for photographs. A traced photo needs thousands of tiny shapes and ends up larger than a JPG. Two cautions apply: an SVG can contain scripts, so never embed an SVG from an untrusted source without sanitizing it, and text in a logo may render in a fallback font on a computer that lacks the font, so convert text to outlines before you export.
 
 **Use it for:** logos, icons, illustrations, charts and diagrams. **Avoid it for:** photographs and complex textures.
+
+When an app or site accepts only pixels, the [SVG to PNG converter](/svg-to-png/) turns an SVG into PNG or JPG at the size you need.
 
 ### JPEG XL
 
