@@ -212,7 +212,7 @@ A transparência fica guardada em um canal extra chamado **alfa**. Um canal alfa
 
 ### Metadados e perfis de cor
 
-Arquivos de imagem carregam mais do que pixels. Os metadados **EXIF** registram a câmera, a data, a orientação e muitas vezes a localização GPS onde a foto foi tirada. Isso é útil em uma biblioteca de fotos e um risco de privacidade em um site público. Uma tag de **orientação** ausente ou ignorada também explica por que algumas fotos aparecem de lado em certos apps.
+Arquivos de imagem carregam mais do que pixels. Os metadados **EXIF** registram a câmera, a data, a orientação e muitas vezes a localização GPS onde a foto foi tirada. Isso é útil em uma biblioteca de fotos e um risco de privacidade em um site público. Uma tag de **orientação** ausente ou ignorada também explica por que algumas fotos aparecem de lado em certos apps. Para ver o que uma foto carrega e apagar antes de compartilhar, use a ferramenta para [remover metadados](/pt-br/remove-metadata/).
 
 Um **perfil de cor ICC** diz como interpretar os números como cores. A web assume sRGB. Fotos de celulares e câmeras mais novos podem usar uma gama de cores mais ampla, como Display P3. Se um app ignora o perfil, essas imagens ficam apagadas ou saturadas demais. Na dúvida, exporte para a web em sRGB.
 
@@ -304,6 +304,8 @@ O arquivo também é grande: {f.kib(p.gif.bytes)} em GIF contra {f.kib(p.jpeg80.
 
 **Use para:** animações simples com poucas cores e reações, quando a compatibilidade importa mais que o tamanho. **Evite para:** fotos, animações longas e tudo o que tem bordas transparentes suaves.
 
+Para tirar uma imagem parada de um GIF, o [conversor de GIF para JPG ou PNG](/pt-br/gif-to-jpg/) salva o primeiro quadro.
+
 ### WebP
 
 **Em resumo:** modos com e sem perda, transparência completa, animação, 8 bits. Lançado pelo Google em 2010 e hoje compatível com cerca de 96% dos navegadores.
@@ -345,6 +347,8 @@ Um arquivo SVG é texto puro que descreve formas: caminhos, círculos, texto, co
 O SVG não serve para fotografias. Uma foto vetorizada precisa de milhares de formas minúsculas e acaba maior que um JPG. Há dois cuidados: um SVG pode conter scripts, então nunca incorpore um SVG de fonte não confiável sem limpar o arquivo, e o texto de um logotipo pode aparecer com uma fonte substituta em um computador que não tem a fonte, então converta o texto em contornos antes de exportar.
 
 **Use para:** logotipos, ícones, ilustrações, gráficos e diagramas. **Evite para:** fotografias e texturas complexas.
+
+Quando um app ou site só aceita pixels, o [conversor de SVG para PNG](/pt-br/svg-to-png/) transforma um SVG em PNG ou JPG no tamanho que você precisa.
 
 ### JPEG XL
 

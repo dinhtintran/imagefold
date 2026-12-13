@@ -212,7 +212,7 @@ La transparence est stockée dans un canal supplémentaire appelé **alpha**. Un
 
 ### Métadonnées et profils de couleur
 
-Un fichier image contient plus que des pixels. Les métadonnées **EXIF** enregistrent l’appareil, la date, l’orientation et souvent la position GPS où la photo a été prise. C’est utile dans une photothèque, et c’est un risque pour la vie privée sur un site public. Une balise d’**orientation** absente ou ignorée explique aussi pourquoi certaines photos s’affichent de travers dans certaines applications.
+Un fichier image contient plus que des pixels. Les métadonnées **EXIF** enregistrent l’appareil, la date, l’orientation et souvent la position GPS où la photo a été prise. C’est utile dans une photothèque, et c’est un risque pour la vie privée sur un site public. Une balise d’**orientation** absente ou ignorée explique aussi pourquoi certaines photos s’affichent de travers dans certaines applications. Pour voir ce que contient une photo et l’effacer avant de la partager, utilisez l’outil pour [supprimer les métadonnées](/fr/remove-metadata/).
 
 Un **profil de couleur ICC** indique comment interpréter les nombres en couleurs. Le web suppose le sRGB. Les photos des téléphones et appareils récents peuvent utiliser une gamme de couleurs plus large, comme Display P3. Si une application ignore le profil, ces images paraissent ternes ou trop saturées. Dans le doute, exportez pour le web en sRGB.
 
@@ -304,6 +304,8 @@ Le fichier est aussi lourd : {f.kib(p.gif.bytes)} en GIF contre {f.kib(p.jpeg80.
 
 **À utiliser pour :** les animations simples à peu de couleurs et les réactions, quand la compatibilité compte plus que le poids. **À éviter pour :** les photos, les longues animations et tout ce qui a des bords transparents adoucis.
 
+Pour obtenir une image fixe à partir d’un GIF, le [convertisseur GIF en JPG ou PNG](/fr/gif-to-jpg/) garde sa première image.
+
 ### WebP
 
 **En bref :** modes avec et sans perte, transparence complète, animation, 8 bits. Lancé par Google en 2010, il est aujourd’hui pris en charge par environ 96 % des navigateurs.
@@ -345,6 +347,8 @@ Un fichier SVG est du texte qui décrit des formes : tracés, cercles, texte, co
 Le SVG ne convient pas aux photos. Une photo vectorisée demande des milliers de petites formes et finit plus lourde qu’un JPG. Deux précautions : un SVG peut contenir des scripts, donc n’intégrez jamais un SVG de source non fiable sans le nettoyer ; et le texte d’un logo peut s’afficher avec une police de remplacement sur un ordinateur qui n’a pas la police, alors vectorisez le texte avant d’exporter.
 
 **À utiliser pour :** les logos, les icônes, les illustrations, les graphiques et les schémas. **À éviter pour :** les photos et les textures complexes.
+
+Quand une application ou un site n’accepte que des pixels, le [convertisseur SVG en PNG](/fr/svg-to-png/) transforme un SVG en PNG ou JPG à la taille voulue.
 
 ### JPEG XL
 
