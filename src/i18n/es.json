@@ -428,7 +428,7 @@
   "originalDimensionsPreservedByDefault": "Dimensiones originales conservadas por defecto",
   "resizeImagesByPixelsOnline": "Redimensionar imágenes por píxeles o porcentaje online",
   "resize": "Redimensionar",
-  "setTheWidthAndHeightInPixels": "Fija las dimensiones en píxeles o escala por porcentaje.",
+  "setTheWidthAndHeightInPixels": "Reduce los píxeles o fija las dimensiones.",
   "resizeJpgPngAndWebpImagesToExact": "Redimensiona imágenes JPG, PNG y WebP o reduce sus píxeles, por píxeles o porcentaje. Revisa las nuevas dimensiones y descarga gratis, sin subidas.",
   "enterASize": "Elige un tamaño",
   "typeAWidthOrHeightTheOtherSide": "Escribe las dimensiones en píxeles o un porcentaje. El modo porcentaje escala ambos lados a partir de la imagen actual.",
