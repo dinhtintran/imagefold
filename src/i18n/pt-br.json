@@ -271,7 +271,7 @@
   "haveFeedbackOrATaskYouWishWere": "Tem uma sugestão ou uma tarefa que você gostaria que fosse mais simples?",
   "getInTouch": "Fale conosco",
   "enableJavascriptToCompressImagesInYourBrowser": "Ative o JavaScript para comprimir imagens no seu navegador. Suas imagens nunca são enviadas.",
-  "beforeYouDownload": "Antes de baixar",
+  "beforeYouDownload": "Como diminuir o tamanho de uma imagem",
   "willTheImageGetSmaller": "A imagem vai ficar menor?",
   "jpegAndWebpUsuallyGetSmallerAtLower": "JPEG e WebP costumam ficar menores com qualidade mais baixa. Imagens já otimizadas talvez não. Só oferecemos o download comprimido quando ele é menor que o seu original. Se você girar ou espelhar antes, o download girado mantém suas alterações mesmo que o arquivo não fique menor.",
   "whatAboutPng": "E o PNG?",
