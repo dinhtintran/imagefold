@@ -249,7 +249,7 @@ test('sitemap and llms.txt include the blog, dated from the article', async ({ r
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).toContain(
     // The article's updatedAt date, which replaces its publishedAt date once set.
-    '<loc>https://imagefold.site/blog/image-file-formats/</loc><lastmod>2026-11-23T00:00:00.000Z</lastmod>',
+    '<loc>https://imagefold.site/blog/image-file-formats/</loc><lastmod>2026-12-14T00:00:00.000Z</lastmod>',
   );
   expect(sitemap).toContain('<loc>https://imagefold.site/blog/</loc>');
   const llms = await (await request.get('/llms.txt')).text();
