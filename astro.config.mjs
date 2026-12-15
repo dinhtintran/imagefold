@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 
 import { site } from './src/config/site.ts';
@@ -18,21 +18,123 @@ const unavailableToolUrls = tools
   .filter((tool) => !tool.isAvailable)
   .map((tool) => site.url + tool.path);
 
-/**
- * Each page's content lives in one view file, so its last commit date is an honest
- * `lastmod`. The build date would mark every page as changed on every deploy.
- * Shallow clones or a missing git binary leave `lastmod` out rather than guessing.
- */
+/** Shallow clones or a missing git binary leave `lastmod` out rather than guessing. */
+function hasFullHistory() {
+  try {
+    return (
+      execFileSync('git', ['rev-parse', '--is-shallow-repository']).toString().trim() === 'false'
+    );
+  } catch {
+    return false;
+  }
+}
+
+const fullHistory = hasFullHistory();
+
 /** @param {string} file */
 function lastCommitDate(file) {
+  if (!fullHistory) return undefined;
   try {
-    if (execFileSync('git', ['rev-parse', '--is-shallow-repository']).toString().trim() === 'true')
-      return undefined;
     const date = execFileSync('git', ['log', '-1', '--format=%cI', '--', file]).toString().trim();
     return date || undefined;
   } catch {
     return undefined;
   }
+}
+
+/** @param {(string | undefined)[]} dates */
+function latest(dates) {
+  return dates
+    .filter((date) => date !== undefined)
+    .map((date) => new Date(date).toISOString())
+    .sort()
+    .at(-1);
+}
+
+/** @type {Map<string, Map<string, string>>} */
+const messageDatesByLocale = new Map();
+
+/**
+ * When each message key last changed in one locale's messages file, so a page's `lastmod`
+ * moves when its title, description, FAQ or other text changes, not only its view file.
+ * @param {string} locale
+ */
+function messageDates(locale) {
+  const cached = messageDatesByLocale.get(locale);
+  if (cached) return cached;
+  /** @type {Map<string, string>} */
+  const dates = new Map();
+  if (fullHistory) {
+    try {
+      const log = execFileSync(
+        'git',
+        ['log', '--format=date:%cI', '-p', '--unified=0', '--', `src/i18n/${locale}.json`],
+        { maxBuffer: 512 * 1024 * 1024 },
+      ).toString();
+      // A key counts as changed when a commit adds it or changes its text. Appending a key
+      // also rewrites the line above it to add a comma, which is not a change.
+      for (const commit of log.split(/^date:/m).slice(1)) {
+        const date = commit.slice(0, commit.indexOf('\n'));
+        /** @type {Map<string, string>} */
+        const removed = new Map();
+        /** @type {[string, string][]} */
+        const added = [];
+        for (const line of commit.split('\n')) {
+          const match = line.match(/^([+-])\s+"([^"]+)":\s*(.*?),?$/);
+          if (match?.[1] === '-') removed.set(match[2], match[3]);
+          if (match?.[1] === '+') added.push([match[2], match[3]]);
+        }
+        for (const [key, text] of added) {
+          if (removed.get(key) !== text) dates.set(key, latest([dates.get(key), date]) ?? date);
+        }
+      }
+    } catch {
+      // Without history the view file's date is still used.
+    }
+  }
+  messageDatesByLocale.set(locale, dates);
+  return dates;
+}
+
+const toolsSource = readFileSync('src/config/tools.ts', 'utf8');
+
+/**
+ * The message keys a page shows: quoted keys in its view file, its tool's entry in
+ * tools.ts and, for a conversion page, every key under its conversion id.
+ * @param {string} view
+ * @param {Map<string, string>} dates
+ */
+function pageMessageKeys(view, dates) {
+  if (!existsSync(view)) return [];
+  const source = readFileSync(view, 'utf8');
+  const quoted = (/** @type {string} */ text) =>
+    [...text.matchAll(/'([A-Za-z0-9]+)'/g)].map((match) => match[1]);
+  const keys = quoted(source);
+  const conversionId = source.match(/getConversion\('(\w+)'/)?.[1];
+  const toolId = source.match(/getTool\('(\w+)'/)?.[1];
+  if (conversionId) {
+    keys.push(...[...dates.keys()].filter((key) => key.startsWith(conversionId)));
+  } else if (toolId) {
+    const start = toolsSource.indexOf(`id: '${toolId}',`);
+    const end = toolsSource.indexOf("id: '", start + 1);
+    if (start >= 0) keys.push(...quoted(toolsSource.slice(start, end < 0 ? undefined : end)));
+  }
+  return keys.filter((key) => dates.has(key));
+}
+
+/**
+ * A page's `lastmod` is the latest commit to its view file or to any message it shows.
+ * The build date would mark every page as changed on every deploy.
+ * @param {string} url
+ */
+function pageLastmod(url) {
+  const locale = new URL(url).pathname.match(localePrefix)?.[1] ?? 'en';
+  const view = viewFile(url);
+  const dates = messageDates(locale);
+  return latest([
+    lastCommitDate(view),
+    ...pageMessageKeys(view, dates).map((key) => dates.get(key)),
+  ]);
 }
 
 /**
@@ -93,7 +195,7 @@ export default defineConfig({
         const pathname = new URL(item.url).pathname;
         const lastmod = pathname.replace(localePrefix, '').startsWith('/blog/')
           ? blogLastmod(pathname)
-          : lastCommitDate(viewFile(item.url));
+          : pageLastmod(item.url);
         return lastmod ? { ...item, lastmod } : item;
       },
     }),
