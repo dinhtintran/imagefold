@@ -32,8 +32,10 @@ export interface Tool {
   id: ToolId;
   /** Group used by the Home category filter. */
   category: ToolCategory;
-  /** Task-style name, used as the page heading and card title. */
+  /** Task-style name, used as the card title and the page heading unless `heading` is set. */
   name: string;
+  /** Page heading when it should carry more search terms than the card title. */
+  heading?: string;
   seoTitle: string;
   /** One-word label for compact navigation. */
   shortName: string;
@@ -113,6 +115,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         { question: t('faqResizeQ2'), answer: t('faqResizeA2') },
         { question: t('faqResizeQ3'), answer: t('faqResizeA3') },
         { question: t('faqResizeQ4'), answer: t('faqResizeA4') },
+        { question: t('faqResizeQ5'), answer: t('faqResizeA5') },
       ],
       isAvailable: true,
     },
@@ -175,6 +178,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       id: 'rotate',
       category: 'edit',
       name: t('rotateImage'),
+      heading: t('rotateHeading'),
       seoTitle: t('rotateFlipImagesOnlineFreePrivate'),
       shortName: t('rotate'),
       path: routes.rotate,

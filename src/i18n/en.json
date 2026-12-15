@@ -429,7 +429,7 @@
   "resizeImagesByPixelsOnline": "Resize Image & Reduce Pixel Size by Pixels or Percent",
   "resize": "Resize",
   "setTheWidthAndHeightInPixels": "Reduce pixel size or set exact dimensions.",
-  "resizeJpgPngAndWebpImagesToExact": "Resize JPG, PNG and WebP images or reduce their pixel size, by pixels or percentage. Preview the new dimensions and download for free — no uploads or sign-up.",
+  "resizeJpgPngAndWebpImagesToExact": "Resize JPG, PNG and WebP images or use it as a pixel reducer, by pixels or percentage. Preview the new dimensions and download free, with no uploads.",
   "enterASize": "Choose a size",
   "typeAWidthOrHeightTheOtherSide": "Enter pixel dimensions or a percentage. Percentage mode scales both sides from the current image.",
   "previewTheResultAndSaveTheResizedImage": "Preview the result and save the resized image.",
@@ -887,7 +887,7 @@
   "webpToJpgAboutA4": "One still WebP at a time, up to 25 MiB and 64 megapixels, with no side longer than 16,383 pixels. Animated WebP is refused rather than flattened to one frame. To convert several images at once, use the image converter.",
   "webpToJpgGuide": "How WebP and JPG compare, in our image formats guide",
   "jpgToWebpName": "JPG to WebP",
-  "jpgToWebpSeoTitle": "JPG to WebP Converter — Lighter Images for the Web",
+  "jpgToWebpSeoTitle": "JPG to WebP Converter — Convert JPG to WebP Online Free",
   "jpgToWebpSummary": "Turn a JPG into a WebP image for faster web pages.",
   "jpgToWebpDescription": "Convert JPG to WebP for free in your browser. Set the quality, compare the file sizes and download. Your photo is never uploaded.",
   "jpgToWebpStep1Title": "Select a JPG",
@@ -1294,5 +1294,10 @@
   "zipNameConverted": "imagefold-converted.zip",
   "resizeGuideIntro": "How many pixels do you need, and how much smaller will the file get?",
   "compressGuideIntro": "Still too large? Fewer pixels can shrink a file more than heavy compression.",
-  "convertGuideIntro": "Not sure which format to pick?"
+  "convertGuideIntro": "Not sure which format to pick?",
+  "rotateHeading": "Rotate and flip image",
+  "faqResizeQ5": "How do I resize an image without losing quality?",
+  "faqResizeA5": "Make the image smaller rather than larger: shrinking keeps it sharp, while enlarging cannot add detail that is not there. Keep the aspect ratio lock on so nothing is stretched. PNG is saved without loss; for JPG and WebP, leave the quality at 90% or raise it.",
+  "reducePixelSizeHeading": "Reduce the pixel size of an image",
+  "reducePixelSizeText": "Used as a pixel reducer, the resizer removes pixels evenly so the picture keeps its proportions. Choose By percentage and a value below 100%, or type a smaller width or height. The new size in pixels is shown before you download."
 }
