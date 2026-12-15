@@ -437,7 +437,7 @@
   "aspectRatioLockedByDefault": "Proporção travada por padrão",
   "independentWidthAndHeightWhenUnlocked": "Largura e altura independentes ao destravar",
   "previewBeforeDownload": "Prévia antes de baixar",
-  "cropImagesOnlineFreePrivate": "Recortar imagem online: cortar JPG, PNG e WebP grátis",
+  "cropImagesOnlineFreePrivate": "Recortar foto e cortar imagem online: JPG, PNG e WebP",
   "crop2": "Recortar",
   "keepJustThePartYouNeed": "Fique só com a parte de que precisa.",
   "cropJpgPngAndWebpImagesOnlineFor": "Recorte imagens JPG, PNG e WebP online e grátis. Arraste para recortar livremente ou escolha uma proporção, e baixe. Suas imagens ficam no seu dispositivo.",
@@ -447,10 +447,10 @@
   "interactiveCropArea": "Área de recorte interativa",
   "freeformCropping": "Recorte livre",
   "1143And169Presets": "Proporções 1:1, 4:3 e 16:9",
-  "convertJpgPngWebpOnline": "Converter imagem online: JPG, PNG, WebP, HEIC e mais",
+  "convertJpgPngWebpOnline": "Transformar imagem em PNG, JPG ou WebP online grátis",
   "convert": "Converter",
   "switchBetweenJpgPngAndWebp": "Transforme JPG, PNG, WebP, HEIC, SVG, GIF ou BMP em JPG, PNG ou WebP. Até 20 de uma vez.",
-  "convertJpgPngAndWebpImagesOnlineFor": "Converta JPG, PNG, WebP, HEIC, SVG, GIF e BMP em JPG, PNG ou WebP grátis, direto no seu navegador. Sem upload nem cadastro.",
+  "convertJpgPngAndWebpImagesOnlineFor": "Transforme imagens em PNG, JPG ou WebP grátis, direto no navegador: converta JPG para PNG e abra HEIC, SVG, GIF e BMP. Sem upload nem cadastro.",
   "pickAFormat": "Escolha um formato",
   "chooseJpgPngOrWebpAsTheOutput": "Escolha JPG, PNG ou WebP como formato de saída.",
   "previewTheResultAndSaveTheConvertedFile": "Confira o resultado e salve o arquivo convertido.",
@@ -1294,5 +1294,10 @@
   "zipNameConverted": "imagefold-convertidas.zip",
   "resizeGuideIntro": "Quantos pixels você precisa e quanto o arquivo vai diminuir?",
   "compressGuideIntro": "Ainda está pesado? Reduzir os pixels costuma diminuir mais o arquivo do que uma compressão forte.",
-  "convertGuideIntro": "Não sabe qual formato escolher?"
+  "convertGuideIntro": "Não sabe qual formato escolher?",
+  "rotateHeading": "Girar, espelhar e inverter imagem",
+  "faqResizeQ5": "Como redimensionar imagem sem perder qualidade?",
+  "faqResizeA5": "Diminua a imagem em vez de ampliá-la: reduzir mantém a nitidez, enquanto ampliar não consegue criar detalhes que não existem. Deixe a trava de proporção ativada para não esticar nada. O PNG é salvo sem perda; em JPG e WebP, deixe a qualidade em 90% ou aumente.",
+  "reducePixelSizeHeading": "Reduzir o tamanho em pixels de uma imagem",
+  "reducePixelSizeText": "Para reduzir pixels, a ferramenta retira pixels de forma uniforme e a imagem mantém as proporções. Escolha Por porcentagem e um valor abaixo de 100%, ou digite uma largura ou altura menor. O novo tamanho em pixels aparece antes do download."
 }

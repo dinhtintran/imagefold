@@ -1294,5 +1294,10 @@
   "zipNameConverted": "imagefold-convertidas.zip",
   "resizeGuideIntro": "¿Cuántos píxeles necesitas y cuánto se reducirá el archivo?",
   "compressGuideIntro": "¿Sigue pesando demasiado? Reducir los píxeles suele aligerar más que una compresión fuerte.",
-  "convertGuideIntro": "¿No sabes qué formato elegir?"
+  "convertGuideIntro": "¿No sabes qué formato elegir?",
+  "rotateHeading": "Girar y voltear imagen",
+  "faqResizeQ5": "¿Cómo redimensionar una imagen sin perder calidad?",
+  "faqResizeA5": "Reduce la imagen en lugar de ampliarla: al reducirla se mantiene nítida, mientras que ampliarla no puede añadir detalles que no existen. Deja activado el bloqueo de proporción para no estirarla. El PNG se guarda sin pérdida; en JPG y WebP, deja la calidad en 90 % o súbela.",
+  "reducePixelSizeHeading": "Reducir el tamaño en píxeles de una imagen",
+  "reducePixelSizeText": "Para reducir píxeles, la herramienta los quita de forma uniforme y la imagen conserva sus proporciones. Elige Por porcentaje y un valor menor que 100 %, o escribe un ancho o un alto más pequeño. El nuevo tamaño en píxeles aparece antes de descargar."
 }
