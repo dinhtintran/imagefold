@@ -1,0 +1,238 @@
+---
+title: 'How to remove metadata from photos (and hide your location)'
+seoTitle: 'How to Remove Metadata and Location from Photos'
+description: 'What EXIF data a photo holds, how to see it, and how to remove metadata and location on iPhone, Android, Windows, Mac or in your browser. With measured results.'
+publishedAt: 2026-12-16
+cover: ../../assets/blog/remove-metadata/cover.png
+coverAlt: 'Imagefold guide cover showing a JPG with GPS data becoming a clean JPG, with iPhone, Android, Windows and Mac labels'
+relatedTools: [metadata, compress, heic, convert]
+faq:
+  - question: 'What is EXIF data in a photo?'
+    answer: 'EXIF is a standard way for cameras and phones to store details inside the image file: the device make and model, the date and time, exposure settings, a small preview image and often the GPS position where the photo was taken. You do not see it in the picture, but anyone who has the file can read it.'
+  - question: 'Does removing metadata reduce photo quality?'
+    answer: 'Not if the tool only cuts out the metadata. Imagefold copies the compressed image data byte for byte, so every pixel stays exactly the same; in our test the clean copy decoded to identical pixels. Tools that open the photo and save it again also drop the metadata, but they re-compress the picture, which changes it slightly every time.'
+  - question: 'How do I remove metadata from a photo on iPhone?'
+    answer: 'To share without the location, select the photo, tap Share, tap Options at the top and turn off Location. To remove the location from the photo in your library, open it, tap More, then Adjust Info, Adjust Location and No Location. To remove all metadata, open the Remove metadata tool in Safari and download a clean copy.'
+  - question: 'Is there a free way to remove metadata from photos?'
+    answer: 'Yes. The options built into iPhone, Android, Windows and Mac are free, and Imagefold’s Remove metadata tool is free too. It runs in your browser, so the photo is never uploaded, and it works on any device with a modern browser.'
+  - question: 'How do I remove all metadata from a photo completely?'
+    answer: 'The built-in options mostly target the location. To remove everything at once, use a tool that removes EXIF, XMP, IPTC, comments and the embedded preview together, such as Imagefold’s Remove metadata tool, then open the clean copy again to check that no fields are left. The file name and anything visible in the picture itself are not metadata, so check those separately.'
+  - question: 'Does sending a photo by email or message keep the location?'
+    answer: 'An email attachment is the file itself, so its metadata, including the location, goes with it. Many chat and social apps re-save photos and drop most metadata, but services that send the original file, such as cloud storage links or sending a photo as a document, usually keep it. Remove the location before sending if you are not sure.'
+  - question: 'How can I see the metadata of a photo?'
+    answer: 'On iPhone, open the photo in Photos and swipe up or tap the Info button. On Windows, right-click the file, choose Properties and open the Details tab. On a Mac, select the photo in Photos and click the Info button. In any browser, open the photo in the Remove metadata tool to see every field, including the GPS position.'
+sources:
+  - title: 'Apple Support: Manage location metadata in Photos'
+    url: 'https://support.apple.com/guide/personal-safety/ips0d7a5df82'
+  - title: 'Apple Support: Remove or restore a photo’s original location in Photos on Mac'
+    url: 'https://support.apple.com/guide/photos/phta4e5a733f/mac'
+  - title: 'Apple Support: Photos settings on Mac'
+    url: 'https://support.apple.com/guide/photos/photos-settings-pht5156cc968/mac'
+  - title: 'Google Photos Help: Understand, find and edit your photos’ locations'
+    url: 'https://support.google.com/photos/answer/6153599?hl=en'
+  - title: 'Google Photos Help: How Google Photos protects your location data'
+    url: 'https://support.google.com/photos/answer/11190100?hl=en'
+  - title: 'Google Photos Help: Change your camera location settings'
+    url: 'https://support.google.com/photos/answer/9921876?hl=en'
+  - title: 'Microsoft Q&A: How to remove details from file properties (community answer)'
+    url: 'https://learn.microsoft.com/en-us/answers/questions/4206282/how-do-i-remove-certain-details-from-file-properti'
+  - title: 'IPTC: Social media sites photo metadata test results 2019'
+    url: 'https://iptc.org/standards/photo-metadata/social-media-sites-photo-metadata-test-results-2019/'
+  - title: 'Library of Congress: Exif Exchangeable Image File Format, Version 2.2'
+    url: 'https://www.loc.gov/preservation/digital/formats/fdd/fdd000146.shtml'
+---
+
+import SizeBars from '../../components/blog/SizeBars.astro';
+import Callout from '../../components/blog/Callout.astro';
+import UseCases from '../../components/blog/UseCases.astro';
+import { kib } from '../../lib/blog';
+import m from '../../assets/blog/remove-metadata/measurements.json';
+
+export const before = m.before;
+export const clean = m.clean;
+export const resaved = m.resaved;
+
+Every photo you take carries more than the picture. Hidden inside the file is a block of text that can name your phone, the second the photo was taken and, often, the exact spot where you stood. When you send the file to someone or upload it to a forum, that information usually goes with it.
+
+This guide explains what photo metadata is, how to see it, and how to remove it on iPhone, Android, Windows and Mac, or in any browser with the free [Remove metadata tool](/remove-metadata/). The results below come from a real test file, cleaned by the same code the tool runs, not from estimates.
+
+## The short answer
+
+Pick the method that matches what you need.
+
+<UseCases
+  items={[
+    {
+      scenario: 'Remove everything, on any device',
+      formats: ['Browser'],
+      why: 'Open the photo in a metadata remover that runs on your device and download the clean copy. Nothing is uploaded.',
+    },
+    {
+      scenario: 'Share from an iPhone without the location',
+      formats: ['iPhone'],
+      why: 'In the Share sheet, tap Options and turn off Location before you send.',
+    },
+    {
+      scenario: 'Stop new photos saving the location',
+      formats: ['iPhone', 'Android'],
+      why: 'Set the Camera’s location access to Never on iPhone, or turn off the location setting in the Android camera.',
+    },
+    {
+      scenario: 'Clean files on a computer',
+      formats: ['Windows', 'Mac'],
+      why: 'Use Properties › Details on Windows. On a Mac, hide the location in Photos and turn off location when sharing.',
+    },
+  ]}
+/>
+
+## What photo metadata is, and what is in it
+
+Metadata is data about the photo rather than the photo itself. Most of it is **EXIF**, a standard that camera makers created so that every device writes these details the same way; the [Library of Congress](https://www.loc.gov/preservation/digital/formats/fdd/fdd000146.shtml) describes it as technical camera metadata stored inside JPEG and TIFF files. A typical phone photo holds:
+
+- **The device:** the make, the model and sometimes a serial number.
+- **The time:** the date and time the photo was taken, and when it was last edited.
+- **The settings:** exposure time, aperture, ISO and focal length.
+- **The location:** latitude, longitude and altitude from the phone’s GPS, when location is allowed for the camera.
+- **A preview image:** a small copy of the photo, so file browsers can show it quickly.
+
+Editing apps can add more in other formats, such as **XMP** and **IPTC** blocks with your name, copyright text or editing history.
+
+None of this is visible in the picture. That is why it is easy to forget, and why the location matters most: a photo taken at home can reveal your address to anyone who has the file.
+
+## How to see a photo’s metadata
+
+Look before you remove, so you know what a photo gives away.
+
+- **iPhone:** open the photo in **Photos**, then swipe up or tap the **Info** button. A map appears when the photo has a location.
+- **Android:** open the photo in **Google Photos** and swipe up to see the details, including the location if there is one.
+- **Windows:** right-click the file, choose **Properties** and open the **Details** tab. The GPS fields are listed near the bottom.
+- **Mac:** select the photo in **Photos** and click the **Info** button.
+- **Any browser:** open the photo in [Remove metadata](/remove-metadata/). It lists every field it finds and shows the GPS position at the top. The position is not sent to a map or any other service.
+
+## Remove metadata in your browser
+
+This works on any phone or computer, removes every kind of metadata at once and is the only method here that works the same on every device.
+
+1. Open [Remove metadata](/remove-metadata/) on Imagefold.
+2. Choose a JPG, PNG or WebP photo, or drop it onto the page.
+3. Check what it reveals: the camera, the date taken, the location and every other field.
+4. Remove the metadata and download the clean copy. It gets a new name, so the original is never replaced.
+
+The photo is read on your device and never uploaded. The tool removes EXIF (including GPS and the preview image), XMP, IPTC, comments, PNG text and time stamps, and any extra data stored after the image. It keeps the color profile, so colors stay the same, and the orientation, so the photo stays upright.
+
+To see exactly what changes, we saved a {m.photo.width} × {m.photo.height} pixel public-domain NASA photo as a JPG and wrote the kind of EXIF block a phone adds: make and model, dates, exposure settings, a GPS position and a small preview image. The camera fields and the place (Johnson Space Center in Houston) were written by our script, not by a real phone. Then we cleaned the file with the tool’s own code, and also saved the picture a second time, the other common way metadata disappears.
+
+| What the file contains | Original                                                | Cleaned with the tool | Saved again as JPG   |
+| ---------------------- | ------------------------------------------------------- | --------------------- | -------------------- |
+| EXIF fields            | {before.fields}, of which {before.gpsFields} GPS fields | {clean.fields}        | {resaved.fields}     |
+| GPS position           | {before.location.latitude}, {before.location.longitude} | None                  | None                 |
+| Pixels                 | Original                                                | Identical to original | Slightly changed     |
+| File size              | {kib(before.bytes)}                                     | {kib(clean.bytes)}    | {kib(resaved.bytes)} |
+
+<SizeBars
+  items={[
+    { label: 'Original', note: 'with EXIF and GPS', bytes: before.bytes },
+    { label: 'Cleaned', note: 'metadata removed', bytes: clean.bytes, highlight: true },
+    { label: 'Saved again', note: 'JPG quality 90', bytes: resaved.bytes },
+  ]}
+>
+  File size of the same photo. The original is the reference; percentages show how much smaller each
+  copy is.
+</SizeBars>
+
+What the numbers show:
+
+- **The clean copy is the same picture.** Its pixels decoded to exactly the same values as the original, because the compressed image data was copied byte for byte. Only the metadata around it was left out.
+- **The saving is small.** The EXIF block was {kib(before.exifBytes)}, and {kib(before.thumbnailBytes)} of that was the preview image. Removing metadata protects your privacy; it is not a way to make a big photo small. For that, [compress the image](/compress-image/).
+- **Saving again is not lossless.** Re-saving also dropped the metadata, but it re-compressed every pixel. The copy scored {resaved.psnr} dB in a similarity test (PSNR) against the original: very close, but no longer identical, and each new save loses a little more.
+
+<Callout title="iPhone photos in HEIC" kind="tip">
+  The Remove metadata tool reads JPG, PNG and WebP. If your iPhone saved the photo as HEIC, convert
+  it with [HEIC to JPG](/heic-to-jpg/): the converted file carries no EXIF data or location. Our
+  [HEIC to JPG guide](/blog/heic-to-jpg/) explains the format.
+</Callout>
+
+## Remove the location on iPhone
+
+Apple documents these steps in its guide to [managing location metadata in Photos](https://support.apple.com/guide/personal-safety/ips0d7a5df82).
+
+**To share a photo without its location:**
+
+1. Select the photo in **Photos**, then tap the **Share** button.
+2. Tap **Options** at the top of the Share sheet.
+3. Turn off **Location**. “Location Not Included” appears above Options.
+4. Share the photo as usual.
+
+**To remove the location from a photo in your library:**
+
+1. Open the photo in **Photos** and tap the **More** button.
+2. Tap **Adjust Info**, then **Adjust Location**, then **No Location**.
+
+Both options deal only with the location. The make, model, date and other EXIF fields stay in the file. To remove those too, open the photo in [Remove metadata](/remove-metadata/) in Safari.
+
+## Remove the location on Android
+
+Android phones differ by maker, and Google Photos limits what you can change. Google says that a location added by the camera [cannot be changed or removed in Google Photos](https://support.google.com/photos/answer/6153599?hl=en); you can only edit or remove a location that you added or that Google Photos estimated.
+
+When you share inside Google Photos, Google says that links, partner sharing, new albums and conversations [do not include location details by default](https://support.google.com/photos/answer/11190100?hl=en). A photo that you download and send outside Google Photos is different: it keeps the original location the camera saved.
+
+So for a photo you send as a file:
+
+1. Open [Remove metadata](/remove-metadata/) in Chrome or another browser on the phone.
+2. Choose the photo from your gallery, remove the metadata and download the clean copy.
+3. Send the clean copy, not the original.
+
+## Remove metadata on Windows
+
+Windows File Explorer can remove properties from a photo without any extra software:
+
+1. Right-click the photo and choose **Properties**.
+2. Open the **Details** tab and select **Remove Properties and Personal Information** at the bottom.
+3. Choose **Create a copy with all possible properties removed** to keep the original, or choose **Remove the following properties from this file** and tick the fields to remove, such as the GPS fields.
+4. Select **OK**.
+
+These steps match an [answer on Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/4206282/how-do-i-remove-certain-details-from-file-properti). Afterwards, open **Properties › Details** on the new file again. If the GPS fields are still listed, the removal did not work for that file, so use the browser method instead.
+
+## Hide the location on Mac
+
+In the Photos app on a Mac, Apple’s [Photos guide](https://support.apple.com/guide/photos/phta4e5a733f/mac) gives these steps:
+
+1. Select the photos you want to change.
+2. Choose **Image** › **Location** › **Hide Location**. Choose **Revert to Original Location** to bring it back.
+
+To control what leaves your Mac, open **Photos** › **Settings** › **General**. Apple’s [Photos settings page](https://support.apple.com/guide/photos/photos-settings-pht5156cc968/mac) lists an option to “Include location information that’s embedded in photos taken by a GPS-enabled camera” when you share. Turn it off, and the location is left out of photos you share.
+
+For a photo file outside the Photos library, or to remove the other EXIF fields as well, use the browser method.
+
+## Which social networks remove metadata?
+
+There is no single answer, because each service decides for itself and can change at any time. The most recent independent test we found is [IPTC’s 2019 test of social media sites](https://iptc.org/standards/photo-metadata/social-media-sites-photo-metadata-test-results-2019/), which uploaded photos with metadata and checked what others could save or download:
+
+- **Removed most metadata:** Facebook kept only a few rights-related fields; Twitter (now X), Pexels, Pixabay and Unsplash removed EXIF from the images others could save.
+- **Kept the metadata:** Flickr and Google Photos kept EXIF in saved and downloaded images.
+- **File storage kept the file as it was:** Dropbox, Google Drive and Microsoft OneDrive kept EXIF when the file was downloaded.
+
+Two things follow from that. First, a site that removes metadata from the public copy has still received your original file. Second, anything sent as a file, such as an email attachment, a cloud storage link or a photo sent as a document in a chat app, keeps all its metadata. The safe habit is to remove the location yourself before the photo leaves your device.
+
+<Callout title="Metadata is not everything" kind="warning">
+  Removing metadata does not hide what is in the picture. A street sign, a house number or a view
+  from a window can reveal a place just as clearly as GPS. The file name can also give something
+  away, so rename the file if needed.
+</Callout>
+
+## How to stop saving the location when you take photos
+
+The simplest fix is to stop the location being written in the first place.
+
+- **iPhone:** open **Settings** › **Privacy & Security** › **Location Services** › **Camera** and tap **Never**. Apple notes that photos can store a location only if the Camera has access to Location Services.
+- **Android:** open your camera app’s settings and turn off the location setting. Google calls it **Save location** on its own devices; Samsung calls it **Location tags**, according to [Google’s help page](https://support.google.com/photos/answer/9921876?hl=en).
+
+Turning location off affects new photos only. Photos you already took keep their location until you remove it. You also lose the map view and place-based search in your photo app, so some people keep location on and remove it only from the photos they share.
+
+## Key takeaways
+
+- Photo metadata, mostly EXIF, can include your phone model, the time and the exact GPS position where a photo was taken.
+- To remove everything without changing the picture, use a tool that runs on your device, such as [Remove metadata](/remove-metadata/): in our test the clean copy had no GPS data and identical pixels.
+- On iPhone, turn off **Location** in the Share sheet’s **Options**. On a Mac, use **Image › Location › Hide Location**. On Windows, use **Properties › Details**.
+- Google Photos cannot remove a location the camera added, so clean Android photos before you send them as files.
+- Social networks handle metadata in different ways, and email attachments keep all of it. Remove the location before a photo leaves your device.

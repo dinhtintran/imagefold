@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import measurements from '../src/assets/blog/image-formats/measurements.json' with { type: 'json' };
 import heicMeasurements from '../src/assets/blog/heic-to-jpg/measurements.json' with { type: 'json' };
 import pixelMeasurements from '../src/assets/blog/reduce-pixels/measurements.json' with { type: 'json' };
+import metadataMeasurements from '../src/assets/blog/remove-metadata/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -229,8 +230,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
   await expect(
-    latest.getByRole('link', { name: /How to reduce the pixel size of an image/ }),
-  ).toHaveAttribute('href', '/blog/reduce-image-pixel-size/');
+    latest.getByRole('link', { name: /How to remove metadata from photos/ }),
+  ).toHaveAttribute('href', '/blog/remove-metadata-from-photos/');
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
   await expect(
@@ -241,8 +242,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   await expect(
     page
       .getByRole('region', { name: 'Dernier guide' })
-      .getByRole('link', { name: /Réduire la taille en pixels/ }),
-  ).toHaveAttribute('href', '/fr/blog/reduce-image-pixel-size/');
+      .getByRole('link', { name: /Supprimer les métadonnées d’une photo/ }),
+  ).toHaveAttribute('href', '/fr/blog/remove-metadata-from-photos/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -289,6 +290,52 @@ test('HEIC guide: measured sizes, official sources, working tool links and its o
     ]),
   );
   for (const href of ['/heic-to-jpg/', '/compress-image/', '/resize-image/'])
+    expect((await request.get(href)).status(), href).toBe(200);
+  const graph = (await jsonLd(page)).map((item) => item['@type']);
+  expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  expect(errors).toEqual([]);
+});
+
+test('metadata guide: measured clean copy, official sources, working tool links and its schema', async ({
+  page,
+  request,
+}) => {
+  const metadataPost = '/blog/remove-metadata-from-photos/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(metadataPost);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    `https://imagefold.site${metadataPost}`,
+  );
+  const text = await page.locator('article').innerText();
+  const { before, clean, resaved } = metadataMeasurements;
+  for (const value of [before.bytes, clean.bytes, resaved.bytes, before.exifBytes])
+    expect(text, `missing ${kib(value)}`).toContain(kib(value));
+  // The article's claims depend on these results staying true.
+  expect(before.gpsFields).toBeGreaterThan(0);
+  expect(clean.fields).toBe(0);
+  expect(clean.location).toBeNull();
+  expect(clean.identicalPixels).toBe(true);
+  expect(resaved.identicalPixels).toBe(false);
+  const sources = await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(sources).toEqual(
+    expect.arrayContaining([
+      'https://support.apple.com/guide/personal-safety/ips0d7a5df82',
+      'https://support.google.com/photos/answer/6153599?hl=en',
+      'https://iptc.org/standards/photo-metadata/social-media-sites-photo-metadata-test-results-2019/',
+    ]),
+  );
+  for (const href of [
+    '/remove-metadata/',
+    '/compress-image/',
+    '/heic-to-jpg/',
+    '/blog/heic-to-jpg/',
+  ])
     expect((await request.get(href)).status(), href).toBe(200);
   const graph = (await jsonLd(page)).map((item) => item['@type']);
   expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
@@ -353,6 +400,11 @@ const articleSizes = {
     measurements.graphic.encodings.png.bytes,
   ],
   'reduce-image-pixel-size': pixelMeasurements.steps.map((step) => step.bytes),
+  'remove-metadata-from-photos': [
+    metadataMeasurements.before.bytes,
+    metadataMeasurements.clean.bytes,
+    metadataMeasurements.resaved.bytes,
+  ],
 };
 
 for (const { code, languageTag, numberLocale, units } of translations) {
@@ -365,7 +417,7 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     await page.goto(`/${code}/blog/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     // One card per article, linking to the translation.
-    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(3);
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(4);
 
     for (const [slug, sizes] of Object.entries(articleSizes)) {
       const path = `/${code}/blog/${slug}/`;

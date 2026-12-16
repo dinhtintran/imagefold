@@ -1,0 +1,36 @@
+{
+  "generator": {
+    "sharp": "0.35.5",
+    "libvips": "8.18.7"
+  },
+  "photo": {
+    "width": 960,
+    "height": 960
+  },
+  "before": {
+    "bytes": 177542,
+    "exifBytes": 5249,
+    "thumbnailBytes": 4739,
+    "fields": 21,
+    "gpsFields": 7,
+    "location": {
+      "latitude": 29.5593,
+      "longitude": -95.09
+    },
+    "removableBlocks": 1
+  },
+  "clean": {
+    "bytes": 172293,
+    "fields": 0,
+    "location": null,
+    "removableBlocks": 0,
+    "identicalPixels": true,
+    "identicalImageData": true
+  },
+  "resaved": {
+    "bytes": 172161,
+    "fields": 0,
+    "identicalPixels": false,
+    "psnr": 55.1
+  }
+}

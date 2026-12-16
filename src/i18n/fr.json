@@ -1182,6 +1182,7 @@
   "metadataNotRemovedText": "Tout ce qui est visible dans l’image, le nom du fichier et les dates que votre ordinateur garde pour le fichier. Renommez le fichier si son nom en dit trop.",
   "metadataLimits": "Limites",
   "metadataLimitsText": "Une image fixe JPG, PNG ou WebP jusqu’à 25 Mio, 64 mégapixels et 16 383 pixels de côté. Pour les photos HEIC de l’iPhone, utilisez HEIC en JPG : les fichiers convertis ne contiennent ni EXIF ni position.",
+  "metadataGuideIntro": "Vous voulez plutôt masquer la position sur iPhone, Android, Windows ou Mac ?",
   "metadataEnableJavascript": "Activez JavaScript pour lire et supprimer les métadonnées. Vos images ne sont jamais téléversées.",
   "metadataFormatsHint": "JPG · PNG · WebP — jusqu’à 25 Mio / 64 Mpx",
   "metadataReading": "Lecture des métadonnées sur votre appareil…",

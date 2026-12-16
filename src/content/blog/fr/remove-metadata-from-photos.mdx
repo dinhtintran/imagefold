@@ -1,0 +1,242 @@
+---
+title: 'Supprimer les métadonnées d’une photo (et masquer sa localisation)'
+seoTitle: 'Supprimer les métadonnées et la position d’une photo'
+description: 'Ce que contiennent les données EXIF, comment les voir et comment supprimer métadonnées et localisation sur iPhone, Android, Windows, Mac ou dans le navigateur.'
+publishedAt: 2026-12-16
+cover: ../../../assets/blog/remove-metadata/cover-fr.png
+coverAlt: 'Couverture du guide Imagefold montrant un JPG avec des données GPS qui devient un JPG propre, avec les mentions iPhone, Android, Windows et Mac'
+relatedTools: [metadata, compress, heic, convert]
+faq:
+  - question: 'Que sont les données EXIF d’une photo ?'
+    answer: 'L’EXIF est une norme qui permet aux appareils photo et aux téléphones d’enregistrer des informations dans le fichier : la marque et le modèle, la date et l’heure, les réglages d’exposition, une petite image d’aperçu et souvent la position GPS de la prise de vue. Elles ne se voient pas sur l’image, mais toute personne qui a le fichier peut les lire.'
+  - question: 'Supprimer les métadonnées fait-il perdre de la qualité ?'
+    answer: 'Non, si l’outil se contente de retirer les métadonnées. Imagefold recopie les données compressées de l’image octet par octet, donc chaque pixel reste identique ; dans notre test, la copie propre a donné exactement les mêmes pixels. Les outils qui ouvrent la photo et l’enregistrent à nouveau suppriment aussi les métadonnées, mais ils recompressent l’image, ce qui la modifie un peu à chaque fois.'
+  - question: 'Comment supprimer les métadonnées d’une photo sur iPhone ?'
+    answer: 'Pour partager sans la localisation, sélectionnez la photo, touchez Partager, puis Options en haut, et désactivez Localisation. Pour retirer le lieu de la photo dans la photothèque, ouvrez-la, touchez Plus, puis Ajuster les infos, Ajuster le lieu et Aucun lieu. Pour supprimer toutes les métadonnées, ouvrez l’outil Supprimer les métadonnées dans Safari et téléchargez une copie propre.'
+  - question: 'Existe-t-il un moyen gratuit de supprimer les métadonnées d’une photo ?'
+    answer: 'Oui. Les options intégrées à l’iPhone, à Android, à Windows et au Mac sont gratuites, tout comme l’outil Supprimer les métadonnées d’Imagefold. Il fonctionne dans votre navigateur, donc la photo n’est jamais envoyée, et il marche sur tout appareil doté d’un navigateur récent.'
+  - question: 'Comment supprimer complètement toutes les métadonnées d’une photo ?'
+    answer: 'Les options intégrées visent surtout la localisation. Pour tout retirer d’un coup, utilisez un outil qui supprime ensemble l’EXIF, le XMP, l’IPTC, les commentaires et l’aperçu intégré, comme l’outil Supprimer les métadonnées d’Imagefold, puis rouvrez la copie propre pour vérifier qu’il ne reste aucun champ. Le nom du fichier et ce qui se voit sur l’image ne sont pas des métadonnées : vérifiez-les à part.'
+  - question: 'Une photo envoyée par e-mail ou par message garde-t-elle la localisation ?'
+    answer: 'Une pièce jointe est le fichier lui-même, donc ses métadonnées, localisation comprise, partent avec. Beaucoup d’applications de messagerie et de réseaux sociaux réenregistrent les photos et retirent la plupart des métadonnées, mais les services qui transmettent le fichier d’origine, comme un lien de stockage en ligne ou une photo envoyée en tant que document, les gardent en général. Dans le doute, retirez la localisation avant l’envoi.'
+  - question: 'Comment voir les métadonnées d’une photo ?'
+    answer: 'Sur iPhone, ouvrez la photo dans Photos et balayez vers le haut ou touchez le bouton d’informations. Sur Windows, faites un clic droit sur le fichier, choisissez Propriétés et ouvrez l’onglet Détails. Sur Mac, sélectionnez la photo dans Photos et cliquez sur le bouton d’informations. Dans n’importe quel navigateur, ouvrez la photo dans l’outil Supprimer les métadonnées pour voir tous les champs, y compris la position GPS.'
+sources:
+  - title: 'Assistance Apple : gérer les métadonnées de positions dans Photos'
+    url: 'https://support.apple.com/fr-fr/guide/personal-safety/ips0d7a5df82'
+  - title: 'Assistance Apple : supprimer ou restaurer le lieu d’origine d’une photo dans Photos sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/photos/phta4e5a733f/mac'
+  - title: 'Assistance Apple : réglages de Photos sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/photos/pht5156cc968/mac'
+  - title: 'Aide Google Photos : comprendre, trouver et modifier la position de vos photos'
+    url: 'https://support.google.com/photos/answer/6153599?hl=fr'
+  - title: 'Aide Google Photos : comment Google Photos protège vos données de localisation'
+    url: 'https://support.google.com/photos/answer/11190100?hl=fr'
+  - title: 'Aide Google Photos : modifier les paramètres de localisation de l’appareil photo'
+    url: 'https://support.google.com/photos/answer/9921876?hl=fr'
+  - title: 'Microsoft Q&A : supprimer des détails des propriétés d’un fichier (réponse de la communauté, en anglais)'
+    url: 'https://learn.microsoft.com/en-us/answers/questions/4206282/how-do-i-remove-certain-details-from-file-properti'
+  - title: 'IPTC : résultats du test des métadonnées photo sur les réseaux sociaux, 2019 (en anglais)'
+    url: 'https://iptc.org/standards/photo-metadata/social-media-sites-photo-metadata-test-results-2019/'
+  - title: 'Bibliothèque du Congrès : format Exif, version 2.2 (en anglais)'
+    url: 'https://www.loc.gov/preservation/digital/formats/fdd/fdd000146.shtml'
+---
+
+import SizeBars from '../../../components/blog/SizeBars.astro';
+import Callout from '../../../components/blog/Callout.astro';
+import UseCases from '../../../components/blog/UseCases.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/remove-metadata/measurements.json';
+
+export const f = formatters('fr');
+export const before = m.before;
+export const clean = m.clean;
+export const resaved = m.resaved;
+export const coordinate = (value) =>
+  new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 4 }).format(value);
+
+Chaque photo que vous prenez contient plus que l’image. Dans le fichier se cache un bloc d’informations qui peut indiquer votre téléphone, la seconde exacte de la prise de vue et, souvent, l’endroit précis où vous vous trouviez. Quand vous envoyez le fichier à quelqu’un ou le publiez sur un forum, ces informations partent en général avec lui.
+
+Ce guide explique ce que sont les métadonnées d’une photo, comment les voir et comment les supprimer sur iPhone, Android, Windows et Mac, ou dans n’importe quel navigateur avec l’outil gratuit [Supprimer les métadonnées](/fr/remove-metadata/). Les résultats ci-dessous viennent d’un vrai fichier de test, nettoyé par le code même de l’outil, pas d’estimations.
+
+## La réponse courte
+
+Choisissez la méthode qui correspond à votre besoin.
+
+<UseCases
+  items={[
+    {
+      scenario: 'Tout supprimer, sur n’importe quel appareil',
+      formats: ['Navigateur'],
+      why: 'Ouvrez la photo dans un outil qui fonctionne sur votre appareil et téléchargez la copie propre. Rien n’est envoyé.',
+    },
+    {
+      scenario: 'Partager depuis un iPhone sans la localisation',
+      formats: ['iPhone'],
+      why: 'Dans la feuille de partage, touchez Options et désactivez Localisation avant l’envoi.',
+    },
+    {
+      scenario: 'Ne plus enregistrer la position des nouvelles photos',
+      formats: ['iPhone', 'Android'],
+      why: 'Réglez l’accès à la localisation de l’appareil photo sur Jamais sur iPhone, ou désactivez l’option de position dans l’appareil photo Android.',
+    },
+    {
+      scenario: 'Nettoyer des fichiers sur un ordinateur',
+      formats: ['Windows', 'Mac'],
+      why: 'Passez par Propriétés › Détails sur Windows. Sur Mac, masquez le lieu dans Photos et désactivez la localisation au partage.',
+    },
+  ]}
+/>
+
+## Ce que sont les métadonnées d’une photo
+
+Les métadonnées sont des données sur la photo, et non la photo elle-même. Il s’agit surtout d’**EXIF**, une norme créée par les fabricants d’appareils photo pour que chaque appareil écrive ces informations de la même façon ; la [Bibliothèque du Congrès](https://www.loc.gov/preservation/digital/formats/fdd/fdd000146.shtml) (en anglais) la décrit comme des métadonnées techniques de prise de vue stockées dans les fichiers JPEG et TIFF. Une photo de téléphone contient en général :
+
+- **L’appareil :** la marque, le modèle et parfois un numéro de série.
+- **L’heure :** la date et l’heure de la prise de vue, et celles de la dernière modification.
+- **Les réglages :** temps de pose, ouverture, ISO et focale.
+- **La localisation :** latitude, longitude et altitude données par le GPS du téléphone, quand l’appareil photo a accès à la localisation.
+- **Une image d’aperçu :** une petite copie de la photo, pour que les gestionnaires de fichiers l’affichent vite.
+
+Les logiciels de retouche peuvent en ajouter dans d’autres formats, comme des blocs **XMP** et **IPTC** avec votre nom, une mention de copyright ou l’historique des retouches.
+
+Rien de tout cela ne se voit sur l’image. C’est pour cela qu’on l’oublie facilement, et c’est pour cela que la localisation compte le plus : une photo prise chez vous peut révéler votre adresse à toute personne qui possède le fichier.
+
+## Comment voir les métadonnées d’une photo
+
+Regardez avant de supprimer, pour savoir ce qu’une photo dévoile.
+
+- **iPhone :** ouvrez la photo dans **Photos**, puis balayez vers le haut ou touchez le bouton d’informations. Une carte apparaît quand la photo a une position.
+- **Android :** ouvrez la photo dans **Google Photos** et balayez vers le haut pour voir les détails, y compris la position s’il y en a une.
+- **Windows :** faites un clic droit sur le fichier, choisissez **Propriétés** et ouvrez l’onglet **Détails**. Les champs GPS se trouvent vers le bas.
+- **Mac :** sélectionnez la photo dans **Photos** et cliquez sur le bouton d’informations.
+- **N’importe quel navigateur :** ouvrez la photo dans [Supprimer les métadonnées](/fr/remove-metadata/). L’outil liste tous les champs trouvés et affiche la position GPS en haut. La position n’est envoyée à aucune carte ni à aucun autre service.
+
+## Supprimer les métadonnées dans le navigateur
+
+Cette méthode fonctionne sur tout téléphone ou ordinateur, supprime tous les types de métadonnées d’un coup et c’est la seule ici qui marche de la même façon partout.
+
+1. Ouvrez [Supprimer les métadonnées](/fr/remove-metadata/) sur Imagefold.
+2. Choisissez une photo JPG, PNG ou WebP, ou déposez-la sur la page.
+3. Regardez ce qu’elle révèle : l’appareil, la date de prise de vue, la position et tous les autres champs.
+4. Supprimez les métadonnées et téléchargez la copie propre. Elle reçoit un nouveau nom, donc l’original n’est jamais remplacé.
+
+La photo est lue sur votre appareil et n’est jamais envoyée. L’outil supprime l’EXIF (dont le GPS et l’aperçu), le XMP, l’IPTC, les commentaires, les textes et horodatages PNG, et toute donnée stockée après l’image. Il garde le profil de couleur, pour que les couleurs restent les mêmes, et l’orientation, pour que la photo reste droite.
+
+Pour voir exactement ce qui change, nous avons enregistré en JPG une photo de la NASA du domaine public de {m.photo.width} × {m.photo.height} pixels, puis écrit le type de bloc EXIF qu’ajoute un téléphone : marque et modèle, dates, réglages d’exposition, une position GPS et une petite image d’aperçu. Les champs de l’appareil et le lieu (le Johnson Space Center, à Houston) ont été écrits par notre script, pas par un vrai téléphone. Nous avons ensuite nettoyé le fichier avec le code de l’outil, et aussi réenregistré l’image, l’autre façon courante de perdre les métadonnées.
+
+| Contenu du fichier | Original                                                                         | Nettoyé avec l’outil    | Réenregistré en JPG    |
+| ------------------ | -------------------------------------------------------------------------------- | ----------------------- | ---------------------- |
+| Champs EXIF        | {before.fields}, dont {before.gpsFields} champs GPS                              | {clean.fields}          | {resaved.fields}       |
+| Position GPS       | {coordinate(before.location.latitude)} ; {coordinate(before.location.longitude)} | Aucune                  | Aucune                 |
+| Pixels             | Originaux                                                                        | Identiques à l’original | Légèrement modifiés    |
+| Taille du fichier  | {f.kib(before.bytes)}                                                            | {f.kib(clean.bytes)}    | {f.kib(resaved.bytes)} |
+
+<SizeBars
+  items={[
+    { label: 'Original', note: 'avec EXIF et GPS', bytes: before.bytes },
+    { label: 'Nettoyé', note: 'métadonnées supprimées', bytes: clean.bytes, highlight: true },
+    { label: 'Réenregistré', note: 'JPG qualité 90', bytes: resaved.bytes },
+  ]}
+>
+  Taille de la même photo. L’original sert de référence ; les pourcentages indiquent de combien
+  chaque copie est plus légère.
+</SizeBars>
+
+Ce que montrent ces chiffres :
+
+- **La copie propre est la même image.** Ses pixels ont exactement les mêmes valeurs que ceux de l’original, car les données compressées de l’image ont été recopiées octet par octet. Seules les métadonnées autour ont été laissées de côté.
+- **Le gain de place est faible.** Le bloc EXIF pesait {f.kib(before.exifBytes)}, dont {f.kib(before.thumbnailBytes)} pour l’image d’aperçu. Supprimer les métadonnées protège votre vie privée ; ce n’est pas un moyen d’alléger une grosse photo. Pour cela, [compressez l’image](/fr/compress-image/).
+- **Réenregistrer n’est pas sans perte.** Le réenregistrement a aussi retiré les métadonnées, mais il a recompressé chaque pixel. La copie obtient {f.score(resaved.psnr)} dB à un test de similarité (PSNR) avec l’original : très proche, mais plus identique, et chaque nouvel enregistrement perd encore un peu.
+
+<Callout title="Photos d’iPhone en HEIC" kind="tip">
+  L’outil Supprimer les métadonnées lit le JPG, le PNG et le WebP. Si votre iPhone a enregistré la
+  photo en HEIC, convertissez-la avec [HEIC en JPG](/fr/heic-to-jpg/) : le fichier converti ne
+  contient ni données EXIF ni localisation. Notre [guide HEIC en JPG](/fr/blog/heic-to-jpg/)
+  présente ce format.
+</Callout>
+
+## Retirer la localisation sur iPhone
+
+Apple décrit ces étapes dans son guide pour [gérer les métadonnées de positions dans Photos](https://support.apple.com/fr-fr/guide/personal-safety/ips0d7a5df82).
+
+**Pour partager une photo sans sa localisation :**
+
+1. Sélectionnez la photo dans **Photos**, puis touchez le bouton **Partager**.
+2. Touchez **Options** en haut de la feuille de partage.
+3. Désactivez **Localisation**. « Lieu non inclus » s’affiche au-dessus d’Options.
+4. Partagez la photo comme d’habitude.
+
+**Pour retirer le lieu d’une photo de la photothèque :**
+
+1. Ouvrez la photo dans **Photos** et touchez le bouton **Plus**.
+2. Touchez **Ajuster les infos**, puis **Ajuster le lieu**, puis **Aucun lieu**.
+
+Ces deux options ne concernent que la localisation. La marque, le modèle, la date et les autres champs EXIF restent dans le fichier. Pour les retirer aussi, ouvrez la photo dans [Supprimer les métadonnées](/fr/remove-metadata/) dans Safari.
+
+## Retirer la localisation sur Android
+
+Les téléphones Android varient selon les marques, et Google Photos limite ce que l’on peut modifier. Google indique qu’une position ajoutée par l’appareil photo [ne peut être ni modifiée ni supprimée dans Google Photos](https://support.google.com/photos/answer/6153599?hl=fr) ; seule une position que vous avez ajoutée ou que Google Photos a estimée peut l’être.
+
+Quand vous partagez dans Google Photos, Google indique que les liens, le partage avec un partenaire, les nouveaux albums et les conversations [n’incluent pas la localisation par défaut](https://support.google.com/photos/answer/11190100?hl=fr). Une photo que vous téléchargez et envoyez en dehors de Google Photos, en revanche, garde la position d’origine enregistrée par l’appareil photo.
+
+Pour une photo envoyée en tant que fichier :
+
+1. Ouvrez [Supprimer les métadonnées](/fr/remove-metadata/) dans Chrome ou un autre navigateur du téléphone.
+2. Choisissez la photo dans la galerie, supprimez les métadonnées et téléchargez la copie propre.
+3. Envoyez la copie propre, pas l’original.
+
+## Supprimer les métadonnées sur Windows
+
+L’Explorateur de fichiers de Windows peut retirer des propriétés d’une photo sans logiciel supplémentaire :
+
+1. Faites un clic droit sur la photo et choisissez **Propriétés**.
+2. Ouvrez l’onglet **Détails** et sélectionnez **Supprimer les propriétés et les informations personnelles** en bas.
+3. Choisissez de créer une copie dont toutes les propriétés possibles sont supprimées, pour garder l’original, ou de retirer certaines propriétés de ce fichier, puis cochez les champs à supprimer, comme les champs GPS.
+4. Sélectionnez **OK**.
+
+Ces étapes correspondent à une [réponse sur Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/4206282/how-do-i-remove-certain-details-from-file-properti) (en anglais). Ensuite, rouvrez **Propriétés › Détails** sur le nouveau fichier. Si les champs GPS y figurent encore, la suppression n’a pas fonctionné pour ce fichier : utilisez plutôt la méthode du navigateur.
+
+## Masquer la localisation sur Mac
+
+Dans l’app Photos sur Mac, le [guide de Photos](https://support.apple.com/fr-fr/guide/photos/phta4e5a733f/mac) d’Apple donne ces étapes :
+
+1. Sélectionnez les photos à modifier.
+2. Choisissez **Image** › **Lieu** › **Masquer l’emplacement**. Choisissez **Rétablir l’emplacement d’origine** pour le faire revenir.
+
+Pour contrôler ce qui quitte votre Mac, ouvrez **Photos** › **Réglages** › **Général**. La [page des réglages de Photos](https://support.apple.com/fr-fr/guide/photos/pht5156cc968/mac) d’Apple y décrit une option de partage qui inclut les informations de localisation intégrées par un appareil photo doté du GPS. Désactivez-la, et la position est retirée des photos que vous partagez.
+
+Pour un fichier photo hors de la photothèque, ou pour retirer aussi les autres champs EXIF, utilisez la méthode du navigateur.
+
+## Quels réseaux sociaux suppriment les métadonnées ?
+
+Il n’y a pas de réponse unique, car chaque service décide pour lui-même et peut changer à tout moment. Le test indépendant le plus récent que nous ayons trouvé est celui de l’[IPTC sur les réseaux sociaux, en 2019](https://iptc.org/standards/photo-metadata/social-media-sites-photo-metadata-test-results-2019/) (en anglais) : il a publié des photos avec des métadonnées et vérifié ce que les autres pouvaient enregistrer ou télécharger.
+
+- **La plupart des métadonnées supprimées :** Facebook n’a gardé que quelques champs liés aux droits ; Twitter (aujourd’hui X), Pexels, Pixabay et Unsplash ont retiré l’EXIF des images que les autres pouvaient enregistrer.
+- **Métadonnées conservées :** Flickr et Google Photos ont gardé l’EXIF dans les images enregistrées et téléchargées.
+- **Fichier conservé tel quel par le stockage en ligne :** Dropbox, Google Drive et Microsoft OneDrive ont gardé l’EXIF au téléchargement du fichier.
+
+Deux conséquences. D’abord, un site qui retire les métadonnées de la copie publique a tout de même reçu votre fichier d’origine. Ensuite, tout ce qui part sous forme de fichier, comme une pièce jointe, un lien de stockage en ligne ou une photo envoyée en tant que document dans une messagerie, garde toutes ses métadonnées. La bonne habitude consiste à retirer la localisation vous-même avant que la photo ne quitte votre appareil.
+
+<Callout title="Les métadonnées ne sont pas tout" kind="warning">
+  Supprimer les métadonnées ne cache pas ce qui se voit sur l’image. Un panneau de rue, un numéro de
+  maison ou la vue depuis une fenêtre peuvent révéler un lieu aussi clairement que le GPS. Le nom du
+  fichier peut aussi en dire trop : renommez-le si besoin.
+</Callout>
+
+## Ne plus enregistrer la position à la prise de vue
+
+Le plus simple est d’empêcher la position d’être écrite dès le départ.
+
+- **iPhone :** ouvrez **Réglages** › **Confidentialité et sécurité** › **Service de localisation** › **Appareil photo** et touchez **Jamais**. Apple précise qu’une photo ne peut contenir de position que si l’appareil photo a accès au Service de localisation.
+- **Android :** ouvrez les paramètres de votre appareil photo et désactivez l’enregistrement de la position. D’après la [page d’aide de Google](https://support.google.com/photos/answer/9921876?hl=fr), le nom de cette option varie selon la marque du téléphone.
+
+Désactiver la localisation ne concerne que les nouvelles photos. Celles que vous avez déjà prises gardent leur position jusqu’à ce que vous la retiriez. Vous perdez aussi la carte et la recherche par lieu dans votre app photo : certaines personnes gardent donc la localisation et ne la retirent que des photos qu’elles partagent.
+
+## À retenir
+
+- Les métadonnées d’une photo, surtout l’EXIF, peuvent contenir le modèle de votre téléphone, l’heure et la position GPS exacte de la prise de vue.
+- Pour tout supprimer sans modifier l’image, utilisez un outil qui fonctionne sur votre appareil, comme [Supprimer les métadonnées](/fr/remove-metadata/) : dans notre test, la copie propre n’avait plus de GPS et ses pixels étaient identiques.
+- Sur iPhone, désactivez **Localisation** dans les **Options** de la feuille de partage. Sur Mac, utilisez **Image › Lieu › Masquer l’emplacement**. Sur Windows, passez par **Propriétés › Détails**.
+- Google Photos ne peut pas retirer une position ajoutée par l’appareil photo : nettoyez les photos Android avant de les envoyer en tant que fichiers.
+- Les réseaux sociaux traitent les métadonnées de façons différentes, et les pièces jointes les gardent toutes. Retirez la localisation avant que la photo ne quitte votre appareil.
