@@ -89,6 +89,28 @@ const covers = {
       'Para que serve cada formato, como funciona e qual escolher.',
     ],
   },
+  'remove-metadata': {
+    en: [
+      'PRIVACY GUIDE',
+      'How to remove metadata from photos',
+      'Hide where a photo was taken: in the browser, on iPhone, Android, Windows and Mac.',
+    ],
+    fr: [
+      'GUIDE CONFIDENTIALITÉ',
+      'Supprimer les métadonnées d’une photo',
+      'Cachez où une photo a été prise : navigateur, iPhone, Android, Windows ou Mac.',
+    ],
+    es: [
+      'GUÍA DE PRIVACIDAD',
+      'Cómo borrar los metadatos de una foto',
+      'Oculta dónde se tomó una foto: en el navegador, en iPhone, Android, Windows y Mac.',
+    ],
+    'pt-br': [
+      'GUIA DE PRIVACIDADE',
+      'Como remover os metadados de uma foto',
+      'Esconda onde a foto foi tirada: no navegador, no iPhone, no Android, no Windows e no Mac.',
+    ],
+  },
 };
 
 /** The picture on the right of each cover; the text column is the same for all three. */
@@ -125,6 +147,18 @@ const art = {
     html: `<div class="chips">${['JPG', 'PNG', 'WebP', 'AVIF', 'GIF', 'SVG', 'HEIC', 'JXL']
       .map((name, i) => `<div class="chip${i === 0 ? ' hot' : ''}">${name}</div>`)
       .join('')}</div>`,
+  },
+  'remove-metadata': {
+    columns: '1.2fr 1fr',
+    css: `p { max-width: 540px; }
+      .flow { position: relative; display: grid; gap: 18px; justify-items: center; }
+      .file { width: 250px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 40px Jakarta; letter-spacing: -1px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .file.to { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }
+      .arrow { font: 700 44px Jakarta; color: #1f4fe0; line-height: 1; }
+      .platforms { display: flex; gap: 10px; margin-top: 6px; }
+      .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
+    html: `<div class="flow"><div class="file">JPG + GPS</div><div class="arrow">↓</div><div class="file to">JPG</div>
+      <div class="platforms"><span>iPhone</span><span>Android</span><span>Windows</span><span>Mac</span></div></div>`,
   },
 };
 

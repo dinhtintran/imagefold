@@ -1182,6 +1182,7 @@
   "metadataNotRemovedText": "Anything visible in the picture itself, the file name, and the dates your computer keeps for the file. Rename the file if its name gives something away.",
   "metadataLimits": "Limits",
   "metadataLimitsText": "One still JPG, PNG or WebP up to 25 MiB, 64 megapixels and 16,383 pixels per side. For iPhone HEIC photos, use HEIC to JPG: converted files carry no EXIF or location.",
+  "metadataGuideIntro": "Want to hide the location on iPhone, Android, Windows or Mac instead?",
   "metadataEnableJavascript": "Turn on JavaScript to read and remove metadata. Your images are never uploaded.",
   "metadataFormatsHint": "JPG · PNG · WebP — up to 25 MiB / 64 MP",
   "metadataReading": "Reading the metadata on your device…",

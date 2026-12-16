@@ -3,6 +3,10 @@ import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
 import { toolMessageKeys } from '../i18n/tool-keys';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
+const guide = (await getPosts(locale)).find(
+  (post) => postSlug(post) === 'remove-metadata-from-photos',
+);
+import { getPosts, postPath, postSlug } from '../lib/blog-posts';
 import MetadataWorkspace from '../components/tool/MetadataWorkspace';
 import { getTool } from '../config/tools';
 import ToolLayout from '../layouts/ToolLayout.astro';
@@ -37,5 +41,16 @@ const questions = [
         </div>
       ))}
     </dl>
+    {guide && (
+      <p class="text-muted mt-6 text-sm leading-6">
+        {t('metadataGuideIntro')}{' '}
+        <a
+          href={postPath(guide)}
+          class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+        >
+          {guide.data.title}
+        </a>
+      </p>
+    )}
   </section>
 </ToolLayout>
