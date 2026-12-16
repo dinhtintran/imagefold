@@ -1157,7 +1157,7 @@
   "metadataSeoTitle": "Eliminar metadatos de fotos: ver y quitar datos EXIF",
   "metadataShortName": "Metadatos",
   "metadataSummary": "Mira los datos EXIF y la ubicación de una foto y quítalos sin perder calidad.",
-  "metadataDescription": "Consulta los datos EXIF, la ubicación GPS y los datos de la cámara de fotos JPG, PNG y WebP, y quítalos sin volver a codificar. Gratis, privado, sin subidas.",
+  "metadataDescription": "Elimina metadatos de imagen JPG, PNG y WebP: consulta los datos EXIF, GPS y de la cámara y quita los metadatos sin volver a codificar. Gratis, sin subidas.",
   "metadataStepSelectTitle": "Selecciona una foto",
   "metadataStepSelectText": "Elige una imagen JPG, PNG o WebP. Se lee en tu dispositivo y nunca se sube.",
   "metadataStepReviewTitle": "Mira lo que revela",
@@ -1299,5 +1299,15 @@
   "faqResizeQ5": "¿Cómo redimensionar una imagen sin perder calidad?",
   "faqResizeA5": "Reduce la imagen en lugar de ampliarla: al reducirla se mantiene nítida, mientras que ampliarla no puede añadir detalles que no existen. Deja activado el bloqueo de proporción para no estirarla. El PNG se guarda sin pérdida; en JPG y WebP, deja la calidad en 90 % o súbela.",
   "reducePixelSizeHeading": "Reducir el tamaño en píxeles de una imagen",
-  "reducePixelSizeText": "Para reducir píxeles, la herramienta los quita de forma uniforme y la imagen conserva sus proporciones. Elige Por porcentaje y un valor menor que 100 %, o escribe un ancho o un alto más pequeño. El nuevo tamaño en píxeles aparece antes de descargar."
+  "reducePixelSizeText": "Para reducir píxeles, la herramienta los quita de forma uniforme y la imagen conserva sus proporciones. Elige Por porcentaje y un valor menor que 100 %, o escribe un ancho o un alto más pequeño. El nuevo tamaño en píxeles aparece antes de descargar.",
+  "metadataHeading": "Eliminar y quitar metadatos de imagen",
+  "memeHeading": "Generador de memes",
+  "faqRotateQ4": "¿Cómo reflejar una imagen en espejo online?",
+  "faqRotateA4": "Elige tu imagen y pulsa Voltear horizontalmente para reflejarla de izquierda a derecha, o Voltear verticalmente para ponerla boca abajo. Descárgala cuando la vista previa te guste: nunca sale de tu navegador.",
+  "faqCompressQ4": "¿Cómo reducir el tamaño de un archivo JPEG?",
+  "faqCompressA4": "Abre el JPG y baja la calidad, que empieza en 80 %. El nuevo tamaño aparece junto al original, así que puedes parar mientras la vista previa se vea bien. Para reducirlo más, achica el ancho y el alto con la herramienta de redimensionar.",
+  "faqResizeQ6": "¿Cómo redimensionar una imagen en cm?",
+  "faqResizeA6": "Imagefold redimensiona en píxeles, así que conviértelo antes: píxeles = cm ÷ 2,54 × DPI. Para imprimir a 300 DPI, 10 cm son 1.181 px y 15 cm son 1.772 px. Escribe ese ancho con la proporción bloqueada y elige el tamaño al imprimir.",
+  "squareSizesHeading": "Tamaños de imagen cuadrada habituales",
+  "squareSizesText": "Las imágenes cuadradas suelen medir 128×128 px para iconos y avatares pequeños, 600×600 px para fotos de perfil y de producto, y 1200×1200 px para fotos de producto grandes. Si tu imagen no es cuadrada, recórtala primero en 1:1 para que no se deforme y luego escribe aquí el ancho con la proporción bloqueada."
 }

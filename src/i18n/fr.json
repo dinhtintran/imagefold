@@ -546,7 +546,7 @@
   "memeSeoTitle": "Créer un mème en ligne : générateur de mèmes gratuit",
   "memeShortName": "Mèmes",
   "memeSummary": "Votre image, votre légende, votre chute.",
-  "memeDescription": "Faites un mème avec des zones de texte adaptées à chaque modèle, ou avec votre image JPG, PNG ou WebP. Aperçu et téléchargement gratuits, sans inscription.",
+  "memeDescription": "Générateur de meme gratuit : faites un meme avec des zones de texte adaptées à chaque modèle, ou avec votre image JPG, PNG ou WebP. Sans inscription.",
   "memeStepChoose": "Choisir une image",
   "memeStepChooseText": "Sélectionnez un JPG, PNG ou WebP, ou choisissez un modèle.",
   "memeStepCaption": "Écrire vos légendes",
@@ -1299,5 +1299,15 @@
   "faqResizeQ5": "Comment redimensionner une image sans perte de qualité ?",
   "faqResizeA5": "Réduisez l’image plutôt que de l’agrandir : une image réduite reste nette, alors qu’un agrandissement ne peut pas ajouter de détails absents. Gardez le verrouillage des proportions pour ne rien étirer. Le PNG est enregistré sans perte ; pour le JPG et le WebP, laissez la qualité à 90 % ou augmentez-la.",
   "reducePixelSizeHeading": "Réduire la taille en pixels d’une image",
-  "reducePixelSizeText": "Pour réduire les pixels, l’outil en retire de façon régulière afin que l’image garde ses proportions. Choisissez En pourcentage et une valeur inférieure à 100 %, ou saisissez une largeur ou une hauteur plus petite. La nouvelle taille en pixels s’affiche avant le téléchargement."
+  "reducePixelSizeText": "Pour réduire les pixels, l’outil en retire de façon régulière afin que l’image garde ses proportions. Choisissez En pourcentage et une valeur inférieure à 100 %, ou saisissez une largeur ou une hauteur plus petite. La nouvelle taille en pixels s’affiche avant le téléchargement.",
+  "metadataHeading": "Supprimer les métadonnées d’une image",
+  "memeHeading": "Générateur de mèmes",
+  "faqRotateQ4": "Comment retourner une image en miroir en ligne ?",
+  "faqRotateA4": "Choisissez votre image, puis cliquez sur Retourner horizontalement pour l’effet miroir de gauche à droite, ou sur Retourner verticalement pour la mettre à l’envers. Téléchargez-la quand l’aperçu vous convient : elle ne quitte jamais votre navigateur.",
+  "faqCompressQ4": "Comment réduire la taille d’un fichier JPEG ?",
+  "faqCompressA4": "Ouvrez le JPG et baissez la qualité, réglée sur 80 % au départ. La nouvelle taille s’affiche à côté de l’originale : arrêtez-vous tant que l’aperçu vous convient. Pour aller plus loin, réduisez la largeur et la hauteur avec l’outil de redimensionnement.",
+  "faqResizeQ6": "Comment redimensionner une image en cm ?",
+  "faqResizeA6": "Imagefold redimensionne en pixels, convertissez donc d’abord : pixels = cm ÷ 2,54 × DPI. Pour une impression à 300 DPI, 10 cm font 1 181 px et 15 cm 1 772 px. Saisissez cette largeur avec les proportions verrouillées, puis choisissez la taille au moment d’imprimer.",
+  "squareSizesHeading": "Tailles d’image carrées courantes",
+  "squareSizesText": "Les images carrées font souvent 128×128 px pour les icônes et petits avatars, 600×600 px pour les photos de profil et de produit, et 1 200×1 200 px pour les grandes photos de produit. Si votre image n’est pas carrée, recadrez-la d’abord en 1:1 pour ne pas la déformer, puis saisissez la largeur ici avec les proportions verrouillées."
 }

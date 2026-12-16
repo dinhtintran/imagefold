@@ -50,6 +50,16 @@ import ToolLayout from '../layouts/ToolLayout.astro';
     </dl>
     <h3 class="mt-6 font-semibold">{t('reducePixelSizeHeading')}</h3>
     <p class="text-muted mt-2 text-sm leading-6">{t('reducePixelSizeText')}</p>
+    <h3 class="mt-6 font-semibold">{t('squareSizesHeading')}</h3>
+    <p class="text-muted mt-2 text-sm leading-6">
+      {t('squareSizesText')}{' '}
+      <a
+        href={getTool('crop', locale).path}
+        class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+      >
+        {getTool('crop', locale).name}
+      </a>
+    </p>
     {guide && (
       <p class="text-muted mt-6 text-sm leading-6">
         {t('resizeGuideIntro')}{' '}
