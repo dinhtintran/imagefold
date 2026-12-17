@@ -19,6 +19,7 @@ export const routes = {
   metadata: '/remove-metadata/',
   mockup: '/notes-app-mockup/',
   pngToJpg: '/png-to-jpg/',
+  jpgToPng: '/jpg-to-png/',
   webpToPng: '/webp-to-png/',
   webpToJpg: '/webp-to-jpg/',
   jpgToWebp: '/jpg-to-webp/',

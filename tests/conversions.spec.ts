@@ -23,6 +23,7 @@ const tinyWebp = {
 
 const pages = [
   { path: '/png-to-jpg/', source: 'image/png', target: 'image/jpeg', wrong: 'image/jpeg' },
+  { path: '/jpg-to-png/', source: 'image/jpeg', target: 'image/png', wrong: 'image/png' },
   { path: '/webp-to-png/', source: 'image/webp', target: 'image/png', wrong: 'image/png' },
   { path: '/webp-to-jpg/', source: 'image/webp', target: 'image/jpeg', wrong: 'image/jpeg' },
   { path: '/jpg-to-webp/', source: 'image/jpeg', target: 'image/webp', wrong: 'image/png' },
@@ -154,7 +155,14 @@ test('conversion pages are linked from the converter, link to each other and sta
 }) => {
   await page.goto('/convert-image/');
   const related = page.getByRole('navigation', { name: 'Popular conversions' });
-  for (const name of ['PNG to JPG', 'WebP to PNG', 'WebP to JPG', 'JPG to WebP', 'HEIC to JPG'])
+  for (const name of [
+    'PNG to JPG',
+    'JPG to PNG',
+    'WebP to PNG',
+    'WebP to JPG',
+    'JPG to WebP',
+    'HEIC to JPG',
+  ])
     await expect(related.getByRole('link', { name, exact: true })).toBeVisible();
   await related.getByRole('link', { name: 'PNG to JPG', exact: true }).click();
   await expect(page).toHaveURL(/\/png-to-jpg\/$/);

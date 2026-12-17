@@ -293,6 +293,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('previewBeforeDownload'),
       ],
       faq: [
+        { question: t('faqHeicQ4'), answer: t('faqHeicA4') },
         { question: t('faqHeicQ1'), answer: t('faqHeicA1') },
         { question: t('faqHeicQ2'), answer: t('faqHeicA2') },
         { question: t('faqHeicQ3'), answer: t('faqHeicA3') },
