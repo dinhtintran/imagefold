@@ -30,6 +30,7 @@ These pages use the same converter with both formats fixed. They check the file 
 - [PNG to JPG](https://imagefold.site/png-to-jpg/): Choose the background color for transparent areas and the JPG quality.
 - [WebP to PNG](https://imagefold.site/webp-to-png/): Keeps transparency; the PNG is lossless and often larger. Animated WebP is refused.
 - [WebP to JPG](https://imagefold.site/webp-to-jpg/): JPG quality and background color for transparent WebP.
+- [JPG to PNG](https://imagefold.site/jpg-to-png/): Saves a JPG as a lossless PNG copy; the file is larger and the photo does not gain detail.
 - [JPG to WebP](https://imagefold.site/jpg-to-webp/): Requires a browser that can encode WebP; otherwise it says so instead of saving another format.
 
 ## Blog
@@ -69,7 +70,7 @@ La version française comprend les mêmes outils, traités dans le navigateur sa
 - [GIF en JPG](https://imagefold.site/fr/gif-to-jpg/): Images GIF ou BMP en JPG ou PNG ; première image des GIF animés.
 - [Supprimer les métadonnées](https://imagefold.site/fr/remove-metadata/): Voir puis retirer EXIF, position GPS, XMP et commentaires sans réencodage.
 - [Maquette d’app de notes](https://imagefold.site/fr/notes-app-mockup/): Un titre et une note en image, dans une fenêtre de notes façon macOS.
-- [PNG en JPG](https://imagefold.site/fr/png-to-jpg/), [WebP en PNG](https://imagefold.site/fr/webp-to-png/), [WebP en JPG](https://imagefold.site/fr/webp-to-jpg/), [JPG en WebP](https://imagefold.site/fr/jpg-to-webp/) : conversions à format fixe.
+- [PNG en JPG](https://imagefold.site/fr/png-to-jpg/), [JPG en PNG](https://imagefold.site/fr/jpg-to-png/), [WebP en PNG](https://imagefold.site/fr/webp-to-png/), [WebP en JPG](https://imagefold.site/fr/webp-to-jpg/), [JPG en WebP](https://imagefold.site/fr/jpg-to-webp/) : conversions à format fixe.
 - [Blog](https://imagefold.site/fr/blog/) : [Convertir un HEIC en JPG](https://imagefold.site/fr/blog/heic-to-jpg/), [Les formats d’image expliqués](https://imagefold.site/fr/blog/image-file-formats/), [Réduire la taille en pixels d’une image](https://imagefold.site/fr/blog/reduce-image-pixel-size/), [Supprimer les métadonnées d’une photo](https://imagefold.site/fr/blog/remove-metadata-from-photos/).
 - [À propos](https://imagefold.site/fr/about/): Présentation d’Imagefold.
 - [Confidentialité](https://imagefold.site/fr/privacy/): Traitement des données et mesure d’audience.
@@ -94,7 +95,7 @@ La versión en español incluye las mismas herramientas, que procesan las imáge
 - [GIF a JPG](https://imagefold.site/es/gif-to-jpg/): Imágenes GIF o BMP a JPG o PNG; primer fotograma de los GIF animados.
 - [Quitar metadatos](https://imagefold.site/es/remove-metadata/): Ver y quitar EXIF, ubicación GPS, XMP y comentarios sin volver a codificar.
 - [Maqueta de app de notas](https://imagefold.site/es/notes-app-mockup/): Un título y una nota en imagen, en una ventana de notas estilo macOS.
-- [PNG a JPG](https://imagefold.site/es/png-to-jpg/), [WebP a PNG](https://imagefold.site/es/webp-to-png/), [WebP a JPG](https://imagefold.site/es/webp-to-jpg/), [JPG a WebP](https://imagefold.site/es/jpg-to-webp/): conversiones de formato fijo.
+- [PNG a JPG](https://imagefold.site/es/png-to-jpg/), [JPG a PNG](https://imagefold.site/es/jpg-to-png/), [WebP a PNG](https://imagefold.site/es/webp-to-png/), [WebP a JPG](https://imagefold.site/es/webp-to-jpg/), [JPG a WebP](https://imagefold.site/es/jpg-to-webp/): conversiones de formato fijo.
 - [Blog](https://imagefold.site/es/blog/): [Cómo convertir HEIC a JPG](https://imagefold.site/es/blog/heic-to-jpg/), [Formatos de imagen explicados](https://imagefold.site/es/blog/image-file-formats/), [Cómo reducir el tamaño en píxeles de una imagen](https://imagefold.site/es/blog/reduce-image-pixel-size/), [Cómo borrar los metadatos de una foto](https://imagefold.site/es/blog/remove-metadata-from-photos/).
 - [Acerca de](https://imagefold.site/es/about/): Presentación de Imagefold.
 - [Privacidad](https://imagefold.site/es/privacy/): Tratamiento de datos y analítica.
@@ -119,7 +120,7 @@ A versão em português do Brasil tem as mesmas ferramentas, que processam as im
 - [GIF para JPG](https://imagefold.site/pt-br/gif-to-jpg/): Imagens GIF ou BMP em JPG ou PNG; primeiro quadro dos GIFs animados.
 - [Remover metadados](https://imagefold.site/pt-br/remove-metadata/): Ver e remover EXIF, localização GPS, XMP e comentários sem recodificar.
 - [Mockup de app de notas](https://imagefold.site/pt-br/notes-app-mockup/): Um título e uma nota em imagem, numa janela de notas estilo macOS.
-- [PNG para JPG](https://imagefold.site/pt-br/png-to-jpg/), [WebP para PNG](https://imagefold.site/pt-br/webp-to-png/), [WebP para JPG](https://imagefold.site/pt-br/webp-to-jpg/), [JPG para WebP](https://imagefold.site/pt-br/jpg-to-webp/): conversões de formato fixo.
+- [PNG para JPG](https://imagefold.site/pt-br/png-to-jpg/), [JPG para PNG](https://imagefold.site/pt-br/jpg-to-png/), [WebP para PNG](https://imagefold.site/pt-br/webp-to-png/), [WebP para JPG](https://imagefold.site/pt-br/webp-to-jpg/), [JPG para WebP](https://imagefold.site/pt-br/jpg-to-webp/): conversões de formato fixo.
 - [Blog](https://imagefold.site/pt-br/blog/): [Como converter HEIC para JPG](https://imagefold.site/pt-br/blog/heic-to-jpg/), [Formatos de imagem explicados](https://imagefold.site/pt-br/blog/image-file-formats/), [Como reduzir o tamanho em pixels de uma imagem](https://imagefold.site/pt-br/blog/reduce-image-pixel-size/), [Como remover os metadados de uma foto](https://imagefold.site/pt-br/blog/remove-metadata-from-photos/).
 - [Sobre](https://imagefold.site/pt-br/about/): Apresentação do Imagefold.
 - [Privacidade](https://imagefold.site/pt-br/privacy/): Tratamento de dados e análise.

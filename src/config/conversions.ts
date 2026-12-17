@@ -5,7 +5,7 @@ import type { Locale } from './locales';
 import { localePath, routes } from './routes';
 import type { Tool } from './tools';
 
-export type ConversionId = 'pngToJpg' | 'webpToPng' | 'webpToJpg' | 'jpgToWebp';
+export type ConversionId = 'pngToJpg' | 'jpgToPng' | 'webpToPng' | 'webpToJpg' | 'jpgToWebp';
 
 /** A fixed-format page that reuses the Converter engine; it is not a separate Home tool. */
 export interface Conversion extends Tool {
@@ -16,6 +16,7 @@ export interface Conversion extends Tool {
 
 const definitions: readonly { id: ConversionId; source: ImageFormat; target: ImageFormat }[] = [
   { id: 'pngToJpg', source: 'image/png', target: 'image/jpeg' },
+  { id: 'jpgToPng', source: 'image/jpeg', target: 'image/png' },
   { id: 'webpToPng', source: 'image/webp', target: 'image/png' },
   { id: 'webpToJpg', source: 'image/webp', target: 'image/jpeg' },
   { id: 'jpgToWebp', source: 'image/jpeg', target: 'image/webp' },
