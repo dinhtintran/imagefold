@@ -197,6 +197,12 @@ test('each conversion page explains its own pair and links to the formats guide 
     await expect(about.locator('dt')).toHaveCount(4);
     headings.add(await about.getByRole('heading').innerText());
     const href = await about.getByRole('link').getAttribute('href');
+    // WebP to JPG links to its own how-to article instead of a formats guide section.
+    if (preset.path === '/webp-to-jpg/') {
+      expect(href).toBe('/blog/webp-to-jpg/');
+      expect((await request.get(href!)).ok()).toBe(true);
+      continue;
+    }
     const [path, anchor] = href!.split('#');
     expect(path).toBe('/blog/image-file-formats/');
     expect(guide).toContain(`id="${anchor}"`);
