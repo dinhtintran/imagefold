@@ -66,6 +66,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       id: 'compress',
       category: 'optimize',
       name: t('compressImage'),
+      heading: t('compressHeading'),
       seoTitle: t('compressJpgPngWebpOnline'),
       shortName: t('compress'),
       path: routes.compress,
@@ -276,6 +277,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       id: 'heic',
       category: 'convert',
       name: t('heicToJpg'),
+      heading: t('heicHeading'),
       seoTitle: t('heicSeoTitle'),
       shortName: t('heicShortName'),
       path: routes.heic,
@@ -403,6 +405,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('metadataFeaturePrivate'),
       ],
       faq: [
+        { question: t('faqMetadataQ4'), answer: t('faqMetadataA4') },
         { question: t('faqMetadataQ1'), answer: t('faqMetadataA1') },
         { question: t('faqMetadataQ2'), answer: t('faqMetadataA2') },
         { question: t('faqMetadataQ3'), answer: t('faqMetadataA3') },

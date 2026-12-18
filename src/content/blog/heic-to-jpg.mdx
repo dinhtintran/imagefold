@@ -40,6 +40,7 @@ sources:
 import Figure from '../../components/blog/Figure.astro';
 import SizeBars from '../../components/blog/SizeBars.astro';
 import Callout from '../../components/blog/Callout.astro';
+import ToolCta from '../../components/blog/ToolCta.astro';
 import UseCases from '../../components/blog/UseCases.astro';
 import { kib, percentLarger, percentSmaller, timesLarger } from '../../lib/blog';
 import m from '../../assets/blog/heic-to-jpg/measurements.json';
@@ -47,6 +48,10 @@ import toolShot from '../../assets/blog/heic-to-jpg/heic-tool.png';
 
 export const b = m.photo.bytes;
 export const q = m.photo.psnr;
+
+<ToolCta href="/heic-to-jpg/" label="Convert HEIC to JPG now">
+  Free, in your browser. Your photos are never uploaded.
+</ToolCta>
 
 You took a photo on your iPhone, sent it to your computer, and now it will not open. Or a website refuses the upload, or a friend on Windows sees a blank icon. The file name ends in `.heic`, and that is the whole problem: HEIC is the photo format iPhones use by default, and plenty of software still cannot read it.
 
