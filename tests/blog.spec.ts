@@ -3,6 +3,7 @@ import measurements from '../src/assets/blog/image-formats/measurements.json' wi
 import heicMeasurements from '../src/assets/blog/heic-to-jpg/measurements.json' with { type: 'json' };
 import pixelMeasurements from '../src/assets/blog/reduce-pixels/measurements.json' with { type: 'json' };
 import metadataMeasurements from '../src/assets/blog/remove-metadata/measurements.json' with { type: 'json' };
+import webpMeasurements from '../src/assets/blog/webp-to-jpg/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -229,9 +230,10 @@ test('Blog is linked from the header, footer and Home in every language', async 
   ).toHaveAttribute('href', '/blog/');
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
-  await expect(
-    latest.getByRole('link', { name: /How to remove metadata from photos/ }),
-  ).toHaveAttribute('href', '/blog/remove-metadata-from-photos/');
+  await expect(latest.getByRole('link', { name: /How to convert WebP to JPG/ })).toHaveAttribute(
+    'href',
+    '/blog/webp-to-jpg/',
+  );
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
   await expect(
@@ -242,8 +244,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   await expect(
     page
       .getByRole('region', { name: 'Dernier guide' })
-      .getByRole('link', { name: /Supprimer les métadonnées d’une photo/ }),
-  ).toHaveAttribute('href', '/fr/blog/remove-metadata-from-photos/');
+      .getByRole('link', { name: /Convertir un WebP en JPG/ }),
+  ).toHaveAttribute('href', '/fr/blog/webp-to-jpg/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -293,6 +295,46 @@ test('HEIC guide: measured sizes, official sources, working tool links and its o
     expect((await request.get(href)).status(), href).toBe(200);
   const graph = (await jsonLd(page)).map((item) => item['@type']);
   expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  expect(errors).toEqual([]);
+});
+
+test('WebP guide: measured sizes, official sources, working tool links and its schema', async ({
+  page,
+  request,
+}) => {
+  const webpPost = '/blog/webp-to-jpg/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(webpPost);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  const text = await page.locator('article').innerText();
+  const { photo, logo } = webpMeasurements;
+  for (const value of [photo.webp.bytes, photo.jpeg90.bytes, photo.jpeg80.bytes])
+    expect(text, `missing ${kib(value)}`).toContain(kib(value));
+  // The article's claims depend on these results staying true.
+  expect(photo.jpeg90.bytes).toBeGreaterThan(photo.webp.bytes);
+  expect(photo.jpeg80.bytes).toBeGreaterThan(photo.webp.bytes);
+  expect(Math.abs(photo.jpeg90.psnrToOriginal - photo.webp.psnrToOriginal)).toBeLessThan(1);
+  expect(logo.webpHasAlpha).toBe(true);
+  expect(logo.jpegHasAlpha).toBe(false);
+  const sources = await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(sources).toEqual(
+    expect.arrayContaining([
+      'https://developers.google.com/speed/webp',
+      'https://support.apple.com/guide/preview/prvw1012/mac',
+      'https://apps.microsoft.com/detail/9pg2dk419drg',
+    ]),
+  );
+  for (const href of ['/webp-to-jpg/', '/convert-image/', '/compress-image/'])
+    expect((await request.get(href)).status(), href).toBe(200);
+  const graph = (await jsonLd(page)).map((item) => item['@type']);
+  expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  // The tool page links back to the article.
+  await page.goto('/webp-to-jpg/');
+  await expect(page.locator(`a[href="${webpPost}"]`)).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
@@ -405,6 +447,11 @@ const articleSizes = {
     metadataMeasurements.clean.bytes,
     metadataMeasurements.resaved.bytes,
   ],
+  'webp-to-jpg': [
+    webpMeasurements.photo.webp.bytes,
+    webpMeasurements.photo.jpeg90.bytes,
+    webpMeasurements.photo.jpeg80.bytes,
+  ],
 };
 
 for (const { code, languageTag, numberLocale, units } of translations) {
@@ -417,7 +464,7 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     await page.goto(`/${code}/blog/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     // One card per article, linking to the translation.
-    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(4);
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(5);
 
     for (const [slug, sizes] of Object.entries(articleSizes)) {
       const path = `/${code}/blog/${slug}/`;

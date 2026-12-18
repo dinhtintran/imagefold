@@ -1,0 +1,203 @@
+---
+title: 'Cómo convertir WebP a JPG en Windows, Mac, iPhone y en línea'
+seoTitle: 'Convertir WebP a JPG en Windows, Mac y iPhone'
+description: 'Por qué las imágenes se guardan en WebP y cómo convertir WebP a JPG en línea, en Windows, Mac, iPhone y Android, o muchas a la vez. Con tamaños medidos.'
+publishedAt: 2026-12-18
+cover: ../../../assets/blog/webp-to-jpg/cover-es.png
+coverAlt: 'Portada de la guía de Imagefold con un archivo WebP que se convierte en un archivo JPG, con las etiquetas Windows, Mac, iPhone y Android'
+relatedTools: [convert, compress, resize, metadata]
+faq:
+  - question: '¿Por qué mis imágenes se guardan en WebP en lugar de JPG?'
+    answer: 'Porque el sitio web te envió un WebP. Los navegadores le dicen a cada sitio qué formatos de imagen aceptan, y las versiones actuales de Chrome, Firefox y Safari incluyen WebP. Por eso muchos sitios envían WebP, que pesa menos y hace que las páginas carguen más rápido. Al guardar la imagen, obtienes el archivo que envió el sitio, no un JPG.'
+  - question: '¿WebP tiene mejor calidad que JPG?'
+    answer: 'Con el mismo tamaño de archivo, normalmente sí: según Google, las imágenes WebP con pérdida son entre un 25 y un 34 % más pequeñas que JPG comparables con la misma calidad. Pero convertir un WebP a JPG no lo mejora: el JPG solo puede conservar lo que el WebP ya tiene.'
+  - question: '¿Cómo abro un archivo WebP?'
+    answer: 'Arrástralo a la ventana de un navegador actual, como Chrome, Edge, Firefox o Safari. En Windows, las WebP Image Extensions gratuitas de Microsoft permiten que el Explorador de archivos, Fotos y otras aplicaciones de Windows muestren archivos WebP. Si una aplicación sigue sin aceptarlo, conviértelo a JPG.'
+  - question: '¿Convertir WebP a JPG hace perder calidad?'
+    answer: 'Un poco, porque la imagen se comprime otra vez. En nuestra prueba, un JPG guardado con calidad 90 quedó muy cerca del WebP del que salió, y casi tan cerca de la foto original como el propio WebP. Con calidad 90 o más no notarás diferencia a tamaño normal.'
+  - question: '¿Cómo convierto WebP a JPG sin instalar nada?'
+    answer: 'Usa un convertidor que funcione en el navegador, como la página WebP a JPG de Imagefold. Funciona en Windows, Mac, iPhone y Android, no pide cuenta y convierte el archivo en tu dispositivo, así que la imagen nunca se sube.'
+sources:
+  - title: 'Google for Developers: WebP, un formato de imagen para la web (en inglés)'
+    url: 'https://developers.google.com/speed/webp'
+  - title: 'MDN: lista de valores Accept predeterminados (en inglés)'
+    url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation/List_of_default_Accept_values'
+  - title: 'Chrome for Developers: Lighthouse, servir imágenes en formatos modernos (en inglés)'
+    url: 'https://developer.chrome.com/en/docs/lighthouse/performance/uses-webp-images'
+  - title: 'Soporte técnico de Apple: Convertir tipos de archivo de imagen en Vista Previa del Mac'
+    url: 'https://support.apple.com/es-es/guide/preview/prvw1012/mac'
+  - title: 'Soporte técnico de Apple: Realizar acciones rápidas en el Finder del Mac'
+    url: 'https://support.apple.com/es-es/guide/mac-help/mchl97ff9142/mac'
+  - title: 'Soporte técnico de Apple: acciones de transformación en Atajos del iPhone o iPad (en inglés)'
+    url: 'https://support.apple.com/guide/shortcuts/transform-actions-apd1d9413cfb/ios'
+  - title: 'Microsoft Store: WebP Image Extensions'
+    url: 'https://apps.microsoft.com/detail/9pg2dk419drg'
+  - title: 'Microsoft Tech Community: convertir con Paint, Guardar como imagen JPEG (respuesta de la comunidad, en inglés)'
+    url: 'https://techcommunity.microsoft.com/discussions/windows11/how-can-i-bulk-convert-png-to-jpg-on-windows-11-with-the-photos-app/4238381/replies/4238392'
+---
+
+import SizeBars from '../../../components/blog/SizeBars.astro';
+import Callout from '../../../components/blog/Callout.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import UseCases from '../../../components/blog/UseCases.astro';
+import { formatters, percentLarger } from '../../../lib/blog';
+import m from '../../../assets/blog/webp-to-jpg/measurements.json';
+
+export const f = formatters('es');
+export const p = m.photo;
+export const logo = m.logo;
+
+<ToolCta href="/es/webp-to-jpg/" label="Convertir WebP a JPG ahora">
+  Gratis, en tu navegador. Tus imágenes nunca se suben.
+</ToolCta>
+
+Haces clic derecho en una imagen, la guardas y el archivo termina en `.webp`. Luego la aplicación de fotos, el formulario de subida o la tienda de impresión lo rechaza. A la imagen no le pasa nada: simplemente está en un formato más nuevo que algunos programas todavía no aceptan.
+
+La solución es convertirla a JPG, el formato que abre casi todo. Esta guía explica por qué las imágenes se guardan en WebP y luego cómo convertir WebP a JPG en línea, en Windows, en Mac, en iPhone y Android, y muchos archivos a la vez. Los tamaños que verás más abajo salen de una foto real que medimos, no de estimaciones.
+
+## La respuesta corta
+
+<UseCases
+  items={[
+    {
+      scenario: 'Una o pocas imágenes, en cualquier dispositivo',
+      formats: ['Navegador', 'Gratis'],
+      why: 'Abre WebP a JPG en tu navegador, elige el archivo y descarga el JPG. No se sube nada.',
+    },
+    {
+      scenario: 'En un PC con Windows',
+      formats: ['Paint'],
+      why: 'Abre el archivo en Paint y elige Archivo › Guardar como › Imagen JPEG.',
+    },
+    {
+      scenario: 'En un Mac',
+      formats: ['Vista Previa', 'Finder'],
+      why: 'En Vista Previa, usa Archivo › Exportar y elige JPEG, o usa la acción rápida Convertir imagen.',
+    },
+    {
+      scenario: 'Muchos archivos a la vez',
+      formats: ['Hasta 20', 'ZIP'],
+      why: 'La herramienta Convertir imagen acepta hasta 20 imágenes y las guarda todas en un solo ZIP.',
+    },
+  ]}
+/>
+
+## ¿Por qué las imágenes se guardan en WebP?
+
+WebP es un formato de imagen creado por Google para la web. Sus archivos pesan menos que JPG y PNG para la misma imagen: según Google, las imágenes WebP con pérdida son entre un 25 y un 34 % más pequeñas que JPG comparables, y las WebP sin pérdida, un 26 % más pequeñas que PNG. Las imágenes más ligeras hacen que las páginas carguen más rápido, y por eso [las pruebas de velocidad de Chrome](https://developer.chrome.com/en/docs/lighthouse/performance/uses-webp-images) (en inglés) recomiendan formatos modernos como WebP.
+
+Tu navegador también influye. Cada vez que pide una imagen a un sitio, le dice qué formatos acepta. Las versiones actuales de Chrome, Firefox y Safari incluyen WebP en esa lista, según [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Content_negotiation/List_of_default_Accept_values) (en inglés). Así que muchos sitios envían la versión WebP y, al guardar la imagen, obtienes exactamente el archivo que envió el sitio.
+
+Por eso la misma imagen puede ser un JPG en un sitio y un WebP en otro, y por eso cambiarle el nombre no sirve: los datos de dentro siguen siendo WebP. Hay que convertirlo. Nuestra [guía de formatos de imagen](/es/blog/image-file-formats/#webp) explica con más detalle cómo funciona WebP.
+
+## Convertir WebP a JPG en línea en segundos
+
+La forma más rápida, en cualquier dispositivo, es un convertidor que funcione en el navegador:
+
+1. Abre [WebP a JPG](/es/webp-to-jpg/) en Imagefold.
+2. Elige un archivo WebP o suéltalo en la página.
+3. Deja la calidad en 90 o mueve el control. Si la imagen tiene fondo transparente, elige el color que debe tomar.
+4. Haz clic en **Convertir a JPG** y descarga el archivo.
+
+La imagen se convierte en tu propio dispositivo. Nunca se sube, no hace falta cuenta y la página funciona igual en Windows, Mac, iPhone y Android.
+
+## Convertir WebP a JPG en Windows
+
+Paint, que viene con Windows, puede guardar una imagen como JPG:
+
+1. Haz clic derecho en el archivo WebP y elige **Abrir con › Paint**.
+2. Elige **Archivo › Guardar como › Imagen JPEG**.
+3. Escribe un nombre, elige una carpeta y haz clic en **Guardar**.
+
+Estos pasos vienen de una [respuesta de la comunidad de Microsoft](https://techcommunity.microsoft.com/discussions/windows11/how-can-i-bulk-convert-png-to-jpg-on-windows-11-with-the-photos-app/4238381/replies/4238392) (en inglés); Microsoft no tiene una página de ayuda propia sobre ellos. Paint convierte un archivo cada vez y no tiene ajuste de calidad.
+
+Si Windows no muestra archivos WebP en absoluto, instala las [WebP Image Extensions](https://apps.microsoft.com/detail/9pg2dk419drg) gratuitas de Microsoft. Permiten que el Explorador de archivos, Fotos y otras aplicaciones de Windows abran imágenes WebP. Así la aplicación Fotos podrá mostrar el archivo, pero para cambiar su formato guárdalo desde Paint o usa el convertidor del navegador.
+
+## Convertir WebP a JPG en Mac
+
+Vista Previa, el visor de imágenes del Mac, puede exportar a JPG. Estos son los [pasos de Apple](https://support.apple.com/es-es/guide/preview/prvw1012/mac):
+
+1. Abre la imagen en **Vista Previa**. Si Vista Previa no puede abrir tu archivo WebP, usa el convertidor del navegador.
+2. Elige **Archivo › Exportar**.
+3. Haz clic en el menú **Formato** y elige **JPEG**. Mueve el control de calidad si quieres un archivo más pequeño.
+4. Escribe un nombre, elige dónde guardarlo y haz clic en **Guardar**.
+
+El Finder también tiene un atajo. Haz clic en el archivo con la tecla Control pulsada, elige **Acciones rápidas** y luego **Convertir imagen**, y elige un formato y un tamaño. Apple describe esta acción rápida como una forma de [cambiar el tipo de archivo de una imagen o reducir su tamaño](https://support.apple.com/es-es/guide/mac-help/mchl97ff9142/mac), por ejemplo a JPEG o PNG.
+
+## Convertir WebP a JPG en iPhone y Android
+
+Los teléfonos no tienen un botón integrado sencillo para esto. El navegador es la forma más fácil:
+
+- **iPhone:** abre [WebP a JPG](/es/webp-to-jpg/) en Safari, elige la imagen en Fotos o Archivos, conviértela y descarga el JPG.
+- **Android:** abre la misma página en Chrome, elige la imagen, conviértela y descarga el JPG.
+
+En iPhone, la app Atajos también puede convertir imágenes, porque sus acciones de transformación [cambian un contenido a otro formato, por ejemplo de PNG a JPEG](https://support.apple.com/guide/shortcuts/transform-actions-apd1d9413cfb/ios) (en inglés). Eso sí, tendrás que crear tu propio atajo, y solo compensa si conviertes imágenes a menudo.
+
+## Guardar imágenes como JPG en lugar de WebP en Chrome
+
+Chrome no tiene ningún ajuste para pedir JPG a los sitios en lugar de WebP. El sitio decide qué archivo envía y el navegador lo guarda tal cual. Tienes tres opciones prácticas:
+
+- **Usa el botón de descarga del sitio**, si lo tiene. Los sitios de fotos y bancos de imágenes suelen dar ahí el JPG original, en lugar del WebP que muestran en la página.
+- **Guarda el WebP y conviértelo.** Sirve para cualquier imagen y tarda unos segundos con [WebP a JPG](/es/webp-to-jpg/).
+- **Quédate con el WebP** si la aplicación que usas ya lo abre. La mayoría de los navegadores, editores y teléfonos actuales lo hacen, y el archivo pesa menos.
+
+<Callout title="Cambiar el nombre no es convertir" kind="warning">
+  Cambiar `.webp` por `.jpg` en el nombre del archivo no cambia los datos que contiene. Algunas
+  aplicaciones lo abrirán igual porque miran su contenido, pero otras lo rechazarán o mostrarán un
+  error. Convierte el archivo en lugar de cambiarle el nombre.
+</Callout>
+
+## Convertir muchos archivos WebP a la vez
+
+Para convertir una carpeta de imágenes, usa [Convertir imagen](/es/convert-image/):
+
+1. Elige o suelta hasta 20 imágenes a la vez. Pueden ser WebP, PNG, HEIC u otros formatos, mezclados.
+2. Elige **JPG** como formato de salida y ajusta la calidad.
+3. Convierte y descarga cada archivo o todos juntos en un solo ZIP.
+
+Todo se convierte en tu dispositivo, una imagen tras otra, así que no se sube nada. Paint y Vista Previa, en cambio, convierten un archivo cada vez.
+
+## WebP o JPG: calidad, tamaño y transparencia
+
+Guardamos una foto de {p.width} × {p.height} píxeles como WebP con calidad 80, el tipo de archivo que envían muchos sitios. Después convertimos ese WebP a JPG con dos ajustes de calidad.
+
+<SizeBars
+  reference={p.webp.bytes}
+  items={[
+    {
+      label: 'WebP',
+      note: 'calidad 80, tal como se descargó',
+      bytes: p.webp.bytes,
+      highlight: true,
+    },
+    { label: 'JPG', note: 'calidad 90', bytes: p.jpeg90.bytes },
+    { label: 'JPG', note: 'calidad 80', bytes: p.jpeg80.bytes },
+  ]}
+>
+  Tamaño de la misma foto. El WebP es la referencia; los porcentajes indican cuánto más pesa cada
+  JPG.
+</SizeBars>
+
+Esto es lo que significa:
+
+- **El JPG pesa más.** Con calidad 90 ocupó {f.kib(p.jpeg90.bytes)}, un {f.percent(percentLarger(p.jpeg90.bytes, p.webp.bytes))} más que el WebP de {f.kib(p.webp.bytes)}. Con calidad 80 ocupó {f.kib(p.jpeg80.bytes)}, todavía un {f.percent(percentLarger(p.jpeg80.bytes, p.webp.bytes))} más. Es normal: JPG es un formato más antiguo y necesita más bytes para la misma imagen.
+- **La calidad apenas cambia.** Comparamos cada archivo con la foto original con una puntuación de similitud (PSNR): cuanto más alta, más parecida. El WebP obtuvo {f.score(p.webp.psnrToOriginal)} dB y el JPG con calidad 90, {f.score(p.jpeg90.psnrToOriginal)} dB, una diferencia que no verías a tamaño normal. El JPG con calidad 80 bajó a {f.score(p.jpeg80.psnrToOriginal)} dB.
+- **Convertir no añade detalle.** El JPG se hace a partir del WebP, así que solo puede conservar lo que tiene el WebP. Si el WebP se ve borroso o pixelado, el JPG también.
+
+Si el JPG pesa demasiado para un formulario de subida, [comprímelo](/es/compress-image/) después de convertirlo o baja un poco la calidad.
+
+### Transparencia
+
+WebP puede tener fondo transparente, como PNG. JPG no. Cuando un WebP transparente pasa a JPG, las zonas transparentes deben rellenarse con un color. En nuestra prueba, el {f.percent(logo.transparentPercent)} de un logotipo de {logo.width} × {logo.height} píxeles era transparente; en el JPG, esos píxeles quedaron blancos. Imagefold los rellena de blanco por defecto y puedes elegir otro color antes de convertir. Para conservar la transparencia, convierte a [PNG](/es/webp-to-png/).
+
+### Animación
+
+Un WebP también puede ser animado, como un GIF. Un JPG contiene una sola imagen fija, así que no puede conservar la animación. La página WebP a JPG de Imagefold rechaza los WebP animados en lugar de quedarse con un solo fotograma sin avisar.
+
+## En resumen
+
+- Las imágenes se guardan en WebP porque el sitio envió WebP, no porque tu navegador tenga un problema.
+- La forma más rápida, en cualquier dispositivo, es [WebP a JPG](/es/webp-to-jpg/) en el navegador. En Windows, Paint tiene **Guardar como › Imagen JPEG**; en Mac, usa **Archivo › Exportar** en Vista Previa.
+- Chrome no tiene un ajuste para guardar en JPG: usa el botón de descarga del sitio o convierte el archivo después.
+- Cuenta con que el JPG pese más que el WebP. Con calidad 90, la diferencia de calidad es demasiado pequeña para verse.
+- Las zonas transparentes quedan blancas, o del color que elijas, porque JPG no tiene transparencia.

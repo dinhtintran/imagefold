@@ -13,14 +13,17 @@ const t = getTranslator(locale);
 // Each conversion page has the same message keys under its own prefix.
 const text = (suffix: string) => t(`${conversionId}${suffix}` as Parameters<typeof t>[0]);
 const items = [1, 2, 3, 4].map((n) => ({ term: text(`AboutQ${n}`), detail: text(`AboutA${n}`) }));
-// The formats guide section for the format that is new to most people on each page.
-const guideSection: Record<ConversionId, string> = {
-  pngToJpg: 'png',
-  jpgToPng: 'png',
-  webpToPng: 'webp',
-  webpToJpg: 'webp',
-  jpgToWebp: 'webp',
+// Most pages link to the formats guide section for the format that is new to most people;
+// WebP to JPG links to its own how-to article, which answers what people search for there.
+const guide: Record<ConversionId, { page: string; section?: string }> = {
+  pngToJpg: { page: '/blog/image-file-formats/', section: 'png' },
+  jpgToPng: { page: '/blog/image-file-formats/', section: 'png' },
+  webpToPng: { page: '/blog/image-file-formats/', section: 'webp' },
+  webpToJpg: { page: '/blog/webp-to-jpg/' },
+  jpgToWebp: { page: '/blog/image-file-formats/', section: 'webp' },
 };
+const { page: guidePage, section: guideSection } = guide[conversionId];
+const guideHref = `${localePath(guidePage, locale)}${guideSection ? `#${guideSection}` : ''}`;
 const headingId = `${conversionId}-help`;
 ---
 
@@ -38,7 +41,7 @@ const headingId = `${conversionId}-help`;
   </dl>
   <p class="mt-6 text-sm leading-6">
     <a
-      href={`${localePath('/blog/image-file-formats/', locale)}#${guideSection[conversionId]}`}
+      href={guideHref}
       class="text-ink hover:text-accent font-semibold underline underline-offset-4"
     >
       {text('Guide')}

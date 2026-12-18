@@ -23,6 +23,28 @@ const pixelWidth = (await json('src/assets/blog/reduce-pixels/measurements.json'
 
 /** Cover text per article and language. Titles shrink to fit three lines. */
 const covers = {
+  'webp-to-jpg': {
+    en: [
+      'STEP-BY-STEP GUIDE',
+      'How to convert WebP to JPG',
+      'Why images save as WebP, and how to get a JPG on Windows, Mac, iPhone or online.',
+    ],
+    fr: [
+      'GUIDE PAS À PAS',
+      'Convertir un WebP en JPG',
+      'Pourquoi les images s’enregistrent en WebP, et comment obtenir un JPG sur Windows, Mac, iPhone ou en ligne.',
+    ],
+    es: [
+      'GUÍA PASO A PASO',
+      'Cómo convertir WebP a JPG',
+      'Por qué las imágenes se guardan en WebP y cómo obtener un JPG en Windows, Mac, iPhone o en línea.',
+    ],
+    'pt-br': [
+      'GUIA PASSO A PASSO',
+      'Como converter WebP para JPG',
+      'Por que as imagens são salvas em WebP e como ter um JPG no Windows, Mac, iPhone ou online.',
+    ],
+  },
   'heic-to-jpg': {
     en: [
       'STEP-BY-STEP GUIDE',
@@ -115,6 +137,18 @@ const covers = {
 
 /** The picture on the right of each cover; the text column is the same for all three. */
 const art = {
+  'webp-to-jpg': {
+    columns: '1.2fr 1fr',
+    css: `p { max-width: 540px; }
+      .flow { position: relative; display: grid; gap: 18px; justify-items: center; }
+      .file { width: 250px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 46px Jakarta; letter-spacing: -1px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .file.to { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }
+      .arrow { font: 700 44px Jakarta; color: #1f4fe0; line-height: 1; }
+      .platforms { display: flex; gap: 10px; margin-top: 6px; }
+      .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
+    html: `<div class="flow"><div class="file">WebP</div><div class="arrow">↓</div><div class="file to">JPG</div>
+      <div class="platforms"><span>Windows</span><span>Mac</span><span>iPhone</span><span>Android</span></div></div>`,
+  },
   'heic-to-jpg': {
     columns: '1.2fr 1fr',
     css: `p { max-width: 540px; }

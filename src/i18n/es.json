@@ -921,7 +921,7 @@
   "webpToJpgAboutA3": "El ancho, el alto y la orientación no cambian. Las zonas transparentes se rellenan con el color de fondo que elijas, blanco por defecto. Los metadatos no se copian, y el perfil de color puede cambiar.",
   "webpToJpgAboutQ4": "¿Cuáles son los límites?",
   "webpToJpgAboutA4": "Un WebP fijo cada vez, de hasta 25 MiB y 64 megapíxeles, sin ningún lado de más de 16.383 píxeles. Los WebP animados se rechazan en lugar de reducirse a un fotograma. Para convertir varias imágenes a la vez, usa el convertidor de imágenes.",
-  "webpToJpgGuide": "Cómo se comparan WebP y JPG, en nuestra guía de formatos de imagen",
+  "webpToJpgGuide": "Cómo convertir WebP a JPG en Windows, Mac y iPhone, y por qué las imágenes se guardan en WebP",
   "jpgToWebpName": "JPG a WebP",
   "jpgToWebpHeading": "Convertir JPG a WebP",
   "jpgToWebpSeoTitle": "Convertir JPG a WebP: imágenes más ligeras para la web",
