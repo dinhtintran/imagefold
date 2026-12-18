@@ -35,6 +35,7 @@ export function getConversions(locale: Locale = 'en'): readonly Conversion[] {
       source,
       target,
       name: text('Name'),
+      heading: text('Heading'),
       seoTitle: text('SeoTitle'),
       shortName: text('Name'),
       path: localePath(routes[id], locale),

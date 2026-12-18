@@ -1,0 +1,19 @@
+---
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+
+<aside class="not-prose border-accent/30 bg-accent-soft my-8 flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+  <div class="text-muted text-[0.95rem] leading-7">
+    <slot />
+  </div>
+  <a
+    href={href}
+    class="bg-ink text-surface hover:bg-accent inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-colors"
+  >
+    {label}
+  </a>
+</aside>

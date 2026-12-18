@@ -166,7 +166,7 @@ test('conversion pages are linked from the converter, link to each other and sta
     await expect(related.getByRole('link', { name, exact: true })).toBeVisible();
   await related.getByRole('link', { name: 'PNG to JPG', exact: true }).click();
   await expect(page).toHaveURL(/\/png-to-jpg\/$/);
-  await expect(page.locator('h1')).toHaveText('PNG to JPG');
+  await expect(page.locator('h1')).toHaveText('Convert PNG to JPG');
   const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
   await expect(breadcrumb.getByRole('link', { name: 'Convert image' })).toHaveAttribute(
     'href',
@@ -218,7 +218,7 @@ test('French conversion page is translated and its wrong-source link stays in Fr
   page,
 }) => {
   await page.goto('/fr/webp-to-jpg/');
-  await expect(page.locator('h1')).toHaveText('WebP en JPG');
+  await expect(page.locator('h1')).toHaveText('Convertir WebP en JPG');
   await expect(
     page.getByRole('button', { name: /^Sélectionner (une image|des images)$/ }),
   ).toBeEnabled();
