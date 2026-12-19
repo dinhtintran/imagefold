@@ -96,3 +96,10 @@ test('a damaged HEIC file reports a decode error instead of a fake result', asyn
   await expect(page.getByRole('alert')).toContainText('could not be decoded');
   await expect(page.getByRole('link', { name: /Download/ })).toHaveCount(0);
 });
+
+test('HEIC page names its steps after the search, in English and Spanish', async ({ page }) => {
+  await page.goto('/heic-to-jpg/');
+  await expect(page.locator('summary', { hasText: 'How to convert HEIC to JPG' })).toHaveCount(1);
+  await page.goto('/es/heic-to-jpg/');
+  await expect(page.locator('summary', { hasText: 'Cómo convertir HEIC a JPG' })).toHaveCount(1);
+});

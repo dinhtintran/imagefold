@@ -235,3 +235,16 @@ test('French conversion page is translated and its wrong-source link stays in Fr
     alert.getByRole('link', { name: 'Ouvrir le convertisseur d’images' }),
   ).toHaveAttribute('href', '/fr/convert-image/');
 });
+
+test('the image converter links to JPG to PNG under its heading, in each language', async ({
+  page,
+}) => {
+  await page.goto('/pt-br/convert-image/');
+  await expect(
+    page.locator('header').getByRole('link', { name: 'Converter JPG em PNG' }),
+  ).toHaveAttribute('href', '/pt-br/jpg-to-png/');
+  await page.goto('/convert-image/');
+  await expect(
+    page.locator('header').getByRole('link', { name: 'Convert JPG to PNG' }),
+  ).toHaveAttribute('href', '/jpg-to-png/');
+});
