@@ -47,6 +47,8 @@ export interface Tool {
   description: string;
   /** The three steps from choosing an image to saving the result. */
   steps: readonly ToolStep[];
+  /** Label of the steps disclosure when it should name the task people search for. */
+  stepsHeading?: string;
   plannedFeatures: readonly string[];
   /** Shown as the page's common questions and its FAQPage data. */
   faq?: readonly ToolQuestion[];
@@ -205,6 +207,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('fullResolutionDownloadInTheOriginalFormat'),
       ],
       faq: [
+        { question: t('faqRotateQ5'), answer: t('faqRotateA5') },
         { question: t('faqRotateQ1'), answer: t('faqRotateA1') },
         { question: t('faqRotateQ2'), answer: t('faqRotateA2') },
         { question: t('faqRotateQ3'), answer: t('faqRotateA3') },
@@ -283,6 +286,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       path: routes.heic,
       summary: t('heicSummary'),
       description: t('heicDescription'),
+      stepsHeading: t('heicStepsHeading'),
       steps: [
         { title: t('heicStepSelectTitle'), text: t('heicStepSelectText') },
         { title: t('pickAFormat'), text: t('heicStepFormatText') },

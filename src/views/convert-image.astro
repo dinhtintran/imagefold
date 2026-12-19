@@ -7,10 +7,19 @@ const guide = (await getPosts(locale)).find((post) => postSlug(post) === 'image-
 import { getPosts, postPath, postSlug } from '../lib/blog-posts';
 import ConverterWorkspace from '../components/tool/ConverterWorkspace';
 import { getTool } from '../config/tools';
+import { localePath, routes } from '../config/routes';
 import ToolLayout from '../layouts/ToolLayout.astro';
 ---
 
 <ToolLayout tool={getTool('convert', locale)}>
+  <p slot="intro">
+    <a
+      href={localePath(routes.jpgToPng, locale)}
+      class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+    >
+      {t('convertJpgToPngLink')}
+    </a>
+  </p>
   <ConverterWorkspace
     client:load
     locale={locale}

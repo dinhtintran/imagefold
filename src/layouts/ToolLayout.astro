@@ -141,6 +141,11 @@ const summaryClass =
           </h1>
         </div>
         <p class="text-muted mt-3 text-base leading-7">{tool.summary}</p>
+        {Astro.slots.has('intro') && (
+          <div class="mt-2 text-sm leading-6">
+            <slot name="intro" />
+          </div>
+        )}
       </header>
 
       <section aria-label={t('workspace')} class="mt-7">
@@ -194,7 +199,7 @@ const summaryClass =
       <div class="border-line mt-8 border-t">
         <details class="border-line border-b">
           <summary class={summaryClass}>
-            {hasWorkspace ? t('howToUse') : t('howItWillWork')}
+            {tool.stepsHeading ?? (hasWorkspace ? t('howToUse') : t('howItWillWork'))}
           </summary>
           <ol class="grid gap-6 pt-1 pb-8 sm:grid-cols-3">
             {tool.steps.map((step, index) => (

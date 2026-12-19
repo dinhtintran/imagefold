@@ -302,3 +302,8 @@ test('large image preview stays bounded while output keeps full dimensions', asy
     height: 5000,
   });
 });
+
+test('rotate page answers how to rotate a photo first, in Spanish too', async ({ page }) => {
+  await page.goto('/es/rotate-image/');
+  await expect(page.locator('#tool-faq ~ * summary').first()).toHaveText('¿Cómo girar una foto?');
+});
