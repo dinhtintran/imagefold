@@ -33,7 +33,7 @@ test('blog index lists the article with a real link, one H1 and its own metadata
   );
   // The index exists in every language: en, fr, es, pt-BR and x-default.
   await expect(page.locator('link[hreflang]')).toHaveCount(5);
-  const card = page.getByRole('link', { name: /Image file formats explained/ });
+  const card = page.getByRole('link', { name: /Image formats explained/ });
   await expect(card).toHaveAttribute('href', post);
   await expect(card.getByRole('img')).toBeVisible();
   expect((await jsonLd(page)).map((item) => item['@type'])).toContain('CollectionPage');
@@ -252,7 +252,7 @@ test('sitemap and llms.txt include the blog, dated from the article', async ({ r
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
   expect(sitemap).toContain(
     // The article's updatedAt date, which replaces its publishedAt date once set.
-    '<loc>https://imagefold.site/blog/image-file-formats/</loc><lastmod>2026-12-14T00:00:00.000Z</lastmod>',
+    '<loc>https://imagefold.site/blog/image-file-formats/</loc><lastmod>2026-12-20T00:00:00.000Z</lastmod>',
   );
   expect(sitemap).toContain('<loc>https://imagefold.site/blog/</loc>');
   const llms = await (await request.get('/llms.txt')).text();

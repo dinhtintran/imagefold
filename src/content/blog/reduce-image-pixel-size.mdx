@@ -3,6 +3,7 @@ title: 'How to reduce the pixel size of an image (and shrink the file)'
 seoTitle: 'How to Reduce Image Pixel Size (and Shrink the File)'
 description: 'Reduce the pixels of a photo by width, height or percentage, see how much smaller the file gets, and why resizing beats heavy compression. Measured.'
 publishedAt: 2026-11-23
+updatedAt: 2026-12-20
 cover: ../../assets/blog/reduce-pixels/cover.png
 coverAlt: 'Imagefold guide cover showing a 3072 pixel frame with a 1536 pixel frame inside it, titled How to reduce the pixel size of an image'
 relatedTools: [resize, compress, crop]
@@ -26,6 +27,10 @@ sources:
     url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images'
   - title: 'web.dev: Serve images with correct dimensions'
     url: 'https://web.dev/articles/serve-images-with-correct-dimensions'
+  - title: 'Apple Support: Crop, resize, or rotate an image in Preview on Mac'
+    url: 'https://support.apple.com/guide/preview/crop-resize-or-rotate-an-image-prvw2015/mac'
+  - title: 'Microsoft Q&A: How to resize a photo in Windows 10 (community answer, Paint steps)'
+    url: 'https://learn.microsoft.com/en-us/answers/questions/2755987/how-to-resize-photo-in-windows10'
   - title: 'sharp: resize API (the library used for the measurements)'
     url: 'https://sharp.pixelplumbing.com/api-resize'
   - title: 'Wikimedia Commons: Bruce McCandless II during EVA in 1984 (NASA, public domain)'
@@ -115,6 +120,12 @@ This works on Windows, Mac, Linux, Chromebooks and phones, with JPG, PNG and Web
 The photo never leaves your device: it is resized in your browser, and no file is uploaded to a server. The resized copy keeps the original's orientation but not its EXIF metadata, so the location and camera details stay behind.
 
 Resize opens JPG, PNG and WebP. An iPhone photo saved as HEIC needs one step first: [convert HEIC to JPG](/heic-to-jpg/), then resize the JPG.
+
+## How to reduce pixel size on iPhone, Windows and Mac
+
+- **iPhone:** open [Resize image](/resize-image/) in Safari, choose the photo and follow the steps above. If the photo is HEIC, [convert it to JPG](/heic-to-jpg/) first.
+- **Windows:** right-click the image and open it in Paint, then select **Resize**, choose **Pixels** or **Percentage**, and enter a smaller **Horizontal** or **Vertical** value with **Maintain aspect ratio** on. Select **OK** and save. These steps come from a [Microsoft Q&A community answer](https://learn.microsoft.com/en-us/answers/questions/2755987/how-to-resize-photo-in-windows10); Microsoft has no help page of its own for them.
+- **Mac:** open the image in Preview, click **Adjust Size** in the Markup toolbar (or choose **Tools › Adjust Size**), keep **Scale proportionally** selected, make sure **Resample image** is selected too (without it, only the print size changes, not the pixels), and enter a smaller width, height or percentage. These are [Apple’s steps](https://support.apple.com/guide/preview/crop-resize-or-rotate-an-image-prvw2015/mac); Preview shows the new file size at the bottom of the window.
 
 ## How much smaller does the file get?
 

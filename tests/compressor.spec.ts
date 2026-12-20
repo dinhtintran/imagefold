@@ -546,3 +546,10 @@ test('comparison divider follows pointer dragging, clamps at edges and supports 
     await context.close();
   }
 });
+
+test('Portuguese compressor answers how to compact an image first', async ({ page }) => {
+  await page.goto('/pt-br/compress-image/');
+  await expect(page.locator('#tool-faq ~ * summary').first()).toHaveText(
+    'Como compactar uma imagem?',
+  );
+});
