@@ -87,6 +87,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('compressBatchFeature'),
       ],
       faq: [
+        { question: t('faqCompressQ5'), answer: t('faqCompressA5') },
         { question: t('faqCompressQ1'), answer: t('faqCompressA1') },
         { question: t('faqCompressQ2'), answer: t('faqCompressA2') },
         { question: t('faqCompressQ3'), answer: t('faqCompressA3') },
@@ -98,6 +99,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       id: 'resize',
       category: 'optimize',
       name: t('resizeImage'),
+      heading: t('resizeHeading'),
       seoTitle: t('resizeImagesByPixelsOnline'),
       shortName: t('resize'),
       path: routes.resize,
@@ -128,6 +130,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       id: 'crop',
       category: 'edit',
       name: t('cropImage'),
+      heading: t('cropHeading'),
       seoTitle: t('cropImagesOnlineFreePrivate'),
       shortName: t('crop2'),
       path: routes.crop,
