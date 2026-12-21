@@ -123,6 +123,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         { question: t('faqResizeQ4'), answer: t('faqResizeA4') },
         { question: t('faqResizeQ5'), answer: t('faqResizeA5') },
         { question: t('faqResizeQ6'), answer: t('faqResizeA6') },
+        { question: t('faqResizeQ7'), answer: t('faqResizeA7') },
       ],
       isAvailable: true,
     },
@@ -318,6 +319,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       path: routes.svg,
       summary: t('svgSummary'),
       description: t('svgDescription'),
+      stepsHeading: t('svgStepsHeading'),
       steps: [
         { title: t('svgStepSelectTitle'), text: t('svgStepSelectText') },
         { title: t('svgStepSizeTitle'), text: t('svgStepSizeText') },
@@ -330,6 +332,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         t('previewBeforeDownload'),
       ],
       faq: [
+        { question: t('faqSvgQ4'), answer: t('faqSvgA4') },
         { question: t('faqSvgQ1'), answer: t('faqSvgA1') },
         { question: t('faqSvgQ2'), answer: t('faqSvgA2') },
         { question: t('faqSvgQ3'), answer: t('faqSvgA3') },
