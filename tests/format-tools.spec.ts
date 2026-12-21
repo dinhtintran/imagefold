@@ -267,3 +267,19 @@ test('converter pages link to the SVG and GIF tools, which are on Home and in th
   for (const url of ['/svg-to-png/', '/gif-to-jpg/', '/fr/svg-to-png/', '/fr/gif-to-jpg/'])
     expect(sitemap).toContain(`https://imagefold.site${url}`);
 });
+
+test('SVG page answers how to convert SVG to JPG first, in English and Portuguese', async ({
+  page,
+}) => {
+  await page.goto('/svg-to-png/');
+  await expect(page.locator('#tool-faq ~ * summary').first()).toHaveText(
+    'How do I convert SVG to JPG?',
+  );
+  await expect(
+    page.locator('summary', { hasText: 'How to convert SVG to PNG or JPG' }),
+  ).toHaveCount(1);
+  await page.goto('/pt-br/svg-to-png/');
+  await expect(page.locator('#tool-faq ~ * summary').first()).toHaveText(
+    'Como converter SVG para JPG?',
+  );
+});
