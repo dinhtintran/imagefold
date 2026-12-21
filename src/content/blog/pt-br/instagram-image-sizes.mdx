@@ -1,0 +1,113 @@
+---
+title: 'Tamanho de imagens do Instagram em 2026: post, story, Reels e foto de perfil (e como redimensionar)'
+seoTitle: 'Tamanho de post do Instagram 2026: medidas e formatos'
+description: 'Tamanho dos posts do Instagram em pixels e formatos: quadrado, 4:5, 3:4, paisagem, stories e Reels, e como recortar e redimensionar sua foto sem ficar borrada.'
+publishedAt: 2026-12-21
+cover: ../../../assets/blog/instagram-image-sizes/cover-pt-br.png
+coverAlt: 'Capa do guia do Imagefold mostrando uma foto redimensionada para 1080 × 1350 pixels, com as proporções do Instagram 1:1, 4:5, 3:4 e 9:16'
+relatedTools: [crop, resize, compress, heic]
+faq:
+  - question: 'Qual é o melhor tamanho de post para o Instagram?'
+    answer: 'Para a foto ocupar mais espaço no feed, use um post retrato com 1080 pixels de largura: 1080 × 1350 em 4:5, ou 1080 × 1440 em 3:4. Um post quadrado tem 1080 × 1080. O Instagram mostra as fotos do feed com até 1080 pixels de largura, então uma imagem mais larga não fica mais nítida.'
+  - question: '1080 × 1350 é 4:5 ou 3:4?'
+    answer: '1080 × 1350 é 4:5, porque 1080 ÷ 1350 = 0,8, igual a 4 ÷ 5. O tamanho 3:4 com a mesma largura é 1080 × 1440, um pouco mais alto.'
+  - question: 'Uso 3:4 ou 4:5 no Instagram?'
+    answer: 'Os dois funcionam no feed. O 3:4 é mais alto e, se as miniaturas do grid forem 3:4 como dizem a maioria dos guias, preenche essas miniaturas sem cortes. O 4:5 é aceito há mais tempo e em todo lugar onde um post retrato é aceito.'
+  - question: 'Como postar no Instagram sem cortar a foto?'
+    answer: 'Deixe a foto num formato que o Instagram aceite antes de postar: entre paisagem 1,91:1 e retrato 4:5, ou 3:4. Recorte você mesmo, para escolher o que sai, e depois redimensione para 1080 pixels de largura.'
+  - question: 'Por que minhas fotos ficam borradas no Instagram?'
+    answer: 'Geralmente porque a imagem foi redimensionada duas vezes: uma imagem pequena foi ampliada, ou uma muito grande foi reduzida e comprimida de novo no envio. Poste um JPG que já tenha 1080 pixels de largura, em sRGB e com qualidade alta.'
+  - question: 'Qual o tamanho da foto de perfil do Instagram?'
+    answer: 'O Instagram não publica um tamanho exato nas páginas de ajuda. Use uma imagem quadrada com o rosto ou o logo no centro, porque a foto aparece num círculo pequeno que corta os cantos.'
+sources:
+  - title: 'Central de Ajuda do Instagram: resolução das fotos que você compartilha no Instagram (em inglês)'
+    url: 'https://help.instagram.com/1631821640426723'
+  - title: 'Meta for Developers: API Graph do Instagram, IG User Media, especificações de imagens, stories e Reels (em inglês)'
+    url: 'https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media'
+  - title: 'Meta for Developers: requisitos de mídia dos anúncios do Instagram, formatos do feed e dos stories (em inglês)'
+    url: 'https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/reference/media-requirements'
+  - title: 'PetaPixel: Instagram troca as miniaturas quadradas do perfil por retângulos, janeiro de 2025 (em inglês)'
+    url: 'https://petapixel.com/2025/01/23/instagram-swaps-square-profile-grids-for-rectangles/'
+  - title: 'RouteNote: Instagram adiciona um novo formato de foto, 3:4, maio de 2025 (em inglês)'
+    url: 'https://routenote.com/blog/instagram-introduces-a-new-aspect-ratio-for-photos/'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+
+<ToolCta href="/pt-br/crop-image/" label="Recorte sua foto para o Instagram">
+  Grátis, no seu navegador. Suas fotos nunca são enviadas.
+</ToolCta>
+
+O Instagram aceita fotos de vários formatos, mas mostra todas com uma largura fixa de 1080 pixels. Se a sua foto tem outro formato, o Instagram corta; se ela é muito maior ou menor, o Instagram redimensiona, e é daí que vem a maioria dos posts borrados.
+
+Este guia reúne todos os tamanhos de imagem do Instagram numa tabela, explica o que muda com o grid de perfil mais alto e mostra como recortar e redimensionar sua foto para o Instagram não precisar mudar nada.
+
+## Tamanhos de imagem do Instagram num relance
+
+Todos os tamanhos têm 1080 pixels de largura, a largura que o Instagram mostra. A altura depende do formato, ou proporção.
+
+| Formato           | Proporção | Tamanho em pixels | Observações                                      |
+| ----------------- | --------- | ----------------- | ------------------------------------------------ |
+| Post quadrado     | 1:1       | 1080 × 1080       | O formato clássico do Instagram                  |
+| Post retrato      | 4:5       | 1080 × 1350       | O formato mais alto aceito por anos              |
+| Post retrato alto | 3:4       | 1080 × 1440       | Aceito desde 2025, preenche o grid do perfil     |
+| Post paisagem     | 1,91:1    | 1080 × 566        | O formato mais largo aceito                      |
+| Story             | 9:16      | 1080 × 1920       | Tela cheia no celular                            |
+| Reels e capas     | 9:16      | 1080 × 1920       | Outros formatos são cortados para o 9:16 do meio |
+| Foto de perfil    | 1:1       | Não publicado     | Aparece num círculo; deixe o assunto no centro   |
+
+De onde vêm esses números:
+
+- **Formatos do feed:** a documentação da Meta para desenvolvedores diz que as imagens do feed precisam ficar entre 4:5 e 1,91:1. O chefe do Instagram, Adam Mosseri, disse em maio de 2025 que fotos 3:4 agora aparecem exatamente como foram tiradas, segundo o [RouteNote](https://routenote.com/blog/instagram-introduces-a-new-aspect-ratio-for-photos/) (em inglês).
+- **Largura:** a [página de ajuda do Instagram sobre resolução](https://help.instagram.com/1631821640426723) (em inglês) diz que as fotos são enviadas com a melhor qualidade possível, até 1080 pixels.
+- **Stories e Reels:** a Meta [recomenda 9:16](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) (em inglês) para os dois, para evitar cortes ou espaço vazio, e usa a parte do meio em 9:16 de uma capa de Reels com outro formato.
+- **Alturas:** cada altura é a largura dividida pela proporção. Para 1,91:1 dá 565,4, então 566 é a menor altura inteira que fica dentro do limite.
+
+## O que muda com o grid de perfil mais alto
+
+Em janeiro de 2025, o Instagram trocou as miniaturas quadradas dos perfis por retângulos mais altos, segundo o [PetaPixel](https://petapixel.com/2025/01/23/instagram-swaps-square-profile-grids-for-rectangles/) (em inglês). O Instagram não publicou o formato exato de uma miniatura; a maioria dos guias fala em 3:4.
+
+Se for isso, um post 3:4 preenche a miniatura inteira, enquanto um post quadrado ou 4:5 é cortado nas laterais no grid. O post em si não muda: quem abre continua vendo a foto inteira. Se o seu grid importa, deixe o principal de cada foto longe das bordas esquerda e direita, ou poste em 3:4.
+
+## Como recortar e redimensionar uma foto para o Instagram
+
+Recorte primeiro, para escolher o que sai, e depois redimensione para 1080 pixels de largura. As duas etapas acontecem no seu navegador, e nada é enviado.
+
+1. Abra [Recortar imagem](/pt-br/crop-image/) e escolha sua foto. Se for uma foto HEIC do iPhone, [converta para JPG](/pt-br/heic-to-jpg/) antes.
+2. Para um post quadrado, escolha **1:1**. Para qualquer outro formato, escolha **Livre** e digite uma **Largura** e uma **Altura** na proporção certa:
+   - **4:5:** altura = largura × 1,25, por exemplo 2400 × 3000.
+   - **3:4:** altura = largura × 4 ÷ 3, por exemplo 2400 × 3200.
+   - **9:16 (story ou Reels):** altura = largura × 16 ÷ 9, por exemplo 1800 × 3200.
+3. Posicione o quadro sobre a parte que quer manter, recorte e clique em **Baixar imagem recortada**.
+4. Abra [Redimensionar imagem](/pt-br/resize-image/), escolha a foto recortada, selecione **Por pixels**, deixe **Travar proporção** ligado e digite **1080** como largura. A altura acompanha: 1350, 1440 ou 1920.
+5. Redimensione e baixe a imagem. Esse arquivo está pronto para postar.
+
+<Callout title="Já está no formato certo?" kind="tip">
+  Se a sua foto já é 3:4, por exemplo 3024 × 4032 pixels, pule o recorte e só redimensione para 1080
+  pixels de largura.
+</Callout>
+
+## Por que o Instagram borra ou corta sua foto
+
+O Instagram muda uma foto em três casos, e cada um custa um pouco de qualidade:
+
+- **O formato está fora da faixa aceita.** Uma foto mais alta que 3:4 ou mais larga que 1,91:1 precisa ser cortada, e é o Instagram que decide o que sai.
+- **A foto é pequena demais.** A documentação da Meta diz que imagens com menos de 320 pixels de largura são ampliadas para essa largura, e por isso ficam borradas.
+- **A foto é muito maior que 1080 pixels.** O Instagram reduz e comprime de novo, e detalhes finos como cabelo, texto e padrões podem borrar.
+
+A documentação da Meta também diz que imagens em outros espaços de cor são convertidas para sRGB, o que pode mudar um pouco as cores. Exportar em sRGB evita essa surpresa.
+
+## Como manter suas fotos nítidas no Instagram
+
+- **Use JPG.** A documentação da Meta indica JPEG como formato de imagem para posts e stories. Se a sua foto é PNG, WebP ou HEIC, [converta para JPG](/pt-br/convert-image/) antes.
+- **Poste com 1080 pixels de largura.** Um arquivo maior não ajuda, porque o Instagram reduz de qualquer jeito, e um menor é ampliado.
+- **Fique abaixo de 8 MB.** É o limite que a Meta indica para imagens publicadas pela API. Se um arquivo estiver pesado demais, [comprima](/pt-br/compress-image/) com qualidade alta em vez de diminuir mais.
+- **Deixe o texto longe das bordas** nos stories e nas capas de Reels, onde o app coloca os próprios botões e legendas.
+
+## Resumo
+
+- Todos os tamanhos de imagem do Instagram têm 1080 pixels de largura: 1080 × 1080 quadrado, 1080 × 1350 em 4:5, 1080 × 1440 em 3:4, 1080 × 566 paisagem e 1080 × 1920 para stories e Reels.
+- 1080 × 1350 é 4:5, não 3:4. O tamanho 3:4 é 1080 × 1440.
+- O grid do perfil agora usa miniaturas mais altas, então posts quadrados e 4:5 são cortados nas laterais nele.
+- Recorte primeiro no formato certo e depois redimensione para 1080 pixels de largura, para o Instagram não precisar cortar nem redimensionar sua foto por você.

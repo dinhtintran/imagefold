@@ -1,0 +1,113 @@
+---
+title: 'Instagram image sizes 2026: post, Story, Reels and profile photo (and how to resize yours)'
+seoTitle: 'Instagram Post Size 2026: Every Image Size and Ratio'
+description: 'Instagram post sizes in pixels and ratios for square, 4:5, 3:4, landscape, Stories and Reels, and how to crop and resize your own photo to fit without blur.'
+publishedAt: 2026-12-21
+cover: ../../assets/blog/instagram-image-sizes/cover.png
+coverAlt: 'Imagefold guide cover showing a photo resized to 1080 × 1350 pixels, with the Instagram ratios 1:1, 4:5, 3:4 and 9:16'
+relatedTools: [crop, resize, compress, heic]
+faq:
+  - question: 'What is the best Instagram post size?'
+    answer: 'For a photo that fills the most space in the feed, use a portrait post 1080 pixels wide: 1080 × 1350 for 4:5, or 1080 × 1440 for 3:4. A square post is 1080 × 1080. Instagram shows feed photos at up to 1080 pixels wide, so a wider image does not look sharper.'
+  - question: 'Is 1080 × 1350 a 4:5 or a 3:4 ratio?'
+    answer: '1080 × 1350 is 4:5, because 1080 ÷ 1350 = 0.8, the same as 4 ÷ 5. The 3:4 size at the same width is 1080 × 1440, which is a little taller.'
+  - question: 'Should I use 3:4 or 4:5 for Instagram?'
+    answer: 'Both work for feed posts. 3:4 is taller and, if the grid thumbnails are 3:4 as most guides report, fills them without trimming. 4:5 has been supported for longer and is still accepted everywhere a portrait post is.'
+  - question: 'How do I post on Instagram without cropping?'
+    answer: 'Make the photo one of the shapes Instagram accepts before you upload it: anything between 1.91:1 landscape and 4:5 portrait, or 3:4. Crop it to that shape yourself, so you choose what is cut, then resize it to 1080 pixels wide.'
+  - question: 'Why do my Instagram photos look blurry?'
+    answer: 'Usually because the image was resized twice: a small image was enlarged, or a very large one was scaled down and compressed again on upload. Upload a JPG that is already 1080 pixels wide, in the sRGB color space, at a high quality setting.'
+  - question: 'How big should an Instagram profile photo be?'
+    answer: 'Instagram does not publish an exact size on its help pages. Use a square image with your face or logo in the middle, because the photo is shown as a small circle that cuts off the corners.'
+sources:
+  - title: 'Instagram Help Center: Image resolution of photos you share on Instagram'
+    url: 'https://help.instagram.com/1631821640426723'
+  - title: 'Meta for Developers: Instagram Graph API, IG User Media (image, Story and Reels specifications)'
+    url: 'https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media'
+  - title: 'Meta for Developers: Instagram ads media requirements (feed and Stories aspect ratios)'
+    url: 'https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/reference/media-requirements'
+  - title: 'PetaPixel: Instagram swaps square profile grids for rectangles (January 2025)'
+    url: 'https://petapixel.com/2025/01/23/instagram-swaps-square-profile-grids-for-rectangles/'
+  - title: 'RouteNote: Instagram introduces a new aspect ratio for photos (3:4, May 2025)'
+    url: 'https://routenote.com/blog/instagram-introduces-a-new-aspect-ratio-for-photos/'
+---
+
+import Callout from '../../components/blog/Callout.astro';
+import ToolCta from '../../components/blog/ToolCta.astro';
+
+<ToolCta href="/crop-image/" label="Crop your photo for Instagram">
+  Free, in your browser. Your photos are never uploaded.
+</ToolCta>
+
+Instagram accepts photos in a range of shapes, but it shows them at a fixed width of 1080 pixels. If your photo is a different shape, Instagram crops it; if it is much larger or smaller, Instagram resizes it, and that is where most blurry posts come from.
+
+This guide gives every current Instagram image size in one table, explains what the taller profile grid changes, and shows how to crop and resize your own photo so Instagram has nothing left to change.
+
+## Instagram image sizes at a glance
+
+All sizes are 1080 pixels wide, the width Instagram shows. The height follows from the shape, or aspect ratio.
+
+| Format                 | Aspect ratio | Size in pixels | Notes                                               |
+| ---------------------- | ------------ | -------------- | --------------------------------------------------- |
+| Square post            | 1:1          | 1080 × 1080    | The classic Instagram shape                         |
+| Portrait post          | 4:5          | 1080 × 1350    | The tallest shape Instagram has supported for years |
+| Tall portrait post     | 3:4          | 1080 × 1440    | Supported since 2025, fills the profile grid        |
+| Landscape post         | 1.91:1       | 1080 × 566     | The widest shape Instagram accepts                  |
+| Story                  | 9:16         | 1080 × 1920    | Full screen on a phone                              |
+| Reels and Reels covers | 9:16         | 1080 × 1920    | Other shapes are cropped to the middle 9:16         |
+| Profile photo          | 1:1          | Not published  | Shown as a circle; keep the subject in the middle   |
+
+Where the numbers come from:
+
+- **Feed shapes:** Meta’s developer documentation says feed images must be between 4:5 and 1.91:1. Instagram’s head, Adam Mosseri, said in May 2025 that 3:4 photos now appear exactly as shot, as [RouteNote reported](https://routenote.com/blog/instagram-introduces-a-new-aspect-ratio-for-photos/).
+- **Width:** Instagram’s [help page on photo resolution](https://help.instagram.com/1631821640426723) says photos are uploaded at the best quality possible, up to 1080 pixels.
+- **Stories and Reels:** Meta [recommends 9:16](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) for both to avoid cropping or blank space, and uses the middle 9:16 part of a Reels cover that has another shape.
+- **Heights:** each height is the width divided by the ratio. For 1.91:1 that is 565.4, so 566 is the shortest whole-pixel height that stays inside the limit.
+
+## What the taller profile grid changes
+
+In January 2025 Instagram replaced the square thumbnails on profile pages with taller rectangles, as [PetaPixel reported](https://petapixel.com/2025/01/23/instagram-swaps-square-profile-grids-for-rectangles/). Instagram has not published the exact shape of a grid thumbnail; most guides describe it as 3:4.
+
+If that is right, a 3:4 post fills its thumbnail completely, while a square or 4:5 post is trimmed at the sides in the grid. The post itself is not changed: people who open it still see the whole photo. So when your profile grid matters, keep the important part of each photo away from the left and right edges, or post in 3:4.
+
+## How to crop and resize a photo for Instagram
+
+Crop first, so you choose what is cut, then resize to 1080 pixels wide. Both steps run in your browser, and nothing is uploaded.
+
+1. Open [Crop image](/crop-image/) and choose your photo. If it is an iPhone HEIC photo, [convert it to JPG](/heic-to-jpg/) first.
+2. For a square post, pick **1:1**. For any other shape, pick **Free** and type a **Width** and **Height** in the right proportion:
+   - **4:5:** height = width × 1.25, for example 2400 × 3000.
+   - **3:4:** height = width × 4 ÷ 3, for example 2400 × 3200.
+   - **9:16 (Story or Reels):** height = width × 16 ÷ 9, for example 1800 × 3200.
+3. Drag the frame over the part you want to keep, then select **Crop image** and **Download cropped image**.
+4. Open [Resize image](/resize-image/), choose the cropped photo, pick **By pixels**, keep **Lock aspect ratio** on and type **1080** as the width. The height follows: 1350, 1440 or 1920.
+5. Select **Resize image** and **Download resized image**. That file is ready to post.
+
+<Callout title="Already the right shape?" kind="tip">
+  If your photo is already 3:4, for example 3024 × 4032 pixels, skip the crop and only resize it to
+  1080 pixels wide.
+</Callout>
+
+## Why Instagram blurs or crops your photo
+
+Instagram changes a photo in three cases, and each one costs some quality:
+
+- **The shape is outside the allowed range.** A photo taller than 3:4 or wider than 1.91:1 has to be cropped to fit, and Instagram decides what goes.
+- **The photo is too small.** Meta’s documentation says images narrower than 320 pixels are scaled up to that width, so they look soft.
+- **The photo is much larger than 1080 pixels.** Instagram scales it down and compresses it again, and detail such as hair, text and fine patterns can smear.
+
+Meta’s documentation also says images in other color spaces are converted to sRGB, which can shift colors slightly. Exporting in sRGB avoids that surprise.
+
+## Keep your photos sharp on Instagram
+
+- **Use JPG.** Meta’s documentation lists JPEG as the image format for feed posts and Stories. If your photo is a PNG, WebP or HEIC, [convert it to JPG](/convert-image/) first.
+- **Upload 1080 pixels wide.** Larger files gain nothing, because Instagram scales them down anyway, and smaller ones are enlarged.
+- **Stay under 8 MB.** That is the limit Meta documents for images published through its API. If a file is too big, [compress it](/compress-image/) at a high quality setting rather than shrinking it further.
+- **Keep text away from the edges** of Stories and Reels covers, where the app places its own buttons and captions.
+
+## Key takeaways
+
+- Every Instagram image size is 1080 pixels wide: 1080 × 1080 square, 1080 × 1350 for 4:5, 1080 × 1440 for 3:4, 1080 × 566 landscape, and 1080 × 1920 for Stories and Reels.
+- 1080 × 1350 is 4:5, not 3:4. The 3:4 size is 1080 × 1440.
+- The profile grid now uses taller thumbnails, so square and 4:5 posts are trimmed at the sides there.
+- Crop to the shape first, then resize to 1080 pixels wide, so Instagram does not crop or rescale your photo for you.

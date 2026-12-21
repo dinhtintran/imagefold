@@ -230,9 +230,9 @@ test('Blog is linked from the header, footer and Home in every language', async 
   ).toHaveAttribute('href', '/blog/');
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
-  await expect(latest.getByRole('link', { name: /How to convert WebP to JPG/ })).toHaveAttribute(
+  await expect(latest.getByRole('link', { name: /Instagram image sizes 2026/ })).toHaveAttribute(
     'href',
-    '/blog/webp-to-jpg/',
+    '/blog/instagram-image-sizes/',
   );
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
@@ -244,8 +244,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   await expect(
     page
       .getByRole('region', { name: 'Dernier guide' })
-      .getByRole('link', { name: /Convertir un WebP en JPG/ }),
-  ).toHaveAttribute('href', '/fr/blog/webp-to-jpg/');
+      .getByRole('link', { name: /Taille des images Instagram en 2026/ }),
+  ).toHaveAttribute('href', '/fr/blog/instagram-image-sizes/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -335,6 +335,44 @@ test('WebP guide: measured sizes, official sources, working tool links and its s
   // The tool page links back to the article.
   await page.goto('/webp-to-jpg/');
   await expect(page.locator(`a[href="${webpPost}"]`)).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test('Instagram guide: sizes from the ratios, Meta sources, working tool links and its schema', async ({
+  page,
+  request,
+}) => {
+  const post = '/blog/instagram-image-sizes/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(post);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  const text = await page.locator('article').innerText();
+  // Each height is 1080 divided by the ratio, rounded up so the shape stays inside the limit.
+  for (const [ratio, height] of [
+    [1, 1080],
+    [4 / 5, 1350],
+    [3 / 4, 1440],
+    [1.91, 566],
+    [9 / 16, 1920],
+  ] as const) {
+    expect(Math.ceil(1080 / ratio - 1e-9)).toBe(height);
+    expect(text).toContain(`1080 × ${height}`);
+  }
+  const sources = await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(sources).toEqual(
+    expect.arrayContaining([
+      'https://help.instagram.com/1631821640426723',
+      'https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media',
+    ]),
+  );
+  for (const href of ['/crop-image/', '/resize-image/', '/compress-image/', '/heic-to-jpg/'])
+    expect((await request.get(href)).status(), href).toBe(200);
+  const graph = (await jsonLd(page)).map((item) => item['@type']);
+  expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
   expect(errors).toEqual([]);
 });
 
@@ -447,6 +485,8 @@ const articleSizes = {
     metadataMeasurements.clean.bytes,
     metadataMeasurements.resaved.bytes,
   ],
+  // Its sizes are pixel dimensions from Instagram's ratios, not measured file sizes.
+  'instagram-image-sizes': [],
   'webp-to-jpg': [
     webpMeasurements.photo.webp.bytes,
     webpMeasurements.photo.jpeg90.bytes,
@@ -464,7 +504,7 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     await page.goto(`/${code}/blog/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     // One card per article, linking to the translation.
-    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(5);
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(6);
 
     for (const [slug, sizes] of Object.entries(articleSizes)) {
       const path = `/${code}/blog/${slug}/`;

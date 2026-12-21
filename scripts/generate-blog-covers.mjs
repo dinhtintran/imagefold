@@ -23,6 +23,28 @@ const pixelWidth = (await json('src/assets/blog/reduce-pixels/measurements.json'
 
 /** Cover text per article and language. Titles shrink to fit three lines. */
 const covers = {
+  'instagram-image-sizes': {
+    en: [
+      'SIZE GUIDE 2026',
+      'Instagram image sizes',
+      'Every post, Story and Reels size in pixels, and how to crop and resize your photo to fit.',
+    ],
+    fr: [
+      'GUIDE DES TAILLES 2026',
+      'Taille des images Instagram',
+      'Toutes les tailles de posts, stories et Reels en pixels, et comment recadrer votre photo.',
+    ],
+    es: [
+      'GUÍA DE TAMAÑOS 2026',
+      'Tamaño de imágenes de Instagram',
+      'Todos los tamaños de posts, historias y Reels en píxeles, y cómo recortar tu foto.',
+    ],
+    'pt-br': [
+      'GUIA DE TAMANHOS 2026',
+      'Tamanho de imagens do Instagram',
+      'Todos os tamanhos de posts, stories e Reels em pixels, e como recortar sua foto.',
+    ],
+  },
   'webp-to-jpg': {
     en: [
       'STEP-BY-STEP GUIDE',
@@ -137,6 +159,18 @@ const covers = {
 
 /** The picture on the right of each cover; the text column is the same for all three. */
 const art = {
+  'instagram-image-sizes': {
+    columns: '1.2fr 1fr',
+    css: `p { max-width: 540px; }
+      .flow { position: relative; display: grid; gap: 18px; justify-items: center; }
+      .file { width: 250px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 34px Jakarta; letter-spacing: -1px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .file.to { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }
+      .arrow { font: 700 44px Jakarta; color: #1f4fe0; line-height: 1; }
+      .platforms { display: flex; gap: 10px; margin-top: 6px; }
+      .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
+    html: `<div class="flow"><div class="file">Photo</div><div class="arrow">↓</div><div class="file to">1080 × 1350</div>
+      <div class="platforms"><span>1:1</span><span>4:5</span><span>3:4</span><span>9:16</span></div></div>`,
+  },
   'webp-to-jpg': {
     columns: '1.2fr 1fr',
     css: `p { max-width: 540px; }

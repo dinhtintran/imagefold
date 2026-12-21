@@ -1,0 +1,113 @@
+---
+title: 'Taille des images Instagram en 2026 : post, story, Reels et photo de profil (et comment redimensionner)'
+seoTitle: 'Taille post Instagram 2026 : formats et dimensions'
+description: 'Taille des posts Instagram en pixels et formats : carré, 4:5, 3:4, paysage, stories et Reels, et comment recadrer et redimensionner votre photo sans flou.'
+publishedAt: 2026-12-21
+cover: ../../../assets/blog/instagram-image-sizes/cover-fr.png
+coverAlt: 'Couverture du guide Imagefold montrant une photo redimensionnée en 1080 × 1350 pixels, avec les formats Instagram 1:1, 4:5, 3:4 et 9:16'
+relatedTools: [crop, resize, compress, heic]
+faq:
+  - question: 'Quelle est la meilleure taille de post Instagram ?'
+    answer: 'Pour une photo qui occupe le plus de place dans le fil, utilisez un post portrait de 1080 pixels de large : 1080 × 1350 en 4:5, ou 1080 × 1440 en 3:4. Un post carré mesure 1080 × 1080. Instagram affiche les photos du fil jusqu’à 1080 pixels de large : une image plus large ne sera pas plus nette.'
+  - question: '1080 × 1350, c’est du 4:5 ou du 3:4 ?'
+    answer: '1080 × 1350 est du 4:5, car 1080 ÷ 1350 = 0,8, comme 4 ÷ 5. Le format 3:4 à la même largeur fait 1080 × 1440, un peu plus haut.'
+  - question: 'Faut-il choisir 3:4 ou 4:5 pour Instagram ?'
+    answer: 'Les deux fonctionnent dans le fil. Le 3:4 est plus haut et, si les vignettes de la grille sont en 3:4 comme l’indiquent la plupart des guides, il les remplit sans être rogné. Le 4:5 est accepté depuis plus longtemps et partout où un post portrait l’est.'
+  - question: 'Comment publier sur Instagram sans recadrage ?'
+    answer: 'Donnez à la photo une forme acceptée par Instagram avant de la publier : entre le paysage 1,91:1 et le portrait 4:5, ou 3:4. Recadrez-la vous-même pour choisir ce qui est coupé, puis redimensionnez-la à 1080 pixels de large.'
+  - question: 'Pourquoi mes photos sont-elles floues sur Instagram ?'
+    answer: 'En général parce que l’image a été redimensionnée deux fois : une petite image a été agrandie, ou une très grande a été réduite et compressée à nouveau à l’envoi. Publiez un JPG qui fait déjà 1080 pixels de large, en sRGB, avec une qualité élevée.'
+  - question: 'Quelle taille pour une photo de profil Instagram ?'
+    answer: 'Instagram ne publie pas de taille exacte dans ses pages d’aide. Utilisez une image carrée avec votre visage ou votre logo au centre, car la photo s’affiche dans un petit cercle qui coupe les coins.'
+sources:
+  - title: 'Pages d’aide Instagram : résolution des photos que vous partagez sur Instagram (en anglais)'
+    url: 'https://help.instagram.com/1631821640426723'
+  - title: 'Meta for Developers : API Graph Instagram, IG User Media, caractéristiques des images, stories et Reels (en anglais)'
+    url: 'https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media'
+  - title: 'Meta for Developers : exigences des médias publicitaires Instagram, formats du fil et des stories (en anglais)'
+    url: 'https://developers.facebook.com/documentation/ads-commerce/instagram/ads-api/reference/media-requirements'
+  - title: 'PetaPixel : Instagram remplace les vignettes carrées du profil par des rectangles, janvier 2025 (en anglais)'
+    url: 'https://petapixel.com/2025/01/23/instagram-swaps-square-profile-grids-for-rectangles/'
+  - title: 'RouteNote : Instagram ajoute un nouveau format de photo, 3:4, mai 2025 (en anglais)'
+    url: 'https://routenote.com/blog/instagram-introduces-a-new-aspect-ratio-for-photos/'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+
+<ToolCta href="/fr/crop-image/" label="Recadrer votre photo pour Instagram">
+  Gratuit, dans votre navigateur. Vos photos ne sont jamais envoyées en ligne.
+</ToolCta>
+
+Instagram accepte des photos de plusieurs formes, mais il les affiche à une largeur fixe de 1080 pixels. Si votre photo a une autre forme, Instagram la recadre ; si elle est beaucoup plus grande ou plus petite, Instagram la redimensionne, et c’est de là que viennent la plupart des posts flous.
+
+Ce guide réunit toutes les tailles d’image Instagram actuelles dans un tableau, explique ce que change la grille de profil plus haute et montre comment recadrer et redimensionner votre photo pour qu’Instagram n’ait plus rien à modifier.
+
+## Les tailles d’image Instagram en un coup d’œil
+
+Toutes les tailles font 1080 pixels de large, la largeur qu’affiche Instagram. La hauteur dépend de la forme, ou format.
+
+| Format               | Rapport | Taille en pixels | Remarques                                            |
+| -------------------- | ------- | ---------------- | ---------------------------------------------------- |
+| Post carré           | 1:1     | 1080 × 1080      | La forme classique d’Instagram                       |
+| Post portrait        | 4:5     | 1080 × 1350      | Le format le plus haut accepté depuis des années     |
+| Post portrait haut   | 3:4     | 1080 × 1440      | Accepté depuis 2025, remplit la grille du profil     |
+| Post paysage         | 1,91:1  | 1080 × 566       | Le format le plus large accepté                      |
+| Story                | 9:16    | 1080 × 1920      | Plein écran sur un téléphone                         |
+| Reels et couvertures | 9:16    | 1080 × 1920      | Les autres formes sont recadrées sur le 9:16 central |
+| Photo de profil      | 1:1     | Non publiée      | Affichée dans un cercle ; gardez le sujet au centre  |
+
+D’où viennent ces chiffres :
+
+- **Formats du fil :** la documentation de Meta pour les développeurs indique que les images du fil doivent être comprises entre 4:5 et 1,91:1. Le patron d’Instagram, Adam Mosseri, a annoncé en mai 2025 que les photos en 3:4 s’affichent désormais telles quelles, d’après [RouteNote](https://routenote.com/blog/instagram-introduces-a-new-aspect-ratio-for-photos/) (en anglais).
+- **Largeur :** la [page d’aide d’Instagram sur la résolution](https://help.instagram.com/1631821640426723) (en anglais) indique que les photos sont envoyées avec la meilleure qualité possible, jusqu’à 1080 pixels.
+- **Stories et Reels :** Meta [recommande le 9:16](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) (en anglais) pour éviter le recadrage ou les bandes vides, et garde la partie centrale en 9:16 d’une couverture de Reels d’une autre forme.
+- **Hauteurs :** chaque hauteur est la largeur divisée par le rapport. Pour 1,91:1, cela donne 565,4 : 566 est donc la plus petite hauteur entière qui reste dans la limite.
+
+## Ce que change la grille de profil plus haute
+
+En janvier 2025, Instagram a remplacé les vignettes carrées des profils par des rectangles plus hauts, d’après [PetaPixel](https://petapixel.com/2025/01/23/instagram-swaps-square-profile-grids-for-rectangles/) (en anglais). Instagram n’a pas publié la forme exacte d’une vignette ; la plupart des guides parlent de 3:4.
+
+Si c’est le cas, un post en 3:4 remplit entièrement sa vignette, alors qu’un post carré ou en 4:5 est rogné sur les côtés dans la grille. Le post lui-même ne change pas : ceux qui l’ouvrent voient toujours la photo entière. Si votre grille compte, gardez l’essentiel de chaque photo loin des bords gauche et droit, ou publiez en 3:4.
+
+## Comment recadrer et redimensionner une photo pour Instagram
+
+Recadrez d’abord, pour choisir ce qui est coupé, puis redimensionnez à 1080 pixels de large. Les deux étapes se font dans votre navigateur, et rien n’est envoyé en ligne.
+
+1. Ouvrez [Recadrer une image](/fr/crop-image/) et choisissez votre photo. Si c’est une photo HEIC d’iPhone, [convertissez-la d’abord en JPG](/fr/heic-to-jpg/).
+2. Pour un post carré, choisissez **1:1**. Pour toute autre forme, choisissez **Libre** et saisissez une **Largeur** et une **Hauteur** dans la bonne proportion :
+   - **4:5 :** hauteur = largeur × 1,25, par exemple 2400 × 3000.
+   - **3:4 :** hauteur = largeur × 4 ÷ 3, par exemple 2400 × 3200.
+   - **9:16 (story ou Reels) :** hauteur = largeur × 16 ÷ 9, par exemple 1800 × 3200.
+3. Placez le cadre sur la partie à garder, puis choisissez **Recadrer une image** et **Télécharger l’image recadrée**.
+4. Ouvrez [Redimensionner une image](/fr/resize-image/), choisissez la photo recadrée, sélectionnez **En pixels**, laissez **Conserver les proportions** activé et saisissez **1080** comme largeur. La hauteur suit : 1350, 1440 ou 1920.
+5. Lancez le redimensionnement et téléchargez l’image. Ce fichier est prêt à être publié.
+
+<Callout title="Déjà au bon format ?" kind="tip">
+  Si votre photo est déjà en 3:4, par exemple 3024 × 4032 pixels, passez le recadrage et
+  redimensionnez-la seulement à 1080 pixels de large.
+</Callout>
+
+## Pourquoi Instagram rend vos photos floues ou les recadre
+
+Instagram modifie une photo dans trois cas, et chacun coûte un peu de qualité :
+
+- **La forme sort de la plage acceptée.** Une photo plus haute que 3:4 ou plus large que 1,91:1 doit être recadrée, et c’est Instagram qui choisit ce qui disparaît.
+- **La photo est trop petite.** La documentation de Meta indique que les images de moins de 320 pixels de large sont agrandies à cette largeur, ce qui les rend floues.
+- **La photo est bien plus grande que 1080 pixels.** Instagram la réduit et la compresse à nouveau, et les détails fins comme les cheveux, le texte ou les motifs peuvent baver.
+
+La documentation de Meta précise aussi que les images dans un autre espace colorimétrique sont converties en sRGB, ce qui peut légèrement décaler les couleurs. Exporter en sRGB évite cette surprise.
+
+## Garder des photos nettes sur Instagram
+
+- **Utilisez le JPG.** La documentation de Meta indique le JPEG comme format d’image pour les posts et les stories. Si votre photo est en PNG, WebP ou HEIC, [convertissez-la d’abord en JPG](/fr/convert-image/).
+- **Publiez en 1080 pixels de large.** Un fichier plus grand n’apporte rien, car Instagram le réduit de toute façon, et un plus petit est agrandi.
+- **Restez sous 8 Mio.** C’est la limite que Meta indique pour les images publiées via son API. Si un fichier est trop lourd, [compressez-le](/fr/compress-image/) avec une qualité élevée plutôt que de le réduire davantage.
+- **Éloignez le texte des bords** des stories et des couvertures de Reels, là où l’application place ses propres boutons et légendes.
+
+## À retenir
+
+- Toutes les tailles d’image Instagram font 1080 pixels de large : 1080 × 1080 en carré, 1080 × 1350 en 4:5, 1080 × 1440 en 3:4, 1080 × 566 en paysage, et 1080 × 1920 pour les stories et les Reels.
+- 1080 × 1350 est du 4:5, pas du 3:4. La taille 3:4 est 1080 × 1440.
+- La grille du profil utilise désormais des vignettes plus hautes : les posts carrés et 4:5 y sont rognés sur les côtés.
+- Recadrez d’abord à la bonne forme, puis redimensionnez à 1080 pixels de large, pour qu’Instagram n’ait pas à recadrer ou redimensionner votre photo à votre place.
