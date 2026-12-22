@@ -103,3 +103,11 @@ test('HEIC page names its steps after the search, in English and Spanish', async
   await page.goto('/es/heic-to-jpg/');
   await expect(page.locator('summary', { hasText: 'Cómo convertir HEIC a JPG' })).toHaveCount(1);
 });
+
+test('tool steps are a real H2 with an H3 for each step', async ({ page }) => {
+  await page.goto('/heic-to-jpg/');
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'How to convert HEIC to JPG' }),
+  ).toHaveCount(1);
+  await expect(page.locator('details ol h3')).toHaveCount(3);
+});

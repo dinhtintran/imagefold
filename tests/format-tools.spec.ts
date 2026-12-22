@@ -283,3 +283,10 @@ test('SVG page answers how to convert SVG to JPG first, in English and Portugues
     'Como converter SVG para JPG?',
   );
 });
+
+test('French SVG page answers how to convert SVG to PNG', async ({ page }) => {
+  await page.goto('/fr/svg-to-png/');
+  await expect(page.locator('#tool-faq ~ * summary').nth(1)).toHaveText(
+    'Comment convertir un SVG en PNG ?',
+  );
+});
