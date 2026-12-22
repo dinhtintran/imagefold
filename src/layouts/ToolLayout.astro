@@ -199,13 +199,15 @@ const summaryClass =
       <div class="border-line mt-8 border-t">
         <details class="border-line border-b">
           <summary class={summaryClass}>
-            {tool.stepsHeading ?? (hasWorkspace ? t('howToUse') : t('howItWillWork'))}
+            <h2 class="inline">
+              {tool.stepsHeading ?? (hasWorkspace ? t('howToUse') : t('howItWillWork'))}
+            </h2>
           </summary>
           <ol class="grid gap-6 pt-1 pb-8 sm:grid-cols-3">
             {tool.steps.map((step, index) => (
               <li class="border-line border-l pl-4">
                 <p class="text-muted font-mono text-xs">0{index + 1}</p>
-                <h2 class="mt-2 text-sm font-semibold">{step.title}</h2>
+                <h3 class="mt-2 text-sm font-semibold">{step.title}</h3>
                 <p class="text-muted mt-1 text-sm leading-6">{step.text}</p>
               </li>
             ))}

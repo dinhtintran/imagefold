@@ -532,3 +532,15 @@ test('on a phone, touch drags move and resize the crop and survive a toolbar res
   expect(Number(await field('Width').inputValue())).toBe(resized);
   await context.close();
 });
+
+test('crop and resize pages link to the Instagram size guide in their language', async ({
+  page,
+}) => {
+  for (const [path, guide] of [
+    ['/crop-image/', '/blog/instagram-image-sizes/'],
+    ['/pt-br/resize-image/', '/pt-br/blog/instagram-image-sizes/'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`a[href="${guide}"]`)).toHaveCount(1);
+  }
+});

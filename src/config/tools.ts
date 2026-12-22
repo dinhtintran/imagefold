@@ -333,6 +333,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       ],
       faq: [
         { question: t('faqSvgQ4'), answer: t('faqSvgA4') },
+        { question: t('faqSvgQ5'), answer: t('faqSvgA5') },
         { question: t('faqSvgQ1'), answer: t('faqSvgA1') },
         { question: t('faqSvgQ2'), answer: t('faqSvgA2') },
         { question: t('faqSvgQ3'), answer: t('faqSvgA3') },
