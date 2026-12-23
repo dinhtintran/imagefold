@@ -23,6 +23,28 @@ const pixelWidth = (await json('src/assets/blog/reduce-pixels/measurements.json'
 
 /** Cover text per article and language. Titles shrink to fit three lines. */
 const covers = {
+  'flip-image': {
+    en: [
+      'STEP-BY-STEP GUIDE',
+      'How to flip or mirror a photo',
+      'Where the flip button is on iPhone, Android, Windows and Mac, and why selfies look reversed.',
+    ],
+    fr: [
+      'GUIDE PAS À PAS',
+      'Retourner une photo en miroir',
+      'Où se trouve le bouton sur iPhone, Android, Windows et Mac, et pourquoi les selfies sont inversés.',
+    ],
+    es: [
+      'GUÍA PASO A PASO',
+      'Cómo voltear una foto en espejo',
+      'Dónde está el botón en iPhone, Android, Windows y Mac, y por qué los selfies salen invertidos.',
+    ],
+    'pt-br': [
+      'GUIA PASSO A PASSO',
+      'Como espelhar uma foto',
+      'Onde fica o botão no iPhone, Android, Windows e Mac, e por que as selfies saem invertidas.',
+    ],
+  },
   'instagram-image-sizes': {
     en: [
       'SIZE GUIDE 2026',
@@ -159,6 +181,18 @@ const covers = {
 
 /** The picture on the right of each cover; the text column is the same for all three. */
 const art = {
+  'flip-image': {
+    columns: '1.2fr 1fr',
+    css: `p { max-width: 540px; }
+      .flow { position: relative; display: grid; gap: 18px; justify-items: center; }
+      .file { width: 250px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 40px Jakarta; letter-spacing: -1px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .file.to { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }
+      .arrow { font: 700 44px Jakarta; color: #1f4fe0; line-height: 1; }
+      .platforms { display: flex; gap: 10px; margin-top: 6px; }
+      .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
+    html: `<div class="flow"><div class="file">Photo</div><div class="arrow">↓</div><div class="file to">Mirrored</div>
+      <div class="platforms"><span>iPhone</span><span>Android</span><span>Windows</span><span>Mac</span></div></div>`,
+  },
   'instagram-image-sizes': {
     columns: '1.2fr 1fr',
     css: `p { max-width: 540px; }

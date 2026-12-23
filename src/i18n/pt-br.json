@@ -1365,5 +1365,6 @@
   "faqResizeQ7": "Posso redimensionar para um tamanho comum como 128 × 128 ou 1200 × 1200?",
   "faqResizeA7": "Sim. Escolha Por pixels e digite a largura e a altura, por exemplo 128 × 128 para um ícone pequeno ou 1200 × 1200 para uma imagem quadrada grande. Se a imagem não for quadrada, recorte primeiro em 1:1 para não distorcer e depois redimensione.",
   "squareSizesHeading": "Tamanhos comuns de imagem quadrada",
-  "squareSizesText": "Imagens quadradas costumam ter 128×128 px para ícones e avatares pequenos, 600×600 px para fotos de perfil e de produto, e 1200×1200 px para fotos de produto grandes. Se a imagem não for quadrada, recorte em 1:1 antes para não distorcer e depois digite a largura aqui com a trava de proporção ativada."
+  "squareSizesText": "Imagens quadradas costumam ter 128×128 px para ícones e avatares pequenos, 600×600 px para fotos de perfil e de produto, e 1200×1200 px para fotos de produto grandes. Se a imagem não for quadrada, recorte em 1:1 antes para não distorcer e depois digite a largura aqui com a trava de proporção ativada.",
+  "flipGuideIntro": "Prefere espelhar a foto no celular ou no computador?"
 }
