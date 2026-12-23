@@ -1365,5 +1365,6 @@
   "faqResizeQ7": "Can I resize to a common size like 128 × 128 or 1200 × 1200?",
   "faqResizeA7": "Yes. Choose By pixels and type the width and height, for example 128 × 128 for a small icon or 1200 × 1200 for a large square image. If your image is not square, crop it to 1:1 first so it is not stretched, then resize it.",
   "squareSizesHeading": "Common square image sizes",
-  "squareSizesText": "Square images are often 128×128 px for icons and small avatars, 600×600 px for profile pictures and product photos, and 1200×1200 px for large product images. If your image is not square, crop it to 1:1 first so it is not stretched, then type the width here with the lock on."
+  "squareSizesText": "Square images are often 128×128 px for icons and small avatars, 600×600 px for profile pictures and product photos, and 1200×1200 px for large product images. If your image is not square, crop it to 1:1 first so it is not stretched, then type the width here with the lock on.",
+  "flipGuideIntro": "Want to flip a photo on your phone or computer instead?"
 }

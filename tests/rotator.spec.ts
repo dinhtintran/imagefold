@@ -312,3 +312,13 @@ test('Portuguese rotate page leads with mirroring an image', async ({ page }) =>
   await page.goto('/pt-br/rotate-image/');
   await expect(page.locator('h1')).toHaveText('Espelhar, girar e inverter imagem online');
 });
+
+test('the rotate page links to the flip guide in its language', async ({ page }) => {
+  for (const [path, guide] of [
+    ['/rotate-image/', '/blog/flip-or-mirror-a-photo/'],
+    ['/es/rotate-image/', '/es/blog/flip-or-mirror-a-photo/'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`a[href="${guide}"]`)).toHaveCount(1);
+  }
+});

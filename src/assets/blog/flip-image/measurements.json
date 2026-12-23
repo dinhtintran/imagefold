@@ -1,0 +1,24 @@
+{
+  "generator": {
+    "sharp": "0.35.5",
+    "libvips": "8.18.7"
+  },
+  "photo": {
+    "source": "NASA photograph of Bruce McCandless II, 1984, public domain",
+    "width": 960,
+    "height": 960,
+    "originalBytes": 161394,
+    "flippedJpg": {
+      "bytes": 172565,
+      "setting": "quality 90",
+      "psnrToExactFlip": 45.6
+    },
+    "flippedBackJpg": {
+      "bytes": 172169,
+      "setting": "quality 90, saved twice",
+      "psnrToOriginal": 45
+    },
+    "pngFlippedBackIdentical": true,
+    "bothFlipsEqualHalfTurn": true
+  }
+}

@@ -4,6 +4,7 @@ import heicMeasurements from '../src/assets/blog/heic-to-jpg/measurements.json' 
 import pixelMeasurements from '../src/assets/blog/reduce-pixels/measurements.json' with { type: 'json' };
 import metadataMeasurements from '../src/assets/blog/remove-metadata/measurements.json' with { type: 'json' };
 import webpMeasurements from '../src/assets/blog/webp-to-jpg/measurements.json' with { type: 'json' };
+import flipMeasurements from '../src/assets/blog/flip-image/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -230,9 +231,9 @@ test('Blog is linked from the header, footer and Home in every language', async 
   ).toHaveAttribute('href', '/blog/');
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
-  await expect(latest.getByRole('link', { name: /Instagram image sizes 2026/ })).toHaveAttribute(
+  await expect(latest.getByRole('link', { name: /How to flip or mirror a photo/ })).toHaveAttribute(
     'href',
-    '/blog/instagram-image-sizes/',
+    '/blog/flip-or-mirror-a-photo/',
   );
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
@@ -244,8 +245,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   await expect(
     page
       .getByRole('region', { name: 'Dernier guide' })
-      .getByRole('link', { name: /Taille des images Instagram en 2026/ }),
-  ).toHaveAttribute('href', '/fr/blog/instagram-image-sizes/');
+      .getByRole('link', { name: /Retourner une photo en miroir/ }),
+  ).toHaveAttribute('href', '/fr/blog/flip-or-mirror-a-photo/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -376,6 +377,42 @@ test('Instagram guide: sizes from the ratios, Meta sources, working tool links a
   expect(errors).toEqual([]);
 });
 
+test('flip guide: measured flips, official sources, working tool links and its schema', async ({
+  page,
+  request,
+}) => {
+  const post = '/blog/flip-or-mirror-a-photo/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(post);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  // The article says a PNG survives two flips and that both flips equal a half turn.
+  expect(flipMeasurements.photo.pngFlippedBackIdentical).toBe(true);
+  expect(flipMeasurements.photo.bothFlipsEqualHalfTurn).toBe(true);
+  const text = await page.locator('article').innerText();
+  for (const bytes of [
+    flipMeasurements.photo.originalBytes,
+    flipMeasurements.photo.flippedJpg.bytes,
+  ])
+    expect(text).toContain(kib(bytes));
+  expect(text).toContain(`${flipMeasurements.photo.flippedJpg.psnrToExactFlip} dB`);
+  const sources = await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(sources).toEqual(
+    expect.arrayContaining([
+      'https://support.apple.com/guide/iphone/crop-rotate-flip-straighten-photos-videos-iph0f3ebb1dd/ios',
+      'https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid',
+    ]),
+  );
+  for (const href of ['/rotate-image/', '/crop-image/', '/resize-image/', '/compress-image/'])
+    expect((await request.get(href)).status(), href).toBe(200);
+  const graph = (await jsonLd(page)).map((item) => item['@type']);
+  expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  expect(errors).toEqual([]);
+});
+
 test('metadata guide: measured clean copy, official sources, working tool links and its schema', async ({
   page,
   request,
@@ -487,6 +524,10 @@ const articleSizes = {
   ],
   // Its sizes are pixel dimensions from Instagram's ratios, not measured file sizes.
   'instagram-image-sizes': [],
+  'flip-or-mirror-a-photo': [
+    flipMeasurements.photo.originalBytes,
+    flipMeasurements.photo.flippedJpg.bytes,
+  ],
   'webp-to-jpg': [
     webpMeasurements.photo.webp.bytes,
     webpMeasurements.photo.jpeg90.bytes,
@@ -504,7 +545,7 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     await page.goto(`/${code}/blog/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     // One card per article, linking to the translation.
-    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(6);
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(7);
 
     for (const [slug, sizes] of Object.entries(articleSizes)) {
       const path = `/${code}/blog/${slug}/`;

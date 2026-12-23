@@ -1,0 +1,161 @@
+---
+title: 'Como espelhar ou virar uma foto no iPhone, Android, Windows e Mac'
+seoTitle: 'Como espelhar uma foto no iPhone, Android, PC e Mac'
+description: 'Espelhe ou vire uma foto com os apps do seu iPhone, Android, PC ou Mac, ou online. Por que as selfies saem invertidas e o que acontece com a qualidade.'
+publishedAt: 2026-12-23
+cover: ../../../assets/blog/flip-image/cover-pt-br.png
+coverAlt: 'Capa do guia do Imagefold com uma foto e sua imagem espelhada, e as etiquetas iPhone, Android, Windows e Mac'
+relatedTools: [rotate, crop, resize, compress]
+faq:
+  - question: 'Como espelhar uma foto no iPhone?'
+    answer: 'Abra a foto no Fotos, toque em Editar, depois em Recortar e no botão Virar. A foto é invertida da esquerda para a direita. Toque em OK para salvar. Dá para desfazer depois: abra a foto, toque em Editar e em Reverter.'
+  - question: 'Por que minhas selfies saem invertidas?'
+    answer: 'Enquanto você enquadra, a câmera frontal mostra uma imagem espelhada, a que você conhece do espelho. Muitos celulares depois salvam a foto ao contrário, do jeito que os outros veem você, para que o texto fique legível. No iPhone, ative Ajustes > Câmera > Espelhar Câmera Frontal para salvar as selfies como você as enquadrou.'
+  - question: 'Espelhar uma foto diminui a qualidade?'
+    answer: 'Mudar os pixels de lugar não perde nada. Salvar pode perder: um JPG ou WebP é comprimido de novo. No nosso teste, um JPG espelhado e salvo com qualidade 90 ficou muito perto de um espelhamento exato, e um PNG espelhado duas vezes ficou idêntico ao original. Sempre espelhe a partir do original.'
+  - question: 'Qual a diferença entre virar na vertical e girar 180 graus?'
+    answer: 'Virar na vertical deixa a foto de cabeça para baixo como um reflexo na água: a esquerda e a direita não mudam. Girar 180 graus também troca a esquerda e a direita. Espelhar na horizontal e depois virar na vertical dá exatamente o mesmo resultado que girar 180 graus.'
+  - question: 'Como impedir que o celular espelhe a câmera frontal?'
+    answer: 'No iPhone, quem decide é Espelhar Câmera Frontal, em Ajustes > Câmera: desativado, as selfies são salvas como os outros veem você; ativado, como você as enquadrou. Nos Samsung Galaxy, os ajustes da câmera têm uma opção equivalente na parte de Selfies. Outros celulares Android chamam a opção de outro jeito, ou não têm.'
+sources:
+  - title: 'Suporte da Apple: Recortar, girar, virar ou endireitar fotos e vídeos no iPhone'
+    url: 'https://support.apple.com/pt-br/guide/iphone/iph0f3ebb1dd/ios'
+  - title: 'Suporte da Apple: Tirar uma selfie com a câmera do iPhone'
+    url: 'https://support.apple.com/pt-br/guide/iphone/iph1b88429a6/ios'
+  - title: 'Ajuda do Google Fotos: Editar suas fotos no Android'
+    url: 'https://support.google.com/photos/answer/6128850?hl=pt-BR&co=GENIE.Platform%3DAndroid'
+  - title: 'Suporte da Samsung: Virar fotos no app Galeria (em inglês)'
+    url: 'https://www.samsung.com/au/support/mobile-devices/flip-photos-in-gallery/'
+  - title: 'Suporte da Samsung: Modos e ajustes da câmera Galaxy (em inglês)'
+    url: 'https://www.samsung.com/us/support/answer/ANS10001353/'
+  - title: 'Suporte da Microsoft: Editar fotos e vídeos no Windows'
+    url: 'https://support.microsoft.com/pt-br/windows/apps/photos/edit-photos-and-videos-in-windows'
+  - title: 'Microsoft Tech Community: Virar uma imagem no Paint (resposta da comunidade, em inglês)'
+    url: 'https://techcommunity.microsoft.com/discussions/windows11/how-can-i-flip-an-image-in-windows-without-photoshop/4493737/replies/4493738'
+  - title: 'Suporte da Apple: Recortar, redimensionar ou girar uma imagem no Pré-Visualização do Mac'
+    url: 'https://support.apple.com/pt-br/guide/preview/prvw2015/mac'
+  - title: 'Suporte da Apple: Recortar e endireitar fotos no Fotos do Mac'
+    url: 'https://support.apple.com/pt-br/guide/photos/pht13f0918f0/mac'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/flip-image/measurements.json';
+
+export const f = formatters('pt-br');
+export const p = m.photo;
+
+<ToolCta href="/pt-br/rotate-image/" label="Espelhe sua foto agora">
+  Grátis, no seu navegador. Suas fotos nunca são enviadas.
+</ToolCta>
+
+O texto da sua camiseta aparece ao contrário numa selfie. Uma foto olha para o lado errado num layout. Um desenho precisa ser invertido antes de ser impresso. As três coisas se resolvem do mesmo jeito: espelhando a imagem.
+
+Todo celular e computador já faz isso, mas o botão costuma ficar escondido dentro da ferramenta de recorte. Este guia mostra onde ele fica no iPhone, Android, Windows e Mac, explica por que as selfies saem invertidas e o que acontece com a qualidade, com números medidos numa foto real.
+
+## Espelhar, virar e girar: qual é a diferença
+
+- **Espelhar na horizontal** troca a esquerda pela direita. O texto fica ao contrário, e uma pessoa que olhava para a esquerda passa a olhar para a direita.
+- **Virar na vertical** troca o alto pelo baixo, como um reflexo na água. A esquerda e a direita ficam onde estavam.
+- **Girar** roda a imagem inteira, normalmente de 90 em 90 graus. Nada é espelhado.
+
+Dois espelhamentos iguais se anulam, e espelhar na horizontal e depois virar na vertical é o mesmo que girar a foto 180 graus. No nosso teste, os dois resultados ficaram idênticos, pixel por pixel. É por isso que alguns apps só oferecem o espelhamento horizontal: para virar na vertical, basta espelhar e depois girar duas vezes.
+
+## Como espelhar uma foto no iPhone
+
+No app Fotos da Apple, o botão fica dentro da ferramenta de recorte:
+
+1. Abra a foto no **Fotos** e toque em **Editar**.
+2. Toque em **Recortar** e depois no botão **Virar**. A foto é invertida da esquerda para a direita.
+3. Toque em **OK** para salvar.
+
+O Fotos guarda o original, então dá para desfazer quando quiser: abra a foto, toque em **Editar** e em **Reverter**. O botão da Apple só espelha na horizontal. Para um reflexo de cabeça para baixo, espelhe a foto e toque duas vezes em **Girar**, que gira 90 graus de cada vez.
+
+### Por que suas selfies saem invertidas
+
+Enquanto você enquadra uma selfie, a câmera frontal mostra uma imagem espelhada, porque é o rosto que você conhece do espelho. Depois, o iPhone salva a foto do jeito que os outros veem você, para que o texto da sua roupa fique legível. É essa diferença que faz uma selfie parecer “ao contrário”.
+
+Se você prefere a foto como a viu no enquadramento, o guia da Apple diz para acessar **Ajustes > Câmera** e ativar **Espelhar Câmera Frontal**. Deixe desativado quando houver texto que precise ficar legível na foto.
+
+## Como espelhar uma foto no Android
+
+Os passos dependem do app de galeria do seu celular.
+
+**Google Fotos**, segundo a ajuda do Google:
+
+1. Abra a foto, toque em **Editar** e depois em **Cortar**.
+2. Toque em **Espelhar** para virar a foto.
+3. Toque na marca de seleção e depois em **Salvar**.
+
+**Galeria da Samsung**, segundo o suporte da Samsung:
+
+1. Abra a foto na **Galeria** e toque no ícone de lápis para editar.
+2. Toque no ícone de virar.
+3. Salve a foto.
+
+Nos celulares Samsung, a câmera também decide como as selfies são salvas: o guia da Samsung cita uma opção para salvar as selfies como aparecem na prévia, na parte de Selfies dos ajustes. Outros celulares Android dão outros nomes a esses botões: procure Espelhar, Virar ou Inverter dentro da ferramenta de recorte.
+
+## Como espelhar uma foto no Windows
+
+**Fotos**, o app que abre imagens no Windows: selecione **Editar**, abra a ferramenta de corte e use os controles de girar e virar, como descreve o guia da Microsoft. Os ícones mudam de uma versão para outra, então procure o controle de virar ao lado do de girar.
+
+**Paint** também funciona. A Microsoft não documenta esses passos no site de suporte; eles vêm de uma resposta da comunidade para o Windows 11:
+
+1. Clique com o botão direito na imagem e escolha **Abrir com › Paint**.
+2. Na barra de ferramentas, abra o menu de girar e escolha virar na horizontal ou na vertical.
+3. Escolha **Arquivo › Salvar como** para manter o original.
+
+## Como espelhar uma foto no Mac
+
+**Pré-Visualização:** abra a imagem e escolha **Ferramentas › Virar Horizontal** ou **Virar Vertical**, como explica o guia da Apple. Para manter o original, espelhe uma cópia do arquivo.
+
+**Fotos:** abra a foto, clique em **Editar**, depois em **Recortar** na barra de ferramentas e por fim em **Virar**. O guia da Apple acrescenta que clicar com a tecla Option pressionada vira a foto na vertical.
+
+## Como espelhar uma foto online
+
+Se a foto está num computador que você usa pouco, ou se você quer os mesmos passos em todos os aparelhos, use o navegador:
+
+1. Abra [Girar e espelhar](/pt-br/rotate-image/) e escolha uma foto JPG, PNG ou WebP. Fotos HEIC do iPhone precisam ser [convertidas para JPG](/pt-br/heic-to-jpg/) antes.
+2. Em **Espelhar**, escolha **Horizontal** para o efeito espelho ou **Vertical** para deixar a imagem de cabeça para baixo. A prévia muda na hora.
+3. Escolha **Aplicar alterações** e depois **Baixar imagem girada**.
+
+A foto é espelhada no seu aparelho e nunca é enviada. O arquivo baixado mantém o formato e a resolução total da sua foto. Os dados EXIF, como a localização GPS, são removidos; se é só isso que você quer fazer, veja o [guia sobre metadados](/pt-br/blog/remove-metadata-from-photos/).
+
+<Callout title="Precisa de outras mudanças?" kind="tip">
+  Espelhe primeiro, depois [recorte](/pt-br/crop-image/) ou [redimensione](/pt-br/resize-image/) o
+  resultado e [comprima](/pt-br/compress-image/) por último se o arquivo precisar ser leve. Cada vez
+  que um JPG é salvo, ele é comprimido de novo, então menos passos guardam mais detalhes.
+</Callout>
+
+## Espelhar uma foto diminui a qualidade?
+
+O espelhamento em si não perde nada: ele só muda cada pixel de lado. A qualidade pode mudar na hora de salvar, porque um JPG ou WebP é comprimido de novo. Medimos isso com uma foto da NASA de {p.width} × {p.height} pixels:
+
+- **JPG original:** {f.kib(p.originalBytes)}.
+- **Espelhada e salva em JPG com qualidade 90:** {f.kib(p.flippedJpg.bytes)}, com uma nota de semelhança de {f.score(p.flippedJpg.psnrToExactFlip)} dB em relação a um espelhamento exato. Quanto maior a nota, mais parecida.
+- **Espelhada de volta e salva outra vez:** {f.score(p.flippedBackJpg.psnrToOriginal)} dB em relação ao original. Cada salvamento a mais custa um pouco mais.
+- **Os mesmos dois espelhamentos em PNG:** idênticos ao original, pixel por pixel.
+
+A foto espelhada ficou um pouco maior que a original; o tamanho depende do ajuste de qualidade. As notas vêm do codificador do nosso script de medição; navegadores e apps de celular usam o próprio codificador, então os tamanhos mudam um pouco. A regra vale em todo lugar: espelhe a partir do original e salve em PNG se for editar a imagem muitas vezes.
+
+## Quando espelhar uma foto, e quando não
+
+Espelhe quando:
+
+- **O texto de uma selfie aparece ao contrário** porque a foto foi salva espelhada.
+- **Um layout pede que a pessoa olhe para dentro**, para o texto, e não para fora da página.
+- **Um método de impressão pede a imagem invertida.** Alguns papéis transfer para camiseta pedem; confira as instruções da embalagem.
+
+Pense duas vezes quando:
+
+- **A foto tem texto, logotipos, placas ou um lugar real.** Uma rua ou o nome de uma loja invertidos chamam atenção na hora.
+- **A foto serve de registro**, como um documento, uma foto 3x4 ou a foto de um produto, em que uma versão espelhada enganaria.
+- **A foto mostra um rosto.** Quem conhece a pessoa pode achar o rosto um pouco diferente espelhado.
+
+## Resumo
+
+- Espelhar na horizontal inverte a foto como num espelho; virar na vertical deixa de cabeça para baixo como um reflexo; as duas coisas juntas equivalem a girar 180 graus.
+- No Fotos do iPhone e do Mac, o botão fica dentro da ferramenta de recorte. No Android, procure Espelhar ou o ícone de virar no editor; no Windows, use o Fotos ou o Paint; no Mac, o Pré-Visualização tem Ferramentas › Virar.
+- As selfies parecem invertidas porque a câmera mostra um espelho, mas salva a foto como os outros veem você. Os ajustes da câmera deixam você escolher.
+- Espelhar não perde nada, mas cada vez que um JPG é salvo ele é comprimido de novo: espelhe a partir do original e salve uma vez só.

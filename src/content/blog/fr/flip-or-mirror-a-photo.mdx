@@ -1,0 +1,161 @@
+---
+title: 'Retourner une photo en miroir sur iPhone, Android, Windows et Mac'
+seoTitle: 'Effet miroir photo : iPhone, Android, Windows et Mac'
+description: 'Retournez une photo ou mettez-la en miroir avec les apps de votre iPhone, Android, PC ou Mac, ou en ligne. Pourquoi les selfies sont inversés, et la qualité.'
+publishedAt: 2026-12-23
+cover: ../../../assets/blog/flip-image/cover-fr.png
+coverAlt: 'Couverture du guide Imagefold montrant une photo et son image en miroir, avec les mentions iPhone, Android, Windows et Mac'
+relatedTools: [rotate, crop, resize, compress]
+faq:
+  - question: 'Comment mettre une photo en miroir sur iPhone ?'
+    answer: 'Ouvrez la photo dans Photos, touchez Modifier, puis Recadrer, puis le bouton Retourner. La photo est inversée de gauche à droite. Touchez OK pour enregistrer. La retouche peut être annulée plus tard, car Photos garde l’original.'
+  - question: 'Pourquoi mes selfies sont-ils inversés ?'
+    answer: 'Pendant le cadrage, la caméra avant affiche une image en miroir, celle que vous connaissez dans la glace. Beaucoup de téléphones enregistrent ensuite la photo dans l’autre sens, telle que les autres vous voient, pour que le texte reste lisible. Sur iPhone, activez Réglages > Appareil photo > Mise en miroir de la caméra avant pour garder vos selfies tels que vous les avez cadrés.'
+  - question: 'Retourner une photo réduit-il sa qualité ?'
+    answer: 'Déplacer les pixels ne fait rien perdre. L’enregistrement, si : un JPG ou un WebP est compressé de nouveau. Dans notre test, un JPG retourné et enregistré en qualité 90 restait très proche d’un retournement exact, et un PNG retourné deux fois était identique à l’original. Partez toujours de l’original.'
+  - question: 'Quelle différence entre retourner verticalement et faire pivoter de 180 degrés ?'
+    answer: 'Un retournement vertical met la photo à l’envers comme un reflet dans l’eau : la gauche et la droite ne bougent pas. Une rotation de 180 degrés échange aussi la gauche et la droite. Retourner horizontalement puis verticalement donne exactement le même résultat qu’une rotation de 180 degrés.'
+  - question: 'Comment empêcher le téléphone d’inverser la caméra avant ?'
+    answer: 'Sur iPhone, c’est le réglage Mise en miroir de la caméra avant, dans Réglages > Appareil photo : désactivé, les selfies sont enregistrés tels que les autres vous voient ; activé, tels que vous les avez cadrés. Sur Samsung Galaxy, les réglages de l’appareil photo proposent une option équivalente dans la partie Selfies. Les autres téléphones Android la nomment autrement, ou ne l’ont pas.'
+sources:
+  - title: 'Assistance Apple : recadrer, faire pivoter, retourner ou redresser des photos sur iPhone'
+    url: 'https://support.apple.com/fr-fr/guide/iphone/iph0f3ebb1dd/ios'
+  - title: 'Assistance Apple : prendre un selfie avec l’appareil photo de l’iPhone'
+    url: 'https://support.apple.com/fr-fr/guide/iphone/iph1b88429a6/ios'
+  - title: 'Aide Google Photos : modifier vos photos sur Android'
+    url: 'https://support.google.com/photos/answer/6128850?hl=fr&co=GENIE.Platform%3DAndroid'
+  - title: 'Assistance Samsung : retourner des photos dans l’app Galerie (en anglais)'
+    url: 'https://www.samsung.com/au/support/mobile-devices/flip-photos-in-gallery/'
+  - title: 'Assistance Samsung : modes et réglages de l’appareil photo Galaxy (en anglais)'
+    url: 'https://www.samsung.com/us/support/answer/ANS10001353/'
+  - title: 'Support Microsoft : modifier des photos et des vidéos dans Windows'
+    url: 'https://support.microsoft.com/fr-fr/windows/apps/photos/edit-photos-and-videos-in-windows'
+  - title: 'Microsoft Tech Community : retourner une image dans Paint (réponse de la communauté, en anglais)'
+    url: 'https://techcommunity.microsoft.com/discussions/windows11/how-can-i-flip-an-image-in-windows-without-photoshop/4493737/replies/4493738'
+  - title: 'Assistance Apple : recadrer, redimensionner ou faire pivoter une image dans Aperçu sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/preview/prvw2015/mac'
+  - title: 'Assistance Apple : recadrer et redresser des photos dans Photos sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/photos/pht13f0918f0/mac'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/flip-image/measurements.json';
+
+export const f = formatters('fr');
+export const p = m.photo;
+
+<ToolCta href="/fr/rotate-image/" label="Retourner votre photo">
+  Gratuit, dans votre navigateur. Vos photos ne sont jamais envoyées.
+</ToolCta>
+
+Le texte de votre t-shirt se lit à l’envers sur un selfie. Une photo regarde du mauvais côté dans une mise en page. Un motif doit être inversé avant d’être imprimé. Dans les trois cas, la solution est la même : retourner l’image.
+
+Tous les téléphones et ordinateurs savent le faire, mais le bouton se cache souvent dans l’outil de recadrage. Ce guide montre où il se trouve sur iPhone, Android, Windows et Mac, explique pourquoi les selfies sortent inversés et ce que le retournement change à la qualité, chiffres mesurés à l’appui.
+
+## Retourner, mettre en miroir, faire pivoter : quelle différence
+
+- **Retourner horizontalement**, ou mettre en miroir, échange la gauche et la droite. Le texte se lit à l’envers, et une personne qui regardait à gauche regarde à droite.
+- **Retourner verticalement** échange le haut et le bas, comme un reflet dans l’eau. La gauche et la droite restent à leur place.
+- **Faire pivoter** tourne toute l’image, en général par quarts de tour. Rien n’est inversé.
+
+Deux retournements identiques s’annulent, et un retournement horizontal suivi d’un retournement vertical équivaut à une rotation de 180 degrés. Dans notre test, les deux résultats étaient identiques, pixel par pixel. C’est pourquoi certaines apps ne proposent qu’un retournement horizontal : pour obtenir l’effet vertical, il suffit de retourner puis de faire pivoter deux fois.
+
+## Retourner une photo sur iPhone
+
+Dans l’app Photos d’Apple, le bouton se trouve dans l’outil de recadrage :
+
+1. Ouvrez la photo dans **Photos** et touchez **Modifier**.
+2. Touchez **Recadrer**, puis le bouton **Retourner**. La photo est inversée de gauche à droite.
+3. Touchez **OK** pour enregistrer.
+
+Photos conserve l’original : vous pouvez revenir à la photo d’origine plus tard depuis **Modifier**. Le bouton d’Apple ne retourne qu’horizontalement. Pour un reflet à l’envers, retournez la photo, puis touchez deux fois **Faire pivoter**, qui la tourne chaque fois de 90 degrés.
+
+### Pourquoi vos selfies sont inversés
+
+Pendant le cadrage, la caméra avant affiche une image en miroir, car c’est le visage que vous connaissez dans la glace. L’iPhone enregistre ensuite la photo telle que les autres vous voient, pour que le texte de vos vêtements reste lisible. C’est cette différence qui donne l’impression qu’un selfie est « à l’envers ».
+
+Si vous préférez la photo telle que vous l’avez cadrée, le guide d’Apple indique d’ouvrir les réglages de l’appareil photo (**Réglages > Appareil photo**) et d’activer **Mise en miroir de la caméra avant**. Laissez-le désactivé quand un texte doit rester lisible sur la photo.
+
+## Retourner une photo sur Android
+
+Les étapes dépendent de l’app de galerie de votre téléphone.
+
+**Google Photos**, d’après l’aide de Google :
+
+1. Ouvrez la photo, touchez **Modifier**, puis **Recadrer**.
+2. Touchez **Inverser** pour changer l’orientation de la photo.
+3. Touchez la coche, puis **Enregistrer**.
+
+**Galerie Samsung**, d’après l’assistance de Samsung :
+
+1. Ouvrez la photo dans la **Galerie** et touchez l’icône en forme de crayon pour la modifier.
+2. Touchez l’icône de retournement.
+3. Enregistrez la photo.
+
+Sur les téléphones Samsung, l’appareil photo décide aussi du sens des selfies : le guide de Samsung cite une option pour enregistrer les selfies tels qu’ils apparaissent dans l’aperçu, dans la partie Selfies des réglages. Les autres téléphones Android nomment ces boutons autrement : cherchez Miroir, Inverser ou Retourner dans l’outil de recadrage.
+
+## Retourner une photo sur Windows
+
+**Photos**, l’app qui ouvre les images dans Windows : sélectionnez **Modifier**, ouvrez l’outil de rognage et utilisez les commandes de rotation et de retournement, comme le décrit le guide de Microsoft. Les icônes changent d’une version à l’autre : cherchez la commande de retournement à côté de la rotation.
+
+**Paint** fonctionne aussi. Microsoft ne détaille pas ces étapes sur son site d’assistance ; elles viennent d’une réponse de la communauté pour Windows 11 :
+
+1. Faites un clic droit sur l’image et choisissez **Ouvrir avec › Paint**.
+2. Dans la barre d’outils, ouvrez le menu de rotation et choisissez le retournement horizontal ou vertical.
+3. Choisissez **Fichier › Enregistrer sous** pour garder l’original intact.
+
+## Retourner une photo sur Mac
+
+**Aperçu :** ouvrez l’image, puis choisissez **Outils › Retournement horizontal** ou **Retournement vertical**, comme l’indique le guide d’Apple. Pour garder l’original intact, retournez une copie du fichier.
+
+**Photos :** ouvrez la photo, cliquez sur **Modifier**, puis sur **Recadrer** dans la barre d’outils, et enfin sur **Retournement**. Le guide d’Apple précise qu’un clic avec la touche Option enfoncée retourne la photo verticalement.
+
+## Retourner une photo en ligne
+
+Si la photo est sur un ordinateur que vous utilisez peu, ou si vous voulez les mêmes étapes partout, passez par le navigateur :
+
+1. Ouvrez [Rotation et symétrie](/fr/rotate-image/) et choisissez une photo JPG, PNG ou WebP. Les photos HEIC de l’iPhone doivent d’abord être [converties en JPG](/fr/heic-to-jpg/).
+2. Sous **Retourner**, choisissez **Horizontalement** pour un effet miroir ou **Verticalement** pour mettre l’image à l’envers. L’aperçu se met à jour aussitôt.
+3. Choisissez **Appliquer les modifications**, puis **Télécharger l’image pivotée**.
+
+La photo est retournée sur votre appareil, sans être envoyée. Le fichier garde le format et la pleine résolution de votre photo. Les données EXIF, comme la position GPS, sont retirées ; si c’est la seule chose que vous voulez faire, lisez plutôt le [guide sur les métadonnées](/fr/blog/remove-metadata-from-photos/).
+
+<Callout title="D’autres retouches à faire ?" kind="tip">
+  Retournez d’abord, puis [recadrez](/fr/crop-image/) ou [redimensionnez](/fr/resize-image/) le
+  résultat, et [compressez-le](/fr/compress-image/) en dernier si le fichier doit être léger. Chaque
+  enregistrement d’un JPG le compresse de nouveau : moins d’étapes, plus de détails conservés.
+</Callout>
+
+## Retourner une photo réduit-il sa qualité ?
+
+Le retournement lui-même ne fait rien perdre : il déplace seulement chaque pixel de l’autre côté. La qualité peut changer à l’enregistrement, car un JPG ou un WebP est compressé de nouveau. Nous l’avons mesuré sur une photo de la NASA de {p.width} × {p.height} pixels :
+
+- **JPG d’origine :** {f.kib(p.originalBytes)}.
+- **Retournée, enregistrée en JPG qualité 90 :** {f.kib(p.flippedJpg.bytes)}, avec un score de similarité de {f.score(p.flippedJpg.psnrToExactFlip)} dB par rapport à un retournement exact. Plus le score est élevé, plus l’image est proche.
+- **Retournée dans l’autre sens et enregistrée de nouveau :** {f.score(p.flippedBackJpg.psnrToOriginal)} dB par rapport à l’original. Chaque enregistrement supplémentaire coûte un peu plus.
+- **Les deux mêmes retournements en PNG :** identiques à l’original, pixel par pixel.
+
+Le fichier retourné est un peu plus lourd que l’original ; son poids dépend du réglage de qualité. Les scores viennent de l’encodeur de notre script de mesure ; les navigateurs et les apps de téléphone ont leur propre encodeur, donc des poids un peu différents. La règle reste la même : retournez à partir de l’original, et enregistrez en PNG si vous allez retoucher l’image plusieurs fois.
+
+## Quand retourner une photo, et quand s’abstenir
+
+Retournez quand :
+
+- **Le texte d’un selfie se lit à l’envers**, parce que la photo a été enregistrée en miroir.
+- **Une mise en page demande que le sujet regarde vers l’intérieur**, vers le texte, plutôt que hors de la page.
+- **Un procédé d’impression demande une image inversée.** C’est le cas de certains papiers transfert pour t-shirt ; vérifiez la notice du paquet.
+
+Réfléchissez avant de retourner :
+
+- **Une photo avec du texte, un logo, une enseigne ou un lieu réel.** Une rue ou un nom de boutique inversés se remarquent vite.
+- **Une photo qui sert de preuve**, comme un document, une photo d’identité ou une photo de produit, où une version inversée serait trompeuse.
+- **Un visage.** Les personnes qui le connaissent peuvent le trouver légèrement différent en miroir.
+
+## À retenir
+
+- Retourner horizontalement met une photo en miroir ; retourner verticalement la met à l’envers comme un reflet ; les deux ensemble équivalent à une rotation de 180 degrés.
+- Dans Photos sur iPhone et sur Mac, le bouton se trouve dans l’outil de recadrage. Sur Android, cherchez Inverser, Miroir ou l’icône de retournement ; sur Windows, utilisez Photos ou Paint ; sur Mac, Aperçu propose Outils › Retournement.
+- Les selfies semblent inversés parce que la caméra affiche un miroir mais enregistre la photo telle que les autres vous voient. Les réglages de l’appareil photo permettent de choisir.
+- Le retournement ne fait rien perdre, mais chaque enregistrement d’un JPG le compresse de nouveau : retournez à partir de l’original et enregistrez une seule fois.

@@ -1,0 +1,161 @@
+---
+title: 'Cómo voltear o invertir una foto en iPhone, Android, Windows y Mac'
+seoTitle: 'Voltear una imagen en iPhone, Android, Windows y Mac'
+description: 'Voltea una foto o ponla en espejo con las apps de tu iPhone, Android, PC o Mac, o en línea. Por qué los selfies salen invertidos y qué pasa con la calidad.'
+publishedAt: 2026-12-23
+cover: ../../../assets/blog/flip-image/cover-es.png
+coverAlt: 'Portada de la guía de Imagefold con una foto y su imagen en espejo, y las etiquetas iPhone, Android, Windows y Mac'
+relatedTools: [rotate, crop, resize, compress]
+faq:
+  - question: '¿Cómo pongo una foto en espejo en el iPhone?'
+    answer: 'Abre la foto en Fotos, toca Editar, luego Recortar y después el botón Voltear. La foto se invierte de izquierda a derecha. Toca OK para guardar. Puedes deshacerlo más adelante: abre la foto, toca Editar y después Revertir.'
+  - question: '¿Por qué mis selfies salen invertidos?'
+    answer: 'Mientras encuadras, la cámara frontal te muestra una imagen en espejo, la que conoces del espejo. Muchos teléfonos guardan después la foto al revés, como te ven los demás, para que el texto se lea bien. En el iPhone, activa Ajustes > Cámara > Conservar efecto espejo para guardar los selfies tal como los encuadraste.'
+  - question: '¿Voltear una foto reduce su calidad?'
+    answer: 'Mover los píxeles no pierde nada. Guardar sí puede: un JPG o un WebP se vuelve a comprimir. En nuestra prueba, un JPG volteado y guardado con calidad 90 quedó muy cerca de un volteo exacto, y un PNG volteado dos veces era idéntico al original. Voltea siempre a partir del original.'
+  - question: '¿Qué diferencia hay entre voltear en vertical y girar 180 grados?'
+    answer: 'Un volteo vertical pone la foto boca abajo como un reflejo en el agua: la izquierda y la derecha no cambian. Un giro de 180 grados también intercambia la izquierda y la derecha. Voltear en horizontal y luego en vertical da exactamente el mismo resultado que girar 180 grados.'
+  - question: '¿Cómo evito que el teléfono invierta la cámara frontal?'
+    answer: 'En el iPhone lo decide Conservar efecto espejo, en Ajustes > Cámara: desactivado, los selfies se guardan como te ven los demás; activado, tal como los encuadraste. En los Samsung Galaxy, los ajustes de la cámara tienen una opción equivalente en el apartado Selfies. Otros teléfonos Android la llaman de otra forma o no la tienen.'
+sources:
+  - title: 'Soporte de Apple: Recortar, girar, voltear o enderezar fotos y vídeos en el iPhone'
+    url: 'https://support.apple.com/es-es/guide/iphone/iph0f3ebb1dd/ios'
+  - title: 'Soporte de Apple: Hacer un selfie con la cámara del iPhone'
+    url: 'https://support.apple.com/es-es/guide/iphone/iph1b88429a6/ios'
+  - title: 'Ayuda de Google Fotos: Editar tus fotos en Android'
+    url: 'https://support.google.com/photos/answer/6128850?hl=es&co=GENIE.Platform%3DAndroid'
+  - title: 'Soporte de Samsung: Voltear fotos en la app Galería (en inglés)'
+    url: 'https://www.samsung.com/au/support/mobile-devices/flip-photos-in-gallery/'
+  - title: 'Soporte de Samsung: Modos y ajustes de la cámara Galaxy (en inglés)'
+    url: 'https://www.samsung.com/us/support/answer/ANS10001353/'
+  - title: 'Soporte técnico de Microsoft: Editar fotos y vídeos en Windows'
+    url: 'https://support.microsoft.com/es-es/windows/apps/photos/edit-photos-and-videos-in-windows'
+  - title: 'Microsoft Tech Community: Voltear una imagen en Paint (respuesta de la comunidad, en inglés)'
+    url: 'https://techcommunity.microsoft.com/discussions/windows11/how-can-i-flip-an-image-in-windows-without-photoshop/4493737/replies/4493738'
+  - title: 'Soporte de Apple: Recortar, redimensionar o girar una imagen en Vista Previa en el Mac'
+    url: 'https://support.apple.com/es-es/guide/preview/prvw2015/mac'
+  - title: 'Soporte de Apple: Recortar y enderezar fotos en Fotos en el Mac'
+    url: 'https://support.apple.com/es-es/guide/photos/pht13f0918f0/mac'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/flip-image/measurements.json';
+
+export const f = formatters('es');
+export const p = m.photo;
+
+<ToolCta href="/es/rotate-image/" label="Voltea tu foto ahora">
+  Gratis, en tu navegador. Tus fotos nunca se suben.
+</ToolCta>
+
+El texto de tu camiseta se lee al revés en un selfie. Una foto mira hacia el lado equivocado en un diseño. Un dibujo tiene que invertirse antes de imprimirlo. Las tres cosas se arreglan igual: volteando la imagen.
+
+Todos los teléfonos y ordenadores pueden hacerlo, aunque el botón suele estar escondido dentro de la herramienta de recorte. Esta guía te muestra dónde está en iPhone, Android, Windows y Mac, explica por qué los selfies salen invertidos y qué le pasa a la calidad, con cifras medidas en una foto real.
+
+## Voltear, reflejar y girar: en qué se diferencian
+
+- **Voltear en horizontal**, o reflejar en espejo, intercambia la izquierda y la derecha. El texto se lee al revés y una persona que miraba a la izquierda mira a la derecha.
+- **Voltear en vertical** intercambia arriba y abajo, como un reflejo en el agua. La izquierda y la derecha se quedan donde estaban.
+- **Girar** da la vuelta a toda la imagen, normalmente de 90 en 90 grados. No se invierte nada.
+
+Dos volteos iguales se anulan, y un volteo horizontal más uno vertical equivalen a girar la foto 180 grados. En nuestra prueba, los dos resultados eran idénticos, píxel a píxel. Por eso algunas apps solo ofrecen el volteo horizontal: para el vertical, basta con voltear y luego girar dos veces.
+
+## Cómo voltear una foto en el iPhone
+
+En la app Fotos de Apple, el botón está dentro de la herramienta de recorte:
+
+1. Abre la foto en **Fotos** y toca **Editar**.
+2. Toca **Recortar** y después el botón **Voltear**. La foto se invierte de izquierda a derecha.
+3. Toca **OK** para guardar.
+
+Fotos conserva el original, así que puedes deshacerlo cuando quieras: abre la foto, toca **Editar** y después **Revertir**. El botón de Apple solo voltea en horizontal. Para un reflejo boca abajo, voltea la foto y toca dos veces **Girar**, que la gira 90 grados cada vez.
+
+### Por qué tus selfies salen invertidos
+
+Mientras encuadras un selfie, la cámara frontal te muestra una imagen en espejo, porque es la cara que conoces del espejo. Después, el iPhone guarda la foto como te ven los demás, para que el texto de tu ropa se lea bien. Esa diferencia es la que hace que un selfie parezca «al revés».
+
+Si prefieres la foto tal como la viste en el encuadre, la guía de Apple indica que vayas a **Ajustes > Cámara** y actives **Conservar efecto espejo**. Déjalo desactivado cuando haya texto que deba leerse en la foto.
+
+## Cómo voltear una foto en Android
+
+Los pasos dependen de la app de galería de tu teléfono.
+
+**Google Fotos**, según la ayuda de Google:
+
+1. Abre la foto, toca **Editar** y después **Recortar**.
+2. Toca **Espejo** para voltear la foto.
+3. Toca la marca de verificación y después **Guardar**.
+
+**Galería de Samsung**, según el soporte de Samsung:
+
+1. Abre la foto en **Galería** y toca el icono del lápiz para editarla.
+2. Toca el icono de voltear.
+3. Guarda la foto.
+
+En los teléfonos Samsung, la cámara también decide cómo se guardan los selfies: la guía de Samsung menciona una opción para guardar los selfies tal como se ven en la vista previa, en el apartado Selfies de los ajustes. Otros teléfonos Android llaman a estos botones de otra forma: busca Espejo, Voltear o Invertir dentro de la herramienta de recorte.
+
+## Cómo voltear una foto en Windows
+
+**Fotos**, la app que abre las imágenes en Windows: selecciona **Editar**, abre la herramienta de recorte y usa los controles de girar y voltear, como describe la guía de Microsoft. Los iconos cambian entre versiones, así que busca el control de voltear junto al de girar.
+
+**Paint** también sirve. Microsoft no documenta estos pasos en su sitio de soporte; vienen de una respuesta de la comunidad para Windows 11:
+
+1. Haz clic derecho en la imagen y elige **Abrir con › Paint**.
+2. En la barra de herramientas, abre el menú de girar y elige el volteo horizontal o vertical.
+3. Elige **Archivo › Guardar como** para conservar el original.
+
+## Cómo voltear una foto en el Mac
+
+**Vista Previa:** abre la imagen y selecciona **Herramientas › Volteo horizontal** o **Volteo vertical**, como explica la guía de Apple. Para conservar el original, voltea una copia del archivo.
+
+**Fotos:** abre la foto, haz clic en **Editar**, después en **Recortar** en la barra de herramientas y por último en **Voltear**. La guía de Apple añade que, si haces clic con la tecla Opción pulsada, la foto se voltea en vertical.
+
+## Cómo voltear una foto online
+
+Si la foto está en un ordenador que usas poco, o quieres los mismos pasos en todos tus dispositivos, usa el navegador:
+
+1. Abre [Girar y voltear](/es/rotate-image/) y elige una foto JPG, PNG o WebP. Las fotos HEIC del iPhone hay que [pasarlas a JPG](/es/heic-to-jpg/) primero.
+2. En **Voltear**, elige **Horizontal** para el efecto espejo o **Vertical** para ponerla boca abajo. La vista previa cambia al instante.
+3. Elige **Aplicar cambios** y después **Descargar imagen girada**.
+
+La foto se voltea en tu dispositivo y nunca se sube. La descarga conserva el formato y la resolución completa de tu foto. Los datos EXIF, como la ubicación GPS, se eliminan; si eso es lo único que quieres hacer, consulta mejor la [guía sobre metadatos](/es/blog/remove-metadata-from-photos/).
+
+<Callout title="¿Necesitas más cambios?" kind="tip">
+  Voltea primero, luego [recorta](/es/crop-image/) o [redimensiona](/es/resize-image/) el resultado
+  y [comprímelo](/es/compress-image/) al final si el archivo tiene que pesar poco. Cada vez que
+  guardas un JPG se vuelve a comprimir, así que menos pasos conservan más detalle.
+</Callout>
+
+## ¿Voltear una foto reduce su calidad?
+
+El volteo en sí no pierde nada: solo cambia cada píxel de lado. La calidad puede cambiar al guardar, porque un JPG o un WebP se vuelve a comprimir. Lo medimos con una foto de la NASA de {p.width} × {p.height} píxeles:
+
+- **JPG original:** {f.kib(p.originalBytes)}.
+- **Volteada y guardada en JPG con calidad 90:** {f.kib(p.flippedJpg.bytes)}, con una puntuación de similitud de {f.score(p.flippedJpg.psnrToExactFlip)} dB respecto a un volteo exacto. Cuanto más alta, más se parece.
+- **Volteada de vuelta y guardada otra vez:** {f.score(p.flippedBackJpg.psnrToOriginal)} dB respecto al original. Cada guardado extra cuesta un poco más.
+- **Los mismos dos volteos en PNG:** idénticos al original, píxel a píxel.
+
+La foto volteada pesa algo más que la original; su peso depende del ajuste de calidad. Las puntuaciones salen del codificador de nuestro script de medición; los navegadores y las apps del teléfono usan su propio codificador, así que sus pesos cambian un poco. La regla es la misma en todas partes: voltea a partir del original y guarda en PNG si vas a editar la imagen muchas veces.
+
+## Cuándo voltear una foto y cuándo no
+
+Voltéala cuando:
+
+- **El texto de un selfie se lee al revés** porque la foto se guardó en espejo.
+- **Un diseño necesita que el sujeto mire hacia dentro**, hacia el texto, y no fuera de la página.
+- **Un método de impresión pide la imagen invertida.** Algunos papeles transfer para camisetas lo piden; revisa las instrucciones del paquete.
+
+Piénsalo dos veces cuando:
+
+- **La foto tiene texto, logotipos, carteles o un lugar real.** Una calle o el nombre de una tienda invertidos se notan enseguida.
+- **La foto sirve como registro**, por ejemplo un documento, una foto de carné o la foto de un producto, donde una versión invertida engañaría.
+- **La foto muestra una cara.** Quien la conoce puede notar que se ve un poco distinta en espejo.
+
+## Ideas clave
+
+- Voltear en horizontal refleja la foto en espejo; voltear en vertical la pone boca abajo como un reflejo; las dos cosas juntas equivalen a girarla 180 grados.
+- En Fotos del iPhone y del Mac, el botón está dentro de la herramienta de recorte. En Android, busca Espejo o el icono de voltear en el editor; en Windows, usa Fotos o Paint; en el Mac, Vista Previa tiene Herramientas › Volteo.
+- Los selfies parecen invertidos porque la cámara muestra un espejo pero guarda la foto como te ven los demás. Los ajustes de la cámara te dejan elegir.
+- Voltear no pierde nada, pero cada guardado de un JPG lo vuelve a comprimir: voltea a partir del original y guarda una sola vez.
