@@ -310,7 +310,7 @@ test('rotate page answers how to rotate a photo first, in Spanish too', async ({
 
 test('Portuguese rotate page leads with mirroring an image', async ({ page }) => {
   await page.goto('/pt-br/rotate-image/');
-  await expect(page.locator('h1')).toHaveText('Espelhar imagem, girar e inverter imagem online');
+  await expect(page.locator('h1')).toHaveText('Espelhar, girar e inverter imagem online');
 });
 
 test('the rotate page links to the flip guide in its language', async ({ page }) => {

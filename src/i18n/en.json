@@ -431,7 +431,7 @@
   "originalDimensionsPreservedByDefault": "Original dimensions preserved by default",
   "resizeImagesByPixelsOnline": "Resize Image & Reduce Pixel Size by Pixels or Percent",
   "resize": "Resize",
-  "setTheWidthAndHeightInPixels": "A picture pixel resizer: reduce pixel size or set exact dimensions.",
+  "setTheWidthAndHeightInPixels": "Change an image’s pixel size: shrink it or set exact dimensions.",
   "resizeJpgPngAndWebpImagesToExact": "Resize JPG, PNG and WebP images or use it as a pixel reducer, by pixels or percentage. Preview the new dimensions and download free, with no uploads.",
   "enterASize": "Choose a size",
   "typeAWidthOrHeightTheOtherSide": "Enter pixel dimensions or a percentage. Percentage mode scales both sides from the current image.",
