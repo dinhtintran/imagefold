@@ -372,7 +372,7 @@ test('responsive navigation, SEO, templates and footer warning work in both lang
   try {
     const p = await context.newPage();
     await p.goto('/fr/meme-generator/');
-    await expect(p.locator('h1')).toHaveText('Créer un meme en ligne');
+    await expect(p.locator('h1')).toHaveText('Créer des memes en ligne');
     await expect(p.locator('noscript p')).toContainText('Activez JavaScript');
     await expect(p.locator('main')).toContainText('Les sources des modèles');
   } finally {
