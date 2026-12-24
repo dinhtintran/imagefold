@@ -1350,7 +1350,7 @@
   "faqResizeA5": "Diminua a imagem em vez de ampliá-la: reduzir mantém a nitidez, enquanto ampliar não consegue criar detalhes que não existem. Deixe a trava de proporção ativada para não esticar nada. O PNG é salvo sem perda; em JPG e WebP, deixe a qualidade em 90% ou aumente.",
   "reducePixelSizeHeading": "Reduzir o tamanho em pixels de uma imagem",
   "reducePixelSizeText": "Para reduzir pixels, a ferramenta retira pixels de forma uniforme e a imagem mantém as proporções. Escolha Por porcentagem e um valor abaixo de 100%, ou digite uma largura ou altura menor. O novo tamanho em pixels aparece antes do download.",
-  "metadataHeading": "Removedor de metadados de foto",
+  "metadataHeading": "Remover metadados de fotos",
   "memeHeading": "Gerador de memes: fazer meme online",
   "faqRotateQ4": "Como espelhar uma imagem online?",
   "faqRotateA4": "Escolha a imagem e clique em Espelhar na horizontal para inverter da esquerda para a direita, ou em Espelhar na vertical para deixá-la de cabeça para baixo. Baixe quando a prévia estiver certa: a imagem nunca sai do seu navegador.",

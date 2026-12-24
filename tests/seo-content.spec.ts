@@ -130,7 +130,7 @@ test('home disclosures and long tool breadcrumbs fit mobile, tablet and desktop'
 
 test('Portuguese pages use the searched phrases in their titles and headings', async ({ page }) => {
   await page.goto('/pt-br/remove-metadata/');
-  await expect(page.locator('h1')).toHaveText('Removedor de metadados de foto');
+  await expect(page.locator('h1')).toHaveText('Remover metadados de fotos');
   await page.goto('/pt-br/meme-generator/');
   await expect(page.locator('h1')).toHaveText('Gerador de memes: fazer meme online');
   await page.goto('/pt-br/jpg-to-png/');
