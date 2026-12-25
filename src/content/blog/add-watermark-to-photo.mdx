@@ -1,0 +1,135 @@
+---
+title: 'How to add a watermark to a photo (text or logo)'
+seoTitle: 'How to Add a Watermark to a Photo: Text or Logo'
+description: 'Add a text or logo watermark to a photo online or with the apps on your iPhone, Android, PC or Mac, choose where it goes, and see what it protects.'
+publishedAt: 2026-12-25
+cover: ../../assets/blog/watermark/cover.png
+coverAlt: 'Imagefold guide cover showing a photo with a watermark in the corner, and the labels Text, Logo and Opacity'
+relatedTools: [watermark, metadata, resize, compress]
+faq:
+  - question: 'Does a watermark stop people from taking my photo?'
+    answer: 'No. It shows who made the photo and discourages casual reuse, but anyone can still save the image, and a watermark can be cropped out or edited away. A larger, more central watermark is harder to remove, at the cost of covering more of the picture.'
+  - question: 'Should a watermark go in the corner or in the middle?'
+    answer: 'A corner keeps the photo clean and is enough to show who made it, but it is the easiest place to crop. The middle is much harder to remove and suits previews you do not want reused, such as proofs for a client. So a corner suits social posts, and the middle suits previews.'
+  - question: 'How do I add a PNG logo with a transparent background?'
+    answer: 'In Imagefold’s Watermark tool, choose Logo, then Choose logo and pick your PNG. Its transparent areas stay transparent, so only the logo itself appears on the photo. Then set the size, opacity and position, and download the result.'
+  - question: 'Can I watermark many photos at once?'
+    answer: 'Not with Imagefold: the Watermark tool works on one image at a time and adds one watermark, text or logo, per export. For a few photos that takes a minute each; for hundreds, a desktop photo editor with batch export is faster.'
+  - question: 'Does adding a watermark reduce photo quality?'
+    answer: 'Only where the watermark is, plus the usual loss when a JPG or WebP is saved again. In our test, the area outside the logo stayed very close to the original in a JPG saved at quality 90, and did not change at all in a PNG.'
+sources:
+  - title: 'Apple Support: Use Markup on your iPhone, iPad or iPod touch'
+    url: 'https://support.apple.com/en-us/119875'
+  - title: 'Google Photos Help: Edit your photos on Android'
+    url: 'https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid'
+  - title: 'Microsoft: Paint in Windows (FAQ on adding text)'
+    url: 'https://www.microsoft.com/en-us/windows/paint'
+  - title: 'Apple Support: Annotate an image in Preview on Mac'
+    url: 'https://support.apple.com/guide/preview/annotate-an-image-prvw1501/mac'
+  - title: 'U.S. Copyright Office: Circular 3, Copyright Notice'
+    url: 'https://www.copyright.gov/circs/circ03.pdf'
+  - title: 'U.S. Code: 17 U.S.C. § 1202, Integrity of copyright management information'
+    url: 'https://uscode.house.gov/us/usc/t17/s1202/'
+---
+
+import Callout from '../../components/blog/Callout.astro';
+import ToolCta from '../../components/blog/ToolCta.astro';
+import { kib } from '../../lib/blog';
+import m from '../../assets/blog/watermark/measurements.json';
+
+export const p = m.photo;
+
+<ToolCta href="/watermark-image/" label="Add a watermark now">
+  Free, in your browser. Your photos are never uploaded.
+</ToolCta>
+
+You post a product photo, a portrait or a piece of art, and a week later it turns up on someone else’s page with no credit. A watermark will not stop that from happening, but it puts your name on every copy, so people can see who made the picture and find you.
+
+This guide shows how to add a text or logo watermark online and with the apps already on your phone or computer, where to place it, how see-through to make it, and what a watermark protects and what it does not.
+
+## What a watermark is, and when it helps
+
+A watermark is text or a logo placed on top of a photo, usually semi-transparent so the picture still shows through. It is part of the image itself, so it travels with every copy, screenshot and repost.
+
+It helps most when:
+
+- **You sell online** and want product photos to point back to your shop.
+- **You share work as a photographer or artist** and want credit when it is reposted.
+- **You send previews to a client** before they pay for the final files.
+
+It matters less for photos you only share with friends, and it is no substitute for keeping your original files safe.
+
+## Text or logo?
+
+- **Text** is quick: your name, your shop or your website. It needs no file and reads well at small sizes if you keep it short.
+- **A logo** looks more professional and is recognized at a glance. Use a PNG with a transparent background, so only the mark appears and not a white box around it.
+
+Imagefold’s Watermark tool adds one of the two per export, not both at once.
+
+## How to add a watermark to a photo online
+
+Imagefold’s [Watermark tool](/watermark-image/) gives you the controls the built-in apps below lack: opacity and logos.
+
+1. Open the Watermark tool and choose a JPG, PNG or WebP photo.
+2. Choose **Text** and type in **Watermark text**, then pick a **Color**. Or choose **Logo**, select **Choose logo** and pick your logo file.
+3. Set the **Size**, the **Opacity** (from 10 to 100 percent, 60 by default) and the **Position**: one of nine spots, or drag the watermark where you want it.
+4. Select **Apply watermark**, then **Download watermarked image**.
+
+The photo is processed on your device and never uploaded. The download keeps the format and full resolution of your photo. The tool works on one image at a time; batch watermarking is not available. It also removes EXIF details such as the GPS location, which the section on metadata below explains.
+
+<Callout title="Resize first" kind="tip">
+  If the photo is going online, [resize it](/resize-image/) to its final size before you add the
+  watermark, so the watermark stays the size you chose. If the file is still too large afterwards,
+  [compress it](/compress-image/) last.
+</Callout>
+
+## Add a text watermark with the apps you already have
+
+Every platform can put text on a photo. None of the official guides below describes an opacity setting or a way to add a logo, so these apps give you solid text. For a see-through watermark or a logo, use a tool with those settings.
+
+**iPhone (Photos):** according to Apple, open the photo, tap **Edit**, then **Markup**. Tap the **Add** button to add text, tap the color circle to change its color, and use the formatting button for the font and size. Tap **Done**, then **Done** again.
+
+**Android (Google Photos):** according to Google, open the photo, tap **Edit**, then **Markup**, then **Text**. You can change the font and alignment, and add a background fill or outline. Tap the check mark, then **Save** to change the original or **Save as copy** to keep it.
+
+**Windows (Paint):** Microsoft’s Paint page says to use the **Text** tool on the **Home** tab, click where the text should go, then type and choose the font, size and color in the toolbar. Use **File › Save as** to keep your original.
+
+**Mac (Preview):** Apple’s Preview guide says to click **Show Markup Toolbar** if it is hidden, use the **Text** tool, type and drag the text box into place, and use the **Text Style** tool for the font and color. Once the image is saved, the text can no longer be moved or edited, so work on a copy.
+
+## Where to put a watermark, and how see-through to make it
+
+There is no single right answer, only trade-offs:
+
+- **Corner:** keeps the photo clean and shows who made it, but a corner is the easiest part to crop away. Good for social posts and portfolios.
+- **Center:** much harder to remove, but it covers the subject. Good for previews and proofs you do not want reused.
+- **Opacity:** solid text is easy to read and distracting; very faint text is elegant and easy to miss. Start at the tool’s default of 60 percent and adjust while you watch the preview.
+- **Color:** pick white on dark photos and dark on light ones, so the watermark is readable without being loud.
+- **Size:** check the result at the size people will see it, such as a phone screen or a thumbnail. Text that looks fine full screen can turn into a smudge.
+
+## What a watermark protects, and what it does not
+
+A watermark shows who made a photo and discourages casual reuse. It does not stop anyone from saving the image, and it can be cropped, covered or edited out, especially in a corner.
+
+It is also not what gives you rights to your photo. In the United States, the Copyright Office says a copyright notice has been optional for works published since March 1, 1989, though a notice still makes people aware that copyright is claimed. US law (17 U.S.C. § 1202) also forbids intentionally removing “copyright management information”, which includes the name of the author or copyright owner, when the person knows it helps hide or enable infringement. Whether a particular visible watermark counts, and how other countries treat it, we have not confirmed. This is general information, not legal advice; for a real dispute, ask a lawyer where you live.
+
+## Watermarks and metadata
+
+Besides what you can see, a photo file can carry hidden details, called metadata. EXIF data can include the camera, the date, the GPS location, and fields for the author and the copyright.
+
+Imagefold’s Watermark tool removes EXIF data from the download, including the GPS location, and with it any author or copyright field. The [Remove metadata](/remove-metadata/) tool does the same on purpose, and shows those fields before it removes them; the [metadata guide](/blog/remove-metadata-from-photos/) explains the details. If you want your credit to survive, put it where people can see it: in the watermark itself.
+
+## Does a watermark reduce photo quality?
+
+Only where the watermark sits, plus the usual effect of saving a JPG or WebP again. We measured it by placing a logo at 60 percent opacity in the corner of a {p.width} × {p.height} pixel NASA photo:
+
+- **Original JPG:** {kib(p.originalBytes)}.
+- **Watermarked, saved as JPG at quality 90:** {kib(p.jpg.bytes)}. Outside the logo, its similarity score to the original was {p.jpg.psnrOutsideLogo} dB; the higher the score, the closer the match.
+- **Watermarked, saved as PNG:** outside the logo, every pixel was identical to the original, but the file grew to {kib(p.png.bytes)}, because PNG stores photos without lossy compression.
+
+So for photos, JPG at a high quality setting is the practical choice. The sizes come from the encoder in our measurement script; browsers use their own, so their sizes differ a little.
+
+## Key takeaways
+
+- A watermark puts your name or logo on every copy of a photo, but it does not stop copying and can be cropped or edited out.
+- The built-in apps on iPhone, Android, Windows and Mac add solid text; for a see-through watermark or a logo, use a tool with opacity and logo settings, such as Imagefold’s.
+- Put the watermark in a corner for clean social posts, or in the middle for previews you do not want reused, and start around 60 percent opacity.
+- Removing EXIF data also removes the author and copyright fields, so keep your credit visible in the watermark.

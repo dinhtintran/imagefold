@@ -1366,5 +1366,6 @@
   "faqResizeA7": "Sí. Elige Por píxeles y escribe el ancho y el alto, por ejemplo 128 × 128 para un icono pequeño o 1200 × 1200 para una imagen cuadrada grande. Si tu imagen no es cuadrada, recórtala primero a 1:1 para que no se deforme y luego redimensiónala.",
   "squareSizesHeading": "Tamaños de imagen cuadrada habituales",
   "squareSizesText": "Las imágenes cuadradas suelen medir 128×128 px para iconos y avatares pequeños, 600×600 px para fotos de perfil y de producto, y 1200×1200 px para fotos de producto grandes. Si tu imagen no es cuadrada, recórtala primero en 1:1 para que no se deforme y luego escribe aquí el ancho con la proporción bloqueada.",
-  "flipGuideIntro": "¿Prefieres voltear la foto en tu teléfono u ordenador?"
+  "flipGuideIntro": "¿Prefieres voltear la foto en tu teléfono u ordenador?",
+  "watermarkGuideIntro": "¿Dudas sobre dónde colocarla o qué protege?"
 }

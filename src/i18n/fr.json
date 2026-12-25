@@ -1366,5 +1366,6 @@
   "faqResizeA7": "Oui. Choisissez En pixels et saisissez la largeur et la hauteur, par exemple 128 × 128 pour une petite icône ou 1200 × 1200 pour une grande image carrée. Si votre image n’est pas carrée, recadrez-la d’abord en 1:1 pour éviter de la déformer, puis redimensionnez-la.",
   "squareSizesHeading": "Tailles d’image carrées courantes",
   "squareSizesText": "Les images carrées font souvent 128×128 px pour les icônes et petits avatars, 600×600 px pour les photos de profil et de produit, et 1 200×1 200 px pour les grandes photos de produit. Si votre image n’est pas carrée, recadrez-la d’abord en 1:1 pour ne pas la déformer, puis saisissez la largeur ici avec les proportions verrouillées.",
-  "flipGuideIntro": "Vous préférez retourner la photo sur votre téléphone ou votre ordinateur ?"
+  "flipGuideIntro": "Vous préférez retourner la photo sur votre téléphone ou votre ordinateur ?",
+  "watermarkGuideIntro": "Vous hésitez sur l’emplacement ou sur ce qu’il protège ?"
 }

@@ -1,0 +1,136 @@
+---
+title: 'Ajouter un filigrane sur une photo (texte ou logo)'
+seoTitle: 'Ajouter un filigrane sur une photo : texte ou logo'
+description: 'Ajoutez un filigrane texte ou logo sur une photo, en ligne ou avec les apps de votre iPhone, Android, PC ou Mac. Où le placer et ce qu’il protège.'
+publishedAt: 2026-12-25
+cover: ../../../assets/blog/watermark/cover-fr.png
+coverAlt: 'Couverture du guide Imagefold montrant une photo avec un filigrane dans un coin, et les mentions Texte, Logo et Opacité'
+relatedTools: [watermark, metadata, resize, compress]
+faq:
+  - question: 'Un filigrane empêche-t-il de prendre ma photo ?'
+    answer: 'Non. Il montre qui a fait la photo et décourage la réutilisation rapide, mais n’importe qui peut encore enregistrer l’image, et un filigrane peut être recadré ou effacé. Un filigrane plus grand et plus central est plus difficile à retirer, mais il couvre davantage l’image.'
+  - question: 'Faut-il mettre le filigrane dans un coin ou au centre ?'
+    answer: 'Un coin garde la photo propre et suffit à indiquer l’auteur, mais c’est l’endroit le plus facile à recadrer. Le centre est bien plus difficile à retirer et convient aux aperçus que vous ne voulez pas voir réutilisés, comme les épreuves pour un client. Un coin convient donc aux réseaux sociaux, et le centre aux aperçus.'
+  - question: 'Comment ajouter un logo PNG à fond transparent ?'
+    answer: 'Dans l’outil Ajouter un filigrane d’Imagefold, choisissez Logo, puis Choisir un logo, et sélectionnez votre PNG. Ses zones transparentes restent transparentes : seul le logo apparaît sur la photo. Réglez ensuite la taille, l’opacité et la position, puis téléchargez le résultat.'
+  - question: 'Puis-je ajouter un filigrane à plusieurs photos à la fois ?'
+    answer: 'Pas avec Imagefold : l’outil traite une image à la fois et ajoute un seul filigrane, texte ou logo, par export. Pour quelques photos, comptez une minute chacune ; pour des centaines, un logiciel de retouche avec export par lot ira plus vite.'
+  - question: 'Ajouter un filigrane réduit-il la qualité de la photo ?'
+    answer: 'Seulement là où se trouve le filigrane, plus la petite perte habituelle quand un JPG ou un WebP est enregistré de nouveau. Dans notre test, la zone hors du logo restait très proche de l’original dans un JPG en qualité 90, et ne changeait pas du tout dans un PNG.'
+sources:
+  - title: 'Assistance Apple : utiliser Annoter sur l’iPhone, l’iPad ou l’iPod touch'
+    url: 'https://support.apple.com/fr-fr/119875'
+  - title: 'Aide Google Photos : modifier vos photos sur Android'
+    url: 'https://support.google.com/photos/answer/6128850?hl=fr&co=GENIE.Platform%3DAndroid'
+  - title: 'Microsoft : Paint dans Windows (FAQ sur l’ajout de texte)'
+    url: 'https://www.microsoft.com/fr-fr/windows/paint'
+  - title: 'Assistance Apple : annoter une image dans Aperçu sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/preview/prvw1501/mac'
+  - title: 'U.S. Copyright Office : Circular 3, Copyright Notice (en anglais)'
+    url: 'https://www.copyright.gov/circs/circ03.pdf'
+  - title: 'Code des États-Unis : 17 U.S.C. § 1202 (en anglais)'
+    url: 'https://uscode.house.gov/us/usc/t17/s1202/'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/watermark/measurements.json';
+
+export const f = formatters('fr');
+export const p = m.photo;
+
+<ToolCta href="/fr/watermark-image/" label="Ajouter un filigrane">
+  Gratuit, dans votre navigateur. Vos photos ne sont jamais envoyées.
+</ToolCta>
+
+Vous publiez une photo de produit, un portrait ou une illustration, et une semaine plus tard elle apparaît sur une autre page, sans mention de vous. Un filigrane n’empêchera pas cela, mais il met votre nom sur chaque copie : on voit qui a fait l’image et on peut vous retrouver.
+
+Ce guide montre comment ajouter un filigrane texte ou logo en ligne et avec les apps déjà présentes sur votre téléphone ou votre ordinateur, où le placer, quelle transparence choisir, et ce qu’un filigrane protège ou non.
+
+## Qu’est-ce qu’un filigrane, et quand en mettre un
+
+Un filigrane est un texte ou un logo placé par-dessus une photo, en général semi-transparent pour que l’image reste visible. Il fait partie de l’image elle-même : il suit chaque copie, capture d’écran et republication.
+
+Il est surtout utile quand :
+
+- **Vous vendez en ligne** et voulez que vos photos de produits renvoient vers votre boutique.
+- **Vous partagez votre travail de photographe ou d’artiste** et voulez être crédité quand il est repris.
+- **Vous envoyez des aperçus à un client** avant qu’il paie les fichiers définitifs.
+
+Il compte moins pour des photos partagées entre amis, et il ne remplace pas une copie de sauvegarde de vos originaux.
+
+## Texte ou logo ?
+
+- **Un texte** est rapide : votre nom, votre boutique ou votre site. Il ne demande aucun fichier et reste lisible en petit s’il est court.
+- **Un logo** fait plus professionnel et se reconnaît d’un coup d’œil. Utilisez un PNG à fond transparent, pour que seul le logo apparaisse, sans carré blanc autour.
+
+L’outil d’Imagefold ajoute l’un ou l’autre par export, pas les deux à la fois.
+
+## Ajouter un filigrane sur une photo en ligne
+
+L’outil [Ajouter un filigrane](/fr/watermark-image/) d’Imagefold offre les réglages qui manquent aux apps intégrées ci-dessous : l’opacité et les logos.
+
+1. Ouvrez l’outil et choisissez une photo JPG, PNG ou WebP.
+2. Choisissez **Texte** et saisissez le **Texte du filigrane**, puis une **Couleur**. Ou choisissez **Logo**, sélectionnez **Choisir un logo** et prenez votre fichier.
+3. Réglez la **Taille**, l’**Opacité** (de 10 à 100 %, 60 % par défaut) et la **Position** : l’un des neuf emplacements, ou faites glisser le filigrane où vous voulez.
+4. Choisissez **Appliquer le filigrane**, puis **Télécharger l’image avec filigrane**.
+
+La photo est traitée sur votre appareil, sans être envoyée. Le fichier garde le format et la pleine résolution de votre photo. L’outil traite une image à la fois ; l’ajout par lot n’est pas disponible. Il retire aussi les données EXIF comme la position GPS, ce qu’explique la partie sur les métadonnées plus bas.
+
+<Callout title="Redimensionnez d’abord" kind="tip">
+  Si la photo va en ligne, [redimensionnez-la](/fr/resize-image/) à sa taille finale avant d’ajouter
+  le filigrane, pour qu’il garde la taille choisie. Si le fichier reste trop lourd ensuite,
+  [compressez-le](/fr/compress-image/) en dernier.
+</Callout>
+
+## Ajouter un filigrane texte avec les apps que vous avez déjà
+
+Toutes les plateformes savent écrire sur une photo. Aucun des guides officiels ci-dessous ne décrit de réglage d’opacité ni d’ajout de logo : ces apps donnent un texte plein. Pour un filigrane transparent ou un logo, utilisez un outil qui propose ces réglages.
+
+**iPhone (Photos) :** d’après Apple, ouvrez la photo, touchez **Modifier**, puis **Annoter**. Touchez le bouton **Ajouter** pour insérer du texte, puis changez sa couleur, sa police et sa taille. Touchez **OK**, puis **OK** de nouveau.
+
+**Android (Google Photos) :** d’après Google, ouvrez la photo, touchez **Modifier**, puis **Annoter** (dans **Outils** si l’option n’apparaît pas), puis **Texte**. Vous pouvez changer la police et l’alignement, et ajouter un fond ou un contour. Touchez la coche, puis **Enregistrer** pour modifier l’original ou **Enregistrer une copie** pour le garder.
+
+**Windows (Paint) :** la page de Microsoft sur Paint indique d’utiliser l’outil **Texte** de l’onglet **Accueil**, de cliquer à l’endroit voulu, puis de saisir le texte et de choisir la police, la taille et la couleur dans la barre d’outils. Utilisez **Fichier › Enregistrer sous** pour garder l’original.
+
+**Mac (Aperçu) :** le guide d’Apple indique de cliquer sur **Afficher la barre d’outils d’annotation** si elle est masquée, d’utiliser l’outil **Texte**, de saisir le texte et de faire glisser la zone à sa place, puis d’utiliser **Style de texte** pour la police et la couleur. Une fois l’image enregistrée, le texte ne peut plus être déplacé ni modifié : travaillez sur une copie.
+
+## Où placer le filigrane, et quelle transparence choisir
+
+Il n’y a pas de règle unique, seulement des compromis :
+
+- **Dans un coin :** la photo reste propre et l’auteur est indiqué, mais un coin est la partie la plus facile à recadrer. Bien pour les réseaux sociaux et les portfolios.
+- **Au centre :** bien plus difficile à retirer, mais il couvre le sujet. Bien pour les aperçus et les épreuves que vous ne voulez pas voir réutilisés.
+- **Opacité :** un texte plein se lit bien mais attire l’œil ; un texte très pâle est discret et passe inaperçu. Partez des 60 % par défaut de l’outil et ajustez en regardant l’aperçu.
+- **Couleur :** du blanc sur une photo sombre, du foncé sur une photo claire, pour que le filigrane reste lisible sans crier.
+- **Taille :** vérifiez le résultat à la taille où les gens le verront, sur un écran de téléphone ou en miniature. Un texte net en plein écran peut devenir une tache.
+
+## Ce qu’un filigrane protège, et ce qu’il ne protège pas
+
+Un filigrane indique qui a fait une photo et décourage la réutilisation rapide. Il n’empêche personne d’enregistrer l’image, et il peut être recadré, masqué ou effacé, surtout dans un coin.
+
+Ce n’est pas non plus lui qui vous donne des droits sur votre photo. Aux États-Unis, le Copyright Office indique que la mention de copyright est facultative pour les œuvres publiées depuis le 1er mars 1989, même si elle rappelle que des droits sont revendiqués. La loi américaine (17 U.S.C. § 1202) interdit aussi de retirer volontairement les « informations sur le régime des droits », dont le nom de l’auteur ou du titulaire, quand on sait que cela aide à cacher ou à permettre une contrefaçon. Nous n’avons pas vérifié si un filigrane visible en fait partie, ni comment la France ou d’autres pays traitent la question. Ceci est une information générale, pas un conseil juridique ; en cas de litige, consultez un avocat de votre pays.
+
+## Filigrane et métadonnées
+
+En plus de ce qu’on voit, un fichier photo peut contenir des informations cachées, les métadonnées. Les données EXIF peuvent indiquer l’appareil, la date, la position GPS, l’auteur et les droits d’auteur.
+
+L’outil Ajouter un filigrane d’Imagefold retire les données EXIF du fichier téléchargé, dont la position GPS, et avec elles les champs auteur et droits d’auteur. L’outil [Supprimer les métadonnées](/fr/remove-metadata/) fait la même chose volontairement, et affiche ces champs avant de les retirer ; le [guide sur les métadonnées](/fr/blog/remove-metadata-from-photos/) donne les détails. Si vous voulez que votre nom reste, mettez-le là où il se voit : dans le filigrane.
+
+## Un filigrane réduit-il la qualité de la photo ?
+
+Seulement à l’endroit du filigrane, plus l’effet habituel d’un nouvel enregistrement en JPG ou en WebP. Nous l’avons mesuré en plaçant un logo à 60 % d’opacité dans le coin d’une photo de la NASA de {p.width} × {p.height} pixels :
+
+- **JPG d’origine :** {f.kib(p.originalBytes)}.
+- **Avec filigrane, enregistrée en JPG qualité 90 :** {f.kib(p.jpg.bytes)}. Hors du logo, son score de similarité avec l’original était de {f.score(p.jpg.psnrOutsideLogo)} dB ; plus le score est élevé, plus l’image est proche.
+- **Avec filigrane, enregistrée en PNG :** hors du logo, chaque pixel était identique à l’original, mais le fichier est passé à {f.kib(p.png.bytes)}, car le PNG enregistre les photos sans compression avec perte.
+
+Pour une photo, le JPG en qualité élevée reste donc le choix pratique. Les poids viennent de l’encodeur de notre script de mesure ; les navigateurs ont le leur, donc des poids un peu différents.
+
+## À retenir
+
+- Un filigrane met votre nom ou votre logo sur chaque copie d’une photo, mais il n’empêche pas la copie et peut être recadré ou effacé.
+- Les apps intégrées de l’iPhone, d’Android, de Windows et du Mac ajoutent un texte plein ; pour un filigrane transparent ou un logo, utilisez un outil avec ces réglages, comme celui d’Imagefold.
+- Placez le filigrane dans un coin pour les réseaux sociaux, ou au centre pour les aperçus, et partez d’environ 60 % d’opacité.
+- Supprimer les données EXIF retire aussi les champs auteur et droits d’auteur : gardez votre nom visible dans le filigrane.

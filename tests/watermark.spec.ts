@@ -383,3 +383,13 @@ test('replacement during logo decode discards old resources and all output URLs 
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
   await expect.poll(() => page.evaluate(() => Reflect.get(window, 'liveWatermarkUrls'))).toBe(0);
 });
+
+test('the watermark page links to the watermark guide in its language', async ({ page }) => {
+  for (const [path, guide] of [
+    ['/watermark-image/', '/blog/add-watermark-to-photo/'],
+    ['/pt-br/watermark-image/', '/pt-br/blog/add-watermark-to-photo/'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`a[href="${guide}"]`)).toHaveCount(1);
+  }
+});
