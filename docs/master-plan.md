@@ -17,6 +17,18 @@
 
 **Kế hoạch SEO/marketing:** chi tiết tại [lộ trình SEO/marketing](#seo-và-marketing--kế-hoạch-30-ngày). Kế hoạch đã được viết, chưa triển khai route/chiến dịch. Production và CI/CD đã hoạt động; kiểm thử thiết bị thật và các hạng mục phát hành khác tiếp tục theo dõi riêng. Quy trình deploy ở [README](../README.md#deployment).
 
+## Nén theo KB, ghép ảnh, làm mờ/che ảnh — local 25/12/2026, chưa deploy
+
+Ngày 24/12 chủ dự án giao cả ba mục (D2-01, D3-18, D3-13 cùng D3-14) trên một nhánh riêng `feat/kb-merge-blur`. Có đủ bốn ngôn ngữ. Số tool 13 → 15, sitemap 124 → 132 URL.
+
+- [x] **Nén về số KB (D2-01), trong Compressor:** thêm lựa chọn Size limit cạnh Quality, nhập KB/MB (1 KB–25 MB, 1 KB = 1.000 byte) hoặc bấm mức có sẵn 20/50/100/200/500 KB, 1 MB. Tìm chất lượng cao nhất còn dưới giới hạn; giữ nguyên kích thước pixel và định dạng trừ khi người dùng đánh dấu cho phép giảm kích thước hoặc lưu PNG thành JPG. Không đạt được thì báo dung lượng nhỏ nhất có thể và không cho tải. File đã dưới giới hạn được giữ nguyên. Dùng được cho cả loạt 20 ảnh (`src/lib/image/target-size.ts`).
+- [x] **Ghép ảnh (D3-18), `/merge-images/`, tool thứ 14, nhóm Create:** 2–20 ảnh, 200 MB; ngang hoặc dọc, đổi thứ tự bằng nút (dùng được bàn phím), cùng cạnh hoặc giữ kích thước gốc kèm căn lề, khoảng cách 0–200 px, màu nền hoặc trong suốt, cỡ xuất, JPG/PNG. Kết quả quá 64 MP hoặc 16.383 px được thu nhỏ và báo rõ (`merge.ts`). Một file đầu ra nên không phải batch/ZIP.
+- [x] **Làm mờ, pixelate, che (D3-13 + D3-14), `/blur-image/`, tool thứ 15, nhóm Edit:** tối đa 20 vùng hoặc cả ảnh; vẽ, kéo, đổi cỡ bằng chuột, cảm ứng và bàn phím. Hiệu ứng ghi vào pixel của file tải về, không chép EXIF/GPS/thumbnail. Trang nói rõ blur và pixelate có thể bị đảo ngược, khuyên dùng Cover cho mật khẩu và giấy tờ (`blur.ts`; tự tính blur vì Safari không có canvas filter). Không tự tìm khuôn mặt, chưa có zoom.
+- [x] Home, All tools, menu, footer, FAQ, dữ liệu có cấu trúc và `llms.txt` đã cập nhật; title EN của Compressor đổi thành "Image Compressor — Reduce Image Size in KB, JPG & PNG".
+- [x] `compress-size.spec.ts`, `merge.spec.ts`, `blur.spec.ts` và ba ca trong `mobile.spec.ts`; kết quả ở [testing](testing.md).
+- [ ] Firefox và WebKit qua CI khi mở pull request; điện thoại thật; người bản ngữ đọc lại FR/ES/PT-BR.
+- [ ] Chủ dự án duyệt giao diện, quyết định deploy và có chuyển `isNew`/spotlight Home sang tool mới không (hiện vẫn ở Remove metadata).
+
 ## Blog đa ngôn ngữ — deployed 27/11/2026 (`e71bdb0`)
 
 Chủ dự án yêu cầu blog có ở cả ba ngôn ngữ còn lại. Ba bài đã dịch sang tiếng Pháp, Tây Ban Nha và Bồ Đào Nha, kèm ảnh bìa và ảnh chụp tool riêng; chi tiết ở [kế hoạch ngôn ngữ](language-plan.md#blog-bằng-tiếng-pháp-tây-ban-nha-và-bồ-đào-nha--deployed-27112026-e71bdb0). Sitemap 92 → 104 URL. Header được thu hẹp khoảng đệm để nhãn tiếng Tây Ban Nha và Bồ Đào Nha không xuống dòng khi có thêm link Blog. Menu "More tools" (27/11, theo yêu cầu chủ dự án) chia 9 tool thành các cột theo nhóm của Home (Chỉnh sửa, Chuyển đổi, Tạo), cao khoảng 316 px thay vì khoảng 620 px. Chủ dự án yêu cầu deploy; lên production 27/11 (commit blog `19dbcda`, release `e71bdb0`), bằng chứng ở [testing](testing.md).

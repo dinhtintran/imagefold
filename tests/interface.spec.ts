@@ -9,7 +9,7 @@ test('compact home keeps real tool statuses visible on desktop and mobile', asyn
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
   const cards = page.locator('section[aria-labelledby=tools-heading] a');
-  await expect(cards).toHaveCount(13);
+  await expect(cards).toHaveCount(15);
   expect(
     await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
   ).toEqual([
@@ -26,6 +26,8 @@ test('compact home keeps real tool statuses visible on desktop and mobile', asyn
     '/screenshot-beautifier/',
     '/remove-metadata/',
     '/notes-app-mockup/',
+    '/merge-images/',
+    '/blur-image/',
   ]);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });

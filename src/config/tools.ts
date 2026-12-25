@@ -14,7 +14,9 @@ export type ToolId =
   | 'gif'
   | 'screenshot'
   | 'metadata'
-  | 'mockup';
+  | 'mockup'
+  | 'merge'
+  | 'blur';
 
 export type ToolCategory = 'optimize' | 'edit' | 'convert' | 'create';
 
@@ -88,6 +90,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       ],
       faq: [
         { question: t('faqCompressQ5'), answer: t('faqCompressA5') },
+        { question: t('faqCompressQ6'), answer: t('faqCompressA6') },
         { question: t('faqCompressQ1'), answer: t('faqCompressA1') },
         { question: t('faqCompressQ2'), answer: t('faqCompressA2') },
         { question: t('faqCompressQ3'), answer: t('faqCompressA3') },
@@ -448,6 +451,64 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
         { question: t('faqMockupQ1'), answer: t('faqMockupA1') },
         { question: t('faqMockupQ2'), answer: t('faqMockupA2') },
         { question: t('faqMockupQ3'), answer: t('faqMockupA3') },
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'merge',
+      category: 'create',
+      name: t('mergeToolName'),
+      seoTitle: t('mergeSeoTitle'),
+      shortName: t('mergeShortName'),
+      path: routes.merge,
+      summary: t('mergeSummary'),
+      description: t('mergeDescription'),
+      stepsHeading: t('mergeStepsHeading'),
+      steps: [
+        { title: t('mergeStepSelectTitle'), text: t('mergeStepSelectText') },
+        { title: t('mergeStepArrangeTitle'), text: t('mergeStepArrangeText') },
+        { title: t('download'), text: t('mergeStepSaveText') },
+      ],
+      plannedFeatures: [
+        t('mergeFeatureDirection'),
+        t('mergeFeatureOrder'),
+        t('mergeFeatureSizes'),
+        t('previewBeforeDownload'),
+      ],
+      faq: [
+        { question: t('faqMergeQ1'), answer: t('faqMergeA1') },
+        { question: t('faqMergeQ2'), answer: t('faqMergeA2') },
+        { question: t('faqMergeQ3'), answer: t('faqMergeA3') },
+      ],
+      isAvailable: true,
+    },
+    {
+      id: 'blur',
+      category: 'edit',
+      name: t('blurToolName'),
+      heading: t('blurHeading'),
+      seoTitle: t('blurSeoTitle'),
+      shortName: t('blurShortName'),
+      path: routes.blur,
+      summary: t('blurSummary'),
+      description: t('blurDescription'),
+      stepsHeading: t('blurStepsHeading'),
+      steps: [
+        { title: t('selectAnImage'), text: t('chooseAJpgPngOrWebpFileFrom') },
+        { title: t('blurStepAreaTitle'), text: t('blurStepAreaText') },
+        { title: t('download'), text: t('blurStepSaveText') },
+      ],
+      plannedFeatures: [
+        t('blurFeatureEffects'),
+        t('blurFeatureAreas'),
+        t('previewBeforeDownload'),
+        t('fullResolutionDownload'),
+      ],
+      faq: [
+        { question: t('faqBlurQ1'), answer: t('faqBlurA1') },
+        { question: t('faqBlurQ2'), answer: t('faqBlurA2') },
+        { question: t('faqBlurQ3'), answer: t('faqBlurA3') },
+        { question: t('faqBlurQ4'), answer: t('faqBlurA4') },
       ],
       isAvailable: true,
     },

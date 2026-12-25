@@ -18,6 +18,8 @@ export const routes = {
   screenshot: '/screenshot-beautifier/',
   metadata: '/remove-metadata/',
   mockup: '/notes-app-mockup/',
+  merge: '/merge-images/',
+  blur: '/blur-image/',
   pngToJpg: '/png-to-jpg/',
   jpgToPng: '/jpg-to-png/',
   webpToPng: '/webp-to-png/',

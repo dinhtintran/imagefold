@@ -30,9 +30,17 @@ interface EncodedImage {
   preview: Blob | null;
 }
 
+type TargetSizeErrorCode =
+  'target_size_png_choice' | 'target_size_quality_limit' | 'target_size_unreachable';
 type ImageErrorArguments =
-  | [code: Exclude<ImageErrorCode, 'your_browser_cannot_encode_format_images_try'>]
-  | [code: 'your_browser_cannot_encode_format_images_try', parameters: { format: string }];
+  | [
+      code: Exclude<
+        ImageErrorCode,
+        'your_browser_cannot_encode_format_images_try' | TargetSizeErrorCode
+      >,
+    ]
+  | [code: 'your_browser_cannot_encode_format_images_try', parameters: { format: string }]
+  | [code: TargetSizeErrorCode, parameters: { limit: string; smallest: string }];
 
 export class ImageProcessingError extends Error {
   readonly code: ImageErrorCode;
@@ -256,36 +264,51 @@ export async function encodeImage(
       context.resetTransform();
       paint(context);
     }
-    const blob = await new Promise<Blob | null>((resolve) => {
-      canvas.toBlob(resolve, format, format === 'image/png' ? undefined : quality / 100);
-    });
-    if (!blob?.size) throw new ImageProcessingError('your_browser_could_not_save_this_image');
-    if (blob.type !== format) {
-      throw new ImageProcessingError('your_browser_cannot_encode_format_images_try', {
-        format: formatLabel(format),
-      });
-    }
-    const output = format === 'image/jpeg' ? await stripJpegMetadata(blob) : blob;
+    const blob = await canvasToBlob(canvas, format, quality);
     // Release the full-size canvas before decoding the actual output for its preview.
     canvas.width = canvas.height = 0;
-    let preview: Blob | null = null;
-    if (width * height > LARGE_IMAGE_PIXELS) {
-      const scale = PREVIEW_EDGE / Math.max(width, height);
-      const bitmap = await createImageBitmap(output, {
-        imageOrientation: 'from-image',
-        resizeWidth: Math.max(1, Math.round(width * scale)),
-        resizeHeight: Math.max(1, Math.round(height * scale)),
-      });
-      try {
-        preview = await createPreview(bitmap, width, height);
-      } finally {
-        bitmap.close();
-      }
-    }
-    return { blob: output, preview };
+    return { blob, preview: await createOutputPreview(blob, width, height) };
   } finally {
     canvas.width = 0;
     canvas.height = 0;
+  }
+}
+
+/** Encodes a drawn canvas and checks that the browser really wrote the requested format. */
+export async function canvasToBlob(
+  canvas: HTMLCanvasElement,
+  format: ImageFormat,
+  quality: number,
+): Promise<Blob> {
+  const blob = await new Promise<Blob | null>((resolve) => {
+    canvas.toBlob(resolve, format, format === 'image/png' ? undefined : quality / 100);
+  });
+  if (!blob?.size) throw new ImageProcessingError('your_browser_could_not_save_this_image');
+  if (blob.type !== format) {
+    throw new ImageProcessingError('your_browser_cannot_encode_format_images_try', {
+      format: formatLabel(format),
+    });
+  }
+  return format === 'image/jpeg' ? stripJpegMetadata(blob) : blob;
+}
+
+/** A small copy of a very large encoded image, or null when the image itself can be shown. */
+export async function createOutputPreview(
+  output: Blob,
+  width: number,
+  height: number,
+): Promise<Blob | null> {
+  if (width * height <= LARGE_IMAGE_PIXELS) return null;
+  const scale = PREVIEW_EDGE / Math.max(width, height);
+  const bitmap = await createImageBitmap(output, {
+    imageOrientation: 'from-image',
+    resizeWidth: Math.max(1, Math.round(width * scale)),
+    resizeHeight: Math.max(1, Math.round(height * scale)),
+  });
+  try {
+    return await createPreview(bitmap, width, height);
+  } finally {
+    bitmap.close();
   }
 }
 
@@ -336,11 +359,11 @@ async function stripJpegMetadata(blob: Blob): Promise<Blob> {
   return new Blob(parts, { type: 'image/jpeg' });
 }
 
-/** Same file name with the new format's extension, for tools that only change the format. */
-export function outputFilename(name: string, format: ImageFormat): string {
+/** Same file name with the format's extension, and a suffix when the picture itself changed. */
+export function outputFilename(name: string, format: ImageFormat, suffix = ''): string {
   const base = name.replace(/\.[^.]*$/, '') || 'image';
   const extension = format === 'image/jpeg' ? 'jpg' : format === 'image/png' ? 'png' : 'webp';
-  return `${base}.${extension}`;
+  return `${base}${suffix && `-${suffix}`}.${extension}`;
 }
 
 export function formatLabel(format: ImageFormat): string {

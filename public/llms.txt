@@ -1,14 +1,14 @@
 # Imagefold
 
-> Imagefold is a free image toolkit for compressing, resizing, cropping, converting, rotating, watermarking images and creating memes in the browser. Every image, made simple.
+> Imagefold is a free image toolkit for compressing, resizing, cropping, converting, rotating, watermarking, merging and blurring images and creating memes in the browser. Every image, made simple.
 
 Selected images and watermark logos are processed on the user's device, without uploading them to an image-processing server. No account is required. Website hosting and analytics are described in the Privacy Policy.
 
-The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64 megapixels and 16,383 pixels per side. Animated images and 16-bit PNG are not supported. WebP export requires browser encoder support. Batch processing and target-file-size compression are not currently available.
+Most tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64 megapixels and 16,383 pixels per side. Animated images and 16-bit PNG are not supported. WebP export requires browser encoder support. Compress image and Convert image also take up to 20 images (200 MB) at once and save them as a ZIP; Merge images takes 2 to 20 images.
 
 ## Image tools
 
-- [Compress image](https://imagefold.site/compress-image/): Adjust quality and compare results while keeping the same pixel dimensions. Compression is not guaranteed to reduce every file or reach a specific byte limit.
+- [Compress image](https://imagefold.site/compress-image/): Adjust quality and compare results, or set a size limit in KB or MB such as 100 KB. The limit is met by quality first; saving a PNG as JPG or reducing the pixel dimensions happens only if you allow it, and the tool says so when a limit cannot be met.
 - [Resize image](https://imagefold.site/resize-image/): Set width and height in pixels, or scale both sides by a percentage with up to two decimal places. Pixel mode has an optional aspect-ratio lock. 100% re-encodes at the same dimensions.
 - [Crop image](https://imagefold.site/crop-image/): Select an area freely or use an aspect-ratio preset.
 - [Convert image](https://imagefold.site/convert-image/): Convert between JPG, PNG and WebP. Choose a solid background when converting transparent images to JPG.
@@ -22,6 +22,8 @@ The tools work with one still JPG, PNG or WebP image at a time, up to 25 MiB, 64
 - [GIF to JPG](https://imagefold.site/gif-to-jpg/): Convert one GIF or BMP image to JPG or PNG. Animated GIFs are flagged and only their first frame is converted.
 - [Remove image metadata](https://imagefold.site/remove-metadata/): View EXIF, GPS location, XMP, IPTC and comments in a JPG, PNG or WebP photo and remove them without re-encoding; the color profile and orientation are kept.
 - [Notes app mockup](https://imagefold.site/notes-app-mockup/): Turn a typed title, note and optional date into a PNG or JPG of a macOS-style notes window, light or dark, on a background with social sizes. Up to 120 wrapped lines.
+- [Merge images](https://imagefold.site/merge-images/): Join 2 to 20 images side by side or stacked, in the order you choose, at matching or original sizes, with an optional gap and a solid or transparent background; saves one JPG or PNG. Images are never stretched.
+- [Blur image](https://imagefold.site/blur-image/): Blur, pixelate or cover up to 20 areas of one image, or the whole image. The effect is written into the pixels of the saved file. Blur and pixelation can sometimes be reversed, so use Cover for passwords or ID numbers. Faces are not detected automatically.
 
 ## Single-format conversions
 
@@ -59,7 +61,7 @@ La version française comprend les mêmes outils, traités dans le navigateur sa
 
 - [Accueil](https://imagefold.site/fr/): Outils d’image gratuits.
 - [Tous les outils](https://imagefold.site/fr/tools/): Tous les outils disponibles.
-- [Compresser une image](https://imagefold.site/fr/compress-image/): Réduire la taille du fichier.
+- [Compresser une image](https://imagefold.site/fr/compress-image/): Réduire le poids d’une ou de 20 images, par qualité ou jusqu’à une limite comme 100 ko.
 - [Redimensionner une image](https://imagefold.site/fr/resize-image/): Modifier les dimensions en pixels ou redimensionner en pourcentage.
 - [Recadrer une image](https://imagefold.site/fr/crop-image/): Conserver une partie de l’image.
 - [Convertir une image](https://imagefold.site/fr/convert-image/): JPG, PNG et WebP.
@@ -72,6 +74,8 @@ La version française comprend les mêmes outils, traités dans le navigateur sa
 - [GIF en JPG](https://imagefold.site/fr/gif-to-jpg/): Images GIF ou BMP en JPG ou PNG ; première image des GIF animés.
 - [Supprimer les métadonnées](https://imagefold.site/fr/remove-metadata/): Voir puis retirer EXIF, position GPS, XMP et commentaires sans réencodage.
 - [Maquette d’app de notes](https://imagefold.site/fr/notes-app-mockup/): Un titre et une note en image, dans une fenêtre de notes façon macOS.
+- [Fusionner des images](https://imagefold.site/fr/merge-images/): De 2 à 20 images côte à côte ou empilées, en un seul JPG ou PNG.
+- [Flouter une image](https://imagefold.site/fr/blur-image/): Flouter, pixeliser ou cacher des zones d’une image ou l’image entière.
 - [PNG en JPG](https://imagefold.site/fr/png-to-jpg/), [JPG en PNG](https://imagefold.site/fr/jpg-to-png/), [WebP en PNG](https://imagefold.site/fr/webp-to-png/), [WebP en JPG](https://imagefold.site/fr/webp-to-jpg/), [JPG en WebP](https://imagefold.site/fr/jpg-to-webp/) : conversions à format fixe.
 - [Blog](https://imagefold.site/fr/blog/) : [Convertir un HEIC en JPG](https://imagefold.site/fr/blog/heic-to-jpg/), [Les formats d’image expliqués](https://imagefold.site/fr/blog/image-file-formats/), [Réduire la taille en pixels d’une image](https://imagefold.site/fr/blog/reduce-image-pixel-size/), [Supprimer les métadonnées d’une photo](https://imagefold.site/fr/blog/remove-metadata-from-photos/), [Convertir un WebP en JPG](https://imagefold.site/fr/blog/webp-to-jpg/), [Taille des images Instagram](https://imagefold.site/fr/blog/instagram-image-sizes/).
 - [À propos](https://imagefold.site/fr/about/): Présentation d’Imagefold.
@@ -84,7 +88,7 @@ La versión en español incluye las mismas herramientas, que procesan las imáge
 
 - [Inicio](https://imagefold.site/es/): Herramientas de imagen gratis.
 - [Todas las herramientas](https://imagefold.site/es/tools/): Directorio de herramientas.
-- [Comprimir imagen](https://imagefold.site/es/compress-image/): Reducir el peso de una imagen o de hasta 20 a la vez.
+- [Comprimir imagen](https://imagefold.site/es/compress-image/): Reducir el peso de una imagen o de hasta 20 a la vez, por calidad o hasta un límite como 100 KB.
 - [Redimensionar imagen](https://imagefold.site/es/resize-image/): Cambiar las dimensiones en píxeles o por porcentaje.
 - [Recortar imagen](https://imagefold.site/es/crop-image/): Quedarse con una parte de la imagen.
 - [Convertir imagen](https://imagefold.site/es/convert-image/): JPG, PNG, WebP, HEIC, SVG, GIF y BMP a JPG, PNG o WebP.
@@ -97,6 +101,8 @@ La versión en español incluye las mismas herramientas, que procesan las imáge
 - [GIF a JPG](https://imagefold.site/es/gif-to-jpg/): Imágenes GIF o BMP a JPG o PNG; primer fotograma de los GIF animados.
 - [Quitar metadatos](https://imagefold.site/es/remove-metadata/): Ver y quitar EXIF, ubicación GPS, XMP y comentarios sin volver a codificar.
 - [Maqueta de app de notas](https://imagefold.site/es/notes-app-mockup/): Un título y una nota en imagen, en una ventana de notas estilo macOS.
+- [Unir imágenes](https://imagefold.site/es/merge-images/): De 2 a 20 imágenes lado a lado o apiladas, en un solo JPG o PNG.
+- [Desenfocar imagen](https://imagefold.site/es/blur-image/): Desenfocar, pixelar o cubrir zonas de una imagen o la imagen entera.
 - [PNG a JPG](https://imagefold.site/es/png-to-jpg/), [JPG a PNG](https://imagefold.site/es/jpg-to-png/), [WebP a PNG](https://imagefold.site/es/webp-to-png/), [WebP a JPG](https://imagefold.site/es/webp-to-jpg/), [JPG a WebP](https://imagefold.site/es/jpg-to-webp/): conversiones de formato fijo.
 - [Blog](https://imagefold.site/es/blog/): [Cómo convertir HEIC a JPG](https://imagefold.site/es/blog/heic-to-jpg/), [Formatos de imagen explicados](https://imagefold.site/es/blog/image-file-formats/), [Cómo reducir el tamaño en píxeles de una imagen](https://imagefold.site/es/blog/reduce-image-pixel-size/), [Cómo borrar los metadatos de una foto](https://imagefold.site/es/blog/remove-metadata-from-photos/), [Cómo convertir WebP a JPG](https://imagefold.site/es/blog/webp-to-jpg/), [Tamaño de imágenes de Instagram](https://imagefold.site/es/blog/instagram-image-sizes/).
 - [Acerca de](https://imagefold.site/es/about/): Presentación de Imagefold.
@@ -109,7 +115,7 @@ A versão em português do Brasil tem as mesmas ferramentas, que processam as im
 
 - [Início](https://imagefold.site/pt-br/): Ferramentas de imagem grátis.
 - [Todas as ferramentas](https://imagefold.site/pt-br/tools/): Lista de ferramentas.
-- [Comprimir imagem](https://imagefold.site/pt-br/compress-image/): Reduzir o tamanho de uma imagem ou de até 20 de uma vez.
+- [Comprimir imagem](https://imagefold.site/pt-br/compress-image/): Reduzir o tamanho de uma imagem ou de até 20 de uma vez, por qualidade ou até um limite como 100 KB.
 - [Redimensionar imagem](https://imagefold.site/pt-br/resize-image/): Mudar as dimensões em pixels ou por porcentagem.
 - [Recortar imagem](https://imagefold.site/pt-br/crop-image/): Ficar com uma parte da imagem.
 - [Converter imagem](https://imagefold.site/pt-br/convert-image/): JPG, PNG, WebP, HEIC, SVG, GIF e BMP para JPG, PNG ou WebP.
@@ -122,6 +128,8 @@ A versão em português do Brasil tem as mesmas ferramentas, que processam as im
 - [GIF para JPG](https://imagefold.site/pt-br/gif-to-jpg/): Imagens GIF ou BMP em JPG ou PNG; primeiro quadro dos GIFs animados.
 - [Remover metadados](https://imagefold.site/pt-br/remove-metadata/): Ver e remover EXIF, localização GPS, XMP e comentários sem recodificar.
 - [Mockup de app de notas](https://imagefold.site/pt-br/notes-app-mockup/): Um título e uma nota em imagem, numa janela de notas estilo macOS.
+- [Juntar imagens](https://imagefold.site/pt-br/merge-images/): De 2 a 20 imagens lado a lado ou empilhadas, em um só JPG ou PNG.
+- [Desfocar imagem](https://imagefold.site/pt-br/blur-image/): Desfocar, pixelar ou cobrir áreas de uma imagem ou a imagem inteira.
 - [PNG para JPG](https://imagefold.site/pt-br/png-to-jpg/), [JPG para PNG](https://imagefold.site/pt-br/jpg-to-png/), [WebP para PNG](https://imagefold.site/pt-br/webp-to-png/), [WebP para JPG](https://imagefold.site/pt-br/webp-to-jpg/), [JPG para WebP](https://imagefold.site/pt-br/jpg-to-webp/): conversões de formato fixo.
 - [Blog](https://imagefold.site/pt-br/blog/): [Como converter HEIC para JPG](https://imagefold.site/pt-br/blog/heic-to-jpg/), [Formatos de imagem explicados](https://imagefold.site/pt-br/blog/image-file-formats/), [Como reduzir o tamanho em pixels de uma imagem](https://imagefold.site/pt-br/blog/reduce-image-pixel-size/), [Como remover os metadados de uma foto](https://imagefold.site/pt-br/blog/remove-metadata-from-photos/), [Como converter WebP para JPG](https://imagefold.site/pt-br/blog/webp-to-jpg/), [Tamanho de imagens do Instagram](https://imagefold.site/pt-br/blog/instagram-image-sizes/).
 - [Sobre](https://imagefold.site/pt-br/about/): Apresentação do Imagefold.

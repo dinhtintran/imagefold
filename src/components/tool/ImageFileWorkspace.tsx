@@ -6,15 +6,18 @@ import { hasRotation } from '../../lib/image/rotate';
 interface Props {
   selected: { name: string; details: string } | null;
   reading: boolean;
-  /** `append` is true when the files come from the add-more picker of a batch tool. */
+  /** `append` is true when the files are added to the current ones instead of replacing them. */
   onFiles: (files: File[], append: boolean) => void;
   onReset: () => void;
   orientation?: ImageOrientationControl;
   /** File input filter and the matching hint; default to the JPG, PNG and WebP tools. */
   accept?: string;
   formatsHint?: string;
-  /** Lets the picker select several images and states the limit; only batch tools set it. */
-  multiple?: { hint: string };
+  /**
+   * Lets the picker select several images and states the limit. With `dropAppends`, images
+   * dropped onto a filled workspace are added to the ones already there.
+   */
+  multiple?: { hint: string; dropAppends?: boolean };
   /**
    * The tool shows its controls before an image is chosen and places the select prompt (the
    * fourth render argument) inside its own preview instead of the full-width drop zone.
@@ -165,7 +168,7 @@ export default function ImageFileWorkspace({
         dragDepth.current = 0;
         setIsDragging(false);
         const files = Array.from(event.dataTransfer.files);
-        if (files.length) onFiles(files, false);
+        if (files.length) onFiles(files, !!selected && !!multiple?.dropAppends);
       }}
     >
       <input

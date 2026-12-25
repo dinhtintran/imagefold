@@ -149,6 +149,83 @@ test('screenshot beautifier works on a phone', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('compressing to a size limit works on a phone', async ({ page }) => {
+  test.slow();
+  const errors = await openTool(page, '/compress-image/');
+  await expect(page.getByRole('link', { name: /^Download/ })).toBeVisible({ timeout: 45_000 });
+  await page.getByRole('radio', { name: 'Size limit' }).tap();
+  await page.getByRole('button', { name: '50 KB', exact: true }).tap();
+  await page.getByLabel('Reduce width and height if needed').tap();
+  await page.getByRole('button', { name: 'Compress to 50 KB', exact: true }).tap();
+  await expect(page.getByText('Under 50 KB:')).toBeVisible({ timeout: 45_000 });
+  await fitsScreen(page);
+  await expectDownload(page, /^Download compressed image$/);
+  expect(errors).toEqual([]);
+});
+
+test('merging two camera photos works on a phone', async ({ page }) => {
+  test.slow();
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/merge-images/');
+  await expect(page.getByRole('button', { name: 'Select images' })).toBeEnabled();
+  await page
+    .locator('input[type=file]')
+    .setInputFiles(
+      ['IMG_1.jpg', 'IMG_2.jpg'].map((name) => ({ name, mimeType: 'image/jpeg', buffer: photo })),
+    );
+  await expect(page.getByRole('img', { name: /^Merged image preview/ })).toBeVisible();
+  await page.getByRole('radio', { name: 'Stacked' }).tap();
+  await page.getByRole('button', { name: 'Move IMG_2.jpg earlier' }).tap();
+  await expect(page.getByRole('listitem').filter({ hasText: 'IMG_' }).first()).toContainText(
+    'IMG_2.jpg',
+  );
+  await fitsScreen(page);
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download JPG', exact: true }).tap();
+  const { width, height } = await sharp(await (await pending).path()).metadata();
+  // EXIF orientation is applied first, so both photos are upright 3024 × 4032 images.
+  expect({ width, height }).toEqual({ width: 3024, height: 8064 });
+  expect(errors).toEqual([]);
+});
+
+test('hiding part of a photo works with touch', async ({ page }) => {
+  test.slow();
+  const errors = await openTool(page, '/blur-image/');
+  const area = page.getByRole('button', { name: 'Area 1' });
+  await expect(area).toBeVisible();
+  const before = (await area.boundingBox())!;
+  // A finger drag on the box moves it instead of scrolling the page.
+  const client = await page
+    .context()
+    .newCDPSession(page)
+    .catch(() => null);
+  if (client) {
+    const x = before.x + before.width / 2;
+    const y = before.y + before.height / 2;
+    const touch = (type: string, points: { x: number; y: number }[]) =>
+      client.send('Input.dispatchTouchEvent', {
+        type: type as 'touchStart' | 'touchMove' | 'touchEnd',
+        touchPoints: points,
+      });
+    await touch('touchStart', [{ x, y }]);
+    for (let step = 1; step <= 5; step++) await touch('touchMove', [{ x, y: y - step * 12 }]);
+    await touch('touchEnd', []);
+    await expect
+      .poll(async () => Math.round(before.y - (await area.boundingBox())!.y))
+      .toBeGreaterThan(50);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
+  await page.getByRole('button', { name: 'Add area' }).tap();
+  await expect(page.getByText('Hidden areas: 2')).toBeVisible();
+  await page.getByRole('radio', { name: 'Cover' }).tap();
+  await fitsScreen(page);
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download JPG', exact: true }).tap();
+  expect((await pending).suggestedFilename()).toBe('IMG_4821-edited.jpg');
+  expect(errors).toEqual([]);
+});
+
 test('notes mockup works on a phone', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
