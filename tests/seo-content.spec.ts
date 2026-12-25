@@ -16,9 +16,9 @@ test('home guidance is server-rendered and disclosures work without JavaScript',
       guide: document.getElementById('home-guide-heading')!.getBoundingClientRect().top,
     }));
     expect(positions.cards).toBeLessThan(positions.guide);
-    await expect(cards.locator('a')).toHaveCount(13);
+    await expect(cards.locator('a')).toHaveCount(15);
     await expect(guide).toContainText('Your browser reads the image');
-    await expect(guide).toContainText('There is no target-size setting yet.');
+    await expect(guide).toContainText('choose Size limit and enter 100 KB');
     expect(await page.locator('astro-island').count()).toBe(0);
     const choose = guide
       .locator('details')
@@ -31,7 +31,7 @@ test('home guidance is server-rendered and disclosures work without JavaScript',
     await choose.locator('summary').press('Enter');
     await expect(choose).not.toHaveAttribute('open');
     const faq = guide.locator('details').filter({
-      has: page.locator('summary', { hasText: 'Can I compress an image to exactly 100 KiB?' }),
+      has: page.locator('summary', { hasText: 'Can I compress an image to 100 KB?' }),
     });
     await faq.locator('summary').click();
     await expect(faq.locator('p')).toBeVisible();

@@ -11,7 +11,8 @@ import {
   type ScreenshotStyle,
 } from '../../lib/image/screenshot';
 import { gradientPresets, type GradientStops } from '../../lib/image/screenshot-backgrounds';
-import { BackgroundPicker, Choice, SizeSelect, Slider, backgroundFor } from './StyleControls';
+import { Choice, Slider } from './FormControls';
+import { BackgroundPicker, SizeSelect, backgroundFor } from './StyleControls';
 
 interface Screenshot {
   file: File;

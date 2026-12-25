@@ -87,5 +87,14 @@ export const imageErrorMessages = {
     'This file is not a supported image. Choose a JPG, PNG, WebP, HEIC, SVG, GIF or BMP file.',
   bmp_decode_failed:
     'This BMP image could not be opened. It may use a rare variant; save it again as a 24-bit BMP or PNG and try again.',
+  target_size_invalid: 'Enter a size between 1 KB and 25 MB.',
+  target_size_png_choice:
+    'PNG keeps every pixel, so the smallest file is {smallest}, over your {limit} limit. Allow JPG or smaller dimensions, or raise the limit.',
+  target_size_quality_limit:
+    'At the lowest quality this image is still {smallest}, over your {limit} limit. Allow a smaller width and height, or raise the limit.',
+  target_size_unreachable:
+    'This image could not get under {limit}. The smallest result was {smallest}. Raise the limit.',
+  merge_needs_two_images: 'Add at least two images to merge.',
+  hide_add_area: 'Add an area to hide first.',
 } as const;
 export type ImageErrorCode = keyof typeof imageErrorMessages;

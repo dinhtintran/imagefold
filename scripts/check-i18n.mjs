@@ -61,6 +61,7 @@ const identicalAllowed = {
     'formatConvertOutputSize',
     'blogNavLabel',
     'blogGuideLabel',
+    'mergeTransparent',
   ]),
   es: new Set([
     ...memeTitles,
@@ -142,6 +143,8 @@ const tools = [
   'Screenshot',
   'Metadata',
   'Mockup',
+  'Merge',
+  'Blur',
 ];
 function keysFor(name) {
   const file = `src/components/tool/${name}.tsx`;
@@ -228,7 +231,12 @@ const selections = Object.fromEntries(
           : name === 'Watermark'
             ? keysFor('WatermarkPreview')
             : name === 'Compressor'
-              ? [...keysFor('BatchWorkspace'), ...keysFor('CompressBatch')]
+              ? [
+                  ...keysFor('BatchWorkspace'),
+                  ...keysFor('CompressBatch'),
+                  ...keysFor('CompressSettingsFields'),
+                  ...keysFor('CompressResult'),
+                ]
               : name === 'Converter'
                 ? [...keysFor('BatchWorkspace'), ...keysFor('ConvertBatch')]
                 : []),
@@ -241,6 +249,8 @@ const selections = Object.fromEntries(
             ]
           : []),
         ...(['Heic', 'Svg', 'Gif'].includes(name) ? keysFor('FormatConvertWorkspace') : []),
+        ...(name === 'Merge' ? keysFor('MergeList') : []),
+        ...(name === 'Blur' ? keysFor('BlurAreas') : []),
         ...(['Screenshot', 'Mockup'].includes(name) ? keysFor('StyleControls') : []),
         ...keysFor(name + 'Workspace'),
       ]),
