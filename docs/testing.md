@@ -2,6 +2,16 @@
 
 Hướng dẫn cho bốn tool MVP và công cụ được giao bổ sung, gộp từ các file `*-testing.md` cũ. Tiến độ sản phẩm nằm ở [master plan](master-plan.md); tài liệu này giữ cách chạy, bằng chứng và nội dung UAT. Chưa có kết quả kiểm chứng trên điện thoại thật.
 
+## Nén theo KB, ghép ảnh, làm mờ/che ảnh — local 25/12/2026
+
+- `compress-size.spec.ts` (kiểm file tải về bằng sharp): JPG 1600×1200 nhiễu nhẹ xuống dưới 200 KB và 100 KB, vẫn trên 80% giới hạn và giữ kích thước pixel; giới hạn 5 KB báo không đạt được và không có link tải, chỉ giảm kích thước sau khi đánh dấu cho phép; PNG chỉ thành JPG khi cho phép, vùng trong suốt thành trắng; file đã dưới giới hạn tải lại giống từng byte; giá trị nhập sai bị chặn; loạt 3 ảnh và ZIP; ảnh xoay; trang FR nhập `99,5` và hiện "ko".
+- `merge.spec.ts`: thứ tự, khoảng cách, tổng kích thước và màu tại từng vị trí ở file xuất; đổi thứ tự bằng bàn phím giữ focus; xếp dọc giữ kích thước gốc kèm căn phải và màu nền; nền trong suốt ở PNG, trắng ở JPG; ảnh có EXIF Orientation đứng đúng chiều và mất EXIF; kết quả 18.000 px được thu dưới 16.383 px kèm thông báo; cần hai ảnh, file hỏng, quá 20 ảnh, thả thêm ảnh; tên file tiếng Tây Ban Nha.
+- `blur.spec.ts`: trên ảnh sọc 4 px, mọi pixel ngoài vùng giữ nguyên và không pixel nào trong vùng còn gần đen/trắng; pixelate ra khối đều; cover ghi đúng một màu đục tới sát mép; vẽ/di chuyển/đổi cỡ/xoá bằng chuột và bàn phím; cả ảnh; preview khớp; JPG mất EXIF/GPS; tối đa 20 vùng; trang FR. `mobile.spec.ts` thêm ba ca cảm ứng cho ba tính năng.
+- Chrome hệ thống, toàn bộ 356 test: 350 đạt, 1 bỏ qua (thiếu `IMAGEFOLD_TEST_PHOTO`), 5 trượt ở lượt chạy 3 luồng khi máy đang quá tải (load 130–225). Năm ca đó gồm một câu chữ cũ trong `compress-batch.spec.ts` (đã sửa), một ca cố định cổng 4333 trong khi lượt này dùng cổng khác, và ba ca quá 30 giây; chạy lại riêng mỗi ca 3 lần trên cổng 4333: 15/15 đạt.
+- Sau khi đặt lại lên `main` có PR #26 (`b230e2c`): `pnpm validate` đạt; 146 test liên quan 144 đạt, 1 bỏ qua, 1 trượt ở `interface.spec.ts` ("keeps image actions compact", chờ hộp chọn file sau phím Enter). Ca này chập chờn sẵn trên Chrome của máy: chạy lặp trượt 2/32 lượt trên nhánh và 3/48 lượt trên `main` chưa sửa.
+- Không cuộn ngang ở 320/390/768/1024/1280 px trên ba trang, đủ bốn ngôn ngữ; menu "More tools" với 11 tool cao 398–418 px. `pnpm validate` đạt.
+- Chưa chạy Firefox và WebKit (máy không cài trình duyệt của Playwright; CI chạy cả ba khi mở pull request). Chưa thử điện thoại thật; chưa có người bản ngữ đọc lại.
+
 ## Phát hành blog đa ngôn ngữ + menu More tools — deployed 27/11/2026 (`e71bdb0`)
 
 - Menu "More tools": 9 tool chia 3 cột theo nhóm (Chỉnh sửa, Chuyển đổi, Tạo), cao 316 px (tiếng Pháp 336 px) thay vì khoảng 620 px; vừa màn hình ở 1024–1440 px cả 4 ngôn ngữ. Chromium + WebKit (header, meme, mobile, interface, localization) 146 đạt.

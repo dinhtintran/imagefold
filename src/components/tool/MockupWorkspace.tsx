@@ -1,7 +1,8 @@
 import { ToolLocaleProvider, type ToolLocaleProps, useToolLocale } from '../../i18n/ToolLocale';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { primaryButton, secondaryButton } from './ImageFileWorkspace';
-import { BackgroundPicker, Choice, SizeSelect, Slider, backgroundFor } from './StyleControls';
+import { Choice, Slider } from './FormControls';
+import { BackgroundPicker, SizeSelect, backgroundFor } from './StyleControls';
 import { formatBytes } from '../../lib/image/image';
 import {
   MAX_NOTE_LINES,

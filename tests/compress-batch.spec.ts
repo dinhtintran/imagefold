@@ -150,7 +150,9 @@ test('the empty picker states the batch limit before anything is selected', asyn
   await open(page);
   await expect(page.getByText('Up to 20 images at once · 200 MiB total')).toBeVisible();
   await expect(page.locator('input[type=file]').first()).toHaveAttribute('multiple', '');
-  await expect(page.getByText('Reduce file size of one image or up to 20 at once.')).toBeVisible();
+  await expect(
+    page.getByText('Shrink images by quality or to a limit such as 100 KB, up to 20 at once.'),
+  ).toBeVisible();
 });
 
 test('images can be added to a single image and to a batch, keeping the chosen quality', async ({

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Imagefold · Merge images</title>
+  <path d="M5 11h16v27H5V11Z" fill="var(--color-surface, #ffffff)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+  <path d="M21 11h14l8 8v19H21V11Z" fill="var(--color-accent-soft, #e7ecfc)" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+  <path d="M35 11v8h8" fill="var(--color-accent, #1f4fe0)" stroke="var(--color-accent, #1f4fe0)" stroke-width="2"/>
+  <path d="m9 32 4-5 4 5" stroke="var(--color-accent, #1f4fe0)" stroke-width="2.5"/>
+  <path d="m26 32 6-7 6 7" stroke="var(--color-ink, #111a2e)" stroke-width="2"/>
+</svg>

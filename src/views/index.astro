@@ -441,6 +441,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </dt>
             <dd class="text-muted mt-1">{t('mockupHomeDescription')}</dd>
           </div>
+          <div>
+            <dt class="font-semibold">
+              <a
+                class="hover:text-accent underline underline-offset-4"
+                href={localePath('/merge-images/', locale)}
+              >
+                {t('mergeHomeHeading')}
+              </a>
+            </dt>
+            <dd class="text-muted mt-1">{t('mergeHomeDescription')}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">
+              <a
+                class="hover:text-accent underline underline-offset-4"
+                href={localePath('/blur-image/', locale)}
+              >
+                {t('blurHomeHeading')}
+              </a>
+            </dt>
+            <dd class="text-muted mt-1">{t('blurHomeDescription')}</dd>
+          </div>
         </dl>
       </details>
 

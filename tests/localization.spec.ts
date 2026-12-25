@@ -120,8 +120,8 @@ for (const [code, messages] of [
 test('the sitemap lists every page in every language', async ({ request }) => {
   const xml = await (await request.get('/sitemap-0.xml')).text();
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  // 23 tool and info pages and 8 blog pages (index and seven articles) in each of four languages.
-  expect(locations).toHaveLength(124);
+  // 25 tool and info pages and 8 blog pages (index and seven articles) in each of four languages.
+  expect(locations).toHaveLength(132);
   for (const path of Object.values(routes)) {
     expect(locations).toContain(`https://imagefold.site${path}`);
     expect(locations).toContain(`https://imagefold.site/fr${path}`);

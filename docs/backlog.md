@@ -313,9 +313,11 @@ Phụ thuộc D1-01 đến D1-04 tham chiếu các công cụ đã triển khai 
 
 Phụ thuộc Compressor. Giữ kích thước mặc định; không hứa mọi ảnh đều đạt mức KB bất kỳ.
 
-- [ ] Chọn mục tiêu KB/MB và trần số lần thử; tìm chất lượng phù hợp cho JPEG/WebP, hiển thị cấu hình và dung lượng thật.
-- [ ] Báo “không thể đạt” khi chạm chất lượng tối thiểu; PNG theo chính sách đã chọn, không giả vờ quality slider có tác dụng. Chỉ giảm kích thước khi người dùng chủ động cho phép trong một phạm vi mở rộng riêng.
-- [ ] Hoàn thành công cụ khi file đạt trần byte hoặc báo thất bại rõ ràng; thử sát ngưỡng 100 KB/200 KB/1 MB và trường hợp bất khả thi, rồi pass checklist chung.
+Được giao 24/12/2026, làm local trong Compressor; xem [master plan](master-plan.md#nén-theo-kb-ghép-ảnh-làm-mờche-ảnh--local-25122026-chưa-deploy).
+
+- [x] Chọn mục tiêu KB/MB và trần số lần thử; tìm chất lượng phù hợp cho JPEG/WebP, hiển thị cấu hình và dung lượng thật.
+- [x] Báo “không thể đạt” khi chạm chất lượng tối thiểu; PNG theo chính sách đã chọn, không giả vờ quality slider có tác dụng. Chỉ giảm kích thước khi người dùng tự đánh dấu cho phép.
+- [x] Hoàn thành công cụ khi file đạt trần byte hoặc báo thất bại rõ ràng; đã thử 5/50/100/200 KB, 1,5 MB và trường hợp bất khả thi trên Chrome. Còn chờ Firefox/WebKit và điện thoại thật.
 
 ##### D2-02 — Resize theo phần trăm
 
@@ -586,19 +588,20 @@ Phụ thuộc D2-16; tái sử dụng lớp chữ, chưa làm trình soạn th�
 
 ##### D3-13 — Làm mờ / pixelate vùng chọn
 
-Phụ thuộc chọn vùng của Cropper; chưa nhận diện mặt tự động.
+Chưa nhận diện mặt tự động. Được giao 24/12/2026, làm local cùng D3-14 thành một tool `/blur-image/`; xem [master plan](master-plan.md#nén-theo-kb-ghép-ảnh-làm-mờche-ảnh--local-25122026-chưa-deploy).
 
-- [ ] Chọn hình chữ nhật và cường độ blur/pixelate; hỗ trợ nhiều vùng chỉ khi phạm vi đã chọn yêu cầu.
-- [ ] Xuất hiệu ứng vào pixel thật, không chỉ lớp phủ CSS; nói rõ blur/pixelate không phải cam kết xoá bí mật an toàn.
-- [ ] Hoàn thành khi toạ độ vùng và hiệu ứng đúng ở ảnh gốc, ảnh tải không chứa lớp có thể bỏ ra để lộ bản gốc và pass checklist chung.
+- [x] Chọn hình chữ nhật và cường độ blur/pixelate; tối đa 20 vùng, hoặc cả ảnh.
+- [x] Xuất hiệu ứng vào pixel thật, không chỉ lớp phủ CSS; nói rõ blur/pixelate không phải cam kết xoá bí mật an toàn.
+- [x] Hoàn thành khi toạ độ vùng và hiệu ứng đúng ở ảnh gốc, ảnh tải không chứa lớp có thể bỏ ra để lộ bản gốc và pass checklist chung.
 
 ##### D3-14 — Che thông tin bằng vùng màu đặc
 
-Phụ thuộc chọn vùng; tách khỏi blur vì mục tiêu là che kín nội dung.
+Là lựa chọn Cover trong `/blur-image/` (local 25/12/2026); giao diện khuyên dùng Cover cho mật khẩu, số thẻ và giấy tờ.
 
-- [ ] Chọn vùng phủ màu đặc không trong suốt; hỗ trợ zoom để kiểm tra mép và preview ở độ phân giải phù hợp.
-- [ ] Làm phẳng vào ảnh xuất, không nhúng bản gốc/thumbnail/metadata nhạy cảm; nêu rõ người dùng phải kiểm tra đã che đủ vùng.
-- [ ] Hoàn thành khi file xuất chỉ còn pixel đã che và không giữ ảnh gốc đính kèm, kiểm tra metadata và pass checklist chung.
+- [x] Chọn vùng phủ màu đặc không trong suốt.
+- [ ] Hỗ trợ zoom để kiểm tra mép vùng che (chưa có ở bản đầu).
+- [x] Làm phẳng vào ảnh xuất, không nhúng bản gốc/thumbnail/metadata nhạy cảm; nêu rõ người dùng phải kiểm tra đã che đủ vùng.
+- [x] Hoàn thành khi file xuất chỉ còn pixel đã che và không giữ ảnh gốc đính kèm, kiểm tra metadata và pass checklist chung.
 
 ##### D3-15 — Làm nét ảnh
 
@@ -624,9 +627,11 @@ Các mục nhận nhiều ảnh cần duyệt đầu vào nhiều file; không m
 
 ##### D3-18 — Ghép ảnh ngang / dọc
 
-- [ ] Chọn nhiều ảnh, sắp xếp, hướng ghép, khoảng cách và màu nền; chọn giữ kích thước hay đồng nhất một cạnh.
-- [ ] Tính kích thước tổng trước encode, chặn vượt pixel/bộ nhớ; không tự kéo méo ảnh.
-- [ ] Hoàn thành khi thứ tự, khoảng cách và kích thước tổng đúng ở file xuất và pass checklist chung.
+Được giao 24/12/2026, làm local tại `/merge-images/`; xem [master plan](master-plan.md#nén-theo-kb-ghép-ảnh-làm-mờche-ảnh--local-25122026-chưa-deploy).
+
+- [x] Chọn nhiều ảnh, sắp xếp, hướng ghép, khoảng cách và màu nền; chọn giữ kích thước hay đồng nhất một cạnh.
+- [x] Tính kích thước tổng trước encode, vượt giới hạn pixel thì thu nhỏ và báo rõ; không tự kéo méo ảnh.
+- [x] Hoàn thành khi thứ tự, khoảng cách và kích thước tổng đúng ở file xuất và pass checklist chung.
 
 ##### D3-19 — Ghép screenshot dài
 

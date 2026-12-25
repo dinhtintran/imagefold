@@ -1,0 +1,38 @@
+---
+import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
+import { toolMessageKeys } from '../i18n/tool-keys';
+const locale = pageLocale(Astro.url.pathname);
+const t = getTranslator(locale);
+import BlurWorkspace from '../components/tool/BlurWorkspace';
+import { getTool } from '../config/tools';
+import ToolLayout from '../layouts/ToolLayout.astro';
+const questions = [
+  ['blurHelpEffect', 'blurHelpEffectText'],
+  ['blurHelpStrength', 'blurHelpStrengthText'],
+  ['blurHelpFile', 'blurHelpFileText'],
+] as const;
+---
+
+<ToolLayout tool={getTool('blur', locale)}>
+  <BlurWorkspace
+    client:load
+    locale={locale}
+    messages={getToolMessages(locale, toolMessageKeys.blur)}
+  />
+  <noscript>
+    <p class="text-muted mx-auto mt-4 max-w-4xl text-sm leading-6">{t('blurEnableJavascript')}</p>
+  </noscript>
+  <section slot="details" aria-labelledby="blur-help" class="mx-auto max-w-4xl pt-3">
+    <h2 id="blur-help" class="text-base font-semibold tracking-tight">
+      {t('blurHelpHeading')}
+    </h2>
+    <dl class="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-6">
+      {questions.map(([question, answer]) => (
+        <div>
+          <dt class="font-semibold">{t(question)}</dt>
+          <dd class="text-muted mt-2 text-sm leading-6">{t(answer)}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</ToolLayout>

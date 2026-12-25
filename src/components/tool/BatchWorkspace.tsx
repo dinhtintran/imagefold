@@ -2,6 +2,7 @@ import { useToolLocale } from '../../i18n/ToolLocale';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import FileDetails from './FileDetails';
 import { primaryButton, secondaryButton } from './ImageFileWorkspace';
+import type { Locale } from '../../config/locales';
 import { formatBytes } from '../../lib/image/image';
 import { createZip, crc32, uniqueNames, type ZipEntry } from '../../lib/zip';
 
@@ -22,6 +23,10 @@ interface Props {
   settings: (running: boolean) => ReactNode;
   /** Changes whenever a setting changes, which clears finished results. */
   settingsKey: string;
+  /** False while a setting is not usable yet, such as an empty size limit. */
+  canStart?: boolean;
+  /** How file sizes are written; binary units unless the tool says otherwise. */
+  formatSize?: (bytes: number, locale: Locale) => string;
   /** Processes one file; it must release its decoded pixels before returning. */
   process: (file: File) => Promise<BatchResult>;
   /** Opens the picker for more images; absent once the limit is reached. */
@@ -52,6 +57,8 @@ export default function BatchWorkspace({
   actions,
   settings,
   settingsKey,
+  canStart = true,
+  formatSize = formatBytes,
   process,
   onAdd,
   text,
@@ -140,7 +147,7 @@ export default function BatchWorkspace({
   // A new set of files starts at once, like a single image does. Each batch is a new
   // component instance (keyed by the parent), so this runs once.
   useEffect(() => {
-    void run();
+    if (canStart) void run();
     return () => {
       operation.current++;
       release();
@@ -184,6 +191,7 @@ export default function BatchWorkspace({
             <button
               type="button"
               className={zipUrl ? secondaryButton : primaryButton}
+              disabled={!canStart}
               onClick={() => void run()}
             >
               {text.start}
@@ -214,8 +222,8 @@ export default function BatchWorkspace({
                 {file.name}
               </span>
               <span className="font-mono text-xs text-muted tabular-nums">
-                {formatBytes(file.size, locale)}
-                {'size' in item && ` → ${formatBytes(item.size, locale)}`}
+                {formatSize(file.size, locale)}
+                {'size' in item && ` → ${formatSize(item.size, locale)}`}
               </span>
               <span
                 className={`w-full text-xs leading-5 sm:w-auto ${item.state === 'error' ? 'text-ink' : 'text-muted'}`}
@@ -247,13 +255,13 @@ export default function BatchWorkspace({
           <div>
             <dt className="text-xs text-muted">{t('original')}</dt>
             <dd className="mt-1 font-mono text-lg font-medium tabular-nums">
-              {formatBytes(originalTotal, locale)}
+              {formatSize(originalTotal, locale)}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-muted">{text.outputTotal}</dt>
             <dd className="mt-1 font-mono text-lg font-medium tabular-nums">
-              {formatBytes(outputTotal, locale)}
+              {formatSize(outputTotal, locale)}
             </dd>
           </div>
         </dl>
