@@ -137,3 +137,18 @@ test('Portuguese pages use the searched phrases in their titles and headings', a
   expect(await page.title()).toMatch(/^Conversor de JPG para PNG/);
   expect((await page.title()).length).toBeLessThanOrEqual(65);
 });
+
+test('crop pages use one clear phrase in the title and H1, without paired synonyms', async ({
+  page,
+}) => {
+  for (const [path, heading, title] of [
+    ['/es/crop-image/', 'Recortar una imagen online', 'Recortar una imagen online gratis'],
+    ['/pt-br/crop-image/', 'Recortar foto online', 'Recortar foto online grátis, sem upload'],
+    ['/crop-image/', 'Crop image online', 'Crop an Image Online for Free: JPG, PNG and WebP'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveText(heading);
+    expect(await page.title()).toBe(`${title} | Imagefold`);
+    expect((await page.title()).length).toBeLessThanOrEqual(65);
+  }
+});
