@@ -152,3 +152,27 @@ test('crop pages use one clear phrase in the title and H1, without paired synony
     expect((await page.title()).length).toBeLessThanOrEqual(65);
   }
 });
+
+test('merge pages have their own H1 and the Spanish rotate page uses one verb pair', async ({
+  page,
+}) => {
+  for (const [path, heading] of [
+    ['/merge-images/', 'Merge images into one'],
+    ['/pt-br/merge-images/', 'Juntar fotos em uma só'],
+    ['/es/rotate-image/', 'Girar y voltear una imagen'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('h1')).toHaveText(heading);
+    expect((await page.title()).length).toBeLessThanOrEqual(65);
+  }
+});
+
+test('home and tools descriptions mention the newer merge and blur tools', async ({ page }) => {
+  for (const path of ['/', '/tools/', '/pt-br/', '/pt-br/tools/']) {
+    await page.goto(path);
+    const description = (await page.locator('meta[name=description]').getAttribute('content'))!;
+    expect(description.length, path).toBeLessThanOrEqual(160);
+    expect(description, path).toMatch(/merge|juntar/i);
+    expect(description, path).toMatch(/blur|desfocar/i);
+  }
+});

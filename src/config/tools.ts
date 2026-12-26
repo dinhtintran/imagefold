@@ -458,6 +458,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       id: 'merge',
       category: 'create',
       name: t('mergeToolName'),
+      heading: t('mergeHeading'),
       seoTitle: t('mergeSeoTitle'),
       shortName: t('mergeShortName'),
       path: routes.merge,

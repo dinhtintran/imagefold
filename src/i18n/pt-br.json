@@ -403,7 +403,7 @@
   "whichImagesAreSupported": "Quais imagens são aceitas?",
   "oneStillJpgPngOrWebpUpTo5": "Um JPG, PNG ou WebP estático de até 25 MiB, 64 megapixels e 16.383 pixels por lado. Imagens animadas e PNG de 16 bits não são compatíveis. A orientação EXIF original é aplicada antes das suas alterações. Exportar em WebP depende do codificador do seu navegador.",
   "allImageTools": "Todas as ferramentas de imagem",
-  "compressResizeCropConvertAndRotateJpgPng": "Todas as ferramentas do Imagefold: comprimir, redimensionar, recortar, converter, marca d’água, memes, prints e metadados. Grátis, no seu navegador.",
+  "compressResizeCropConvertAndRotateJpgPng": "Todas as ferramentas do Imagefold: comprimir, redimensionar, recortar, converter, juntar e desfocar imagens, marca d’água, memes e metadados. Grátis.",
   "allImageTools2": "Todas as ferramentas de imagem",
   "simpleImageToolsYourImagesStayOnYour": "Ferramentas de imagem simples. Suas imagens ficam no seu dispositivo.",
   "enableJavascriptToWatermarkImagesLocallyYourImages": "Ative o JavaScript para adicionar marca d’água localmente. Suas imagens nunca são enviadas.",
@@ -483,7 +483,7 @@
   "sizeColorAndOpacityControls": "Controle de tamanho, cor e opacidade",
   "fullResolutionDownload": "Download em resolução completa",
   "imagefoldFreePrivateToolsToCompressResizeCrop": "Imagefold: ferramentas grátis e privadas para comprimir, redimensionar, recortar, converter, girar e adicionar marca d’água a imagens, criar memes e converter fotos HEIC.",
-  "compressResizeCropConvertRotateAndWatermarkJpg": "Ferramentas de imagem grátis no navegador: comprima, redimensione, recorte, converta, adicione marca d’água, crie memes e transforme HEIC em JPG. Sem upload.",
+  "compressResizeCropConvertRotateAndWatermarkJpg": "Ferramentas de imagem grátis online, no seu navegador: comprimir, redimensionar, recortar, converter, juntar, desfocar e mais. Suas imagens não são enviadas.",
   "error_choose_a_different_output_format_your_image": "Escolha outro formato de saída. Sua imagem já está neste formato.",
   "error_use_whole_pixels_x_and_y_can": "Use pixels inteiros. X e Y podem ser 0; a largura e a altura devem ser positivas.",
   "error_width_and_height_must_be_at_least": "A largura e a altura devem ter pelo menos 1 pixel.",
@@ -1512,5 +1512,6 @@
   "blurHomeHeading": "Desfocar parte de uma imagem",
   "blurHomeDescription": "Esconda rostos, nomes ou números antes de compartilhar uma foto, com desfoque, pixels ou uma caixa sólida.",
   "targetLowQuality": "Com qualidade baixa aparecem blocos. Para um resultado mais limpo, permita largura e altura menores.",
+  "mergeHeading": "Juntar fotos em uma só",
   "watermarkGuideIntro": "Na dúvida sobre onde colocar ou o que ela protege?"
 }

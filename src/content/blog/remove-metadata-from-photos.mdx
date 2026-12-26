@@ -120,6 +120,8 @@ This works on any phone or computer, removes every kind of metadata at once and 
 
 The photo is read on your device and never uploaded. The tool removes EXIF (including GPS and the preview image), XMP, IPTC, comments, PNG text and time stamps, and any extra data stored after the image. It keeps the color profile, so colors stay the same, and the orientation, so the photo stays upright.
 
+Removing metadata does not hide anything you can see in the picture itself, such as a face, a car’s number plate or a house number. To cover those before you share the photo, use [Blur image](/blur-image/).
+
 To see exactly what changes, we saved a {m.photo.width} × {m.photo.height} pixel public-domain NASA photo as a JPG and wrote the kind of EXIF block a phone adds: make and model, dates, exposure settings, a GPS position and a small preview image. The camera fields and the place (Johnson Space Center in Houston) were written by our script, not by a real phone. Then we cleaned the file with the tool’s own code, and also saved the picture a second time, the other common way metadata disappears.
 
 | What the file contains | Original                                                | Cleaned with the tool | Saved again as JPG   |
