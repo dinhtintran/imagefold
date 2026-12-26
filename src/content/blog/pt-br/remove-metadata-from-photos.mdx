@@ -123,6 +123,8 @@ Funciona em qualquer celular ou computador, remove todos os tipos de metadados d
 
 A foto é lida no seu aparelho e nunca é enviada. A ferramenta remove o EXIF (incluindo o GPS e a prévia), o XMP, o IPTC, os comentários, os textos e carimbos de data do PNG e qualquer dado guardado depois da imagem. Ela mantém o perfil de cor, para as cores continuarem iguais, e a orientação, para a foto continuar em pé.
 
+Remover os metadados não esconde nada do que aparece na própria imagem, como um rosto, a placa de um carro ou o número de uma casa. Para cobrir isso antes de compartilhar a foto, use [Desfocar imagem](/pt-br/blur-image/).
+
 Para ver exatamente o que muda, salvamos como JPG uma foto da NASA em domínio público de {m.photo.width} × {m.photo.height} pixels e gravamos nela o tipo de bloco EXIF que um celular acrescenta: marca e modelo, datas, configurações de exposição, uma posição de GPS e uma pequena prévia. Os campos da câmera e o lugar (o Centro Espacial Johnson, em Houston) foram gravados pelo nosso script, não por um celular de verdade. Depois limpamos o arquivo com o código da ferramenta e também salvamos a imagem de novo, o outro jeito comum de perder os metadados.
 
 | O que o arquivo contém | Original                                                                        | Limpo com a ferramenta | Salvo de novo em JPG   |

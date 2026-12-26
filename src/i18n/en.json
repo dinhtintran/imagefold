@@ -403,7 +403,7 @@
   "whichImagesAreSupported": "Which images are supported?",
   "oneStillJpgPngOrWebpUpTo5": "One still JPG, PNG or WebP up to 25 MiB, 64 megapixels and 16,383 pixels per side. Animated images and 16-bit PNG are not supported. The original EXIF orientation is applied before your changes. WebP export depends on your browser's encoder.",
   "allImageTools": "All Image Tools",
-  "compressResizeCropConvertAndRotateJpgPng": "Every Imagefold tool: compress, resize, crop, convert, rotate, watermark, make memes, beautify screenshots and remove metadata. Free, in your browser.",
+  "compressResizeCropConvertAndRotateJpgPng": "Every Imagefold tool in one place: compress, resize, crop, convert, merge and blur images, add a watermark, make memes and remove metadata. Free.",
   "allImageTools2": "All image tools",
   "simpleImageToolsYourImagesStayOnYour": "Simple image tools. Your images stay on your device.",
   "enableJavascriptToWatermarkImagesLocallyYourImages": "Enable JavaScript to watermark images locally. Your images are never uploaded.",
@@ -483,7 +483,7 @@
   "sizeColorAndOpacityControls": "Size, color and opacity controls",
   "fullResolutionDownload": "Full-resolution download",
   "imagefoldFreePrivateToolsToCompressResizeCrop": "Imagefold — free, private tools to compress, resize, crop, convert, rotate and watermark images, make memes and convert HEIC photos.",
-  "compressResizeCropConvertRotateAndWatermarkJpg": "Free image tools that run in your browser: compress, resize, crop, convert, rotate, watermark, make memes and turn HEIC into JPG. No uploads.",
+  "compressResizeCropConvertRotateAndWatermarkJpg": "Free image tools online that run in your browser: compress, resize, crop, convert, merge, blur, watermark and more. Your images are never uploaded.",
   "error_choose_a_different_output_format_your_image": "Choose a different output format. Your image already uses this format.",
   "error_use_whole_pixels_x_and_y_can": "Use whole pixels. X and Y can be 0; width and height must be positive.",
   "error_width_and_height_must_be_at_least": "Width and height must be at least 1 pixel.",
@@ -1398,7 +1398,7 @@
   "error_merge_needs_two_images": "Add at least two images to merge.",
   "error_hide_add_area": "Add an area to hide first.",
   "mergeToolName": "Merge images",
-  "mergeSeoTitle": "Merge Images — Combine Photos Side by Side or Stacked",
+  "mergeSeoTitle": "Merge Images: Combine Photos Side by Side or Stacked",
   "mergeShortName": "Merge",
   "mergeSummary": "Combine two or more images into one, side by side or stacked.",
   "mergeDescription": "Combine 2 to 20 JPG, PNG or WebP images into one, horizontally or vertically. Set the order, gap and background. Free, private, no uploads.",
@@ -1511,5 +1511,6 @@
   "blurHelpFileText": "One flat image. The boxes are not layers that someone could move away, and the original pixels, EXIF data and thumbnail are not included. Your original file on the device is not changed, so share the new one.",
   "blurHomeHeading": "Blur part of an image",
   "blurHomeDescription": "Hide faces, names or numbers before you share a photo, with blur, pixels or a solid box.",
-  "targetLowQuality": "Low quality shows blocky edges. For a cleaner result, allow a smaller width and height."
+  "targetLowQuality": "Low quality shows blocky edges. For a cleaner result, allow a smaller width and height.",
+  "mergeHeading": "Merge images into one"
 }

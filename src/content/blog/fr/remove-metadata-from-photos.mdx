@@ -123,6 +123,8 @@ Cette méthode fonctionne sur tout téléphone ou ordinateur, supprime tous les 
 
 La photo est lue sur votre appareil et n’est jamais envoyée. L’outil supprime l’EXIF (dont le GPS et l’aperçu), le XMP, l’IPTC, les commentaires, les textes et horodatages PNG, et toute donnée stockée après l’image. Il garde le profil de couleur, pour que les couleurs restent les mêmes, et l’orientation, pour que la photo reste droite.
 
+Supprimer les métadonnées ne cache rien de ce qui se voit sur l’image elle-même, comme un visage, une plaque d’immatriculation ou un numéro de rue. Pour les masquer avant de partager la photo, utilisez [Flouter une image](/fr/blur-image/).
+
 Pour voir exactement ce qui change, nous avons enregistré en JPG une photo de la NASA du domaine public de {m.photo.width} × {m.photo.height} pixels, puis écrit le type de bloc EXIF qu’ajoute un téléphone : marque et modèle, dates, réglages d’exposition, une position GPS et une petite image d’aperçu. Les champs de l’appareil et le lieu (le Johnson Space Center, à Houston) ont été écrits par notre script, pas par un vrai téléphone. Nous avons ensuite nettoyé le fichier avec le code de l’outil, et aussi réenregistré l’image, l’autre façon courante de perdre les métadonnées.
 
 | Contenu du fichier | Original                                                                         | Nettoyé avec l’outil    | Réenregistré en JPG    |

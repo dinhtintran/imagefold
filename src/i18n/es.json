@@ -403,7 +403,7 @@
   "whichImagesAreSupported": "¿Qué imágenes se admiten?",
   "oneStillJpgPngOrWebpUpTo5": "Un JPG, PNG o WebP fijo de hasta 25 MiB, 64 megapíxeles y 16.383 píxeles por lado. No se admiten imágenes animadas ni PNG de 16 bits. La orientación EXIF original se aplica antes de tus cambios. Exportar a WebP depende del codificador de tu navegador.",
   "allImageTools": "Todas las herramientas de imagen",
-  "compressResizeCropConvertAndRotateJpgPng": "Todas las herramientas de Imagefold: comprimir, redimensionar, recortar, convertir, marcas de agua, memes, capturas y metadatos. Gratis, en tu navegador.",
+  "compressResizeCropConvertAndRotateJpgPng": "Todas las herramientas de Imagefold: comprimir, redimensionar, recortar, convertir, unir y desenfocar imágenes, marcas de agua, memes y metadatos. Gratis.",
   "allImageTools2": "Todas las herramientas de imagen",
   "simpleImageToolsYourImagesStayOnYour": "Herramientas de imagen sencillas. Tus imágenes se quedan en tu dispositivo.",
   "enableJavascriptToWatermarkImagesLocallyYourImages": "Activa JavaScript para añadir marcas de agua en local. Tus imágenes nunca se suben.",
@@ -460,7 +460,7 @@
   "jpgPngAndWebpOutput": "Salida JPG, PNG y WebP",
   "automaticDetectionOfTheOriginalFormat": "Detección automática del formato original",
   "backgroundColorChoiceWhenConvertingTransparentImagesTo": "Color de fondo a elegir al convertir imágenes transparentes a JPG",
-  "rotateFlipImagesOnlineFreePrivate": "Girar o rotar imagen online: voltear y reflejar gratis",
+  "rotateFlipImagesOnlineFreePrivate": "Girar y voltear una imagen online gratis",
   "turnOrMirrorYourImageInAFew": "Gira o refleja tu foto en pocos clics.",
   "rotateJpgPngAndWebpImagesBy90": "Girar imagen online gratis: rota fotos JPG, PNG y WebP 90 o 180 grados, o voltéalas en horizontal y en vertical, en tu navegador.",
   "chooseOneStillJpgPngOrWebpFrom": "Elige un JPG, PNG o WebP fijo de tu dispositivo.",
@@ -483,7 +483,7 @@
   "sizeColorAndOpacityControls": "Control de tamaño, color y opacidad",
   "fullResolutionDownload": "Descarga a resolución completa",
   "imagefoldFreePrivateToolsToCompressResizeCrop": "Imagefold: herramientas gratuitas y privadas para comprimir, redimensionar, recortar, convertir, girar y añadir marcas de agua a imágenes, crear memes y convertir fotos HEIC.",
-  "compressResizeCropConvertRotateAndWatermarkJpg": "Herramientas de imagen gratis en tu navegador: comprime, redimensiona, recorta, convierte, añade marcas de agua, crea memes y pasa HEIC a JPG. Sin subidas.",
+  "compressResizeCropConvertRotateAndWatermarkJpg": "Herramientas de imagen gratis online, en tu navegador: comprimir, redimensionar, recortar, convertir, unir, desenfocar y más. Tus imágenes no se suben.",
   "error_choose_a_different_output_format_your_image": "Elige otro formato de salida. Tu imagen ya usa este formato.",
   "error_use_whole_pixels_x_and_y_can": "Usa píxeles enteros. X e Y pueden ser 0; el ancho y el alto deben ser positivos.",
   "error_width_and_height_must_be_at_least": "El ancho y el alto deben ser de al menos 1 píxel.",
@@ -1345,7 +1345,7 @@
   "compressGuideIntro": "¿Sigue pesando demasiado? Reducir los píxeles suele aligerar más que una compresión fuerte.",
   "convertGuideIntro": "¿No sabes qué formato elegir?",
   "convertJpgToPngLink": "Convertir JPG a PNG",
-  "rotateHeading": "Girar, rotar y voltear imagen",
+  "rotateHeading": "Girar y voltear una imagen",
   "faqResizeQ5": "¿Cómo redimensionar una imagen sin perder calidad?",
   "faqResizeA5": "Reduce la imagen en lugar de ampliarla: al reducirla se mantiene nítida, mientras que ampliarla no puede añadir detalles que no existen. Deja activado el bloqueo de proporción para no estirarla. El PNG se guarda sin pérdida; en JPG y WebP, deja la calidad en 90 % o súbela.",
   "reducePixelSizeHeading": "Reducir el tamaño en píxeles de una imagen",
@@ -1511,5 +1511,6 @@
   "blurHelpFileText": "Una sola imagen plana. Los recuadros no son capas que se puedan apartar, y no incluye los píxeles originales, los datos EXIF ni la miniatura. Tu archivo original no cambia, así que comparte el nuevo.",
   "blurHomeHeading": "Desenfocar parte de una imagen",
   "blurHomeDescription": "Oculta caras, nombres o números antes de compartir una foto, con desenfoque, píxeles o un recuadro sólido.",
-  "targetLowQuality": "Con calidad baja se ven bloques. Para un resultado más limpio, permite un ancho y un alto menores."
+  "targetLowQuality": "Con calidad baja se ven bloques. Para un resultado más limpio, permite un ancho y un alto menores.",
+  "mergeHeading": "Unir fotos en una sola imagen"
 }
