@@ -108,6 +108,7 @@ Chủ dự án báo mấy hôm trước vào site trên điện thoại "không 
 - 24/12/2026: `tests/seo-content.spec.ts` H1 /pt-br/remove-metadata/ "Remover metadados de fotos".
 - 25/12/2026: `tests/seo-content.spec.ts` kiểm tra tiêu đề và H1 trang cắt ảnh EN, ES, PT-BR (≤ 65 ký tự, không ghép từ đồng nghĩa).
 - 26/12/2026: `tests/seo-content.spec.ts` kiểm tra H1 trang Ghép ảnh EN/PT, H1 xoay ảnh ES, mô tả trang chủ và Tools (≤ 160 ký tự, có Ghép ảnh và Làm mờ).
+- 25/12/2026 (blog watermark): `tests/blog.spec.ts` kiểm tra bài watermark (số đo, nguồn Apple và Copyright Office, link công cụ, schema), Home hiện bài mới nhất, 8 bài mỗi ngôn ngữ; `tests/localization.spec.ts` sitemap 128 trang; `tests/watermark.spec.ts` trang Watermark liên kết tới bài theo ngôn ngữ.
 - 17/12/2026: `tests/conversions.spec.ts` thêm `/jpg-to-png/` vào danh sách trang cặp (chuyển đổi thật, từ chối PNG, link Convert) và vào "Popular conversions"; `tests/localization.spec.ts` sitemap 112 URL (23 trang tool/thông tin và 5 trang blog mỗi ngôn ngữ).
 - 18/12/2026: `tests/conversions.spec.ts` H1 mới "Convert PNG to JPG" và "Convertir WebP en JPG"; `tests/meme.spec.ts` H1 FR "Créer un mème en ligne".
 - `tests/conversions.spec.ts`: ca mới, bốn trang cặp chuyển đổi đều có mục "About converting …" 4 ý với tiêu đề khác nhau; link hướng dẫn trỏ tới `/blog/image-file-formats/` và anchor có thật; trang FR có 4 ý nhưng không link blog. Local: conversions, SEO content, blog, localization: Chromium + WebKit 83 đạt, 1 bỏ qua; ca mới đạt trên cả hai.

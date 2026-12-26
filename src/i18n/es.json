@@ -1512,5 +1512,6 @@
   "blurHomeHeading": "Desenfocar parte de una imagen",
   "blurHomeDescription": "Oculta caras, nombres o números antes de compartir una foto, con desenfoque, píxeles o un recuadro sólido.",
   "targetLowQuality": "Con calidad baja se ven bloques. Para un resultado más limpio, permite un ancho y un alto menores.",
-  "mergeHeading": "Unir fotos en una sola imagen"
+  "mergeHeading": "Unir fotos en una sola imagen",
+  "watermarkGuideIntro": "¿Dudas sobre dónde colocarla o qué protege?"
 }

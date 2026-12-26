@@ -1512,5 +1512,6 @@
   "blurHomeHeading": "Blur part of an image",
   "blurHomeDescription": "Hide faces, names or numbers before you share a photo, with blur, pixels or a solid box.",
   "targetLowQuality": "Low quality shows blocky edges. For a cleaner result, allow a smaller width and height.",
-  "mergeHeading": "Merge images into one"
+  "mergeHeading": "Merge images into one",
+  "watermarkGuideIntro": "Wondering where to place it or what it protects?"
 }

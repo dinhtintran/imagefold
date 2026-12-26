@@ -5,6 +5,7 @@ import pixelMeasurements from '../src/assets/blog/reduce-pixels/measurements.jso
 import metadataMeasurements from '../src/assets/blog/remove-metadata/measurements.json' with { type: 'json' };
 import webpMeasurements from '../src/assets/blog/webp-to-jpg/measurements.json' with { type: 'json' };
 import flipMeasurements from '../src/assets/blog/flip-image/measurements.json' with { type: 'json' };
+import watermarkMeasurements from '../src/assets/blog/watermark/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -231,10 +232,9 @@ test('Blog is linked from the header, footer and Home in every language', async 
   ).toHaveAttribute('href', '/blog/');
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
-  await expect(latest.getByRole('link', { name: /How to flip or mirror a photo/ })).toHaveAttribute(
-    'href',
-    '/blog/flip-or-mirror-a-photo/',
-  );
+  await expect(
+    latest.getByRole('link', { name: /How to add a watermark to a photo/ }),
+  ).toHaveAttribute('href', '/blog/add-watermark-to-photo/');
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
   await expect(
@@ -245,8 +245,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   await expect(
     page
       .getByRole('region', { name: 'Dernier guide' })
-      .getByRole('link', { name: /Retourner une photo en miroir/ }),
-  ).toHaveAttribute('href', '/fr/blog/flip-or-mirror-a-photo/');
+      .getByRole('link', { name: /Ajouter un filigrane sur une photo/ }),
+  ).toHaveAttribute('href', '/fr/blog/add-watermark-to-photo/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -413,6 +413,49 @@ test('flip guide: measured flips, official sources, working tool links and its s
   expect(errors).toEqual([]);
 });
 
+test('watermark guide: measured quality, official sources, working tool links and its schema', async ({
+  page,
+  request,
+}) => {
+  const post = '/blog/add-watermark-to-photo/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(post);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  // The article says the PNG is unchanged outside the logo.
+  expect(watermarkMeasurements.photo.png.unchangedOutsideLogo).toBe(true);
+  const text = await page.locator('article').innerText();
+  for (const bytes of [
+    watermarkMeasurements.photo.originalBytes,
+    watermarkMeasurements.photo.jpg.bytes,
+    watermarkMeasurements.photo.png.bytes,
+  ])
+    expect(text).toContain(kib(bytes));
+  expect(text).toContain(`${watermarkMeasurements.photo.jpg.psnrOutsideLogo} dB`);
+  // The tool works on one image at a time, and the article says so.
+  expect(text).toContain('one image at a time');
+  const sources = await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(sources).toEqual(
+    expect.arrayContaining([
+      'https://support.apple.com/en-us/119875',
+      'https://www.copyright.gov/circs/circ03.pdf',
+    ]),
+  );
+  for (const href of [
+    '/watermark-image/',
+    '/remove-metadata/',
+    '/resize-image/',
+    '/compress-image/',
+  ])
+    expect((await request.get(href)).status(), href).toBe(200);
+  const graph = (await jsonLd(page)).map((item) => item['@type']);
+  expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  expect(errors).toEqual([]);
+});
+
 test('metadata guide: measured clean copy, official sources, working tool links and its schema', async ({
   page,
   request,
@@ -528,6 +571,11 @@ const articleSizes = {
     flipMeasurements.photo.originalBytes,
     flipMeasurements.photo.flippedJpg.bytes,
   ],
+  'add-watermark-to-photo': [
+    watermarkMeasurements.photo.originalBytes,
+    watermarkMeasurements.photo.jpg.bytes,
+    watermarkMeasurements.photo.png.bytes,
+  ],
   'webp-to-jpg': [
     webpMeasurements.photo.webp.bytes,
     webpMeasurements.photo.jpeg90.bytes,
@@ -545,7 +593,7 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     await page.goto(`/${code}/blog/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     // One card per article, linking to the translation.
-    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(7);
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(8);
 
     for (const [slug, sizes] of Object.entries(articleSizes)) {
       const path = `/${code}/blog/${slug}/`;
