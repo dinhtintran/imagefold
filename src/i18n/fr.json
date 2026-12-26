@@ -1511,5 +1511,6 @@
   "blurHelpFileText": "Une seule image aplatie. Les cadres ne sont pas des calques que l’on pourrait déplacer ; les pixels d’origine, les données EXIF et la miniature n’y figurent pas. Votre fichier d’origine n’est pas modifié : partagez le nouveau.",
   "blurHomeHeading": "Flouter une partie d’image",
   "blurHomeDescription": "Masquez visages, noms ou numéros avant de partager une photo, avec un flou, des pixels ou un cache opaque.",
-  "targetLowQuality": "Une qualité basse laisse des blocs visibles. Pour un rendu plus net, autorisez une largeur et une hauteur plus petites."
+  "targetLowQuality": "Une qualité basse laisse des blocs visibles. Pour un rendu plus net, autorisez une largeur et une hauteur plus petites.",
+  "watermarkGuideIntro": "Vous hésitez sur l’emplacement ou sur ce qu’il protège ?"
 }

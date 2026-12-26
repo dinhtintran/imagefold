@@ -1511,5 +1511,6 @@
   "blurHelpFileText": "Uma única imagem plana. As caixas não são camadas que alguém possa mover, e os pixels originais, os dados EXIF e a miniatura não estão incluídos. O arquivo original no dispositivo não muda, então compartilhe o novo.",
   "blurHomeHeading": "Desfocar parte de uma imagem",
   "blurHomeDescription": "Esconda rostos, nomes ou números antes de compartilhar uma foto, com desfoque, pixels ou uma caixa sólida.",
-  "targetLowQuality": "Com qualidade baixa aparecem blocos. Para um resultado mais limpo, permita largura e altura menores."
+  "targetLowQuality": "Com qualidade baixa aparecem blocos. Para um resultado mais limpo, permita largura e altura menores.",
+  "watermarkGuideIntro": "Na dúvida sobre onde colocar ou o que ela protege?"
 }

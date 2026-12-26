@@ -1511,5 +1511,6 @@
   "blurHelpFileText": "One flat image. The boxes are not layers that someone could move away, and the original pixels, EXIF data and thumbnail are not included. Your original file on the device is not changed, so share the new one.",
   "blurHomeHeading": "Blur part of an image",
   "blurHomeDescription": "Hide faces, names or numbers before you share a photo, with blur, pixels or a solid box.",
-  "targetLowQuality": "Low quality shows blocky edges. For a cleaner result, allow a smaller width and height."
+  "targetLowQuality": "Low quality shows blocky edges. For a cleaner result, allow a smaller width and height.",
+  "watermarkGuideIntro": "Wondering where to place it or what it protects?"
 }
