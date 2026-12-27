@@ -840,7 +840,7 @@
   "pngToJpgGuide": "Como PNG e JPG se comparam, no nosso guia de formatos de imagem",
   "jpgToPngName": "JPG para PNG",
   "jpgToPngHeading": "Converter JPG para PNG",
-  "jpgToPngSeoTitle": "Conversor de JPG para PNG grátis: transforme em PNG",
+  "jpgToPngSeoTitle": "Converter JPG para PNG online, grátis e sem upload",
   "jpgToPngSummary": "Converter JPG em PNG: transforme uma foto JPG numa cópia PNG que não perde mais detalhes quando você edita.",
   "jpgToPngDescription": "Converta JPG para PNG grátis no seu navegador e transforme qualquer imagem JPG em PNG sem perder mais qualidade. Sem upload, sem cadastro.",
   "jpgToPngStep1Title": "Selecione um JPG",
@@ -1513,5 +1513,7 @@
   "blurHomeDescription": "Esconda rostos, nomes ou números antes de compartilhar uma foto, com desfoque, pixels ou uma caixa sólida.",
   "targetLowQuality": "Com qualidade baixa aparecem blocos. Para um resultado mais limpo, permita largura e altura menores.",
   "mergeHeading": "Juntar fotos em uma só",
-  "watermarkGuideIntro": "Na dúvida sobre onde colocar ou o que ela protege?"
+  "watermarkGuideIntro": "Na dúvida sobre onde colocar ou o que ela protege?",
+  "blurGuideIntro": "A cópia desfocada não leva dados EXIF, mas suas outras fotos ainda podem guardar a localização.",
+  "mergeGuideIntro": "Vai postar as fotos juntas no Instagram?"
 }

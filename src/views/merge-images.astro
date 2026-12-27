@@ -3,6 +3,10 @@ import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
 import { toolMessageKeys } from '../i18n/tool-keys';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
+const instagramGuide = (await getPosts(locale)).find(
+  (post) => postSlug(post) === 'instagram-image-sizes',
+);
+import { getPosts, postPath, postSlug } from '../lib/blog-posts';
 import MergeWorkspace from '../components/tool/MergeWorkspace';
 import { getTool } from '../config/tools';
 import ToolLayout from '../layouts/ToolLayout.astro';
@@ -35,5 +39,16 @@ const questions = [
         </div>
       ))}
     </dl>
+    {instagramGuide && (
+      <p class="text-muted mt-6 text-sm leading-6">
+        {t('mergeGuideIntro')}{' '}
+        <a
+          href={postPath(instagramGuide)}
+          class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+        >
+          {instagramGuide.data.title}
+        </a>
+      </p>
+    )}
   </section>
 </ToolLayout>

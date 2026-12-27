@@ -176,3 +176,36 @@ test('home and tools descriptions mention the newer merge and blur tools', async
     expect(description, path).toMatch(/blur|desfocar/i);
   }
 });
+
+test('blur and merge pages link to the related guide in their language', async ({ page }) => {
+  for (const [path, guide] of [
+    ['/blur-image/', '/blog/remove-metadata-from-photos/'],
+    ['/fr/blur-image/', '/fr/blog/remove-metadata-from-photos/'],
+    ['/merge-images/', '/blog/instagram-image-sizes/'],
+    ['/es/merge-images/', '/es/blog/instagram-image-sizes/'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`a[href="${guide}"]`)).toHaveCount(1);
+  }
+});
+
+test('tool titles use a colon instead of a long dash and stay short', async ({ page }) => {
+  for (const path of [
+    '/jpg-to-webp/',
+    '/blur-image/',
+    '/png-to-jpg/',
+    '/webp-to-jpg/',
+    '/remove-metadata/',
+    '/compress-image/',
+    '/fr/jpg-to-webp/',
+    '/fr/png-to-jpg/',
+    '/fr/webp-to-png/',
+    '/fr/heic-to-jpg/',
+    '/pt-br/jpg-to-png/',
+  ]) {
+    await page.goto(path);
+    const title = await page.title();
+    expect(title, path).not.toContain('—');
+    expect(title.length, path).toBeLessThanOrEqual(65);
+  }
+});
