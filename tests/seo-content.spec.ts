@@ -209,3 +209,17 @@ test('tool titles use a colon instead of a long dash and stay short', async ({ p
     expect(title.length, path).toBeLessThanOrEqual(65);
   }
 });
+
+test('SVG and GIF pages link to their section of the image formats guide', async ({ page }) => {
+  for (const [path, guide] of [
+    ['/svg-to-png/', '/blog/image-file-formats/#svg'],
+    ['/es/svg-to-png/', '/es/blog/image-file-formats/#svg'],
+    ['/gif-to-jpg/', '/blog/image-file-formats/#gif'],
+    ['/pt-br/gif-to-jpg/', '/pt-br/blog/image-file-formats/#gif'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(`a[href="${guide}"]`)).toHaveCount(1);
+  }
+  await page.goto('/es/webp-to-jpg/');
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+});

@@ -1515,5 +1515,7 @@
   "mergeHeading": "Juntar fotos em uma só",
   "watermarkGuideIntro": "Na dúvida sobre onde colocar ou o que ela protege?",
   "blurGuideIntro": "A cópia desfocada não leva dados EXIF, mas suas outras fotos ainda podem guardar a localização.",
-  "mergeGuideIntro": "Vai postar as fotos juntas no Instagram?"
+  "mergeGuideIntro": "Vai postar as fotos juntas no Instagram?",
+  "svgGuide": "Para que serve o SVG e quando evitá-lo, no nosso guia de formatos de imagem",
+  "gifGuide": "Por que o GIF tem só 256 cores, no nosso guia de formatos de imagem"
 }

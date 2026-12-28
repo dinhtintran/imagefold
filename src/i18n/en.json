@@ -1515,5 +1515,7 @@
   "mergeHeading": "Merge images into one",
   "watermarkGuideIntro": "Wondering where to place it or what it protects?",
   "blurGuideIntro": "The blurred copy carries no EXIF data, but your other photos may still carry the location.",
-  "mergeGuideIntro": "Posting the merged picture on Instagram?"
+  "mergeGuideIntro": "Posting the merged picture on Instagram?",
+  "svgGuide": "What SVG is good for, and when to avoid it, in our image formats guide",
+  "gifGuide": "Why GIF is limited to 256 colors, in our image formats guide"
 }
