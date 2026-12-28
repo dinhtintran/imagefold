@@ -1517,5 +1517,6 @@
   "blurGuideIntro": "La copia desenfocada no lleva datos EXIF, pero tus otras fotos pueden seguir llevando la ubicación.",
   "mergeGuideIntro": "¿Vas a publicar la imagen unida en Instagram?",
   "svgGuide": "Para qué sirve SVG y cuándo evitarlo, en nuestra guía de formatos de imagen",
-  "gifGuide": "Por qué GIF se limita a 256 colores, en nuestra guía de formatos de imagen"
+  "gifGuide": "Por qué GIF se limita a 256 colores, en nuestra guía de formatos de imagen",
+  "mergeSideBySideGuideIntro": "¿Dudas entre Igualar y Original?"
 }

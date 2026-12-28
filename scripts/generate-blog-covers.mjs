@@ -23,6 +23,28 @@ const pixelWidth = (await json('src/assets/blog/reduce-pixels/measurements.json'
 
 /** Cover text per article and language. Titles shrink to fit three lines. */
 const covers = {
+  'side-by-side': {
+    en: [
+      'STEP-BY-STEP GUIDE',
+      'How to put two photos side by side',
+      'Online or on iPhone, Android, Windows and Mac, without stretching or cutting off either photo.',
+    ],
+    fr: [
+      'GUIDE PAS À PAS',
+      'Mettre deux photos côte à côte',
+      'En ligne ou sur iPhone, Android, Windows et Mac, sans déformer ni couper les photos.',
+    ],
+    es: [
+      'GUÍA PASO A PASO',
+      'Cómo poner dos fotos juntas, lado a lado',
+      'Online o en iPhone, Android, Windows y Mac, sin deformar ni recortar ninguna foto.',
+    ],
+    'pt-br': [
+      'GUIA PASSO A PASSO',
+      'Como juntar duas fotos lado a lado',
+      'Online ou no iPhone, Android, Windows e Mac, sem esticar nem cortar nenhuma foto.',
+    ],
+  },
   watermark: {
     en: [
       'STEP-BY-STEP GUIDE',
@@ -203,6 +225,18 @@ const covers = {
 
 /** The picture on the right of each cover; the text column is the same for all three. */
 const art = {
+  'side-by-side': {
+    columns: '1.2fr 1fr',
+    css: `p { max-width: 540px; }
+      .flow { position: relative; display: grid; gap: 18px; justify-items: center; }
+      .file { width: 250px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 38px Jakarta; letter-spacing: -1px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .file.to { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }
+      .arrow { font: 700 44px Jakarta; color: #1f4fe0; line-height: 1; }
+      .platforms { display: flex; gap: 10px; margin-top: 6px; }
+      .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
+    html: `<div class="flow"><div class="file">2 photos</div><div class="arrow">↓</div><div class="file to">1 picture</div>
+      <div class="platforms"><span>Side by side</span><span>Stacked</span><span>Gap</span></div></div>`,
+  },
   watermark: {
     columns: '1.2fr 1fr',
     css: `p { max-width: 540px; }

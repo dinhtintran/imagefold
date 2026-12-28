@@ -3,9 +3,9 @@ import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
 import { toolMessageKeys } from '../i18n/tool-keys';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
-const instagramGuide = (await getPosts(locale)).find(
-  (post) => postSlug(post) === 'instagram-image-sizes',
-);
+const posts = await getPosts(locale);
+const sideBySideGuide = posts.find((post) => postSlug(post) === 'put-two-photos-side-by-side');
+const instagramGuide = posts.find((post) => postSlug(post) === 'instagram-image-sizes');
 import { getPosts, postPath, postSlug } from '../lib/blog-posts';
 import MergeWorkspace from '../components/tool/MergeWorkspace';
 import { getTool } from '../config/tools';
@@ -39,6 +39,17 @@ const questions = [
         </div>
       ))}
     </dl>
+    {sideBySideGuide && (
+      <p class="text-muted mt-6 text-sm leading-6">
+        {t('mergeSideBySideGuideIntro')}{' '}
+        <a
+          href={postPath(sideBySideGuide)}
+          class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+        >
+          {sideBySideGuide.data.title}
+        </a>
+      </p>
+    )}
     {instagramGuide && (
       <p class="text-muted mt-6 text-sm leading-6">
         {t('mergeGuideIntro')}{' '}

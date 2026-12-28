@@ -1,0 +1,137 @@
+---
+title: 'Cómo poner dos fotos juntas, lado a lado (iPhone, Android, Windows, Mac y online)'
+seoTitle: 'Cómo poner dos fotos juntas, lado a lado'
+description: 'Junta dos fotos lado a lado o una encima de otra en una sola imagen, online o en iPhone, Android, Windows y Mac, sin deformar ni recortar ninguna.'
+publishedAt: 2026-12-28
+cover: ../../../assets/blog/side-by-side/cover-es.png
+coverAlt: 'Portada de la guía de Imagefold con dos fotos unidas en una sola imagen y las etiquetas Lado a lado, Apiladas y Espacio'
+relatedTools: [merge, resize, crop, compress]
+faq:
+  - question: '¿Cómo pongo dos fotos lado a lado sin deformarlas ni recortarlas?'
+    answer: 'Usa una herramienta que escale las fotos en lugar de meterlas en marcos fijos. En Unir imágenes de Imagefold, elige Lado a lado e Igualar: las dos fotos quedan a la misma altura, conservan su forma y se ven enteras. Original deja su tamaño tal como está y rellena el espacio que sobra con el color de fondo.'
+  - question: '¿Se pueden juntar dos fotos en el iPhone sin instalar una app?'
+    answer: 'No encontramos ninguna función así para la app Fotos en las guías de Apple. La app Atajos de Apple tiene una acción Combinar imágenes que un atajo puede usar. Una herramienta online como Unir imágenes de Imagefold también funciona en Safari, sin instalar nada.'
+  - question: '¿Guardo la imagen unida en JPG o en PNG?'
+    answer: 'En JPG si son fotos, porque el archivo pesa mucho menos. En nuestra prueba, dos fotos unidas ocuparon 220 KiB en JPG y 1,51 MiB en PNG. Elige PNG para capturas de pantalla con texto o si quieres un fondo transparente alrededor de las fotos.'
+  - question: '¿La imagen unida conserva la ubicación de las fotos originales?'
+    answer: 'Con Imagefold, no: Unir imágenes no copia los datos EXIF, así que la ubicación GPS y los datos de la cámara de las originales no están en la imagen unida. Otras apps pueden comportarse distinto, así que compruébalo antes de compartir una imagen hecha en otro sitio.'
+  - question: '¿Cuántas fotos puedo poner en una sola imagen?'
+    answer: 'Unir imágenes de Imagefold acepta de 2 a 20 imágenes, lado a lado o apiladas. Los collages de Google Fotos y de la Galería de Samsung aceptan hasta 6, según sus propias guías.'
+sources:
+  - title: 'Ayuda de Google Fotos: crear y editar collages (Android)'
+    url: 'https://support.google.com/photos/answer/12637115?hl=es&co=GENIE.Platform%3DAndroid'
+  - title: 'Ayuda de Google Fotos: crear y editar collages (iPhone y iPad)'
+    url: 'https://support.google.com/photos/answer/12637115?hl=es&co=GENIE.Platform%3DiOS'
+  - title: 'Soporte de Samsung: crear GIF y collages en un Galaxy (en inglés)'
+    url: 'https://www.samsung.com/ae/support/mobile-devices/how-to-make-gif-and-collage-in-your-galaxy-phone/'
+  - title: 'Soporte de Apple: acciones de transformación en Atajos en el iPhone o el iPad'
+    url: 'https://support.apple.com/es-es/guide/shortcuts/apd1d9413cfb/ios'
+  - title: 'Soporte de Apple: acciones de transformación en Atajos en el Mac'
+    url: 'https://support.apple.com/es-es/guide/shortcuts-mac/apd1d9413cfb/mac'
+  - title: 'Soporte de Apple: Manual de uso de Vista Previa en el Mac'
+    url: 'https://support.apple.com/es-es/guide/preview/welcome/mac'
+  - title: 'Microsoft: Paint en Windows'
+    url: 'https://www.microsoft.com/es-es/windows/paint'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import Figure from '../../../components/blog/Figure.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/side-by-side/measurements.json';
+import matchFigure from '../../../assets/blog/side-by-side/match.jpg';
+import keepFigure from '../../../assets/blog/side-by-side/keep-original.jpg';
+
+export const f = formatters('es');
+export const [tall, wide] = m.inputs;
+
+<ToolCta href="/es/merge-images/" label="Unir dos fotos ahora">
+  Gratis, en tu navegador. Tus fotos nunca se suben.
+</ToolCta>
+
+Un antes y un después, dos productos para comparar, una foto junto a su versión editada: hay imágenes que solo tienen sentido en pareja. Ponerlas lado a lado en una sola imagen permite ver las dos a la vez y publicar o enviar un único archivo.
+
+Esta guía explica cómo hacerlo online y con las apps de tu teléfono o tu ordenador, y cómo mantener las dos fotos enteras cuando no tienen la misma forma.
+
+## Cómo poner dos fotos lado a lado online
+
+[Unir imágenes](/es/merge-images/) de Imagefold funciona en cualquier navegador, en el teléfono o en el ordenador, y las fotos se procesan en tu dispositivo, nunca se suben.
+
+1. Abre Unir imágenes y elige tus fotos: de 2 a 20 archivos JPG, PNG o WebP.
+2. En **Disposición**, elige **Lado a lado**, o **Apiladas** para poner una encima de otra. Con los botones de la lista cambias el orden.
+3. En **Tamaño de las imágenes**, elige **Igualar** u **Original**. La siguiente sección muestra la diferencia.
+4. Ajusta el **Espacio entre imágenes** y el color de **Fondo** si quieres separar las fotos.
+5. Elige el **Tamaño de salida** y **Guardar como** JPG o PNG, y luego selecciona **Descargar**.
+
+Ninguna foto se estira ni se recorta. La imagen unida no incluye los datos EXIF de las originales, así que su ubicación GPS y los datos de la cámara se quedan fuera.
+
+## Dos fotos de distinto tamaño: Igualar u Original
+
+Las fotos casi nunca tienen la misma forma. Unimos lado a lado, sin espacio, dos recortes de una foto de la NASA: uno vertical de {tall.width} × {tall.height} píxeles y otro horizontal de {wide.width} × {wide.height} píxeles.
+
+**Igualar** escala cada foto a la altura de la más baja, así que el par queda alineado sin huecos. La foto vertical pasó a {m.match.scaledPortrait.width} × {m.match.scaledPortrait.height} píxeles, y el resultado midió {m.match.width} × {m.match.height}.
+
+<Figure
+  src={matchFigure}
+  format="webp"
+  alt="Una foto vertical y una horizontal de un astronauta sobre la Tierra, unidas lado a lado a la misma altura y sin espacios vacíos"
+>
+  Igualar: las dos fotos tienen la misma altura y no se recorta nada.
+</Figure>
+
+**Original** deja cada foto en su tamaño. El resultado midió {m.keepOriginal.width} × {m.keepOriginal.height} píxeles, y la foto más baja tiene una franja de fondo de {m.keepOriginal.bandHeight} píxeles arriba y abajo. La **Alineación** la coloca arriba, en el centro o abajo.
+
+<Figure
+  src={keepFigure}
+  format="webp"
+  alt="Las mismas dos fotos unidas en su tamaño original, con franjas blancas encima y debajo de la foto horizontal, más baja"
+>
+  Original: ninguna foto se escala, y el fondo rellena el espacio junto a la más baja.
+</Figure>
+
+Elige Igualar para la mayoría de los casos. Elige Original cuando una foto no deba hacerse más pequeña, por ejemplo una captura de pantalla con letra pequeña. Si una foto mide menos de la mitad de alto que la otra, Igualar reduce la otra a su altura, así que la herramienta nombra la foto pequeña y sugiere Original o quitarla.
+
+## En el iPhone
+
+No encontramos ninguna función para poner fotos lado a lado o hacer collages en la app Fotos en las guías de Apple. Hay dos opciones sin apps de terceros:
+
+- **Atajos:** la app Atajos de Apple incluye una acción **Combinar imágenes** entre sus acciones de transformación. La guía de Apple nombra la acción pero no describe sus ajustes, así que no damos pasos aquí.
+- **Safari:** abre [Unir imágenes](/es/merge-images/) y sigue los pasos de arriba.
+
+Si ya usas Google Fotos en el iPhone, su función de collage también funciona ahí: la guía de Google indica que selecciones hasta 6 fotos y toques **Crear** y **Collage**.
+
+## En Android
+
+**Google Fotos:** la guía de Google indica que selecciones hasta 6 fotos y toques **Crear** y **Collage**. En el editor puedes cambiar de plantilla, y **Bordes** ajusta el **Ancho**, el **Radio** de las esquinas y el **Color**. Google aclara que sus plantillas en cuadrícula no permiten mover las casillas ni arrastrar los bordes, aunque sí puedes hacer zoom, girar, sustituir y reordenar las fotos.
+
+**Galería de Samsung:** la guía de Samsung (en inglés) indica que abras la Galería, vayas a la sección de historias, toques el icono de opciones (tres puntos), elijas **Create collage**, selecciones hasta seis imágenes y vuelvas a tocar **Create collage**. Después eliges un diseño, la proporción y el borde, y guardas. Los nombres en español pueden variar, y Samsung dice que funciona en la mayoría de los Galaxy; no lo hemos comprobado en cada modelo.
+
+Las dos son herramientas de collage: cada foto entra en un marco del diseño que elijas. Si quieres las dos fotos enteras y al tamaño que tú decidas, una herramienta para unir como la de arriba es el camino más directo.
+
+## En Windows y Mac
+
+Ni la página de Microsoft sobre Paint ni el manual de Vista Previa de Apple describen cómo poner dos fotos lado a lado. En el Mac, la app Atajos tiene la misma acción **Combinar imágenes** que en el iPhone, según la guía de Atajos para Mac de Apple.
+
+En los dos sistemas, el navegador es lo más sencillo: abre [Unir imágenes](/es/merge-images/), elige las dos fotos y descarga el resultado.
+
+## Consejos para un buen resultado
+
+- **Misma proporción primero:** si recortas una foto, usa la misma proporción para las dos con [Recortar](/es/crop-image/), para que Igualar las una sin franjas de fondo.
+- **Un espacio pequeño:** unos pocos píxeles de espacio sobre fondo blanco o negro separan dos fotos parecidas. El espacio se cuenta en píxeles de la imagen a tamaño completo.
+- **Fondo transparente:** elige **Transparente (PNG)** para que el espacio y las zonas vacías sean transparentes. El JPG no admite transparencia, así que el fondo se vuelve blanco.
+- **Para Instagram:** dos fotos lado a lado dan una imagen ancha, a menudo más ancha que el formato más ancho que Instagram acepta en el feed. La [guía de tamaños de Instagram](/es/blog/instagram-image-sizes/) recoge los formatos; las fotos apiladas suelen encajar mejor.
+- **Peso del archivo:** una imagen unida pesa como las dos fotos juntas. Elige un **Tamaño de salida** menor, o [comprime](/es/compress-image/) o [redimensiona](/es/resize-image/) el resultado antes de enviarlo.
+
+<Callout title="¿JPG o PNG?" kind="tip">
+  Para fotos, el JPG pesa mucho menos. Nuestro resultado con Igualar ocupó {f.kib(m.match.jpgBytes)}{' '}
+  en JPG con calidad 92, el ajuste de la herramienta, y {f.kib(m.match.pngBytes)} en PNG. Elige PNG
+  para capturas con texto o para un fondo transparente. Los tamaños salen del codificador de nuestro
+  script de medición; los navegadores usan el suyo, así que sus tamaños varían un poco.
+</Callout>
+
+## Lo esencial
+
+- Unir imágenes de Imagefold pone de 2 a 20 fotos lado a lado o apiladas, en cualquier navegador, sin estirarlas ni recortarlas.
+- Igualar da la misma altura a todas las fotos; Original mantiene sus tamaños y rellena los huecos con el fondo.
+- En Android, Google Fotos y la Galería de Samsung hacen collages de hasta 6 fotos. En el iPhone y el Mac, la app Atajos de Apple tiene una acción Combinar imágenes.
+- Guarda las fotos en JPG, y las capturas o los resultados transparentes en PNG.

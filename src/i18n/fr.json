@@ -1517,5 +1517,6 @@
   "blurGuideIntro": "La copie floutée ne contient pas de données EXIF, mais vos autres photos peuvent encore contenir la localisation.",
   "mergeGuideIntro": "Vous publiez l’image fusionnée sur Instagram ?",
   "svgGuide": "À quoi sert le SVG, et quand l’éviter, dans notre guide des formats d’image",
-  "gifGuide": "Pourquoi le GIF se limite à 256 couleurs, dans notre guide des formats d’image"
+  "gifGuide": "Pourquoi le GIF se limite à 256 couleurs, dans notre guide des formats d’image",
+  "mergeSideBySideGuideIntro": "Vous hésitez entre Aligner et Garder l’original ?"
 }

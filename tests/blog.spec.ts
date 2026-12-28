@@ -6,6 +6,7 @@ import metadataMeasurements from '../src/assets/blog/remove-metadata/measurement
 import webpMeasurements from '../src/assets/blog/webp-to-jpg/measurements.json' with { type: 'json' };
 import flipMeasurements from '../src/assets/blog/flip-image/measurements.json' with { type: 'json' };
 import watermarkMeasurements from '../src/assets/blog/watermark/measurements.json' with { type: 'json' };
+import sideBySideMeasurements from '../src/assets/blog/side-by-side/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -233,8 +234,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
   await expect(
-    latest.getByRole('link', { name: /How to add a watermark to a photo/ }),
-  ).toHaveAttribute('href', '/blog/add-watermark-to-photo/');
+    latest.getByRole('link', { name: /How to put two photos side by side/ }),
+  ).toHaveAttribute('href', '/blog/put-two-photos-side-by-side/');
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
   await expect(
@@ -245,8 +246,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   await expect(
     page
       .getByRole('region', { name: 'Dernier guide' })
-      .getByRole('link', { name: /Ajouter un filigrane sur une photo/ }),
-  ).toHaveAttribute('href', '/fr/blog/add-watermark-to-photo/');
+      .getByRole('link', { name: /Mettre deux photos côte à côte/ }),
+  ).toHaveAttribute('href', '/fr/blog/put-two-photos-side-by-side/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -571,6 +572,10 @@ const articleSizes = {
     flipMeasurements.photo.originalBytes,
     flipMeasurements.photo.flippedJpg.bytes,
   ],
+  'put-two-photos-side-by-side': [
+    sideBySideMeasurements.match.jpgBytes,
+    sideBySideMeasurements.match.pngBytes,
+  ],
   'add-watermark-to-photo': [
     watermarkMeasurements.photo.originalBytes,
     watermarkMeasurements.photo.jpg.bytes,
@@ -593,7 +598,7 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     await page.goto(`/${code}/blog/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     // One card per article, linking to the translation.
-    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(8);
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(9);
 
     for (const [slug, sizes] of Object.entries(articleSizes)) {
       const path = `/${code}/blog/${slug}/`;
@@ -652,3 +657,38 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     expect(errors).toEqual([]);
   });
 }
+
+test('side-by-side guide: measured layouts and sizes, official sources, working tool links', async ({
+  page,
+  request,
+}) => {
+  const post = '/blog/put-two-photos-side-by-side/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(post);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  const text = await page.locator('article').innerText();
+  const { match, keepOriginal } = sideBySideMeasurements;
+  expect(text).toContain(`${match.width} × ${match.height}`);
+  expect(text).toContain(`${keepOriginal.width} × ${keepOriginal.height}`);
+  for (const bytes of [match.jpgBytes, match.pngBytes]) expect(text).toContain(kib(bytes));
+  const sources = await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(sources).toEqual(
+    expect.arrayContaining([
+      'https://support.google.com/photos/answer/12637115?hl=en&co=GENIE.Platform%3DAndroid',
+      'https://support.apple.com/guide/shortcuts/transform-actions-apd1d9413cfb/ios',
+    ]),
+  );
+  for (const href of ['/merge-images/', '/crop-image/', '/compress-image/', '/resize-image/'])
+    expect((await request.get(href)).status(), href).toBe(200);
+  // The merge page links to the guide.
+  await page.goto('/merge-images/');
+  await expect(page.locator(`a[href="${post}"]`)).toHaveCount(1);
+  await page.goto(post);
+  const graph = (await jsonLd(page)).map((item) => item['@type']);
+  expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  expect(errors).toEqual([]);
+});
