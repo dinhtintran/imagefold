@@ -898,7 +898,7 @@
   "webpToPngGuide": "Cómo funcionan WebP y PNG, en nuestra guía de formatos de imagen",
   "webpToJpgName": "WebP a JPG",
   "webpToJpgHeading": "Convertir WebP a JPG",
-  "webpToJpgSeoTitle": "Convertir WebP a JPG: ábrelas en cualquier lugar",
+  "webpToJpgSeoTitle": "Convertir WebP a JPG: abre tus imágenes donde quieras",
   "webpToJpgSummary": "Pasa una imagen WebP a un JPG que se abre casi en cualquier sitio.",
   "webpToJpgDescription": "Convierte WebP a JPG gratis en tu navegador. Ajusta la calidad, elige un fondo para las zonas transparentes y descarga un JPG muy compatible.",
   "webpToJpgStep1Title": "Selecciona un WebP",
@@ -1515,5 +1515,7 @@
   "mergeHeading": "Unir fotos en una sola imagen",
   "watermarkGuideIntro": "¿Dudas sobre dónde colocarla o qué protege?",
   "blurGuideIntro": "La copia desenfocada no lleva datos EXIF, pero tus otras fotos pueden seguir llevando la ubicación.",
-  "mergeGuideIntro": "¿Vas a publicar la imagen unida en Instagram?"
+  "mergeGuideIntro": "¿Vas a publicar la imagen unida en Instagram?",
+  "svgGuide": "Para qué sirve SVG y cuándo evitarlo, en nuestra guía de formatos de imagen",
+  "gifGuide": "Por qué GIF se limita a 256 colores, en nuestra guía de formatos de imagen"
 }

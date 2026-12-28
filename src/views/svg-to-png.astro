@@ -3,6 +3,7 @@ import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
 import { toolMessageKeys } from '../i18n/tool-keys';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
+import { localePath } from '../config/routes';
 import SvgWorkspace from '../components/tool/SvgWorkspace';
 import { getTool } from '../config/tools';
 import ToolLayout from '../layouts/ToolLayout.astro';
@@ -35,5 +36,13 @@ const questions = [
         </div>
       ))}
     </dl>
+    <p class="mt-6 text-sm leading-6">
+      <a
+        href={`${localePath('/blog/image-file-formats/', locale)}#svg`}
+        class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+      >
+        {t('svgGuide')}
+      </a>
+    </p>
   </section>
 </ToolLayout>
