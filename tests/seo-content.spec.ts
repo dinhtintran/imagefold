@@ -223,3 +223,12 @@ test('SVG and GIF pages link to their section of the image formats guide', async
   await page.goto('/es/webp-to-jpg/');
   expect((await page.title()).length).toBeLessThanOrEqual(65);
 });
+
+test('the Instagram guide links to the side-by-side guide in every language', async ({ page }) => {
+  for (const prefix of ['', '/fr', '/es', '/pt-br']) {
+    await page.goto(`${prefix}/blog/instagram-image-sizes/`);
+    await expect(
+      page.locator(`article a[href="${prefix}/blog/put-two-photos-side-by-side/"]`),
+    ).toHaveCount(1);
+  }
+});
