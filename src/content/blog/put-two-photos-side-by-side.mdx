@@ -1,0 +1,136 @@
+---
+title: 'How to put two photos side by side (iPhone, Android, Windows, Mac and online)'
+seoTitle: 'How to Put Two Photos Side by Side on Any Device'
+description: 'Put two photos side by side or stacked in one picture, online or on iPhone, Android, Windows and Mac, without stretching or cutting off either photo.'
+publishedAt: 2026-12-28
+cover: ../../assets/blog/side-by-side/cover.png
+coverAlt: 'Imagefold guide cover showing two photos merged into one, and the labels Side by side, Stacked and Gap'
+relatedTools: [merge, resize, crop, compress]
+faq:
+  - question: 'How do I put two photos side by side without stretching or cropping them?'
+    answer: 'Use a tool that scales the photos instead of fitting them into fixed frames. In Imagefold’s Merge images tool, choose Side by side and Match: both photos get the same height, keep their shape and are shown in full. Keep original leaves their sizes as they are and fills the leftover space with the background color.'
+  - question: 'Can I put two photos side by side on an iPhone without an app?'
+    answer: 'We found no side-by-side feature for the Photos app in Apple’s guides. Apple’s own Shortcuts app has a Combine Images action that a shortcut can use. A browser tool such as Imagefold’s Merge images also works in Safari with nothing to install.'
+  - question: 'Should I save the merged picture as JPG or PNG?'
+    answer: 'JPG for photos, because the file is much smaller. In our test, two merged photos were 220 KiB as a JPG and 1.51 MiB as a PNG. Choose PNG for screenshots with text, or when you want a transparent background around the photos.'
+  - question: 'Does a merged picture keep the location of the original photos?'
+    answer: 'Not with Imagefold: the Merge images tool does not copy EXIF data, so the GPS location and camera details of the originals are not in the merged picture. Other apps may behave differently, so check before you share a picture made elsewhere.'
+  - question: 'How many photos can I put in one picture?'
+    answer: 'Imagefold’s Merge images tool takes 2 to 20 images, side by side or stacked. Google Photos and the Samsung Gallery collage features take up to 6, according to their own guides.'
+sources:
+  - title: 'Google Photos Help: Make and edit collages (Android)'
+    url: 'https://support.google.com/photos/answer/12637115?hl=en&co=GENIE.Platform%3DAndroid'
+  - title: 'Google Photos Help: Make and edit collages (iPhone and iPad)'
+    url: 'https://support.google.com/photos/answer/12637115?hl=en&co=GENIE.Platform%3DiOS'
+  - title: 'Samsung Support: How to create GIFs and collages on a Galaxy phone'
+    url: 'https://www.samsung.com/ae/support/mobile-devices/how-to-make-gif-and-collage-in-your-galaxy-phone/'
+  - title: 'Apple Support: Transform actions in Shortcuts on iPhone or iPad'
+    url: 'https://support.apple.com/guide/shortcuts/transform-actions-apd1d9413cfb/ios'
+  - title: 'Apple Support: Transform actions in Shortcuts on Mac'
+    url: 'https://support.apple.com/guide/shortcuts-mac/transform-actions-apd1d9413cfb/mac'
+  - title: 'Apple Support: Preview User Guide for Mac'
+    url: 'https://support.apple.com/guide/preview/welcome/mac'
+  - title: 'Microsoft: Paint in Windows'
+    url: 'https://www.microsoft.com/en-us/windows/paint'
+---
+
+import Callout from '../../components/blog/Callout.astro';
+import Figure from '../../components/blog/Figure.astro';
+import ToolCta from '../../components/blog/ToolCta.astro';
+import { kib } from '../../lib/blog';
+import m from '../../assets/blog/side-by-side/measurements.json';
+import matchFigure from '../../assets/blog/side-by-side/match.jpg';
+import keepFigure from '../../assets/blog/side-by-side/keep-original.jpg';
+
+export const [tall, wide] = m.inputs;
+
+<ToolCta href="/merge-images/" label="Merge two photos now">
+  Free, in your browser. Your photos are never uploaded.
+</ToolCta>
+
+A before-and-after, two products to compare, a photo next to its edit: some pictures only make sense as a pair. Putting them side by side in one image means people see both at once, and you post or send a single file.
+
+This guide shows how to do it online and with the apps on your phone or computer, and how to keep both photos whole when they are not the same shape.
+
+## How to put two photos side by side online
+
+Imagefold’s [Merge images](/merge-images/) tool works in any browser, on a phone or a computer, and the photos are processed on your device, never uploaded.
+
+1. Open Merge images and choose your photos: 2 to 20 JPG, PNG or WebP files.
+2. Under **Layout**, choose **Side by side**, or **Stacked** to put one above the other. Use the move buttons in the list to change the order.
+3. Under **Image sizes**, choose **Match** or **Keep original**. The next section shows the difference.
+4. Set the **Gap between images** and the **Background** color if you want space between the photos.
+5. Choose the **Output size** and **Save as** JPG or PNG, then select **Download**.
+
+Neither photo is stretched or cut off. The merged picture does not include the EXIF data of the originals, so their GPS location and camera details stay behind.
+
+## Two photos of different sizes: Match or Keep original
+
+Photos rarely have the same shape. We merged two crops of a NASA photo, one portrait of {tall.width} × {tall.height} pixels and one landscape of {wide.width} × {wide.height} pixels, side by side with no gap.
+
+**Match** scales every photo to the height of the shortest one, so the pair lines up with no empty space. The portrait photo became {m.match.scaledPortrait.width} × {m.match.scaledPortrait.height} pixels, and the result was {m.match.width} × {m.match.height}.
+
+<Figure
+  src={matchFigure}
+  format="webp"
+  alt="A portrait photo and a landscape photo of an astronaut above the Earth, merged side by side at the same height with no empty space"
+>
+  Match: both photos have the same height, and nothing is cut off.
+</Figure>
+
+**Keep original** leaves both photos at their own size. The result was {m.keepOriginal.width} × {m.keepOriginal.height} pixels, and the shorter photo has a {m.keepOriginal.bandHeight}-pixel band of background above and below it. **Alignment** moves it to the top, center or bottom.
+
+<Figure
+  src={keepFigure}
+  format="webp"
+  alt="The same two photos merged at their original sizes, with white bands above and below the shorter landscape photo"
+>
+  Keep original: no photo is scaled, and the background fills the space next to the shorter one.
+</Figure>
+
+Choose Match for most pairs. Choose Keep original when one photo must not get smaller, such as a screenshot with small text. If one photo is less than half as tall as the other, Match shrinks the other one to its height, so the tool names the small photo and suggests Keep original or removing it.
+
+## On an iPhone
+
+We found no side-by-side or collage feature for the Photos app in Apple’s guides. Two options need no third-party app:
+
+- **Shortcuts:** Apple’s Shortcuts app lists a **Combine Images** action among its transform actions. Apple’s guide names the action but does not describe its settings, so we have not listed steps here.
+- **Safari:** open [Merge images](/merge-images/) and follow the steps above.
+
+If you already use Google Photos on your iPhone, its collage feature works there too: Google’s guide says to select up to 6 photos, then tap **Create** and **Collage**.
+
+## On Android
+
+**Google Photos:** Google’s guide says to select up to 6 photos, then tap **Create** and **Collage**. Tap **Templates** to change the layout, and **Borders** to set the width, the corner radius and the color. Google notes that its grid templates don’t let you move photo slots or drag borders, though you can zoom, rotate, replace and reorder photos.
+
+**Samsung Gallery:** Samsung’s guide says to open Gallery, go to the Story section, tap the options icon (three dots), choose **Create collage**, pick up to six pictures and tap **Create collage**. You can then choose a layout, the ratio and the border, and tap **Save**. Samsung says this works on most Galaxy phones; we have not checked the steps on every model.
+
+Both are collage tools: each photo goes into a frame of the layout you choose. When you want both photos whole, at a size you set, a merge tool like the one above is the more direct route.
+
+## On Windows and Mac
+
+Neither Microsoft’s page for Paint nor Apple’s Preview User Guide describes a way to put two photos side by side. On a Mac, the Shortcuts app has the same **Combine Images** action as on the iPhone, according to Apple’s Shortcuts guide for Mac.
+
+On either computer, the browser is the simplest route: open [Merge images](/merge-images/), choose both photos and download the result.
+
+## Tips for a clean result
+
+- **Same height first:** if you crop one photo, use the same ratio for both with the [Crop](/crop-image/) tool, so Match lines them up without a band of background.
+- **A small gap:** a few pixels of gap in a white or black background separate two similar photos. The gap is counted in pixels of the full-size result.
+- **Transparent background:** choose **Transparent (PNG)** to keep the gap and the empty areas see-through. JPG cannot be transparent, so the background becomes white.
+- **For Instagram:** two photos side by side make a wide picture, often wider than the widest feed shape Instagram accepts. The [Instagram image sizes guide](/blog/instagram-image-sizes/) lists the shapes; stacked photos usually fit better.
+- **File size:** a merged picture is as large as both photos together. Choose a smaller **Output size**, or [compress](/compress-image/) or [resize](/resize-image/) the result before you send it.
+
+<Callout title="JPG or PNG?" kind="tip">
+  For photos, JPG is much smaller. Our Match result was {kib(m.match.jpgBytes)} as a JPG at quality
+  92, the tool’s setting, and {kib(m.match.pngBytes)} as a PNG. Choose PNG for screenshots with
+  text, or for a transparent background. The sizes come from the encoder in our measurement script;
+  browsers use their own, so their sizes differ a little.
+</Callout>
+
+## Key takeaways
+
+- Imagefold’s Merge images tool puts 2 to 20 photos side by side or stacked, in any browser, without stretching or cutting them off.
+- Match gives every photo the same height; Keep original leaves their sizes and fills the gaps with the background.
+- On Android, Google Photos and Samsung Gallery make collages of up to 6 photos. On iPhone and Mac, Apple’s Shortcuts app has a Combine Images action.
+- Save photos as JPG and screenshots or transparent results as PNG.

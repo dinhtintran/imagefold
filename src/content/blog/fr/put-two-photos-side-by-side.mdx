@@ -1,0 +1,139 @@
+---
+title: 'Mettre deux photos côte à côte (iPhone, Android, Windows, Mac et en ligne)'
+seoTitle: 'Mettre deux photos côte à côte sur tous vos appareils'
+description: 'Assemblez deux photos côte à côte ou l’une sous l’autre, en ligne ou sur iPhone, Android, Windows et Mac, sans déformer ni couper aucune des deux.'
+publishedAt: 2026-12-28
+cover: ../../../assets/blog/side-by-side/cover-fr.png
+coverAlt: 'Couverture du guide Imagefold montrant deux photos assemblées en une seule image, avec les mentions Côte à côte, Empilées et Espace'
+relatedTools: [merge, resize, crop, compress]
+faq:
+  - question: 'Comment mettre deux photos côte à côte sans les déformer ni les couper ?'
+    answer: 'Utilisez un outil qui met les photos à l’échelle au lieu de les faire entrer dans des cases fixes. Dans l’outil Fusionner des images d’Imagefold, choisissez Côte à côte et Aligner : les deux photos prennent la même hauteur, gardent leurs proportions et restent entières. Garder l’original laisse leurs tailles telles quelles et remplit l’espace restant avec la couleur de fond.'
+  - question: 'Peut-on mettre deux photos côte à côte sur iPhone sans installer d’app ?'
+    answer: 'Nous n’avons trouvé aucune fonction de ce type pour l’app Photos dans les guides d’Apple. L’app Raccourcis d’Apple propose une action Combiner les images qu’un raccourci peut utiliser. Un outil en ligne comme Fusionner des images d’Imagefold fonctionne aussi dans Safari, sans rien installer.'
+  - question: 'Faut-il enregistrer l’image assemblée en JPG ou en PNG ?'
+    answer: 'En JPG pour des photos, car le fichier est bien plus léger. Dans notre test, deux photos assemblées pesaient 220 Kio en JPG et 1,51 Mio en PNG. Choisissez le PNG pour des captures d’écran avec du texte, ou pour un fond transparent autour des photos.'
+  - question: 'L’image assemblée garde-t-elle la localisation des photos d’origine ?'
+    answer: 'Pas avec Imagefold : l’outil Fusionner des images ne copie pas les données EXIF, donc la position GPS et les informations sur l’appareil des originaux ne figurent pas dans l’image assemblée. D’autres apps peuvent faire autrement : vérifiez avant de partager une image créée ailleurs.'
+  - question: 'Combien de photos peut-on mettre dans une seule image ?'
+    answer: 'L’outil Fusionner des images d’Imagefold accepte de 2 à 20 images, côte à côte ou empilées. Les montages de Google Photos et les collages de la Galerie Samsung en acceptent jusqu’à 6, d’après leurs propres guides.'
+sources:
+  - title: 'Aide Google Photos : créer et modifier des montages (Android)'
+    url: 'https://support.google.com/photos/answer/12637115?hl=fr&co=GENIE.Platform%3DAndroid'
+  - title: 'Aide Google Photos : créer et modifier des montages (iPhone et iPad)'
+    url: 'https://support.google.com/photos/answer/12637115?hl=fr&co=GENIE.Platform%3DiOS'
+  - title: 'Assistance Samsung : créer des GIF et des collages sur un Galaxy (en anglais)'
+    url: 'https://www.samsung.com/ae/support/mobile-devices/how-to-make-gif-and-collage-in-your-galaxy-phone/'
+  - title: 'Assistance Apple : les actions Transformer dans Raccourcis sur iPhone ou iPad'
+    url: 'https://support.apple.com/fr-fr/guide/shortcuts/apd1d9413cfb/ios'
+  - title: 'Assistance Apple : les actions Transformer dans Raccourcis sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/shortcuts-mac/apd1d9413cfb/mac'
+  - title: 'Assistance Apple : guide d’utilisation d’Aperçu sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/preview/welcome/mac'
+  - title: 'Microsoft : Paint dans Windows'
+    url: 'https://www.microsoft.com/fr-fr/windows/paint'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import Figure from '../../../components/blog/Figure.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/side-by-side/measurements.json';
+import matchFigure from '../../../assets/blog/side-by-side/match.jpg';
+import keepFigure from '../../../assets/blog/side-by-side/keep-original.jpg';
+
+export const f = formatters('fr');
+export const [tall, wide] = m.inputs;
+
+<ToolCta href="/fr/merge-images/" label="Assembler deux photos">
+  Gratuit, dans votre navigateur. Vos photos ne sont jamais envoyées.
+</ToolCta>
+
+Un avant-après, deux produits à comparer, une photo à côté de sa retouche : certaines images ne prennent leur sens qu’en paire. Les mettre côte à côte dans une seule image permet de voir les deux d’un coup, et de publier ou d’envoyer un seul fichier.
+
+Ce guide montre comment faire en ligne et avec les apps de votre téléphone ou de votre ordinateur, et comment garder les deux photos entières quand elles n’ont pas la même forme.
+
+## Mettre deux photos côte à côte en ligne
+
+L’outil [Fusionner des images](/fr/merge-images/) d’Imagefold fonctionne dans n’importe quel navigateur, sur téléphone comme sur ordinateur, et les photos sont traitées sur votre appareil, jamais envoyées.
+
+1. Ouvrez Fusionner des images et choisissez vos photos : de 2 à 20 fichiers JPG, PNG ou WebP.
+2. Sous **Disposition**, choisissez **Côte à côte**, ou **Empilées** pour mettre l’une au-dessus de l’autre. Les boutons de la liste changent l’ordre.
+3. Sous **Tailles des images**, choisissez **Aligner** ou **Garder l’original**. La section suivante montre la différence.
+4. Réglez l’**Espace entre les images** et la couleur du **Fond** si vous voulez séparer les photos.
+5. Choisissez la **Taille de sortie**, puis **Enregistrer en** JPG ou PNG, et sélectionnez **Télécharger**.
+
+Aucune photo n’est étirée ni coupée. L’image assemblée ne reprend pas les données EXIF des originaux : leur position GPS et les informations sur l’appareil restent de côté.
+
+## Deux photos de tailles différentes : Aligner ou Garder l’original
+
+Les photos ont rarement la même forme. Nous avons assemblé côte à côte, sans espace, deux recadrages d’une photo de la NASA : un portrait de {tall.width} × {tall.height} pixels et un paysage de {wide.width} × {wide.height} pixels.
+
+**Aligner** met chaque photo à la hauteur de la plus petite, si bien que la paire s’aligne sans vide. Le portrait est passé à {m.match.scaledPortrait.width} × {m.match.scaledPortrait.height} pixels, et le résultat mesurait {m.match.width} × {m.match.height}.
+
+<Figure
+  src={matchFigure}
+  format="webp"
+  alt="Une photo en portrait et une photo en paysage d’un astronaute au-dessus de la Terre, assemblées côte à côte à la même hauteur, sans espace vide"
+>
+  Aligner : les deux photos ont la même hauteur, et rien n’est coupé.
+</Figure>
+
+**Garder l’original** laisse chaque photo à sa taille. Le résultat mesurait {m.keepOriginal.width} × {m.keepOriginal.height} pixels, et la photo la moins haute a une bande de fond de {m.keepOriginal.bandHeight} pixels au-dessus et en dessous. L’**Alignement** la place en haut, au centre ou en bas.
+
+<Figure
+  src={keepFigure}
+  format="webp"
+  alt="Les deux mêmes photos assemblées à leur taille d’origine, avec des bandes blanches au-dessus et en dessous de la photo en paysage, moins haute"
+>
+  Garder l’original : aucune photo n’est redimensionnée, et le fond remplit l’espace à côté de la
+  plus petite.
+</Figure>
+
+Choisissez Aligner dans la plupart des cas. Choisissez Garder l’original quand une photo ne doit pas rapetisser, par exemple une capture d’écran avec du petit texte. Si une photo fait moins de la moitié de la hauteur de l’autre, Aligner réduit l’autre à sa hauteur : l’outil nomme alors la petite photo et propose Garder l’original ou de la retirer.
+
+## Sur iPhone
+
+Nous n’avons trouvé aucune fonction côte à côte ou de montage pour l’app Photos dans les guides d’Apple. Deux solutions se passent d’app tierce :
+
+- **Raccourcis :** l’app Raccourcis d’Apple cite une action **Combiner les images** parmi ses actions Transformer. Le guide d’Apple nomme l’action sans décrire ses réglages, donc nous ne donnons pas d’étapes ici.
+- **Safari :** ouvrez [Fusionner des images](/fr/merge-images/) et suivez les étapes ci-dessus.
+
+Si vous utilisez déjà Google Photos sur votre iPhone, sa fonction Montage y fonctionne aussi : le guide de Google indique de sélectionner jusqu’à six photos, puis d’appuyer sur **Créer** et **Montage**.
+
+## Sur Android
+
+**Google Photos :** le guide de Google indique de sélectionner jusqu’à six photos, puis d’appuyer sur **Créer** et **Montage**. Dans l’éditeur, vous pouvez changer de modèle, et **Bordures** règle la **Largeur**, le **Rayon** des coins et la couleur. Google précise que ses modèles en grille ne permettent pas de déplacer les cases ni de faire glisser les bordures, mais vous pouvez zoomer, faire pivoter, remplacer et réordonner les photos.
+
+**Galerie Samsung :** le guide de Samsung (en anglais) indique d’ouvrir la Galerie, d’aller dans la section des stories, d’appuyer sur l’icône d’options (trois points), de choisir **Create collage**, de sélectionner jusqu’à six images et d’appuyer de nouveau sur **Create collage**. Vous choisissez ensuite une mise en page, le format et la bordure, puis enregistrez. Les libellés en français peuvent différer, et Samsung indique que la fonction marche sur la plupart des Galaxy ; nous n’avons pas vérifié chaque modèle.
+
+Ces deux fonctions sont des outils de montage : chaque photo entre dans une case de la mise en page choisie. Pour garder les deux photos entières, à la taille que vous voulez, un outil d’assemblage comme celui ci-dessus est plus direct.
+
+## Sur Windows et Mac
+
+Ni la page de Microsoft consacrée à Paint ni le guide d’utilisation d’Aperçu d’Apple ne décrivent comment mettre deux photos côte à côte. Sur Mac, l’app Raccourcis propose la même action **Combiner les images** que sur iPhone, d’après le guide Raccourcis pour Mac d’Apple.
+
+Sur les deux systèmes, le navigateur reste le plus simple : ouvrez [Fusionner des images](/fr/merge-images/), choisissez les deux photos et téléchargez le résultat.
+
+## Conseils pour un résultat net
+
+- **Même format d’abord :** si vous recadrez une photo, utilisez le même format pour les deux avec l’outil [Recadrer](/fr/crop-image/), pour qu’Aligner les assemble sans bande de fond.
+- **Un petit espace :** quelques pixels d’espace sur un fond blanc ou noir séparent deux photos proches. L’espace se compte en pixels de l’image en taille réelle.
+- **Fond transparent :** choisissez **Transparent (PNG)** pour garder l’espace et les zones vides transparents. Le JPG ne gère pas la transparence : le fond devient blanc.
+- **Pour Instagram :** deux photos côte à côte donnent une image large, souvent plus large que le format le plus large accepté par Instagram dans le fil. Le [guide des tailles d’images Instagram](/fr/blog/instagram-image-sizes/) liste les formats ; des photos empilées passent souvent mieux.
+- **Poids du fichier :** une image assemblée est aussi lourde que les deux photos réunies. Choisissez une **Taille de sortie** plus petite, ou [compressez](/fr/compress-image/) ou [redimensionnez](/fr/resize-image/) le résultat avant de l’envoyer.
+
+<Callout title="JPG ou PNG ?" kind="tip">
+  Pour des photos, le JPG est bien plus léger. Notre résultat Aligner pesait{' '}
+  {f.kib(m.match.jpgBytes)} en JPG qualité 92, le réglage de l’outil, et {f.kib(m.match.pngBytes)}{' '}
+  en PNG. Choisissez le PNG pour des captures d’écran avec du texte, ou pour un fond transparent.
+  Les tailles viennent de l’encodeur de notre script de mesure ; les navigateurs utilisent le leur,
+  donc leurs tailles diffèrent un peu.
+</Callout>
+
+## L’essentiel
+
+- L’outil Fusionner des images d’Imagefold met de 2 à 20 photos côte à côte ou empilées, dans n’importe quel navigateur, sans les étirer ni les couper.
+- Aligner donne la même hauteur à toutes les photos ; Garder l’original laisse leurs tailles et remplit les vides avec le fond.
+- Sur Android, Google Photos et la Galerie Samsung créent des montages de six photos au plus. Sur iPhone et Mac, l’app Raccourcis d’Apple propose une action Combiner les images.
+- Enregistrez les photos en JPG, et les captures d’écran ou les résultats transparents en PNG.

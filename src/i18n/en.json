@@ -1517,5 +1517,6 @@
   "blurGuideIntro": "The blurred copy carries no EXIF data, but your other photos may still carry the location.",
   "mergeGuideIntro": "Posting the merged picture on Instagram?",
   "svgGuide": "What SVG is good for, and when to avoid it, in our image formats guide",
-  "gifGuide": "Why GIF is limited to 256 colors, in our image formats guide"
+  "gifGuide": "Why GIF is limited to 256 colors, in our image formats guide",
+  "mergeSideBySideGuideIntro": "Not sure whether to choose Match or Keep original?"
 }
