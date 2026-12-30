@@ -1,0 +1,139 @@
+---
+title: 'How to compress an image to 100 KB (or 50 KB, 20 KB) without making it blurry'
+seoTitle: 'How to Compress an Image to 100 KB, 50 KB or 20 KB'
+description: 'Get a photo under an upload limit of 100, 50 or 20 KB: when lower quality is enough, when to reduce the pixels, and why a 99 KB file can still be refused.'
+publishedAt: 2026-12-30
+cover: ../../assets/blog/compress-to-kb/cover.png
+coverAlt: 'Imagefold guide cover showing a photo compressed to under 100 KB, with the limits 100 KB, 50 KB and 20 KB'
+relatedTools: [compress, resize, crop, convert]
+faq:
+  - question: 'How do I reduce an image to 100 KB without making it blurry?'
+    answer: 'Let the tool find the highest quality that fits instead of guessing. In Imagefold’s Image Compressor, choose Size limit, enter 100 KB and compress. If the photo is large, also tick Reduce width and height if needed: a smaller photo at good quality looks sharper than a full-size photo at very low quality.'
+  - question: 'Why does a form say my file is too large when my computer shows 99 KB?'
+    answer: 'Some programs count 1 KB as 1,024 bytes and others as 1,000. A file shown as 99 KB by a program that counts 1,024 is 101,376 bytes, which is over a limit of 100,000 bytes. Imagefold counts 1 KB as 1,000 bytes, so its result passes both kinds of form.'
+  - question: 'Should I lower the quality or the pixel size first?'
+    answer: 'For a small limit, the pixel size. In our test, a 20 KB file made only by lowering the quality was blocky, while a smaller copy at quality 58 kept its detail. If the form gives a pixel size, resize to that first, then compress.'
+  - question: 'Can a PNG be compressed to 100 KB?'
+    answer: 'Often not, because PNG keeps every pixel and has no quality setting to lower. For a photo, tick Save PNG as JPG if needed in the compressor. Transparent areas then become white, which is usually fine for a form.'
+  - question: 'Is 20 KB enough for an ID photo?'
+    answer: 'For a small one, yes. In our test, a photo reached 20 KB at 468 × 468 pixels and quality 58. Check the pixel size the form asks for, crop the photo to that shape, and then compress it to the limit.'
+sources:
+  - title: 'NIST: Prefixes for binary multiples (kibi and kilo)'
+    url: 'https://physics.nist.gov/cuu/Units/binary.html'
+  - title: 'Apple Support: Convert image file types in Preview on Mac'
+    url: 'https://support.apple.com/guide/preview/prvw1012/mac'
+---
+
+import Callout from '../../components/blog/Callout.astro';
+import Compare from '../../components/blog/Compare.astro';
+import ToolCta from '../../components/blog/ToolCta.astro';
+import { kb, kib } from '../../lib/blog';
+import m from '../../assets/blog/compress-to-kb/measurements.json';
+import pixels from '../../assets/blog/reduce-pixels/measurements.json';
+import detailOriginal from '../../assets/blog/compress-to-kb/detail-original.png';
+import detailQuality from '../../assets/blog/compress-to-kb/detail-20kb-quality.png';
+import detailResized from '../../assets/blog/compress-to-kb/detail-20kb-resized.png';
+
+export const [at100, at50, at20] = m.results;
+export const big = pixels.steps[0];
+export const small = pixels.steps.at(-1);
+
+<ToolCta href="/compress-image/" label="Compress to 100 KB now">
+  Free, in your browser. Your photos are never uploaded.
+</ToolCta>
+
+A job application, a school portal or a government form asks for a photo “no larger than 100 KB”, and the one on your phone is many times that. Lowering the quality until it fits can leave it blocky; doing it by hand takes several tries.
+
+This guide shows how to get under the limit in one step, when to reduce the pixels instead, and why a file that looks small enough can still be refused.
+
+## The short answer
+
+1. Open Imagefold’s [Image Compressor](/compress-image/) and choose your JPG, PNG or WebP photo.
+2. Under **Compress by**, choose **Size limit**, then enter 100 KB, or pick 100, 50 or 20 KB under **Common limits**.
+3. For a large photo, tick **Reduce width and height if needed**. For a PNG, also tick **Save PNG as JPG if needed**.
+4. Select **Compress to 100 KB**, check the size shown with the result, then **Download compressed image**.
+
+The tool tries several quality levels and keeps the highest one that stays under the limit. The photo is processed on your device and never uploaded.
+
+## KB or KiB: why 99 KB can still be too much
+
+There are two ways to count a kilobyte. The standard prefix kilo means 1,000, while kibi, written Ki, means 1,024. NIST’s page on binary prefixes explains that computing borrowed kilo to mean 1,024, and that the two meanings still cause confusion.
+
+So a file shown as 99 KB by a program that counts 1,024 bytes is 101,376 bytes, over a form’s limit of 100,000 bytes. Imagefold counts 1 KB as 1,000 bytes, the stricter reading, so a result under its limit also passes forms that count 1,024.
+
+## How far quality alone gets you
+
+We compressed a {m.photo.width} × {m.photo.height} pixel NASA photo of {kb(m.photo.bytes)} to each limit, the way the tool searches, first with quality alone:
+
+| Limit              | Width and height                                          | Quality                     | File size                     |
+| ------------------ | --------------------------------------------------------- | --------------------------- | ----------------------------- |
+| {at100.limitKb} KB | {at100.qualityOnly.width} × {at100.qualityOnly.height} px | {at100.qualityOnly.quality} | {kb(at100.qualityOnly.bytes)} |
+| {at50.limitKb} KB  | {at50.qualityOnly.width} × {at50.qualityOnly.height} px   | {at50.qualityOnly.quality}  | {kb(at50.qualityOnly.bytes)}  |
+| {at20.limitKb} KB  | {at20.qualityOnly.width} × {at20.qualityOnly.height} px   | {at20.qualityOnly.quality}  | {kb(at20.qualityOnly.bytes)}  |
+
+At 100 KB, the photo kept its full size at quality {at100.qualityOnly.quality}. At 20 KB, quality alone had to drop to {at20.qualityOnly.quality}, the lowest the tool uses, and the photo turned into visible blocks.
+
+## Let the tool reduce the pixels when the limit is small
+
+With **Reduce width and height if needed** ticked, the tool keeps the quality at 50 or higher and makes the photo smaller instead. For our photo:
+
+- **{at50.limitKb} KB:** {at50.withResize.width} × {at50.withResize.height} px at quality {at50.withResize.quality}, {kb(at50.withResize.bytes)}.
+- **{at20.limitKb} KB:** {at20.withResize.width} × {at20.withResize.height} px at quality {at20.withResize.quality}, {kb(at20.withResize.bytes)}.
+
+<Compare
+  columns={3}
+  items={[
+    {
+      src: detailOriginal,
+      alt: 'A detail of an astronaut’s suit and helmet from the original photo, enlarged twice',
+      label: 'Original',
+      note: kb(m.photo.bytes),
+    },
+    {
+      src: detailQuality,
+      alt: 'The same detail from the 20 KB version made by quality alone, with large blocks and smeared colors',
+      label: '20 KB, quality only',
+      note: `quality ${at20.qualityOnly.quality}`,
+    },
+    {
+      src: detailResized,
+      alt: 'The same detail from the 20 KB version with smaller dimensions, softer but with clean shapes and no blocks',
+      label: '20 KB, smaller size',
+      note: `${at20.withResize.width} × ${at20.withResize.height} px`,
+    },
+  ]}
+>
+  The same part of each version, shown at the original’s scale and enlarged twice. The smaller copy
+  is softer, but it has no blocks.
+</Compare>
+
+A larger photo needs more. In our [guide to reducing pixel size](/blog/reduce-image-pixel-size/), a {big.width} × {big.height} pixel photo was still {kib(big.bytes)} at full size and quality 85, and came under 100 KB only at {small.width} × {small.height} pixels. For a photo like that, ticking **Reduce width and height if needed** is the only way to reach 100 KB without ruining it.
+
+## When the form gives a pixel size
+
+Many forms ask for both a pixel size and a KB limit. Do them in that order:
+
+1. [Crop](/crop-image/) the photo to the shape the form asks for, such as a square or a passport-style portrait.
+2. [Resize](/resize-image/) it to the exact width and height.
+3. Compress it with **Size limit**, without ticking **Reduce width and height if needed**, so the size you set stays.
+
+The form’s own instructions are the rule to follow, including what the photo must show; we have not checked any particular form here.
+
+## PNG files and scanned signatures
+
+A PNG keeps every pixel, so it has no quality to lower, and a photo saved as PNG is usually far too large for a small limit. Tick **Save PNG as JPG if needed**, or convert it first with [PNG to JPG](/png-to-jpg/). Transparent areas become white, which is what most forms expect anyway.
+
+A scanned signature or document is mostly white with thin dark lines. Crop away the empty margin first, so the limit is spent on the signature itself, then compress it to the size the form asks for, and zoom in on the result to check that the lines are still clean.
+
+<Callout title="On a phone or computer" kind="tip">
+  The steps above work in any browser on iPhone, Android, Windows and Mac, with nothing to install.
+  Preview on a Mac can also export a JPG with a lower quality, according to Apple’s guide, but it
+  does not aim for a size in KB, so you would have to try several settings and check each file.
+</Callout>
+
+## Key takeaways
+
+- Choose **Size limit** in Imagefold’s Image Compressor and enter the form’s limit; it finds the highest quality that fits.
+- In our test, a photo 960 pixels wide reached 100 KB with quality alone. For 50 or 20 KB, or a much larger photo, let the tool reduce the width and height.
+- Imagefold counts 1 KB as 1,000 bytes, so the file also passes forms that count 1,024.
+- Crop and resize to the form’s pixel size first, and save PNG photos as JPG.

@@ -1,0 +1,68 @@
+{
+  "generator": {
+    "sharp": "0.35.5",
+    "libvips": "8.18.7"
+  },
+  "source": "NASA photograph of Bruce McCandless II, 1984, public domain",
+  "photo": {
+    "width": 960,
+    "height": 960,
+    "bytes": 161394
+  },
+  "results": [
+    {
+      "limitKb": 100,
+      "limitBytes": 100000,
+      "qualityOnly": {
+        "fits": true,
+        "width": 960,
+        "height": 960,
+        "quality": 73,
+        "bytes": 99950
+      },
+      "withResize": {
+        "fits": true,
+        "width": 960,
+        "height": 960,
+        "quality": 73,
+        "bytes": 99950
+      }
+    },
+    {
+      "limitKb": 50,
+      "limitBytes": 50000,
+      "qualityOnly": {
+        "fits": true,
+        "width": 960,
+        "height": 960,
+        "quality": 36,
+        "bytes": 49686
+      },
+      "withResize": {
+        "fits": true,
+        "width": 822,
+        "height": 822,
+        "quality": 52,
+        "bytes": 48830
+      }
+    },
+    {
+      "limitKb": 20,
+      "limitBytes": 20000,
+      "qualityOnly": {
+        "fits": true,
+        "width": 960,
+        "height": 960,
+        "quality": 10,
+        "bytes": 18682
+      },
+      "withResize": {
+        "fits": true,
+        "width": 468,
+        "height": 468,
+        "quality": 58,
+        "bytes": 19884
+      }
+    }
+  ]
+}

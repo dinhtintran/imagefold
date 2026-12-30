@@ -1,0 +1,141 @@
+---
+title: 'Cómo reducir una imagen a 100 KB (o 50 KB, 20 KB) sin que quede borrosa'
+seoTitle: 'Cómo reducir una imagen a 100 KB, 50 KB o 20 KB'
+description: 'Deja una foto bajo el límite de 100, 50 o 20 KB de un formulario: cuándo basta bajar la calidad, cuándo reducir los píxeles y por qué 99 KB puede fallar.'
+publishedAt: 2026-12-30
+cover: ../../../assets/blog/compress-to-kb/cover-es.png
+coverAlt: 'Portada de la guía de Imagefold con una foto comprimida por debajo de 100 KB y los límites 100 KB, 50 KB y 20 KB'
+relatedTools: [compress, resize, crop, convert]
+faq:
+  - question: '¿Cómo reduzco una imagen a 100 KB sin que quede borrosa?'
+    answer: 'Deja que la herramienta encuentre la mejor calidad que cabe en el límite en lugar de probar a ciegas. En el compresor de imágenes de Imagefold, elige Peso máximo, escribe 100 KB y comprime. Si la foto es grande, marca también Reducir el ancho y el alto si hace falta: una foto más pequeña con buena calidad se ve más nítida que una a tamaño completo con calidad muy baja.'
+  - question: '¿Por qué el formulario dice que el archivo es demasiado grande si mi ordenador muestra 99 KB?'
+    answer: 'Algunos programas cuentan 1 KB como 1.024 bytes y otros como 1.000. Un archivo que un programa que cuenta 1.024 muestra como 99 KB tiene 101.376 bytes, por encima de un límite de 100.000 bytes. Imagefold cuenta 1 KB como 1.000 bytes, así que su resultado pasa los dos tipos de formulario.'
+  - question: '¿Bajo primero la calidad o el tamaño en píxeles?'
+    answer: 'Para un límite pequeño, el tamaño en píxeles. En nuestra prueba, un archivo de 20 KB hecho solo bajando la calidad quedó lleno de bloques, mientras que una copia más pequeña con calidad 58 conservó el detalle. Si el formulario pide un tamaño en píxeles, redimensiona primero y luego comprime.'
+  - question: '¿Se puede comprimir un PNG a 100 KB?'
+    answer: 'Muchas veces no, porque el PNG guarda cada píxel y no tiene una calidad que bajar. Si es una foto, marca Guardar el PNG como JPG si hace falta en el compresor. Las zonas transparentes quedan blancas, algo que suele estar bien para un formulario.'
+  - question: '¿20 KB bastan para una foto de carné?'
+    answer: 'Para una foto pequeña, sí. En nuestra prueba, una foto quedó por debajo de 20 KB a 468 × 468 píxeles y calidad 58. Comprueba el tamaño en píxeles que pide el formulario, recorta la foto a esa forma y después comprímela al límite.'
+sources:
+  - title: 'NIST: prefijos para múltiplos binarios, kibi y kilo (en inglés)'
+    url: 'https://physics.nist.gov/cuu/Units/binary.html'
+  - title: 'Soporte de Apple: convertir tipos de archivo de imagen en Vista Previa en el Mac'
+    url: 'https://support.apple.com/es-es/guide/preview/prvw1012/mac'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/compress-to-kb/measurements.json';
+import pixels from '../../../assets/blog/reduce-pixels/measurements.json';
+import detailOriginal from '../../../assets/blog/compress-to-kb/detail-original.png';
+import detailQuality from '../../../assets/blog/compress-to-kb/detail-20kb-quality.png';
+import detailResized from '../../../assets/blog/compress-to-kb/detail-20kb-resized.png';
+
+export const f = formatters('es');
+export const [at100, at50, at20] = m.results;
+export const big = pixels.steps[0];
+export const small = pixels.steps.at(-1);
+
+<ToolCta href="/es/compress-image/" label="Comprimir a 100 KB ahora">
+  Gratis, en tu navegador. Tus fotos nunca se suben.
+</ToolCta>
+
+Una solicitud de empleo, el portal de un centro de estudios o un trámite oficial pide una foto «de 100 KB como máximo», y la de tu teléfono pesa mucho más. Bajar la calidad hasta que entre puede llenarla de bloques, y hacerlo a mano lleva varios intentos.
+
+Esta guía explica cómo quedar por debajo del límite en un solo paso, cuándo conviene reducir los píxeles y por qué un archivo que parece lo bastante pequeño puede ser rechazado.
+
+## La respuesta corta
+
+1. Abre el [compresor de imágenes](/es/compress-image/) de Imagefold y elige tu foto JPG, PNG o WebP.
+2. En **Comprimir por**, elige **Peso máximo** y escribe 100 KB, o elige 100, 50 o 20 KB en **Límites habituales**.
+3. Si la foto es grande, marca **Reducir el ancho y el alto si hace falta**. Si es un PNG, marca también **Guardar el PNG como JPG si hace falta**.
+4. Selecciona **Comprimir a 100 KB**, comprueba el peso que aparece con el resultado y pulsa **Descargar imagen comprimida**.
+
+La herramienta prueba varios niveles de calidad y se queda con el más alto que no pasa del límite. La foto se procesa en tu dispositivo y nunca se sube.
+
+## KB o KiB: por qué 99 KB puede no bastar
+
+Hay dos maneras de contar un kilobyte. El prefijo estándar kilo significa 1.000, mientras que kibi, escrito Ki, significa 1.024. La página del NIST sobre prefijos binarios explica que la informática tomó kilo para decir 1.024 y que los dos significados todavía causan confusión.
+
+Así que un archivo que un programa que cuenta 1.024 bytes muestra como 99 KB tiene 101.376 bytes, por encima de un límite de 100.000 bytes. Imagefold cuenta 1 KB como 1.000 bytes, la lectura más estricta, así que un resultado por debajo de su límite también pasa los formularios que cuentan 1.024.
+
+## Hasta dónde llega la calidad por sí sola
+
+Comprimimos a cada límite una foto de la NASA de {m.photo.width} × {m.photo.height} píxeles y {f.kb(m.photo.bytes)}, como lo hace la herramienta, primero bajando solo la calidad:
+
+| Límite             | Ancho y alto                                              | Calidad                     | Peso                            |
+| ------------------ | --------------------------------------------------------- | --------------------------- | ------------------------------- |
+| {at100.limitKb} KB | {at100.qualityOnly.width} × {at100.qualityOnly.height} px | {at100.qualityOnly.quality} | {f.kb(at100.qualityOnly.bytes)} |
+| {at50.limitKb} KB  | {at50.qualityOnly.width} × {at50.qualityOnly.height} px   | {at50.qualityOnly.quality}  | {f.kb(at50.qualityOnly.bytes)}  |
+| {at20.limitKb} KB  | {at20.qualityOnly.width} × {at20.qualityOnly.height} px   | {at20.qualityOnly.quality}  | {f.kb(at20.qualityOnly.bytes)}  |
+
+A 100 KB, la foto mantuvo su tamaño completo con calidad {at100.qualityOnly.quality}. A 20 KB, la calidad tuvo que bajar a {at20.qualityOnly.quality}, el mínimo de la herramienta, y la foto se llenó de bloques visibles.
+
+## Deja que la herramienta reduzca los píxeles cuando el límite es pequeño
+
+Con **Reducir el ancho y el alto si hace falta** marcado, la herramienta mantiene la calidad en 50 o más y, en su lugar, hace la foto más pequeña. Con nuestra foto:
+
+- **{at50.limitKb} KB:** {at50.withResize.width} × {at50.withResize.height} px con calidad {at50.withResize.quality}, {f.kb(at50.withResize.bytes)}.
+- **{at20.limitKb} KB:** {at20.withResize.width} × {at20.withResize.height} px con calidad {at20.withResize.quality}, {f.kb(at20.withResize.bytes)}.
+
+<Compare
+  columns={3}
+  items={[
+    {
+      src: detailOriginal,
+      alt: 'Un detalle del traje y el casco de un astronauta en la foto original, ampliado al doble',
+      label: 'Original',
+      note: f.kb(m.photo.bytes),
+    },
+    {
+      src: detailQuality,
+      alt: 'El mismo detalle en la versión de 20 KB hecha solo con la calidad, con bloques grandes y colores corridos',
+      label: '20 KB, solo calidad',
+      note: `calidad ${at20.qualityOnly.quality}`,
+    },
+    {
+      src: detailResized,
+      alt: 'El mismo detalle en la versión de 20 KB más pequeña, más suave pero con formas limpias y sin bloques',
+      label: '20 KB, más pequeña',
+      note: `${at20.withResize.width} × ${at20.withResize.height} px`,
+    },
+  ]}
+>
+  La misma zona de cada versión, a la escala del original y ampliada al doble. La copia más pequeña
+  es más suave, pero no tiene bloques.
+</Compare>
+
+Una foto más grande necesita más. En nuestra [guía para reducir el tamaño en píxeles](/es/blog/reduce-image-pixel-size/), una foto de {big.width} × {big.height} píxeles seguía pesando {f.kib(big.bytes)} a tamaño completo y calidad 85, y solo bajó de 100 KB a {small.width} × {small.height} píxeles. Con una foto así, marcar **Reducir el ancho y el alto si hace falta** es la única forma de llegar a 100 KB sin estropearla.
+
+## Cuando el formulario pide un tamaño en píxeles
+
+Muchos formularios piden a la vez un tamaño en píxeles y un límite en KB. Hazlo en este orden:
+
+1. [Recorta](/es/crop-image/) la foto a la forma que pide el formulario, por ejemplo cuadrada o vertical tipo foto de carné.
+2. [Redimensiónala](/es/resize-image/) al ancho y alto exactos.
+3. Comprímela con **Peso máximo**, sin marcar **Reducir el ancho y el alto si hace falta**, para que se mantenga el tamaño elegido.
+
+Lo que manda son las instrucciones del propio formulario, también sobre lo que debe mostrar la foto; aquí no hemos revisado ningún formulario concreto.
+
+## Archivos PNG y firmas escaneadas
+
+Un PNG guarda cada píxel, así que no tiene calidad que bajar, y una foto guardada como PNG suele pesar demasiado para un límite pequeño. Marca **Guardar el PNG como JPG si hace falta** o conviértela antes con [PNG a JPG](/es/png-to-jpg/). Las zonas transparentes quedan blancas, que es lo que esperan la mayoría de los formularios.
+
+Una firma o un documento escaneado es casi todo blanco con trazos finos y oscuros. Recorta primero el margen vacío, para que el límite se use en la firma, comprime al peso que pide el formulario y amplía el resultado para comprobar que los trazos siguen limpios.
+
+<Callout title="En el teléfono o el ordenador" kind="tip">
+  Los pasos de arriba funcionan en cualquier navegador, en iPhone, Android, Windows y Mac, sin
+  instalar nada. Vista Previa en el Mac también puede exportar un JPG con menos calidad, según la
+  guía de Apple, pero no busca un peso en KB, así que tendrías que probar varios ajustes y revisar
+  cada archivo.
+</Callout>
+
+## Lo esencial
+
+- Elige **Peso máximo** en el compresor de imágenes de Imagefold y escribe el límite del formulario: encuentra la mejor calidad que cabe.
+- En nuestra prueba, una foto de 960 píxeles de ancho bajó de 100 KB solo con la calidad. Para 50 o 20 KB, o una foto mucho más grande, deja que la herramienta reduzca el ancho y el alto.
+- Imagefold cuenta 1 KB como 1.000 bytes, así que el archivo también pasa los formularios que cuentan 1.024.
+- Recorta y redimensiona antes al tamaño en píxeles del formulario, y guarda las fotos PNG como JPG.

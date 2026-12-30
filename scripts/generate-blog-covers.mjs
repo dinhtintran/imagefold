@@ -23,6 +23,28 @@ const pixelWidth = (await json('src/assets/blog/reduce-pixels/measurements.json'
 
 /** Cover text per article and language. Titles shrink to fit three lines. */
 const covers = {
+  'compress-to-kb': {
+    en: [
+      'STEP-BY-STEP GUIDE',
+      'How to compress an image to 100 KB',
+      'Get under an upload form’s limit, or 50 or 20 KB, and keep the photo sharp enough to use.',
+    ],
+    fr: [
+      'GUIDE PAS À PAS',
+      'Compresser une image à 100 ko',
+      'Passer sous la limite d’un formulaire, ou 50 ou 20 ko, sans rendre la photo inutilisable.',
+    ],
+    es: [
+      'GUÍA PASO A PASO',
+      'Cómo reducir una imagen a 100 KB',
+      'Pasa el límite de un formulario, o 50 o 20 KB, y mantén la foto lo bastante nítida.',
+    ],
+    'pt-br': [
+      'GUIA PASSO A PASSO',
+      'Como diminuir uma imagem para 100 KB',
+      'Passe no limite de um formulário, ou 50 ou 20 KB, e mantenha a foto nítida o bastante.',
+    ],
+  },
   'side-by-side': {
     en: [
       'STEP-BY-STEP GUIDE',
@@ -225,6 +247,18 @@ const covers = {
 
 /** The picture on the right of each cover; the text column is the same for all three. */
 const art = {
+  'compress-to-kb': {
+    columns: '1.2fr 1fr',
+    css: `p { max-width: 540px; }
+      .flow { position: relative; display: grid; gap: 18px; justify-items: center; }
+      .file { width: 250px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 36px Jakarta; letter-spacing: -1px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .file.to { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }
+      .arrow { font: 700 44px Jakarta; color: #1f4fe0; line-height: 1; }
+      .platforms { display: flex; gap: 10px; margin-top: 6px; }
+      .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
+    html: `<div class="flow"><div class="file">Photo</div><div class="arrow">↓</div><div class="file to">Under 100 KB</div>
+      <div class="platforms"><span>100 KB</span><span>50 KB</span><span>20 KB</span></div></div>`,
+  },
   'side-by-side': {
     columns: '1.2fr 1fr',
     css: `p { max-width: 540px; }
