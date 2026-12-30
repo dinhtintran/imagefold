@@ -3,7 +3,7 @@ title: 'Formatos de imagen explicados: JPG, PNG, WebP, AVIF y más'
 seoTitle: 'Formatos de imagen explicados: cuál usar y por qué'
 description: 'Guía completa de los formatos de imagen: cómo funcionan JPG, PNG, GIF, WebP, AVIF, HEIC y SVG, para qué sirve cada uno y cómo elegir, con pruebas reales.'
 publishedAt: 2026-11-26
-updatedAt: 2026-12-13
+updatedAt: 2026-12-30
 cover: ../../../assets/blog/image-formats/cover-es.png
 coverAlt: 'Portada de la guía de Imagefold con los formatos de imagen JPG, PNG, WebP, AVIF, GIF, SVG, HEIC y JXL en forma de fichas'
 relatedTools: [convert, compress, resize, heic]
@@ -13,7 +13,7 @@ faq:
   - question: '¿Es WebP mejor que JPG?'
     answer: 'Para webs, normalmente sí. Con una calidad visual parecida, una foto en WebP suele pesar bastante menos que en JPG, y WebP también admite transparencia y animación. Todos los navegadores actuales lo abren. JPG sigue siendo la opción más segura para correo, impresión y aplicaciones antiguas, así que guarda una copia en JPG cuando el archivo vaya a salir del navegador.'
   - question: '¿Debo usar AVIF en 2026?'
-    answer: 'En una web, sí, siempre que ofrezcas un formato alternativo. AVIF da los archivos más pequeños para fotos y lo admite alrededor del 93 % de los navegadores del mundo según Can I use. Ofrece primero AVIF, después WebP y por último JPG con el elemento picture. No uses AVIF como única copia de una imagen que quieras compartir.'
+    answer: 'En una web, sí, siempre que ofrezcas un formato alternativo. AVIF da los archivos más pequeños para fotos y lo admite alrededor del 97 % de los navegadores del mundo según Can I use. Ofrece primero AVIF, después WebP y por último JPG con el elemento picture. No uses AVIF como única copia de una imagen que quieras compartir.'
   - question: '¿Por qué mi PNG pesa mucho más que el mismo JPG?'
     answer: 'PNG guarda cada píxel sin pérdida, y las fotos casi no tienen patrones repetidos que pueda comprimir. Un JPG descarta detalles que el ojo apenas nota. En nuestra prueba, la misma fotografía pesaba más de siete veces más en PNG que en JPG con calidad 80. Convierte las fotos a JPG o WebP y deja PNG para gráficos y capturas de pantalla.'
   - question: '¿Convertir un JPG a PNG mejora la calidad?'
@@ -309,7 +309,7 @@ Para sacar una imagen fija de un GIF, el [convertidor de GIF a JPG o PNG](/es/gi
 
 ### WebP
 
-**En resumen:** modos con y sin pérdida, transparencia completa, animación, 8 bits. Lanzado por Google en 2010 y compatible hoy con aproximadamente el 96 % de los navegadores.
+**En resumen:** modos con y sin pérdida, transparencia completa, animación, 8 bits. Lanzado por Google en 2010 y compatible hoy con aproximadamente el 97 % de los navegadores.
 
 WebP son en realidad dos formatos en un mismo tipo de archivo. El modo **con pérdida** se basa en la codificación de fotogramas clave del códec de vídeo VP8. En lugar de codificar cada bloque por separado como JPG, primero predice cada bloque a partir de los píxeles vecinos ya decodificados y codifica solo la diferencia restante, que después transforma y cuantifica. Luego, un filtro de desbloqueo suaviza los bordes de los bloques. El modo **sin pérdida** es un diseño aparte, que usa predicción, transformaciones de color y LZ77 con codificación Huffman. Los dos modos pueden guardar transparencia, así que un solo formato puede sustituir a JPG, PNG y GIF.
 
@@ -321,7 +321,7 @@ Los límites son modestos. WebP con pérdida solo usa color 4:2:0, el ancho o al
 
 ### AVIF
 
-**En resumen:** con y sin pérdida, transparencia completa, animación, de 8 a 12 bits, HDR. Finalizado en 2019 y compatible con alrededor del 93 % de los navegadores.
+**En resumen:** con y sin pérdida, transparencia completa, animación, de 8 a 12 bits, HDR. Finalizado en 2019 y compatible con alrededor del 97 % de los navegadores.
 
 AVIF guarda un solo fotograma del códec de vídeo AV1 dentro del mismo tipo de contenedor que usa HEIC. AV1 lo diseñó la Alliance for Open Media para que fuera libre de regalías y superara a los códecs anteriores, y en imágenes fijas suele dar los archivos más pequeños de todos los formatos con amplia compatibilidad. También puede usar color a resolución completa (4:4:4), profundidad de 10 y 12 bits y señalización de color HDR.
 

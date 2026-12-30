@@ -3,7 +3,7 @@ title: 'Les formats d’image expliqués : JPG, PNG, WebP, AVIF et les autres'
 seoTitle: 'Les formats d’image expliqués : lequel choisir ?'
 description: 'Le guide complet des formats d’image : comment fonctionnent JPG, PNG, GIF, WebP, AVIF, HEIC et SVG, à quoi sert chacun et comment choisir, avec de vrais tests.'
 publishedAt: 2026-11-26
-updatedAt: 2026-12-13
+updatedAt: 2026-12-30
 cover: ../../../assets/blog/image-formats/cover-fr.png
 coverAlt: 'Couverture du guide Imagefold avec les formats d’image JPG, PNG, WebP, AVIF, GIF, SVG, HEIC et JXL présentés sous forme de tuiles'
 relatedTools: [convert, compress, resize, heic]
@@ -13,7 +13,7 @@ faq:
   - question: 'Le WebP est-il meilleur que le JPG ?'
     answer: 'En général oui, pour les sites web. À qualité visuelle comparable, une photo en WebP est souvent nettement plus légère qu’en JPG, et le WebP gère aussi la transparence et l’animation. Tous les navigateurs actuels l’ouvrent. Le JPG reste le choix le plus sûr pour l’e-mail, l’impression et les anciennes applications : gardez une copie en JPG quand le fichier doit sortir du navigateur.'
   - question: 'Faut-il utiliser l’AVIF en 2026 ?'
-    answer: 'Sur un site web, oui, à condition de prévoir un format de secours. L’AVIF donne les fichiers les plus légers pour les photos et il est pris en charge par environ 93 % des navigateurs dans le monde selon Can I use. Proposez d’abord l’AVIF, puis le WebP, puis le JPG avec l’élément picture. N’utilisez pas l’AVIF comme seule copie d’une image que vous voulez partager.'
+    answer: 'Sur un site web, oui, à condition de prévoir un format de secours. L’AVIF donne les fichiers les plus légers pour les photos et il est pris en charge par environ 97 % des navigateurs dans le monde selon Can I use. Proposez d’abord l’AVIF, puis le WebP, puis le JPG avec l’élément picture. N’utilisez pas l’AVIF comme seule copie d’une image que vous voulez partager.'
   - question: 'Pourquoi mon PNG est-il bien plus lourd que le même JPG ?'
     answer: 'Le PNG stocke chaque pixel sans perte, et une photo ne contient presque aucun motif répété qu’il pourrait compresser. Un JPG supprime des détails que l’œil remarque à peine. Dans notre test, la même photo pesait plus de sept fois plus en PNG qu’en JPG qualité 80. Convertissez les photos en JPG ou en WebP, et gardez le PNG pour les visuels et les captures d’écran.'
   - question: 'Convertir un JPG en PNG améliore-t-il la qualité ?'
@@ -309,7 +309,7 @@ Pour obtenir une image fixe à partir d’un GIF, le [convertisseur GIF en JPG o
 
 ### WebP
 
-**En bref :** modes avec et sans perte, transparence complète, animation, 8 bits. Lancé par Google en 2010, il est aujourd’hui pris en charge par environ 96 % des navigateurs.
+**En bref :** modes avec et sans perte, transparence complète, animation, 8 bits. Lancé par Google en 2010, il est aujourd’hui pris en charge par environ 97 % des navigateurs.
 
 Le WebP, ce sont en réalité deux formats dans un même type de fichier. Le mode **avec perte** reprend le codage des images clés du codec vidéo VP8. Au lieu de coder chaque bloc isolément comme le JPG, il prédit d’abord chaque bloc à partir des pixels voisins déjà décodés et ne code que la différence restante, qu’il transforme et quantifie ensuite. Un filtre anti-blocs adoucit ensuite les bords des blocs. Le mode **sans perte** est une conception distincte, qui utilise la prédiction, des transformations de couleur et LZ77 avec un codage de Huffman. Les deux modes peuvent stocker la transparence : un seul format peut donc remplacer le JPG, le PNG et le GIF.
 
@@ -321,7 +321,7 @@ Les limites sont modestes. Le WebP avec perte n’utilise que le 4:2:0 pour la c
 
 ### AVIF
 
-**En bref :** avec et sans perte, transparence complète, animation, de 8 à 12 bits, HDR. Finalisé en 2019 et pris en charge par environ 93 % des navigateurs.
+**En bref :** avec et sans perte, transparence complète, animation, de 8 à 12 bits, HDR. Finalisé en 2019 et pris en charge par environ 97 % des navigateurs.
 
 L’AVIF stocke une seule image du codec vidéo AV1 dans le même type de conteneur que celui du HEIC. AV1 a été conçu par l’Alliance for Open Media pour être libre de redevances et dépasser les anciens codecs, et pour les images fixes il produit en général les fichiers les plus légers parmi les formats largement pris en charge. Il peut aussi utiliser la couleur en pleine résolution (4:4:4), une profondeur de 10 et 12 bits et la signalisation des couleurs HDR.
 
