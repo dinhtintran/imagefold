@@ -3,7 +3,7 @@ title: 'Image formats explained: types of image files and when to use each'
 seoTitle: 'Image Formats and Image File Types Explained'
 description: 'A guide to image formats, picture file types and extensions: how JPG, PNG, GIF, WebP, AVIF, HEIC and SVG work, what each is best for and how to choose.'
 publishedAt: 2026-11-17
-updatedAt: 2026-12-20
+updatedAt: 2026-12-30
 cover: ../../assets/blog/image-formats/cover.png
 coverAlt: 'Imagefold guide cover with the image formats JPG, PNG, WebP, AVIF, GIF, SVG, HEIC and JXL shown as labelled tiles'
 relatedTools: [convert, compress, resize, heic]
@@ -13,7 +13,7 @@ faq:
   - question: 'Is WebP better than JPG?'
     answer: 'Usually yes for websites. At similar visual quality a WebP photo is often noticeably smaller than a JPG, and WebP also supports transparency and animation. Current browsers all open it. JPG is still the safer choice for email, printing and older apps, so keep a JPG copy when the file will leave the browser.'
   - question: 'Should I use AVIF in 2026?'
-    answer: 'On a website, yes, as long as you serve a fallback. AVIF gives the smallest files for photos and is supported by about 93 percent of browsers worldwide according to Can I use. Offer AVIF first, WebP second and JPG last using the picture element. Do not use AVIF as the only copy of an image you want to share.'
+    answer: 'On a website, yes, as long as you serve a fallback. AVIF gives the smallest files for photos and is supported by about 97 percent of browsers worldwide according to Can I use. Offer AVIF first, WebP second and JPG last using the picture element. Do not use AVIF as the only copy of an image you want to share.'
   - question: 'Why is my PNG so much bigger than the same JPG?'
     answer: 'PNG stores every pixel without loss, and photos contain almost no repeating patterns for it to compress. A JPG throws away detail the eye barely notices. In our test, the same photograph was more than seven times larger as a PNG than as a JPG at quality 80. Convert photos to JPG or WebP, and keep PNG for graphics and screenshots.'
   - question: 'Does converting a JPG to PNG improve the quality?'
@@ -303,7 +303,7 @@ To get a still image from a GIF, the [GIF to JPG or PNG converter](/gif-to-jpg/)
 
 ### WebP
 
-**At a glance:** lossy and lossless modes, full transparency, animation, 8-bit. Released by Google in 2010, and now supported by roughly 96 percent of browsers.
+**At a glance:** lossy and lossless modes, full transparency, animation, 8-bit. Released by Google in 2010, and now supported by roughly 97 percent of browsers.
 
 WebP is really two formats in one file type. The **lossy** mode is built from the key-frame coding of the VP8 video codec. Instead of coding each block on its own like JPG, it first predicts each block from the pixels already decoded next to it and codes only the leftover difference, then transforms and quantizes that difference. A deblocking filter smooths block edges afterwards. The **lossless** mode is a separate design, using prediction, color transforms and LZ77 with Huffman coding. Both modes can store transparency, so one format can replace JPG, PNG and GIF.
 
@@ -315,7 +315,7 @@ The limits are modest. Lossy WebP uses 4:2:0 color only, the maximum width or he
 
 ### AVIF
 
-**At a glance:** lossy and lossless, full transparency, animation, 8 to 12 bits, HDR. Finalized in 2019 and supported by about 93 percent of browsers.
+**At a glance:** lossy and lossless, full transparency, animation, 8 to 12 bits, HDR. Finalized in 2019 and supported by about 97 percent of browsers.
 
 AVIF stores a single frame of the AV1 video codec inside the same kind of container that HEIC uses. AV1 was designed by the Alliance for Open Media to be royalty-free and to beat older codecs, and for still images it usually delivers the smallest files of any widely supported format. It can also use full-resolution color (4:4:4), 10-bit and 12-bit depth, and HDR color signalling.
 
