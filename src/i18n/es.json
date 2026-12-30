@@ -1518,5 +1518,6 @@
   "mergeGuideIntro": "¿Vas a publicar la imagen unida en Instagram?",
   "svgGuide": "Para qué sirve SVG y cuándo evitarlo, en nuestra guía de formatos de imagen",
   "gifGuide": "Por qué GIF se limita a 256 colores, en nuestra guía de formatos de imagen",
-  "mergeSideBySideGuideIntro": "¿Dudas entre Igualar y Original?"
+  "mergeSideBySideGuideIntro": "¿Dudas entre Igualar y Original?",
+  "compressLimitGuideIntro": "¿Tienes que quedar por debajo del límite de un formulario?"
 }

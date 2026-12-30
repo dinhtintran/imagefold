@@ -7,6 +7,7 @@ import webpMeasurements from '../src/assets/blog/webp-to-jpg/measurements.json' 
 import flipMeasurements from '../src/assets/blog/flip-image/measurements.json' with { type: 'json' };
 import watermarkMeasurements from '../src/assets/blog/watermark/measurements.json' with { type: 'json' };
 import sideBySideMeasurements from '../src/assets/blog/side-by-side/measurements.json' with { type: 'json' };
+import kbMeasurements from '../src/assets/blog/compress-to-kb/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -234,8 +235,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
   await expect(
-    latest.getByRole('link', { name: /How to put two photos side by side/ }),
-  ).toHaveAttribute('href', '/blog/put-two-photos-side-by-side/');
+    latest.getByRole('link', { name: /How to compress an image to 100 KB/ }),
+  ).toHaveAttribute('href', '/blog/compress-image-to-100kb/');
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
   await expect(
@@ -246,8 +247,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   await expect(
     page
       .getByRole('region', { name: 'Dernier guide' })
-      .getByRole('link', { name: /Mettre deux photos côte à côte/ }),
-  ).toHaveAttribute('href', '/fr/blog/put-two-photos-side-by-side/');
+      .getByRole('link', { name: /Compresser une image à 100 ko/ }),
+  ).toHaveAttribute('href', '/fr/blog/compress-image-to-100kb/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -572,6 +573,8 @@ const articleSizes = {
     flipMeasurements.photo.originalBytes,
     flipMeasurements.photo.flippedJpg.bytes,
   ],
+  // Its sizes are in 1,000-byte KB, checked in the English test below.
+  'compress-image-to-100kb': [],
   'put-two-photos-side-by-side': [
     sideBySideMeasurements.match.jpgBytes,
     sideBySideMeasurements.match.pngBytes,
@@ -598,7 +601,7 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     await page.goto(`/${code}/blog/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     // One card per article, linking to the translation.
-    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(9);
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(10);
 
     for (const [slug, sizes] of Object.entries(articleSizes)) {
       const path = `/${code}/blog/${slug}/`;
@@ -690,5 +693,38 @@ test('side-by-side guide: measured layouts and sizes, official sources, working 
   await page.goto(post);
   const graph = (await jsonLd(page)).map((item) => item['@type']);
   expect(graph).toEqual(expect.arrayContaining(['BlogPosting', 'FAQPage', 'BreadcrumbList']));
+  expect(errors).toEqual([]);
+});
+
+test('compress-to-100 KB guide: measured results, sources, tool links and the compress page link', async ({
+  page,
+  request,
+}) => {
+  const post = '/blog/compress-image-to-100kb/';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(post);
+  await expect(page.locator('h1')).toHaveCount(1);
+  expect((await page.title()).length).toBeLessThanOrEqual(65);
+  const text = await page.locator('article').innerText();
+  for (const result of kbMeasurements.results) {
+    // Every result the article reports stays under its limit, and the article shows it in KB.
+    expect(result.qualityOnly.bytes).toBeLessThanOrEqual(result.limitBytes);
+    expect(result.withResize.bytes).toBeLessThanOrEqual(result.limitBytes);
+    expect(text).toContain(
+      `${(result.qualityOnly.bytes / 1000).toLocaleString('en', { maximumFractionDigits: 2 })} KB`,
+    );
+  }
+  const twenty = kbMeasurements.results.find((result) => result.limitKb === 20)!;
+  expect(text).toContain(`${twenty.withResize.width} × ${twenty.withResize.height} px`);
+  expect(text).toContain('101,376 bytes');
+  const sources = await page
+    .locator('#article-sources ~ ul a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')!));
+  expect(sources).toContain('https://physics.nist.gov/cuu/Units/binary.html');
+  for (const href of ['/compress-image/', '/resize-image/', '/crop-image/', '/png-to-jpg/'])
+    expect((await request.get(href)).status(), href).toBe(200);
+  await page.goto('/compress-image/');
+  await expect(page.locator(`a[href="${post}"]`)).toHaveCount(1);
   expect(errors).toEqual([]);
 });

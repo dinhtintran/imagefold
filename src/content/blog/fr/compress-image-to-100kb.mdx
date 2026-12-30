@@ -1,0 +1,141 @@
+---
+title: 'Compresser une image à 100 ko (ou 50 ko, 20 ko) sans la rendre floue'
+seoTitle: 'Compresser une image à 100 ko, 50 ko ou 20 ko'
+description: 'Passez une photo sous la limite de 100, 50 ou 20 ko d’un formulaire : quand baisser la qualité suffit, quand réduire les pixels, et pourquoi 99 ko peut gêner.'
+publishedAt: 2026-12-30
+cover: ../../../assets/blog/compress-to-kb/cover-fr.png
+coverAlt: 'Couverture du guide Imagefold montrant une photo compressée sous 100 ko, avec les limites 100 ko, 50 ko et 20 ko'
+relatedTools: [compress, resize, crop, convert]
+faq:
+  - question: 'Comment réduire une image à 100 ko sans qu’elle soit floue ?'
+    answer: 'Laissez l’outil trouver la meilleure qualité qui tient dans la limite au lieu de tâtonner. Dans le compresseur d’images d’Imagefold, choisissez Poids maximal, saisissez 100 ko et compressez. Pour une grande photo, cochez aussi Réduire la largeur et la hauteur si nécessaire : une photo plus petite en bonne qualité paraît plus nette qu’une photo pleine taille en très basse qualité.'
+  - question: 'Pourquoi un formulaire refuse-t-il mon fichier alors que mon ordinateur affiche 99 ko ?'
+    answer: 'Certains logiciels comptent 1 ko pour 1 024 octets, d’autres pour 1 000. Un fichier affiché à 99 ko par un logiciel qui compte 1 024 fait 101 376 octets, au-dessus d’une limite de 100 000 octets. Imagefold compte 1 ko pour 1 000 octets, donc son résultat passe les deux types de formulaires.'
+  - question: 'Faut-il baisser la qualité ou la taille en pixels d’abord ?'
+    answer: 'Pour une petite limite, la taille en pixels. Dans notre test, un fichier de 20 ko obtenu seulement en baissant la qualité était plein de blocs, alors qu’une copie plus petite en qualité 58 gardait ses détails. Si le formulaire impose une taille en pixels, redimensionnez d’abord, puis compressez.'
+  - question: 'Peut-on compresser un PNG à 100 ko ?'
+    answer: 'Souvent non, car le PNG garde chaque pixel et n’a pas de qualité à baisser. Pour une photo, cochez Enregistrer le PNG en JPG si nécessaire dans le compresseur. Les zones transparentes deviennent alors blanches, ce qui convient en général à un formulaire.'
+  - question: '20 ko suffisent-ils pour une photo d’identité ?'
+    answer: 'Pour une petite photo, oui. Dans notre test, une photo est passée sous 20 ko en 468 × 468 pixels et en qualité 58. Vérifiez la taille en pixels demandée, recadrez la photo à ce format, puis compressez-la à la limite.'
+sources:
+  - title: 'NIST : préfixes pour les multiples binaires, kibi et kilo (en anglais)'
+    url: 'https://physics.nist.gov/cuu/Units/binary.html'
+  - title: 'Assistance Apple : convertir des types de fichiers image dans Aperçu sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/preview/prvw1012/mac'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import { formatters } from '../../../lib/blog';
+import m from '../../../assets/blog/compress-to-kb/measurements.json';
+import pixels from '../../../assets/blog/reduce-pixels/measurements.json';
+import detailOriginal from '../../../assets/blog/compress-to-kb/detail-original.png';
+import detailQuality from '../../../assets/blog/compress-to-kb/detail-20kb-quality.png';
+import detailResized from '../../../assets/blog/compress-to-kb/detail-20kb-resized.png';
+
+export const f = formatters('fr');
+export const [at100, at50, at20] = m.results;
+export const big = pixels.steps[0];
+export const small = pixels.steps.at(-1);
+
+<ToolCta href="/fr/compress-image/" label="Compresser à 100 ko">
+  Gratuit, dans votre navigateur. Vos photos ne sont jamais envoyées.
+</ToolCta>
+
+Une candidature, un espace étudiant ou un formulaire administratif demande une photo « de 100 ko maximum », et celle de votre téléphone pèse bien plus. Baisser la qualité jusqu’à ce que ça passe peut la remplir de blocs, et le faire à la main demande plusieurs essais.
+
+Ce guide montre comment passer sous la limite en une étape, quand réduire plutôt les pixels, et pourquoi un fichier qui semble assez léger peut encore être refusé.
+
+## La réponse courte
+
+1. Ouvrez le [compresseur d’images](/fr/compress-image/) d’Imagefold et choisissez votre photo JPG, PNG ou WebP.
+2. Sous **Compresser selon**, choisissez **Poids maximal**, puis saisissez 100 ko, ou choisissez 100, 50 ou 20 ko dans **Limites courantes**.
+3. Pour une grande photo, cochez **Réduire la largeur et la hauteur si nécessaire**. Pour un PNG, cochez aussi **Enregistrer le PNG en JPG si nécessaire**.
+4. Sélectionnez **Compresser à 100 ko**, vérifiez le poids affiché avec le résultat, puis **Télécharger l’image compressée**.
+
+L’outil essaie plusieurs niveaux de qualité et garde le plus élevé qui reste sous la limite. La photo est traitée sur votre appareil, jamais envoyée.
+
+## ko ou Kio : pourquoi 99 ko peut encore être trop
+
+Il y a deux façons de compter un kilooctet. Le préfixe standard kilo veut dire 1 000, tandis que kibi, noté Ki, veut dire 1 024. La page du NIST sur les préfixes binaires explique que l’informatique a emprunté kilo pour dire 1 024, et que les deux sens prêtent encore à confusion.
+
+Un fichier affiché à 99 ko par un logiciel qui compte 1 024 octets fait donc 101 376 octets, au-dessus d’une limite de 100 000 octets. Imagefold compte 1 ko pour 1 000 octets, la lecture la plus stricte : un résultat sous sa limite passe aussi les formulaires qui comptent 1 024.
+
+## Jusqu’où la qualité seule vous mène
+
+Nous avons compressé une photo de la NASA de {m.photo.width} × {m.photo.height} pixels et {f.kb(m.photo.bytes)} à chaque limite, comme l’outil le fait, d’abord en jouant seulement sur la qualité :
+
+| Limite             | Largeur et hauteur                                        | Qualité                     | Poids                           |
+| ------------------ | --------------------------------------------------------- | --------------------------- | ------------------------------- |
+| {at100.limitKb} ko | {at100.qualityOnly.width} × {at100.qualityOnly.height} px | {at100.qualityOnly.quality} | {f.kb(at100.qualityOnly.bytes)} |
+| {at50.limitKb} ko  | {at50.qualityOnly.width} × {at50.qualityOnly.height} px   | {at50.qualityOnly.quality}  | {f.kb(at50.qualityOnly.bytes)}  |
+| {at20.limitKb} ko  | {at20.qualityOnly.width} × {at20.qualityOnly.height} px   | {at20.qualityOnly.quality}  | {f.kb(at20.qualityOnly.bytes)}  |
+
+À 100 ko, la photo a gardé sa taille d’origine en qualité {at100.qualityOnly.quality}. À 20 ko, la qualité a dû descendre à {at20.qualityOnly.quality}, le minimum de l’outil, et la photo s’est couverte de blocs visibles.
+
+## Laissez l’outil réduire les pixels quand la limite est petite
+
+Avec **Réduire la largeur et la hauteur si nécessaire** coché, l’outil garde une qualité d’au moins 50 et rend plutôt la photo plus petite. Pour notre photo :
+
+- **{at50.limitKb} ko :** {at50.withResize.width} × {at50.withResize.height} px en qualité {at50.withResize.quality}, {f.kb(at50.withResize.bytes)}.
+- **{at20.limitKb} ko :** {at20.withResize.width} × {at20.withResize.height} px en qualité {at20.withResize.quality}, {f.kb(at20.withResize.bytes)}.
+
+<Compare
+  columns={3}
+  items={[
+    {
+      src: detailOriginal,
+      alt: 'Un détail de la combinaison et du casque d’un astronaute dans la photo d’origine, agrandi deux fois',
+      label: 'Original',
+      note: f.kb(m.photo.bytes),
+    },
+    {
+      src: detailQuality,
+      alt: 'Le même détail dans la version de 20 ko obtenue par la qualité seule, avec de gros blocs et des couleurs baveuses',
+      label: '20 ko, qualité seule',
+      note: `qualité ${at20.qualityOnly.quality}`,
+    },
+    {
+      src: detailResized,
+      alt: 'Le même détail dans la version de 20 ko plus petite, plus douce mais aux formes nettes et sans blocs',
+      label: '20 ko, plus petite',
+      note: `${at20.withResize.width} × ${at20.withResize.height} px`,
+    },
+  ]}
+>
+  La même zone de chaque version, à l’échelle de l’original et agrandie deux fois. La copie plus
+  petite est plus douce, mais sans blocs.
+</Compare>
+
+Une photo plus grande demande davantage. Dans notre [guide pour réduire la taille en pixels](/fr/blog/reduce-image-pixel-size/), une photo de {big.width} × {big.height} pixels pesait encore {f.kib(big.bytes)} en taille réelle et en qualité 85, et n’est passée sous 100 ko qu’en {small.width} × {small.height} pixels. Pour une photo de ce genre, cocher **Réduire la largeur et la hauteur si nécessaire** est le seul moyen d’atteindre 100 ko sans l’abîmer.
+
+## Quand le formulaire impose une taille en pixels
+
+Beaucoup de formulaires demandent à la fois une taille en pixels et un poids en ko. Procédez dans cet ordre :
+
+1. [Recadrez](/fr/crop-image/) la photo au format demandé, par exemple un carré ou un portrait type photo d’identité.
+2. [Redimensionnez](/fr/resize-image/)-la à la largeur et à la hauteur exactes.
+3. Compressez-la avec **Poids maximal**, sans cocher **Réduire la largeur et la hauteur si nécessaire**, pour garder la taille choisie.
+
+Les consignes du formulaire font foi, y compris sur ce que la photo doit montrer ; nous n’avons vérifié aucun formulaire en particulier ici.
+
+## Fichiers PNG et signatures scannées
+
+Un PNG garde chaque pixel : il n’a pas de qualité à baisser, et une photo enregistrée en PNG est en général bien trop lourde pour une petite limite. Cochez **Enregistrer le PNG en JPG si nécessaire**, ou convertissez-la d’abord avec [PNG en JPG](/fr/png-to-jpg/). Les zones transparentes deviennent blanches, ce que la plupart des formulaires attendent de toute façon.
+
+Une signature ou un document scanné est surtout blanc, avec de fins traits sombres. Recadrez d’abord la marge vide, pour que la limite serve à la signature elle-même, puis compressez au poids demandé et zoomez sur le résultat pour vérifier que les traits restent nets.
+
+<Callout title="Sur téléphone ou ordinateur" kind="tip">
+  Les étapes ci-dessus fonctionnent dans n’importe quel navigateur, sur iPhone, Android, Windows et
+  Mac, sans rien installer. Aperçu sur Mac peut aussi exporter un JPG de qualité réduite, d’après le
+  guide d’Apple, mais il ne vise pas un poids en ko : il faut essayer plusieurs réglages et vérifier
+  chaque fichier.
+</Callout>
+
+## L’essentiel
+
+- Choisissez **Poids maximal** dans le compresseur d’images d’Imagefold et saisissez la limite du formulaire : il trouve la meilleure qualité qui tient.
+- Dans notre test, une photo de 960 pixels de large est passée sous 100 ko avec la qualité seule. Pour 50 ou 20 ko, ou une photo bien plus grande, laissez l’outil réduire la largeur et la hauteur.
+- Imagefold compte 1 ko pour 1 000 octets : le fichier passe aussi les formulaires qui en comptent 1 024.
+- Recadrez et redimensionnez d’abord à la taille en pixels du formulaire, et enregistrez les photos PNG en JPG.

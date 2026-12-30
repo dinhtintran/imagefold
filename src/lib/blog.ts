@@ -38,6 +38,17 @@ export function kib(bytes: number, locale: Locale = 'en'): string {
     : `${decimal(bytes / 1024, bytes < 10 * 1024 ? 1 : 0, locale)} ${kibUnit}`;
 }
 
+/**
+ * File sizes in the 1,000-byte KB that upload forms and the compressor's size limit use, with up
+ * to two decimals, so a file just under a limit never rounds up to it: "99.95 KB", "99,95 ko".
+ */
+export function kb(bytes: number, locale: Locale = 'en'): string {
+  const value = new Intl.NumberFormat(locales[locale].numberLocale, {
+    maximumFractionDigits: 2,
+  }).format(bytes / 1000);
+  return `${value} ${locale === 'fr' ? 'ko' : 'KB'}`;
+}
+
 /** A whole percentage written the way the page's language writes it: "39%", "39 %". */
 export function percent(value: number, locale: Locale = 'en'): string {
   return new Intl.NumberFormat(locales[locale].numberLocale, {
@@ -53,6 +64,7 @@ export function percent(value: number, locale: Locale = 'en'): string {
 export function formatters(locale: Locale) {
   return {
     kib: (bytes: number) => kib(bytes, locale),
+    kb: (bytes: number) => kb(bytes, locale),
     percent: (value: number) => percent(value, locale),
     /** A measured score such as a PSNR in dB, with up to one decimal. */
     score: (value: number) =>
