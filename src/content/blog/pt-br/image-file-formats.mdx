@@ -3,7 +3,7 @@ title: 'Formatos de imagem explicados: JPG, PNG, WebP, AVIF e outros'
 seoTitle: 'Formatos de imagem explicados: qual usar e por quê'
 description: 'Guia completo de formatos de imagem: como funcionam JPG, PNG, GIF, WebP, AVIF, HEIC e SVG, para que serve cada um e como escolher, com testes reais.'
 publishedAt: 2026-11-26
-updatedAt: 2026-12-13
+updatedAt: 2026-12-30
 cover: ../../../assets/blog/image-formats/cover-pt-br.png
 coverAlt: 'Capa do guia do Imagefold com os formatos de imagem JPG, PNG, WebP, AVIF, GIF, SVG, HEIC e JXL mostrados como blocos'
 relatedTools: [convert, compress, resize, heic]
@@ -13,7 +13,7 @@ faq:
   - question: 'O WebP é melhor que o JPG?'
     answer: 'Para sites, normalmente sim. Com qualidade visual parecida, uma foto em WebP costuma ficar bem menor que em JPG, e o WebP também aceita transparência e animação. Todos os navegadores atuais abrem esse formato. O JPG continua sendo a escolha mais segura para e-mail, impressão e apps antigos, então guarde uma cópia em JPG quando o arquivo for sair do navegador.'
   - question: 'Devo usar AVIF em 2026?'
-    answer: 'Em um site, sim, desde que você ofereça um formato reserva. O AVIF gera os menores arquivos para fotos e é compatível com cerca de 93% dos navegadores do mundo, segundo o Can I use. Ofereça primeiro AVIF, depois WebP e por último JPG usando o elemento picture. Não use AVIF como a única cópia de uma imagem que você quer compartilhar.'
+    answer: 'Em um site, sim, desde que você ofereça um formato reserva. O AVIF gera os menores arquivos para fotos e é compatível com cerca de 97% dos navegadores do mundo, segundo o Can I use. Ofereça primeiro AVIF, depois WebP e por último JPG usando o elemento picture. Não use AVIF como a única cópia de uma imagem que você quer compartilhar.'
   - question: 'Por que meu PNG é tão maior que o mesmo JPG?'
     answer: 'O PNG guarda cada pixel sem perda, e fotos quase não têm padrões repetidos para ele comprimir. Um JPG descarta detalhes que o olho mal percebe. No nosso teste, a mesma fotografia ficou mais de sete vezes maior em PNG do que em JPG com qualidade 80. Converta fotos para JPG ou WebP e deixe o PNG para artes e prints.'
   - question: 'Converter um JPG para PNG melhora a qualidade?'
@@ -309,7 +309,7 @@ Para tirar uma imagem parada de um GIF, o [conversor de GIF para JPG ou PNG](/pt
 
 ### WebP
 
-**Em resumo:** modos com e sem perda, transparência completa, animação, 8 bits. Lançado pelo Google em 2010 e hoje compatível com cerca de 96% dos navegadores.
+**Em resumo:** modos com e sem perda, transparência completa, animação, 8 bits. Lançado pelo Google em 2010 e hoje compatível com cerca de 97% dos navegadores.
 
 O WebP são, na verdade, dois formatos em um mesmo tipo de arquivo. O modo **com perda** usa a codificação de quadros-chave do codec de vídeo VP8. Em vez de codificar cada bloco isoladamente como o JPG, ele primeiro prevê cada bloco a partir dos pixels vizinhos já decodificados e codifica só a diferença que sobra, que depois é transformada e quantizada. Em seguida, um filtro de desblocagem suaviza as bordas dos blocos. O modo **sem perda** é um projeto separado, que usa previsão, transformações de cor e LZ77 com codificação Huffman. Os dois modos guardam transparência, então um único formato pode substituir JPG, PNG e GIF.
 
@@ -321,7 +321,7 @@ Os limites são pequenos. O WebP com perda só usa cor 4:2:0, a largura ou altur
 
 ### AVIF
 
-**Em resumo:** com e sem perda, transparência completa, animação, de 8 a 12 bits, HDR. Finalizado em 2019 e compatível com cerca de 93% dos navegadores.
+**Em resumo:** com e sem perda, transparência completa, animação, de 8 a 12 bits, HDR. Finalizado em 2019 e compatível com cerca de 97% dos navegadores.
 
 O AVIF guarda um único quadro do codec de vídeo AV1 dentro do mesmo tipo de contêiner que o HEIC usa. O AV1 foi criado pela Alliance for Open Media para ser livre de royalties e superar os codecs mais antigos, e em imagens paradas ele costuma gerar os menores arquivos entre os formatos amplamente compatíveis. Ele também pode usar cor em resolução total (4:4:4), profundidade de 10 e 12 bits e sinalização de cor HDR.
 
