@@ -226,6 +226,7 @@ export function getTools(locale: Locale = 'en'): readonly Tool[] {
       id: 'watermark',
       category: 'edit',
       name: t('watermarkImage'),
+      heading: t('watermarkHeading'),
       seoTitle: t('addTextLogoWatermarksOnlineFreePrivate'),
       shortName: t('watermark'),
       path: routes.watermark,
