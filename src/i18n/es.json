@@ -440,7 +440,7 @@
   "aspectRatioLockedByDefault": "Relación de aspecto bloqueada por defecto",
   "independentWidthAndHeightWhenUnlocked": "Ancho y alto independientes al desbloquear",
   "previewBeforeDownload": "Vista previa antes de descargar",
-  "cropImagesOnlineFreePrivate": "Recortar una imagen online gratis",
+  "cropImagesOnlineFreePrivate": "Recortar una imagen online gratis: JPG, PNG y WebP",
   "crop2": "Recortar",
   "keepJustThePartYouNeed": "Quédate solo con la parte que necesitas.",
   "cropJpgPngAndWebpImagesOnlineFor": "Recorta imágenes JPG, PNG y WebP online y gratis. Arrastra para recortar o elige una proporción, y descarga. Tus imágenes se quedan en tu dispositivo.",
@@ -1520,5 +1520,7 @@
   "gifGuide": "Por qué GIF se limita a 256 colores, en nuestra guía de formatos de imagen",
   "mergeSideBySideGuideIntro": "¿Dudas entre Igualar y Original?",
   "compressLimitGuideIntro": "¿Tienes que quedar por debajo del límite de un formulario?",
+  "resizeLimitGuideIntro": "¿Necesitas que el archivo pese menos de cierta cantidad de KB, y no un tamaño en píxeles?",
+  "watermarkHeading": "Añadir marca de agua",
   "blurHowToGuideIntro": "¿Cada efecto oculta bien un texto? Lo hemos probado."
 }
