@@ -6,6 +6,7 @@ const t = getTranslator(locale);
 const posts = await getPosts(locale);
 const guide = posts.find((post) => postSlug(post) === 'reduce-image-pixel-size');
 const instagramGuide = posts.find((post) => postSlug(post) === 'instagram-image-sizes');
+const limitGuide = posts.find((post) => postSlug(post) === 'compress-image-to-100kb');
 import { getPosts, postPath, postSlug } from '../lib/blog-posts';
 import ResizerWorkspace from '../components/tool/ResizerWorkspace';
 import { getTool } from '../config/tools';
@@ -70,6 +71,17 @@ import ToolLayout from '../layouts/ToolLayout.astro';
           class="text-ink hover:text-accent font-semibold underline underline-offset-4"
         >
           {guide.data.title}
+        </a>
+      </p>
+    )}
+    {limitGuide && (
+      <p class="text-muted mt-6 text-sm leading-6">
+        {t('resizeLimitGuideIntro')}{' '}
+        <a
+          href={postPath(limitGuide)}
+          class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+        >
+          {limitGuide.data.title}
         </a>
       </p>
     )}
