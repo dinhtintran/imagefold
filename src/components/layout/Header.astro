@@ -116,9 +116,12 @@ const linkClass =
                         <span class="text-ink group-hover:text-accent block text-sm leading-5 font-semibold transition-colors">
                           {tool.name}
                           {tool.isNew && (
-                            <span class="bg-accent text-surface ml-1 inline-block rounded-full px-1.5 align-middle text-[0.625rem] leading-4 font-semibold">
-                              {t('newBadge')}
-                            </span>
+                            <>
+                              {' '}
+                              <span class="bg-accent text-surface inline-block rounded-full px-1.5 align-middle text-[0.625rem] leading-4 font-semibold">
+                                {t('newBadge')}
+                              </span>
+                            </>
                           )}
                         </span>
                         <span class="text-muted mt-0.5 line-clamp-2 text-xs leading-[1.125rem]">
@@ -141,7 +144,7 @@ const linkClass =
         >
           <span class="bg-accent text-surface rounded-md px-1.5 text-[0.6875rem] leading-5">
             {t('newBadge')}
-          </span>
+          </span>{' '}
           {newTool.shortName}
         </a>
       )}

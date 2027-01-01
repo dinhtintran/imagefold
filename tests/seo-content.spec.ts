@@ -232,3 +232,24 @@ test('the Instagram guide links to the side-by-side guide in every language', as
     ).toHaveCount(1);
   }
 });
+
+test('the New badge is a separate word in tool links and cards', async ({ page }) => {
+  await page.goto('/fr/');
+  const names = await page
+    .locator('a:has-text("Nouveau")')
+    .evaluateAll((links) => links.map((link) => (link.textContent ?? '').replace(/\s+/g, ' ')));
+  expect(names.length).toBeGreaterThan(0);
+  for (const name of names) expect(name).not.toMatch(/\SNouveau/);
+  expect(names.map((name) => name.trim())).toContain('Nouveau Métadonnées');
+});
+
+test('batch size limits in the FAQ use the same unit as the tool', async ({ page }) => {
+  for (const [path, unit] of [
+    ['/compress-image/', '200 MiB'],
+    ['/fr/compress-image/', '200 Mio'],
+    ['/merge-images/', '200 MiB'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('#tool-faq ~ div')).toContainText(unit);
+  }
+});
