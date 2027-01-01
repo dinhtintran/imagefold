@@ -1,0 +1,206 @@
+---
+title: 'Cómo desenfocar una cara o parte de una foto (iPhone, Android, Windows, Mac y online)'
+seoTitle: 'Cómo desenfocar una cara o parte de una foto'
+description: 'Desenfoca una cara, una matrícula o una dirección en una foto, online o en iPhone, Android, Windows y Mac, y descubre por qué solo un recuadro sólido es seguro.'
+publishedAt: 2027-01-01
+cover: ../../../assets/blog/blur/cover-es.png
+coverAlt: 'Portada de la guía de Imagefold con una foto que tiene una parte oculta y las etiquetas Desenfocar, Pixelar y Tapar'
+relatedTools: [blur, metadata, crop]
+faq:
+  - question: '¿Se puede quitar el desenfoque de una foto desenfocada o pixelada?'
+    answer: 'Una cara no se recupera fácilmente, pero un texto desenfocado o pixelado a menudo se puede adivinar, porque la zona oculta sigue la forma de las letras. En nuestra prueba, un método sencillo recuperó los seis dígitos de un número pixelado con la intensidad predeterminada de la herramienta Desenfocar imagen de Imagefold. Un recuadro sólido no deja nada que adivinar.'
+  - question: '¿Cuál es la forma más segura de ocultar algo en una foto?'
+    answer: 'Taparlo con un recuadro sólido. Los píxeles de debajo se sustituyen por un solo color, así que no queda nada del original en el archivo guardado. Usa el desenfoque o el pixelado para caras y fondos, y el recuadro sólido para contraseñas, números de tarjeta, direcciones y números de documento.'
+  - question: '¿Editar una foto en la app Fotos conserva el original?'
+    answer: 'Sí. Fotos en iPhone y Mac permite volver al original después de editar, y Google Photos lo conserva si eliges Guardar como copia en lugar de Guardar. La copia que compartes es la editada, pero el original sigue en tu fototeca, así que guárdalo solo para ti.'
+  - question: '¿Cómo desenfoco varias caras o matrículas a la vez?'
+    answer: 'En la herramienta Desenfocar imagen de Imagefold, añade una zona por cada cara o matrícula, hasta 20, y todas se ocultan con el mismo efecto y la misma intensidad al descargar la imagen. Elige Aplicar a toda la imagen para desenfocarlo todo.'
+  - question: '¿Una foto puede seguir mostrando dónde se tomó aunque desenfoque las caras?'
+    answer: 'Sí, si el archivo conserva sus datos EXIF, que pueden incluir la ubicación GPS. La herramienta Desenfocar imagen de Imagefold no copia esos datos en la imagen guardada, pero otras apps pueden conservarlos. Revisa también los monumentos y carteles del fondo: ninguna herramienta de metadatos quita lo que se ve en la imagen.'
+sources:
+  - title: 'Soporte técnico de Apple: eliminar objetos con Limpiar en Fotos en el Mac'
+    url: 'https://support.apple.com/es-es/guide/photos/pht5c38b77c5/mac'
+  - title: 'Soporte técnico de Apple: requisitos para usar las herramientas de edición de Apple Intelligence en Fotos'
+    url: 'https://support.apple.com/es-es/121429'
+  - title: 'Soporte técnico de Apple: usar Marcación en el iPhone, iPad o iPod touch'
+    url: 'https://support.apple.com/es-es/119875'
+  - title: 'Soporte técnico de Apple: deshacer y revertir cambios en fotos en el iPhone'
+    url: 'https://support.apple.com/es-es/guide/iphone/iph2413db0ab/ios'
+  - title: 'Soporte técnico de Apple: añadir anotaciones a una imagen en Vista Previa en el Mac'
+    url: 'https://support.apple.com/es-es/guide/preview/prvw1501/mac'
+  - title: 'Ayuda de Google Fotos: Edit your photos, con la herramienta Redact (en inglés)'
+    url: 'https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid'
+  - title: 'Samsung Support: Intelligent photo editing on your Samsung Galaxy (en inglés)'
+    url: 'https://www.samsung.com/ca/support/mobile-devices/intelligent-photo-editing-on-your-samsung-galaxy/'
+  - title: 'Soporte técnico de Microsoft: usar la Herramienta Recortes para hacer capturas de pantalla'
+    url: 'https://support.microsoft.com/es-es/windows/apps/use-snipping-tool-to-capture-screenshots'
+  - title: 'Wikimedia Commons: Joseph Ducreux, autorretrato como burlón (dominio público)'
+    url: 'https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Self-portrait_of_the_artist_as_a_mocker.jpg'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import m from '../../../assets/blog/blur/measurements.json';
+import faceOriginal from '../../../assets/blog/blur/face-original.png';
+import faceBlur from '../../../assets/blog/blur/face-blur.png';
+import facePixelate from '../../../assets/blog/blur/face-pixelate.png';
+import faceCover from '../../../assets/blog/blur/face-cover.png';
+import numberOriginal from '../../../assets/blog/blur/number-original.png';
+import numberBlur from '../../../assets/blog/blur/number-blur.png';
+import numberPixelate from '../../../assets/blog/blur/number-pixelate.png';
+import numberCover from '../../../assets/blog/blur/number-cover.png';
+
+export const result = (effect, strength) =>
+  m.number.attack.find((row) => row.effect === effect && row.strength === strength);
+export const digits = m.number.digits.length;
+
+<ToolCta href="/es/blur-image/" label="Desenfocar una foto ahora">
+  Gratis, en tu navegador. Tus fotos nunca se suben.
+</ToolCta>
+
+La cara de un niño en una foto del colegio, una matrícula en el anuncio de venta de un coche, un nombre y una dirección en la etiqueta de un paquete: antes de publicar o enviar una imagen, muchas veces hay un detalle que no debería estar ahí.
+
+Esta guía muestra cómo ocultarlo online y con las apps de tu móvil o tu ordenador, y qué forma de ocultarlo lo mantiene oculto de verdad.
+
+## Desenfocar, pixelar o tapar: cuál oculta de verdad
+
+Hay tres maneras de ocultar parte de una foto, y no son igual de seguras.
+
+- **Desenfocar** suaviza la zona hasta que las formas se mezclan. Queda natural en caras y fondos.
+- **Pixelar** convierte la zona en cuadrados grandes de color. Se nota enseguida que algo se ha ocultado.
+- **Tapar** pinta un recuadro sólido encima. No queda nada del original.
+
+Aplicamos las tres a la cara del autorretrato de Joseph Ducreux, un cuadro del siglo XVIII de dominio público, con la intensidad predeterminada de la herramienta Desenfocar imagen de Imagefold ({m.face.strength} de 100).
+
+<Compare
+  columns={4}
+  items={[
+    {
+      src: faceOriginal,
+      alt: 'Autorretrato de Joseph Ducreux: un hombre sonriente con sombrero negro que señala al espectador',
+      label: 'Original',
+    },
+    {
+      src: faceBlur,
+      alt: 'El mismo retrato con la cara desenfocada en manchas de color suaves e irreconocibles',
+      label: 'Desenfoque',
+    },
+    {
+      src: facePixelate,
+      alt: 'El mismo retrato con la cara convertida en cuadrados grandes del color de la piel y el pelo',
+      label: 'Pixelado',
+      note: `${m.face.pixelate.grid[0]} × ${m.face.pixelate.grid[1]} bloques`,
+    },
+    {
+      src: faceCover,
+      alt: 'El mismo retrato con la cara tapada por un recuadro negro sólido',
+      label: 'Recuadro',
+    },
+  ]}
+>
+  La misma cara oculta de tres maneras, con intensidad {m.face.strength}. La herramienta ajusta el
+  efecto al tamaño de la zona, así que esta cara quedó en una cuadrícula de{' '}
+  {m.face.pixelate.grid[0]} × {m.face.pixelate.grid[1]} bloques.
+</Compare>
+
+Las tres hacen que la cara no se reconozca a primera vista. Con un texto es distinto, porque una palabra desenfocada conserva la forma de la palabra.
+
+### ¿Se puede adivinar un texto oculto?
+
+Para comprobarlo, escribimos el número {m.number.digits} en una fuente monoespaciada sencilla, lo ocultamos con desenfoque y con pixelado a tres intensidades, y luego intentamos leerlo de la forma más simple: para cada posición, escribimos los diez dígitos, los ocultamos con los mismos ajustes y nos quedamos con el dígito cuyo resultado se parecía más a la zona oculta. Adivinando al azar se acertaría más o menos un dígito de cada diez.
+
+<Compare
+  columns={4}
+  items={[
+    {
+      src: numberOriginal,
+      alt: `El número ${m.number.digits} en negro sobre blanco`,
+      label: 'Original',
+    },
+    {
+      src: numberBlur,
+      alt: 'El mismo número desenfocado en manchas grises',
+      label: 'Desenfoque, intensidad 50',
+      note: `${result('blur', 50).correct} de ${digits} dígitos recuperados`,
+    },
+    {
+      src: numberPixelate,
+      alt: 'El mismo número pixelado en filas de cuadrados grises',
+      label: 'Pixelado, intensidad 50',
+      note: `${result('pixelate', 50).correct} de ${digits} dígitos recuperados`,
+    },
+    {
+      src: numberCover,
+      alt: 'La misma zona tapada por un recuadro negro sólido',
+      label: 'Recuadro',
+      note: 'Nada que recuperar',
+    },
+  ]}
+>
+  Pixelado con la intensidad predeterminada, el número reveló todos sus dígitos a un método de
+  adivinanza muy sencillo.
+</Compare>
+
+| Efecto     | Intensidad 20                                                    | Intensidad 50                                                    | Intensidad 80                                                    |
+| ---------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Desenfoque | {result('blur', 20).correct} de {digits} dígitos recuperados     | {result('blur', 50).correct} de {digits} dígitos recuperados     | {result('blur', 80).correct} de {digits} dígitos recuperados     |
+| Pixelado   | {result('pixelate', 20).correct} de {digits} dígitos recuperados | {result('pixelate', 50).correct} de {digits} dígitos recuperados | {result('pixelate', 80).correct} de {digits} dígitos recuperados |
+| Recuadro   | Nada que recuperar                                               | Nada que recuperar                                               | Nada que recuperar                                               |
+
+Nuestra prueba se lo ponía fácil a quien adivinaba: conocía la fuente, el tamaño y la posición de cada dígito. Las fotos reales son más complicadas, pero quien intenta leer un texto desenfocado también usa métodos mejores que el nuestro. La regla es sencilla: desenfoca o pixela caras y fondos, y tapa por completo todo lo que deba quedar en secreto, como contraseñas, números de tarjeta, direcciones y números de documento.
+
+## Cómo desenfocar parte de una foto online
+
+La herramienta [Desenfocar imagen](/es/blur-image/) de Imagefold funciona en cualquier navegador, en el móvil o en el ordenador. La foto se procesa en tu dispositivo y nunca se sube.
+
+1. Abre Desenfocar imagen y elige una foto JPG, PNG o WebP.
+2. Dibuja un recuadro sobre la cara, la matrícula o el texto con el ratón, o elige **Añadir zona** y arrastra el recuadro a su sitio. Cambia su tamaño desde las esquinas.
+3. Añade una zona por cada detalle más, hasta 20.
+4. En **Efecto**, elige **Desenfocar**, **Pixelar** o **Tapar**, y ajusta la **Intensidad**, o el **Color del recuadro** si quieres un recuadro sólido. El mismo efecto se aplica a todas las zonas.
+5. Revisa la vista previa y descarga la imagen.
+
+La herramienta no detecta caras: marcas cada zona tú mismo, así que revisa toda la foto antes. Para desenfocarlo todo, por ejemplo detrás de un texto, elige **Aplicar a toda la imagen**.
+
+Las zonas ocultas forman parte de los píxeles guardados: no son una capa que alguien pueda apartar. La imagen conserva su tamaño y su formato, JPG y WebP se guardan con calidad 92 %, y los datos EXIF, incluida la ubicación GPS, no se copian. Tu archivo original no cambia.
+
+## Cómo desenfocar una cara en el iPhone
+
+La app Fotos no tiene un pincel de desenfoque, pero ofrece dos maneras de ocultar parte de una imagen.
+
+**Marcación, en cualquier iPhone.** Abre la foto, toca **Editar** y luego **Marcación**. Toca el botón de añadir para colocar una forma, o pasa un rotulador por encima del detalle. Si vuelves a tocar el mismo rotulador, cambias su opacidad: ponla al máximo y repasa la zona hasta que no se vea nada a través. Toca **OK**.
+
+**Limpiar, en los iPhone más recientes.** Limpiar necesita Apple Intelligence: un iPhone 15 Pro, un iPhone 15 Pro Max o cualquier iPhone 16 o posterior, con iOS 18.1 o posterior. Toca **Editar**, luego **Herramientas** y luego **Limpiar**, y pasa el pincel por lo que quieras quitar. La guía de Apple para Fotos en el Mac dice que, si pasas el pincel por la cara de una persona, puede aparecer difuminada con un efecto pixelado. No lo encontramos en la guía del iPhone de Apple, así que revisa el resultado antes de compartir.
+
+Fotos conserva el original: puedes deshacer la edición o volver al original más adelante. Eso significa que la foto sin editar sigue en tu fototeca.
+
+## Cómo desenfocar una cara en Android
+
+**Google Fotos.** Abre la foto, toca **Editar**, luego **Anotaciones**, y usa la herramienta para ocultar información sensible (en la ayuda de Google en inglés se llama Redact). Google dice que las personas con las que compartes la foto no pueden deshacer la edición ni descubrir los píxeles ocultos. Elige **Guardar como copia** para no tocar el original, o **Guardar** para cambiar el original, que aún podrás revertir. Google Fotos es gratis en Android, y su ayuda indica que la mayoría de las herramientas de edición necesitan Android 8.0 o posterior y al menos 3 GB de RAM.
+
+**Galería de Samsung.** No encontramos ninguna guía de Samsung para desenfocar o pixelar parte de una foto en la app Galería. Samsung documenta funciones de Galaxy AI como el borrador de objetos y el desenfoque de fondo, que quitan o suavizan elementos en lugar de ocultar un detalle elegido. En un Galaxy, usa Google Fotos o una herramienta online.
+
+## Cómo ocultar parte de una foto en Windows y Mac
+
+**Windows.** Para capturas de pantalla, la Herramienta Recortes puede ocultar texto por ti: después de hacer un recorte, elige **Acciones de texto** y luego **Redactar rápidamente** para ocultar direcciones de correo y números de teléfono. Microsoft dice que todo el reconocimiento de texto se hace en el dispositivo. No encontramos ninguna herramienta de desenfoque para fotos en las guías de Microsoft, así que para una cara usa una herramienta online.
+
+**Mac.** En Vista Previa, abre la imagen y muestra la barra de herramientas de marcación. Haz clic en **Figuras**, dibuja un rectángulo sobre el detalle y usa **Color de relleno** para rellenarlo con un color sólido. En la app Fotos, Limpiar puede pixelar una cara por la que pases el pincel, como en el iPhone, en los Mac compatibles con Apple Intelligence.
+
+## Antes de compartir la foto
+
+<Callout title="Revisa lo que la imagen todavía revela" kind="tip">
+  Haz zoom en los bordes de cada zona oculta. Un recuadro que deja fuera la punta de una nariz o el
+  último carácter de una matrícula revela más de lo que parece.
+</Callout>
+
+- **Mira más allá del detalle evidente.** Los reflejos en ventanas y gafas de sol, las pantallas del fondo, las acreditaciones, los números de portal y los carteles de calle pueden revelar tanto como una cara.
+- **Quita la ubicación.** Una foto hecha con el móvil suele guardar su ubicación GPS en los datos EXIF. La copia desenfocada con Imagefold no la incluye, pero la de otra app puede conservarla. Lee [cómo borrar los metadatos de una foto](/es/blog/remove-metadata-from-photos/), o revisa el archivo con la herramienta [Quitar metadatos de imágenes](/es/remove-metadata/).
+- **Recorta, cuando puedas.** Si el detalle está en el borde de la imagen, [recortarlo](/es/crop-image/) lo elimina del todo.
+- **Guarda el original solo para ti.** La foto sin editar sigue en tu móvil o tu ordenador. Comparte solo la copia editada.
+
+## Lo esencial
+
+- El desenfoque y el pixelado ocultan bien una cara, pero un texto oculto a menudo se puede adivinar. En nuestra prueba, un método sencillo recuperó {result('pixelate', 50).correct} de {digits} dígitos pixelados con la intensidad predeterminada.
+- Usa un recuadro sólido para contraseñas, números de tarjeta, direcciones y números de documento.
+- Google Fotos tiene una herramienta para ocultar información en Anotaciones. En iPhone y Mac, usa Marcación o las figuras de Vista Previa, o Limpiar en una cara.
+- La foto original sigue en tu fototeca, y la copia puede conservar su ubicación.

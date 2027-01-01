@@ -13,6 +13,7 @@ const toolIds = [
   'heic',
   'metadata',
   'merge',
+  'blur',
 ] as const;
 
 const blog = defineCollection({

@@ -8,6 +8,7 @@ import flipMeasurements from '../src/assets/blog/flip-image/measurements.json' w
 import watermarkMeasurements from '../src/assets/blog/watermark/measurements.json' with { type: 'json' };
 import sideBySideMeasurements from '../src/assets/blog/side-by-side/measurements.json' with { type: 'json' };
 import kbMeasurements from '../src/assets/blog/compress-to-kb/measurements.json' with { type: 'json' };
+import blurMeasurements from '../src/assets/blog/blur/measurements.json' with { type: 'json' };
 
 const post = '/blog/image-file-formats/';
 
@@ -235,8 +236,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   // Home shows the newest article.
   const latest = page.getByRole('region', { name: 'Latest guide' });
   await expect(
-    latest.getByRole('link', { name: /How to compress an image to 100 KB/ }),
-  ).toHaveAttribute('href', '/blog/compress-image-to-100kb/');
+    latest.getByRole('link', { name: /How to blur a face or part of a photo/ }),
+  ).toHaveAttribute('href', '/blog/blur-face-or-part-of-a-photo/');
   await page.goto('/fr/');
   await expect(page.locator('a[href="/blog/"]')).toHaveCount(0);
   await expect(
@@ -247,8 +248,8 @@ test('Blog is linked from the header, footer and Home in every language', async 
   await expect(
     page
       .getByRole('region', { name: 'Dernier guide' })
-      .getByRole('link', { name: /Compresser une image à 100 ko/ }),
-  ).toHaveAttribute('href', '/fr/blog/compress-image-to-100kb/');
+      .getByRole('link', { name: /Flouter un visage ou une partie d’une photo/ }),
+  ).toHaveAttribute('href', '/fr/blog/blur-face-or-part-of-a-photo/');
 });
 
 test('sitemap and llms.txt include the blog, dated from the article', async ({ request }) => {
@@ -575,6 +576,8 @@ const articleSizes = {
   ],
   // Its sizes are in 1,000-byte KB, checked in the English test below.
   'compress-image-to-100kb': [],
+  // Its numbers are digit counts from the guessing test, checked in the English test below.
+  'blur-face-or-part-of-a-photo': [],
   'put-two-photos-side-by-side': [
     sideBySideMeasurements.match.jpgBytes,
     sideBySideMeasurements.match.pngBytes,
@@ -601,7 +604,7 @@ for (const { code, languageTag, numberLocale, units } of translations) {
     await page.goto(`/${code}/blog/`);
     await expect(page.locator('html')).toHaveAttribute('lang', languageTag);
     // One card per article, linking to the translation.
-    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(10);
+    await expect(page.locator(`main a[href^="/${code}/blog/"]`)).toHaveCount(11);
 
     for (const [slug, sizes] of Object.entries(articleSizes)) {
       const path = `/${code}/blog/${slug}/`;
@@ -727,4 +730,23 @@ test('compress-to-100 KB guide: measured results, sources, tool links and the co
   await page.goto('/compress-image/');
   await expect(page.locator(`a[href="${post}"]`)).toHaveCount(1);
   expect(errors).toEqual([]);
+});
+
+test('blur guide: measured guessing results, platform steps and links', async ({ page }) => {
+  const post = '/blog/blur-face-or-part-of-a-photo/';
+  await page.goto(post);
+  await expect(page.locator('h1')).toHaveText(
+    'How to blur a face or part of a photo (iPhone, Android, Windows, Mac and online)',
+  );
+  const table = page.locator('main table');
+  for (const row of blurMeasurements.number.attack)
+    await expect(
+      table.getByRole('row', { name: new RegExp(row.effect === 'blur' ? '^Blur' : '^Pixelate') }),
+    ).toContainText(`${row.correct} of 6 digits recovered`);
+  for (const heading of ['How to blur a face on iPhone', 'How to blur a face on Android'])
+    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+  for (const href of ['/blur-image/', '/remove-metadata/', '/blog/remove-metadata-from-photos/'])
+    await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
+  await page.goto('/blur-image/');
+  await expect(page.locator(`main a[href="${post}"]`)).toHaveCount(1);
 });

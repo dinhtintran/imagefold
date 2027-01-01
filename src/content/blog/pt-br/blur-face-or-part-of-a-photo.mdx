@@ -1,0 +1,206 @@
+---
+title: 'Como desfocar um rosto ou parte de uma foto (iPhone, Android, Windows, Mac e online)'
+seoTitle: 'Como desfocar um rosto ou parte de uma foto'
+description: 'Desfoque um rosto, uma placa ou um endereço numa foto, online ou no iPhone, Android, Windows e Mac, e veja por que só uma caixa sólida é segura de verdade.'
+publishedAt: 2027-01-01
+cover: ../../../assets/blog/blur/cover-pt-br.png
+coverAlt: 'Capa do guia do Imagefold mostrando uma foto com uma parte escondida e as etiquetas Desfocar, Pixelar e Cobrir'
+relatedTools: [blur, metadata, crop]
+faq:
+  - question: 'Dá para tirar o desfoque de uma foto desfocada ou pixelada?'
+    answer: 'Um rosto não volta com facilidade, mas um texto desfocado ou pixelado muitas vezes pode ser adivinhado, porque a área escondida ainda segue o formato das letras. No nosso teste, um método simples recuperou os seis dígitos de um número pixelado na intensidade padrão da ferramenta Desfocar imagem do Imagefold. Uma caixa sólida não deixa nada para adivinhar.'
+  - question: 'Qual é o jeito mais seguro de esconder algo numa foto?'
+    answer: 'Cobrir com uma caixa sólida. Os pixels embaixo são trocados por uma cor só, então não sobra nada do original no arquivo salvo. Use desfoque ou pixelado para rostos e fundos, e a caixa sólida para senhas, números de cartão, endereços e números de documento.'
+  - question: 'Editar uma foto no app Fotos mantém o original?'
+    answer: 'Sim. O Fotos no iPhone e no Mac permite voltar ao original depois de editar, e o Google Fotos guarda o original se você escolher Salvar como cópia em vez de Salvar. A cópia que você compartilha é a editada, mas o original continua na sua fototeca, então guarde só para você.'
+  - question: 'Como desfocar vários rostos ou placas de uma vez?'
+    answer: 'Na ferramenta Desfocar imagem do Imagefold, adicione uma área para cada rosto ou placa, até 20, e todas são escondidas com o mesmo efeito e a mesma intensidade quando você baixa a imagem. Escolha Aplicar à imagem inteira para desfocar tudo.'
+  - question: 'Uma foto ainda pode mostrar onde foi tirada depois de desfocar os rostos?'
+    answer: 'Sim, se o arquivo mantiver os dados EXIF, que podem incluir a localização GPS. A ferramenta Desfocar imagem do Imagefold não copia esses dados para a imagem salva, mas outros apps podem manter. Confira também os pontos turísticos e placas ao fundo: nenhuma ferramenta de metadados remove o que aparece na imagem.'
+sources:
+  - title: 'Suporte da Apple: remover objetos com Limpar no Fotos do Mac'
+    url: 'https://support.apple.com/pt-br/guide/photos/pht5c38b77c5/mac'
+  - title: 'Suporte da Apple: requisitos para usar as ferramentas de edição da Apple Intelligence no Fotos'
+    url: 'https://support.apple.com/pt-br/121429'
+  - title: 'Suporte da Apple: usar a Marcação no iPhone, iPad ou iPod touch'
+    url: 'https://support.apple.com/pt-br/119875'
+  - title: 'Suporte da Apple: desfazer e reverter edições de fotos no iPhone'
+    url: 'https://support.apple.com/pt-br/guide/iphone/iph2413db0ab/ios'
+  - title: 'Suporte da Apple: fazer anotações em uma imagem no Pré-Visualização do Mac'
+    url: 'https://support.apple.com/pt-br/guide/preview/prvw1501/mac'
+  - title: 'Ajuda do Google Fotos: editar suas fotos (Android)'
+    url: 'https://support.google.com/photos/answer/6128850?hl=pt-BR&co=GENIE.Platform%3DAndroid'
+  - title: 'Samsung Support: Intelligent photo editing on your Samsung Galaxy (em inglês)'
+    url: 'https://www.samsung.com/ca/support/mobile-devices/intelligent-photo-editing-on-your-samsung-galaxy/'
+  - title: 'Suporte da Microsoft: usar a Ferramenta de Captura para fazer capturas de tela'
+    url: 'https://support.microsoft.com/pt-br/windows/apps/use-snipping-tool-to-capture-screenshots'
+  - title: 'Wikimedia Commons: Joseph Ducreux, autorretrato como zombador (domínio público)'
+    url: 'https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Self-portrait_of_the_artist_as_a_mocker.jpg'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import m from '../../../assets/blog/blur/measurements.json';
+import faceOriginal from '../../../assets/blog/blur/face-original.png';
+import faceBlur from '../../../assets/blog/blur/face-blur.png';
+import facePixelate from '../../../assets/blog/blur/face-pixelate.png';
+import faceCover from '../../../assets/blog/blur/face-cover.png';
+import numberOriginal from '../../../assets/blog/blur/number-original.png';
+import numberBlur from '../../../assets/blog/blur/number-blur.png';
+import numberPixelate from '../../../assets/blog/blur/number-pixelate.png';
+import numberCover from '../../../assets/blog/blur/number-cover.png';
+
+export const result = (effect, strength) =>
+  m.number.attack.find((row) => row.effect === effect && row.strength === strength);
+export const digits = m.number.digits.length;
+
+<ToolCta href="/pt-br/blur-image/" label="Desfocar uma foto agora">
+  Grátis, no seu navegador. Suas fotos nunca são enviadas.
+</ToolCta>
+
+O rosto de uma criança numa foto da escola, uma placa de carro num anúncio de venda, um nome e um endereço na etiqueta de um pacote: antes de postar ou enviar uma imagem, muitas vezes tem um detalhe que não deveria estar ali.
+
+Este guia mostra como esconder esse detalhe online e com os apps do celular ou do computador, e qual forma de esconder mantém ele escondido de verdade.
+
+## Desfocar, pixelar ou cobrir: qual esconde de verdade
+
+Existem três jeitos de esconder parte de uma foto, e eles não são igualmente seguros.
+
+- **Desfocar** suaviza a área até as formas se misturarem. Fica natural em rostos e fundos.
+- **Pixelar** transforma a área em quadrados grandes de cor. Dá para ver na hora que algo foi escondido.
+- **Cobrir** pinta uma caixa sólida por cima. Não sobra nada do original.
+
+Aplicamos os três ao rosto do autorretrato de Joseph Ducreux, uma pintura do século XVIII em domínio público, na intensidade padrão da ferramenta Desfocar imagem do Imagefold ({m.face.strength} de 100).
+
+<Compare
+  columns={4}
+  items={[
+    {
+      src: faceOriginal,
+      alt: 'Autorretrato de Joseph Ducreux: um homem sorridente de chapéu preto apontando para quem olha',
+      label: 'Original',
+    },
+    {
+      src: faceBlur,
+      alt: 'O mesmo retrato com o rosto desfocado em manchas de cor suaves e irreconhecíveis',
+      label: 'Desfoque',
+    },
+    {
+      src: facePixelate,
+      alt: 'O mesmo retrato com o rosto transformado em quadrados grandes da cor da pele e do cabelo',
+      label: 'Pixelado',
+      note: `${m.face.pixelate.grid[0]} × ${m.face.pixelate.grid[1]} blocos`,
+    },
+    {
+      src: faceCover,
+      alt: 'O mesmo retrato com o rosto escondido por uma caixa preta sólida',
+      label: 'Caixa',
+    },
+  ]}
+>
+  O mesmo rosto escondido de três jeitos, na intensidade {m.face.strength}. A ferramenta ajusta o
+  efeito ao tamanho da área, e este rosto virou uma grade de {m.face.pixelate.grid[0]} ×{' '}
+  {m.face.pixelate.grid[1]} blocos.
+</Compare>
+
+Os três deixam o rosto irreconhecível à primeira vista. Com texto é diferente, porque uma palavra desfocada continua com o formato da palavra.
+
+### Dá para adivinhar um texto escondido?
+
+Para descobrir, escrevemos o número {m.number.digits} numa fonte monoespaçada simples, escondemos com desfoque e com pixelado em três intensidades e depois tentamos ler de volta do jeito mais simples: para cada posição, escrevemos os dez dígitos, escondemos com as mesmas configurações e ficamos com o dígito cujo resultado mais se parecia com a área escondida. Chutando ao acaso, acertaríamos mais ou menos um dígito em cada dez.
+
+<Compare
+  columns={4}
+  items={[
+    {
+      src: numberOriginal,
+      alt: `O número ${m.number.digits} em preto sobre branco`,
+      label: 'Original',
+    },
+    {
+      src: numberBlur,
+      alt: 'O mesmo número desfocado em manchas cinzas',
+      label: 'Desfoque, intensidade 50',
+      note: `${result('blur', 50).correct} de ${digits} dígitos recuperados`,
+    },
+    {
+      src: numberPixelate,
+      alt: 'O mesmo número pixelado em fileiras de quadrados cinzas',
+      label: 'Pixelado, intensidade 50',
+      note: `${result('pixelate', 50).correct} de ${digits} dígitos recuperados`,
+    },
+    {
+      src: numberCover,
+      alt: 'A mesma área coberta por uma caixa preta sólida',
+      label: 'Caixa',
+      note: 'Nada para recuperar',
+    },
+  ]}
+>
+  Pixelado na intensidade padrão, o número entregou todos os dígitos para um método de adivinhação
+  bem simples.
+</Compare>
+
+| Efeito   | Intensidade 20                                                   | Intensidade 50                                                   | Intensidade 80                                                   |
+| -------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Desfoque | {result('blur', 20).correct} de {digits} dígitos recuperados     | {result('blur', 50).correct} de {digits} dígitos recuperados     | {result('blur', 80).correct} de {digits} dígitos recuperados     |
+| Pixelado | {result('pixelate', 20).correct} de {digits} dígitos recuperados | {result('pixelate', 50).correct} de {digits} dígitos recuperados | {result('pixelate', 80).correct} de {digits} dígitos recuperados |
+| Caixa    | Nada para recuperar                                              | Nada para recuperar                                              | Nada para recuperar                                              |
+
+Nosso teste facilitou para quem adivinhava: ele sabia a fonte, o tamanho e o lugar de cada dígito. Fotos reais são mais bagunçadas, mas quem tenta ler texto desfocado também usa métodos melhores que o nosso. A regra é simples: desfoque ou pixele rostos e fundos, e cubra totalmente tudo o que precisa ficar em segredo, como senhas, números de cartão, endereços e números de documento.
+
+## Como desfocar parte de uma foto online
+
+A ferramenta [Desfocar imagem](/pt-br/blur-image/) do Imagefold funciona em qualquer navegador, no celular ou no computador. A foto é processada no seu aparelho e nunca é enviada.
+
+1. Abra Desfocar imagem e escolha uma foto JPG, PNG ou WebP.
+2. Desenhe uma caixa sobre o rosto, a placa ou o texto com o mouse, ou escolha **Adicionar área** e arraste a caixa para o lugar. Mude o tamanho pelos cantos.
+3. Adicione uma área para cada outro detalhe, até 20.
+4. Em **Efeito**, escolha **Desfocar**, **Pixelar** ou **Cobrir**, e ajuste a **Intensidade**, ou a **Cor da caixa** para uma caixa sólida. O mesmo efeito vale para todas as áreas.
+5. Confira a prévia e baixe a imagem.
+
+A ferramenta não encontra rostos sozinha: você marca cada área, então olhe a foto inteira antes. Para desfocar tudo, por exemplo atrás de um texto, escolha **Aplicar à imagem inteira**.
+
+As áreas escondidas fazem parte dos pixels salvos, não são uma camada que alguém possa tirar do lugar. A imagem mantém o tamanho e o formato, JPG e WebP são salvos com qualidade 92%, e os dados EXIF, incluindo a localização GPS, não são copiados. Seu arquivo original continua igual.
+
+## Como desfocar um rosto no iPhone
+
+O app Fotos não tem um pincel de desfoque, mas oferece dois jeitos de esconder parte de uma imagem.
+
+**Marcação, em qualquer iPhone.** Abra a foto, toque em **Editar** e depois em **Marcação**. Toque no botão de adicionar para colocar uma forma, ou passe uma caneta por cima do detalhe. Tocar de novo na mesma caneta muda a opacidade: deixe no máximo e passe por cima até nada aparecer por baixo. Toque em **OK**.
+
+**Limpar, nos iPhones mais novos.** O Limpar precisa da Apple Intelligence: um iPhone 15 Pro, um iPhone 15 Pro Max ou qualquer iPhone 16 ou mais novo, com iOS 18.1 ou posterior. Toque em **Editar**, depois em **Ferramentas** e em **Limpar**, e passe o pincel sobre o que quer remover. O guia da Apple para o Fotos no Mac diz que, se você passar o pincel sobre o rosto de uma pessoa, ele pode ficar desfocado com um efeito pixelado. Não encontramos isso no guia do iPhone da Apple, então confira o resultado antes de compartilhar.
+
+O Fotos guarda o seu original: dá para desfazer a edição ou voltar ao original depois. Ou seja, a foto sem edição continua na sua fototeca.
+
+## Como desfocar um rosto no Android
+
+**Google Fotos.** Abra a foto, toque em **Editar**, depois em **Marcação** e em **Encobrir**, e marque as informações sensíveis. O Google diz que, quando você compartilha uma foto editada, outras pessoas não podem desfazer a edição nem descobrir os pixels ocultos. Escolha **Salvar como cópia** para não mexer no original, ou **Salvar** para alterar o original, que você ainda pode reverter. O Google Fotos é gratuito no Android, e a ajuda dele diz que a maioria das ferramentas de edição precisa do Android 8.0 ou posterior e de pelo menos 3 GB de RAM.
+
+**Galeria da Samsung.** Não encontramos nenhum guia da Samsung para desfocar ou pixelar parte de uma foto no app Galeria. A Samsung documenta recursos do Galaxy AI como a borracha de objetos e o desfoque de fundo, que removem ou suavizam coisas em vez de esconder um detalhe escolhido. Num Galaxy, use o Google Fotos ou uma ferramenta online.
+
+## Como esconder parte de uma foto no Windows e no Mac
+
+**Windows.** Para capturas de tela, a Ferramenta de Captura pode esconder texto para você: depois de fazer um recorte, escolha **Ações de texto** e depois **Redação rápida** para esconder endereços de e-mail e números de telefone. A Microsoft diz que todo o reconhecimento de texto acontece no seu dispositivo. Não encontramos uma ferramenta de desfoque para fotos nos guias da Microsoft, então para um rosto use uma ferramenta online.
+
+**Mac.** No Pré-Visualização, abra a imagem e mostre a barra de ferramentas de marcação. Clique em **Formas**, desenhe um retângulo sobre o detalhe e use **Cor do Preenchimento** para preencher com uma cor sólida. No app Fotos, o Limpar pode pixelar um rosto em que você passar o pincel, como no iPhone, nos Macs compatíveis com a Apple Intelligence.
+
+## Antes de compartilhar a foto
+
+<Callout title="Confira o que a imagem ainda revela" kind="tip">
+  Dê zoom nas bordas de cada área escondida. Uma caixa que deixa de fora a ponta de um nariz ou o
+  último caractere de uma placa revela mais do que parece.
+</Callout>
+
+- **Olhe além do detalhe óbvio.** Reflexos em janelas e óculos de sol, telas ao fundo, crachás, números de casa e placas de rua podem mostrar tanto quanto um rosto.
+- **Remova a localização.** Uma foto tirada com o celular costuma guardar a localização GPS nos dados EXIF. A cópia desfocada pelo Imagefold não inclui isso, mas a de outro app pode manter. Leia [como remover os metadados de uma foto](/pt-br/blog/remove-metadata-from-photos/), ou confira o arquivo com a ferramenta [Remover metadados de imagens](/pt-br/remove-metadata/).
+- **Recorte, quando der.** Se o detalhe estiver na borda da imagem, [recortar](/pt-br/crop-image/) remove ele por completo.
+- **Guarde o original só para você.** A foto sem edição continua no seu celular ou computador. Compartilhe só a cópia editada.
+
+## O essencial
+
+- Desfoque e pixelado escondem bem um rosto, mas um texto escondido muitas vezes pode ser adivinhado. No nosso teste, um método simples recuperou {result('pixelate', 50).correct} de {digits} dígitos pixelados na intensidade padrão.
+- Use uma caixa sólida para senhas, números de cartão, endereços e números de documento.
+- O Google Fotos tem a ferramenta Encobrir na Marcação. No iPhone e no Mac, use a Marcação ou as formas do Pré-Visualização, ou o Limpar num rosto.
+- A foto original continua na sua fototeca, e a cópia pode manter a localização.

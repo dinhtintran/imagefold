@@ -1519,5 +1519,6 @@
   "svgGuide": "Para que serve o SVG e quando evitá-lo, no nosso guia de formatos de imagem",
   "gifGuide": "Por que o GIF tem só 256 cores, no nosso guia de formatos de imagem",
   "mergeSideBySideGuideIntro": "Na dúvida entre Igualar e Original?",
-  "compressLimitGuideIntro": "Precisa ficar abaixo do limite de um formulário?"
+  "compressLimitGuideIntro": "Precisa ficar abaixo do limite de um formulário?",
+  "blurHowToGuideIntro": "Cada efeito esconde bem um texto? Nós testamos."
 }

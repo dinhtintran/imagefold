@@ -3,9 +3,9 @@ import { pageLocale, getTranslator, getToolMessages } from '../i18n/server';
 import { toolMessageKeys } from '../i18n/tool-keys';
 const locale = pageLocale(Astro.url.pathname);
 const t = getTranslator(locale);
-const metadataGuide = (await getPosts(locale)).find(
-  (post) => postSlug(post) === 'remove-metadata-from-photos',
-);
+const posts = await getPosts(locale);
+const metadataGuide = posts.find((post) => postSlug(post) === 'remove-metadata-from-photos');
+const blurGuide = posts.find((post) => postSlug(post) === 'blur-face-or-part-of-a-photo');
 import { getPosts, postPath, postSlug } from '../lib/blog-posts';
 import BlurWorkspace from '../components/tool/BlurWorkspace';
 import { getTool } from '../config/tools';
@@ -38,6 +38,17 @@ const questions = [
         </div>
       ))}
     </dl>
+    {blurGuide && (
+      <p class="text-muted mt-6 text-sm leading-6">
+        {t('blurHowToGuideIntro')}{' '}
+        <a
+          href={postPath(blurGuide)}
+          class="text-ink hover:text-accent font-semibold underline underline-offset-4"
+        >
+          {blurGuide.data.title}
+        </a>
+      </p>
+    )}
     {metadataGuide && (
       <p class="text-muted mt-6 text-sm leading-6">
         {t('blurGuideIntro')}{' '}

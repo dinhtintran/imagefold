@@ -1,0 +1,206 @@
+---
+title: 'Flouter un visage ou une partie d’une photo (iPhone, Android, Windows, Mac et en ligne)'
+seoTitle: 'Flouter un visage ou une partie d’une photo'
+description: 'Floutez un visage, une plaque ou une adresse sur une photo, en ligne ou sur iPhone, Android, Windows et Mac, et voyez pourquoi seul un cache plein est sûr.'
+publishedAt: 2027-01-01
+cover: ../../../assets/blog/blur/cover-fr.png
+coverAlt: 'Couverture du guide Imagefold montrant une photo dont une partie est masquée, avec les mentions Flouter, Pixeliser et Cacher'
+relatedTools: [blur, metadata, crop]
+faq:
+  - question: 'Peut-on retirer le flou d’une photo floutée ou pixelisée ?'
+    answer: 'Un visage ne se reconstitue pas facilement, mais un texte flouté ou pixelisé peut souvent être deviné, car la zone masquée suit encore la forme des lettres. Dans notre test, une méthode simple a retrouvé les six chiffres d’un nombre pixelisé à l’intensité par défaut de l’outil Flouter une image d’Imagefold. Un cache plein ne laisse rien à deviner.'
+  - question: 'Quelle est la façon la plus sûre de cacher quelque chose sur une photo ?'
+    answer: 'Le recouvrir d’un cache plein. Les pixels en dessous sont remplacés par une seule couleur, et il ne reste rien de l’original dans le fichier enregistré. Gardez le flou ou la pixellisation pour les visages et les arrière-plans, et le cache plein pour les mots de passe, numéros de carte, adresses et numéros d’identité.'
+  - question: 'Modifier une photo dans l’app Photos garde-t-il l’original ?'
+    answer: 'Oui. Photos sur iPhone et sur Mac permet de revenir à l’original après une retouche, et Google Photos le garde tant que vous choisissez Enregistrer une copie plutôt qu’Enregistrer. La copie que vous partagez est la version retouchée, mais l’original reste dans votre photothèque : gardez-le pour vous.'
+  - question: 'Comment flouter plusieurs visages ou plaques en une fois ?'
+    answer: 'Dans l’outil Flouter une image d’Imagefold, ajoutez une zone par visage ou par plaque, jusqu’à 20 : toutes sont masquées avec le même effet et la même intensité au téléchargement. Choisissez Appliquer à toute l’image pour tout flouter.'
+  - question: 'Une photo peut-elle encore révéler le lieu une fois les visages floutés ?'
+    answer: 'Oui, si le fichier garde ses données EXIF, qui peuvent contenir la position GPS. L’outil Flouter une image d’Imagefold ne recopie pas ces données dans l’image enregistrée, mais d’autres apps peuvent les garder. Vérifiez aussi les monuments et panneaux en arrière-plan : aucun outil de métadonnées ne retire ce que l’image montre.'
+sources:
+  - title: 'Assistance Apple : supprimer des objets avec Corriger dans Photos sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/photos/pht5c38b77c5/mac'
+  - title: 'Assistance Apple : configuration requise pour les outils de retouche Apple Intelligence dans Photos'
+    url: 'https://support.apple.com/fr-fr/121429'
+  - title: 'Assistance Apple : utiliser Annoter sur iPhone, iPad ou iPod touch'
+    url: 'https://support.apple.com/fr-fr/119875'
+  - title: 'Assistance Apple : annuler et rétablir des retouches de photos sur iPhone'
+    url: 'https://support.apple.com/fr-fr/guide/iphone/iph2413db0ab/ios'
+  - title: 'Assistance Apple : annoter une image dans Aperçu sur Mac'
+    url: 'https://support.apple.com/fr-fr/guide/preview/prvw1501/mac'
+  - title: 'Aide Google Photos : modifier vos photos (Android)'
+    url: 'https://support.google.com/photos/answer/6128850?hl=fr&co=GENIE.Platform%3DAndroid'
+  - title: 'Samsung Support : Intelligent photo editing on your Samsung Galaxy (en anglais)'
+    url: 'https://www.samsung.com/ca/support/mobile-devices/intelligent-photo-editing-on-your-samsung-galaxy/'
+  - title: 'Support Microsoft : utiliser l’Outil Capture d’écran pour capturer des captures d’écran'
+    url: 'https://support.microsoft.com/fr-fr/windows/apps/use-snipping-tool-to-capture-screenshots'
+  - title: 'Wikimedia Commons : Joseph Ducreux, autoportrait en moqueur (domaine public)'
+    url: 'https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Self-portrait_of_the_artist_as_a_mocker.jpg'
+---
+
+import Callout from '../../../components/blog/Callout.astro';
+import Compare from '../../../components/blog/Compare.astro';
+import ToolCta from '../../../components/blog/ToolCta.astro';
+import m from '../../../assets/blog/blur/measurements.json';
+import faceOriginal from '../../../assets/blog/blur/face-original.png';
+import faceBlur from '../../../assets/blog/blur/face-blur.png';
+import facePixelate from '../../../assets/blog/blur/face-pixelate.png';
+import faceCover from '../../../assets/blog/blur/face-cover.png';
+import numberOriginal from '../../../assets/blog/blur/number-original.png';
+import numberBlur from '../../../assets/blog/blur/number-blur.png';
+import numberPixelate from '../../../assets/blog/blur/number-pixelate.png';
+import numberCover from '../../../assets/blog/blur/number-cover.png';
+
+export const result = (effect, strength) =>
+  m.number.attack.find((row) => row.effect === effect && row.strength === strength);
+export const digits = m.number.digits.length;
+
+<ToolCta href="/fr/blur-image/" label="Flouter une photo">
+  Gratuit, dans votre navigateur. Vos photos ne sont jamais envoyées.
+</ToolCta>
+
+Le visage d’un enfant sur une photo de classe, une plaque d’immatriculation dans une annonce de voiture, un nom et une adresse sur une étiquette de colis : avant de publier ou d’envoyer une image, il y a souvent un détail qui n’a rien à y faire.
+
+Ce guide montre comment le cacher en ligne ou avec les apps de votre téléphone et de votre ordinateur, et quelle méthode le garde vraiment caché.
+
+## Flou, pixellisation ou cache plein : lequel cache vraiment
+
+Il existe trois façons de masquer une partie d’une photo, et elles ne se valent pas.
+
+- **Le flou** adoucit la zone jusqu’à fondre les formes entre elles. Il reste naturel sur un visage ou un arrière-plan.
+- **La pixellisation** transforme la zone en gros carrés de couleur. On voit tout de suite que quelque chose a été masqué.
+- **Le cache** peint un rectangle plein par-dessus. Il ne reste rien de l’original.
+
+Nous avons appliqué les trois au visage de l’autoportrait de Joseph Ducreux, une peinture du XVIIIe siècle dans le domaine public, avec l’intensité par défaut de l’outil Flouter une image d’Imagefold ({m.face.strength} sur 100).
+
+<Compare
+  columns={4}
+  items={[
+    {
+      src: faceOriginal,
+      alt: 'Autoportrait de Joseph Ducreux : un homme souriant au chapeau noir qui pointe le doigt vers le spectateur',
+      label: 'Original',
+    },
+    {
+      src: faceBlur,
+      alt: 'Le même portrait avec le visage flouté en taches de couleur douces et méconnaissables',
+      label: 'Flou',
+    },
+    {
+      src: facePixelate,
+      alt: 'Le même portrait avec le visage transformé en gros carrés couleur peau et cheveux',
+      label: 'Pixellisation',
+      note: `${m.face.pixelate.grid[0]} × ${m.face.pixelate.grid[1]} blocs`,
+    },
+    {
+      src: faceCover,
+      alt: 'Le même portrait avec le visage caché sous un rectangle noir plein',
+      label: 'Cache',
+    },
+  ]}
+>
+  Le même visage masqué de trois façons, à l’intensité {m.face.strength}. L’outil adapte l’effet à
+  la taille de la zone : ce visage est devenu une grille de {m.face.pixelate.grid[0]} ×{' '}
+  {m.face.pixelate.grid[1]} blocs.
+</Compare>
+
+Les trois rendent le visage méconnaissable au premier coup d’œil. Pour un texte, c’est une autre histoire : un mot flouté garde la forme du mot.
+
+### Peut-on deviner un texte masqué ?
+
+Pour le savoir, nous avons écrit le nombre {m.number.digits} dans une police à chasse fixe toute simple, nous l’avons masqué par flou et par pixellisation à trois intensités, puis nous avons essayé de le relire de la façon la plus simple : pour chaque position, nous avons écrit les dix chiffres, les avons masqués avec les mêmes réglages, et gardé le chiffre dont le résultat ressemblait le plus à la zone masquée. Au hasard, on trouverait environ un chiffre sur dix.
+
+<Compare
+  columns={4}
+  items={[
+    {
+      src: numberOriginal,
+      alt: `Le nombre ${m.number.digits} en noir sur blanc`,
+      label: 'Original',
+    },
+    {
+      src: numberBlur,
+      alt: 'Le même nombre flouté en traînées grises',
+      label: 'Flou, intensité 50',
+      note: `${result('blur', 50).correct} chiffres sur ${digits} retrouvés`,
+    },
+    {
+      src: numberPixelate,
+      alt: 'Le même nombre pixelisé en rangées de carrés gris',
+      label: 'Pixellisation, intensité 50',
+      note: `${result('pixelate', 50).correct} chiffres sur ${digits} retrouvés`,
+    },
+    {
+      src: numberCover,
+      alt: 'La même zone recouverte d’un rectangle noir plein',
+      label: 'Cache',
+      note: 'Rien à retrouver',
+    },
+  ]}
+>
+  Pixelisé à l’intensité par défaut, le nombre a livré tous ses chiffres à une méthode de devinette
+  toute simple.
+</Compare>
+
+| Effet         | Intensité 20                                                     | Intensité 50                                                     | Intensité 80                                                     |
+| ------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Flou          | {result('blur', 20).correct} chiffres sur {digits} retrouvés     | {result('blur', 50).correct} chiffres sur {digits} retrouvés     | {result('blur', 80).correct} chiffres sur {digits} retrouvés     |
+| Pixellisation | {result('pixelate', 20).correct} chiffres sur {digits} retrouvés | {result('pixelate', 50).correct} chiffres sur {digits} retrouvés | {result('pixelate', 80).correct} chiffres sur {digits} retrouvés |
+| Cache         | Rien à retrouver                                                 | Rien à retrouver                                                 | Rien à retrouver                                                 |
+
+Notre test facilitait la tâche : on connaissait la police, la taille et la place de chaque chiffre. Les vraies photos sont moins nettes, mais ceux qui cherchent à lire un texte flouté utilisent aussi de meilleures méthodes que la nôtre. La règle est simple : floutez ou pixelisez les visages et les arrière-plans, et cachez complètement tout ce qui doit rester secret, comme les mots de passe, numéros de carte, adresses et numéros d’identité.
+
+## Flouter une partie d’une photo en ligne
+
+L’outil [Flouter une image](/fr/blur-image/) d’Imagefold fonctionne dans n’importe quel navigateur, sur téléphone comme sur ordinateur. La photo est traitée sur votre appareil et n’est jamais envoyée.
+
+1. Ouvrez Flouter une image et choisissez une photo JPG, PNG ou WebP.
+2. Tracez un rectangle sur le visage, la plaque ou le texte avec la souris, ou choisissez **Ajouter une zone** et faites glisser le rectangle à sa place. Redimensionnez-le par ses coins.
+3. Ajoutez une zone pour chaque autre détail, jusqu’à 20.
+4. Sous **Effet**, choisissez **Flouter**, **Pixeliser** ou **Cacher**, puis réglez l’**Intensité**, ou la **Couleur du cache** pour un rectangle plein. Le même effet s’applique à toutes les zones.
+5. Vérifiez l’aperçu, puis téléchargez l’image.
+
+L’outil ne détecte pas les visages : vous marquez chaque zone vous-même, alors parcourez toute la photo avant. Pour tout flouter, par exemple derrière un texte, choisissez **Appliquer à toute l’image**.
+
+Les zones masquées font partie des pixels enregistrés : ce n’est pas un calque qu’on pourrait déplacer. L’image garde sa taille et son format, le JPG et le WebP sont enregistrés en qualité 92 %, et les données EXIF, dont la position GPS, ne sont pas recopiées. Votre fichier d’origine ne change pas.
+
+## Flouter un visage sur iPhone
+
+L’app Photos n’a pas de pinceau de flou, mais elle offre deux façons de masquer une partie d’une image.
+
+**Annoter, sur tous les iPhone.** Ouvrez la photo, touchez **Modifier**, puis **Annoter**. Touchez le bouton d’ajout pour placer une forme, ou passez sur le détail avec un feutre. Toucher de nouveau le même feutre change son opacité : mettez-la au maximum et repassez jusqu’à ce que plus rien ne transparaisse. Touchez **OK**.
+
+**Corriger, sur les iPhone récents.** Corriger demande Apple Intelligence : un iPhone 15 Pro, un iPhone 15 Pro Max ou n’importe quel iPhone 16 ou plus récent, avec iOS 18.1 ou une version ultérieure. Touchez **Modifier**, puis **Outils**, puis **Corriger**, et passez le pinceau sur ce que vous voulez retirer. Le guide d’Apple pour Photos sur Mac indique que si vous passez le pinceau sur le visage d’une personne, il peut être flouté avec un effet pixelisé. Nous ne l’avons pas trouvé dans le guide iPhone d’Apple : vérifiez donc le résultat avant de partager.
+
+Photos garde votre original : vous pouvez annuler la retouche ou revenir à l’original plus tard. La photo non retouchée reste donc dans votre photothèque.
+
+## Flouter un visage sur Android
+
+**Google Photos.** Ouvrez la photo, touchez **Modifier**, puis **Annoter**, puis **Masquer**, et sélectionnez les informations sensibles. Google précise que les personnes avec qui vous partagez la photo ne peuvent ni annuler la retouche ni faire réapparaître les pixels masqués. Choisissez **Enregistrer une copie** pour garder l’original intact, ou **Enregistrer** pour modifier l’original, que vous pourrez encore rétablir. Google Photos est gratuit sur Android, et sa page d’aide indique que la plupart des outils de retouche demandent Android 8.0 ou une version ultérieure et au moins 3 Go de RAM.
+
+**Galerie Samsung.** Nous n’avons trouvé aucun guide Samsung pour flouter ou pixeliser une partie d’une photo dans l’app Galerie. Samsung documente des fonctions Galaxy AI comme la gomme d’objets et le flou d’arrière-plan, qui retirent ou adoucissent des éléments au lieu de masquer un détail choisi. Sur un Galaxy, passez par Google Photos ou par un outil en ligne.
+
+## Masquer une partie d’une photo sur Windows et Mac
+
+**Windows.** Pour les captures d’écran, l’Outil Capture d’écran peut masquer du texte pour vous : après une capture, choisissez **Actions de texte**, puis **Rédaction rapide** pour cacher les adresses e-mail et les numéros de téléphone. Microsoft précise que la reconnaissance du texte se fait sur votre appareil. Nous n’avons trouvé aucun outil de flou pour les photos dans les guides de Microsoft : pour un visage, utilisez un outil en ligne.
+
+**Mac.** Dans Aperçu, ouvrez l’image et affichez la barre d’outils d’annotation. Cliquez sur **Formes**, tracez un rectangle sur le détail, puis utilisez **Couleur de remplissage** pour le remplir d’une couleur unie. Dans l’app Photos, Corriger peut pixeliser un visage sur lequel vous passez le pinceau, comme sur iPhone, sur les Mac compatibles avec Apple Intelligence.
+
+## Avant de partager la photo
+
+<Callout title="Vérifiez ce que l’image trahit encore" kind="tip">
+  Zoomez sur les bords de chaque zone masquée. Un rectangle qui oublie le bout d’un nez ou le
+  dernier caractère d’une plaque en dit plus qu’on ne croit.
+</Callout>
+
+- **Regardez au-delà du détail évident.** Les reflets dans une vitre ou des lunettes de soleil, les écrans en arrière-plan, les badges, les numéros de maison et les plaques de rue en montrent parfois autant qu’un visage.
+- **Retirez la position.** Une photo prise au téléphone contient souvent sa position GPS dans ses données EXIF. La copie floutée par Imagefold ne la contient pas, mais celle d’une autre app peut la garder. Lisez [comment supprimer les métadonnées d’une photo](/fr/blog/remove-metadata-from-photos/), ou vérifiez le fichier avec l’outil [Supprimer les métadonnées d’une image](/fr/remove-metadata/).
+- **Recadrez plutôt, quand c’est possible.** Si le détail est au bord de l’image, le [recadrage](/fr/crop-image/) le retire complètement.
+- **Gardez l’original pour vous.** La photo non retouchée existe toujours sur votre téléphone ou votre ordinateur. Ne partagez que la copie retouchée.
+
+## L’essentiel
+
+- Le flou et la pixellisation cachent bien un visage, mais un texte masqué peut souvent être deviné. Dans notre test, une méthode simple a retrouvé {result('pixelate', 50).correct} chiffres sur {digits} pixelisés à l’intensité par défaut.
+- Utilisez un cache plein pour les mots de passe, numéros de carte, adresses et numéros d’identité.
+- Google Photos propose un outil Masquer dans Annoter. Sur iPhone et Mac, utilisez Annoter ou les formes d’Aperçu, ou Corriger sur un visage.
+- La photo d’origine reste dans votre photothèque, et la copie peut encore contenir sa position.
