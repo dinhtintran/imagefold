@@ -255,6 +255,9 @@ test('batch size limits in the FAQ use the same unit as the tool', async ({ page
   ] as const) {
     await page.goto(path);
     await expect(page.locator('#tool-faq ~ div')).toContainText(unit);
+  }
+});
+
 test('the English watermark page uses the searched phrase in its H1 and keeps the tool name', async ({
   page,
 }) => {
