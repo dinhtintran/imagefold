@@ -45,6 +45,28 @@ const covers = {
       'Passe no limite de um formulário, ou 50 ou 20 KB, e mantenha a foto nítida o bastante.',
     ],
   },
+  blur: {
+    en: [
+      'PRIVACY GUIDE',
+      'How to blur a face or part of a photo',
+      'On iPhone, Android, Windows, Mac or online, and why a solid cover is the only safe choice for text.',
+    ],
+    fr: [
+      'GUIDE CONFIDENTIALITÉ',
+      'Flouter un visage ou une partie d’une photo',
+      'Sur iPhone, Android, Windows, Mac ou en ligne, et pourquoi seul un cache plein protège un texte.',
+    ],
+    es: [
+      'GUÍA DE PRIVACIDAD',
+      'Cómo desenfocar una cara o parte de una foto',
+      'En iPhone, Android, Windows, Mac u online, y por qué solo un recuadro sólido protege un texto.',
+    ],
+    'pt-br': [
+      'GUIA DE PRIVACIDADE',
+      'Como desfocar um rosto ou parte de uma foto',
+      'No iPhone, Android, Windows, Mac ou online, e por que só uma caixa sólida protege um texto.',
+    ],
+  },
   'side-by-side': {
     en: [
       'STEP-BY-STEP GUIDE',
@@ -258,6 +280,18 @@ const art = {
       .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
     html: `<div class="flow"><div class="file">Photo</div><div class="arrow">↓</div><div class="file to">Under 100 KB</div>
       <div class="platforms"><span>100 KB</span><span>50 KB</span><span>20 KB</span></div></div>`,
+  },
+  blur: {
+    columns: '1.2fr 1fr',
+    css: `p { max-width: 540px; }
+      .flow { position: relative; display: grid; gap: 18px; justify-items: center; }
+      .file { width: 250px; height: 112px; border-radius: 20px; background: #fff; border: 1px solid #dfe3ea; display: flex; align-items: center; justify-content: center; font: 800 38px Jakarta; letter-spacing: -1px; box-shadow: 0 14px 26px -22px rgb(17 26 46 / 0.6); }
+      .file.to { background: #1f4fe0; border-color: #1f4fe0; color: #fff; }
+      .arrow { font: 700 44px Jakarta; color: #1f4fe0; line-height: 1; }
+      .platforms { display: flex; gap: 10px; margin-top: 6px; }
+      .platforms span { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #dfe3ea; font: 600 18px Geist; color: #5b6475; }`,
+    html: `<div class="flow"><div class="file">Photo</div><div class="arrow">↓</div><div class="file to">Face hidden</div>
+      <div class="platforms"><span>Blur</span><span>Pixelate</span><span>Cover</span></div></div>`,
   },
   'side-by-side': {
     columns: '1.2fr 1fr',

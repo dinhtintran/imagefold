@@ -1521,5 +1521,6 @@
   "mergeSideBySideGuideIntro": "¿Dudas entre Igualar y Original?",
   "compressLimitGuideIntro": "¿Tienes que quedar por debajo del límite de un formulario?",
   "resizeLimitGuideIntro": "¿Necesitas que el archivo pese menos de cierta cantidad de KB, y no un tamaño en píxeles?",
-  "watermarkHeading": "Añadir marca de agua"
+  "watermarkHeading": "Añadir marca de agua",
+  "blurHowToGuideIntro": "¿Cada efecto oculta bien un texto? Lo hemos probado."
 }

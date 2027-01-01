@@ -1521,5 +1521,6 @@
   "mergeSideBySideGuideIntro": "Vous hésitez entre Aligner et Garder l’original ?",
   "compressLimitGuideIntro": "Besoin de passer sous la limite d’un formulaire ?",
   "resizeLimitGuideIntro": "Le fichier doit passer sous un poids en ko plutôt qu’une taille en pixels ?",
-  "watermarkHeading": "Ajouter un filigrane"
+  "watermarkHeading": "Ajouter un filigrane",
+  "blurHowToGuideIntro": "Chaque effet cache-t-il bien un texte ? Nous l’avons testé."
 }

@@ -1,0 +1,205 @@
+---
+title: 'How to blur a face or part of a photo (iPhone, Android, Windows, Mac and online)'
+seoTitle: 'How to Blur a Face or Part of a Photo on Any Device'
+description: 'Blur a face, license plate or address in a photo online or on iPhone, Android, Windows and Mac, and learn why blur can be undone while a solid cover cannot.'
+publishedAt: 2027-01-01
+cover: ../../assets/blog/blur/cover.png
+coverAlt: 'Imagefold guide cover showing a photo with part of it hidden, and the labels Blur, Pixelate and Cover'
+relatedTools: [blur, metadata, crop]
+faq:
+  - question: 'Can a blurred or pixelated photo be unblurred?'
+    answer: 'A face cannot simply be restored, but blurred or pixelated text can often be worked out, because the hidden area still follows the shapes of the letters. In our test, a simple guessing method recovered all six digits of a number pixelated at the default strength of Imagefold’s Blur tool. A solid cover leaves nothing to guess from.'
+  - question: 'What is the safest way to hide something in a photo?'
+    answer: 'Cover it with a solid box. The pixels underneath are replaced with one color, so nothing of the original is left in the saved file. Use blur or pixelate for faces and backgrounds, where looks matter, and a solid cover for passwords, card numbers, addresses and ID numbers.'
+  - question: 'Does editing a photo in the Photos app keep the original?'
+    answer: 'Yes. Photos on iPhone and Mac lets you revert to the original after editing, and Google Photos keeps it unless you choose Save instead of Save as copy. The copy you share is the edited one, but the original stays in your library, so keep it private.'
+  - question: 'How do I blur several faces or license plates at once?'
+    answer: 'In Imagefold’s Blur tool, add an area for each face or plate, up to 20, and they are all hidden with the same effect and strength when you download the image. Choose Apply to the whole image to blur everything instead.'
+  - question: 'Can a photo still show where it was taken after I blur the faces?'
+    answer: 'Yes, if the file keeps its EXIF data, which can include the GPS location. Imagefold’s Blur tool does not copy EXIF data into the saved image, but other apps may keep it. Check the landmarks and signs in the background too, because no metadata tool removes what the picture shows.'
+sources:
+  - title: 'Apple Support: Remove objects with Clean Up in Photos on Mac'
+    url: 'https://support.apple.com/guide/photos/pht5c38b77c5/mac'
+  - title: 'Apple Support: Requirements to use Apple Intelligence editing tools in Photos'
+    url: 'https://support.apple.com/en-us/121429'
+  - title: 'Apple Support: Use Markup on your iPhone, iPad or iPod touch'
+    url: 'https://support.apple.com/en-us/119875'
+  - title: 'Apple Support: Undo and revert photo edits on iPhone'
+    url: 'https://support.apple.com/guide/iphone/undo-and-revert-photo-edits-iph2413db0ab/ios'
+  - title: 'Apple Support: Annotate an image in Preview on Mac'
+    url: 'https://support.apple.com/guide/preview/annotate-an-image-prvw1501/mac'
+  - title: 'Google Photos Help: Edit your photos (Android)'
+    url: 'https://support.google.com/photos/answer/6128850?hl=en&co=GENIE.Platform%3DAndroid'
+  - title: 'Samsung Support: Intelligent photo editing on your Samsung Galaxy'
+    url: 'https://www.samsung.com/ca/support/mobile-devices/intelligent-photo-editing-on-your-samsung-galaxy/'
+  - title: 'Microsoft Support: Use Snipping Tool to capture screenshots'
+    url: 'https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots'
+  - title: 'Wikimedia Commons: Joseph Ducreux, Self-portrait of the artist as a mocker (public domain)'
+    url: 'https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Self-portrait_of_the_artist_as_a_mocker.jpg'
+---
+
+import Callout from '../../components/blog/Callout.astro';
+import Compare from '../../components/blog/Compare.astro';
+import ToolCta from '../../components/blog/ToolCta.astro';
+import m from '../../assets/blog/blur/measurements.json';
+import faceOriginal from '../../assets/blog/blur/face-original.png';
+import faceBlur from '../../assets/blog/blur/face-blur.png';
+import facePixelate from '../../assets/blog/blur/face-pixelate.png';
+import faceCover from '../../assets/blog/blur/face-cover.png';
+import numberOriginal from '../../assets/blog/blur/number-original.png';
+import numberBlur from '../../assets/blog/blur/number-blur.png';
+import numberPixelate from '../../assets/blog/blur/number-pixelate.png';
+import numberCover from '../../assets/blog/blur/number-cover.png';
+
+export const result = (effect, strength) =>
+  m.number.attack.find((row) => row.effect === effect && row.strength === strength);
+export const digits = m.number.digits.length;
+
+<ToolCta href="/blur-image/" label="Blur part of a photo now">
+  Free, in your browser. Your photos are never uploaded.
+</ToolCta>
+
+A child’s face in a school photo, a license plate in a car sale ad, a name and address on a parcel label: before you post or send a picture, there is often one thing in it that should not be there.
+
+This guide shows how to hide it online and with the apps on your phone or computer, and which kind of hiding actually keeps it hidden.
+
+## Blur, pixelate or solid cover: which one really hides it
+
+There are three ways to hide part of a photo, and they are not equally safe.
+
+- **Blur** smooths the area so shapes melt into each other. It looks natural on faces and backgrounds.
+- **Pixelate** turns the area into large squares of color. It makes it obvious that something was hidden.
+- **Cover** paints a solid box over the area. Nothing of the original is left.
+
+We applied all three to the face in Joseph Ducreux’s 18th-century self-portrait, a public-domain painting, at the default strength of Imagefold’s Blur tool ({m.face.strength} out of 100).
+
+<Compare
+  columns={4}
+  items={[
+    {
+      src: faceOriginal,
+      alt: 'Joseph Ducreux’s self-portrait of a smiling man in a black hat, pointing at the viewer',
+      label: 'Original',
+    },
+    {
+      src: faceBlur,
+      alt: 'The same portrait with the face blurred into soft, unrecognizable patches of color',
+      label: 'Blur',
+    },
+    {
+      src: facePixelate,
+      alt: 'The same portrait with the face turned into large squares of skin and hair color',
+      label: 'Pixelate',
+      note: `${m.face.pixelate.grid[0]} × ${m.face.pixelate.grid[1]} blocks`,
+    },
+    {
+      src: faceCover,
+      alt: 'The same portrait with the face hidden under a solid black box',
+      label: 'Cover',
+    },
+  ]}
+>
+  The same face hidden three ways at strength {m.face.strength}. The tool sizes the effect to the
+  area, so this face became a grid of {m.face.pixelate.grid[0]} × {m.face.pixelate.grid[1]} blocks.
+</Compare>
+
+All three make the face unrecognizable at a glance. Text is a different story, because a blurred word still has the shape of the word.
+
+### Can hidden text be worked out again?
+
+To find out, we drew the number {m.number.digits} in a plain monospaced font, hid it with blur and with pixelate at three strengths, and then tried to read it back the simplest way: for each position, we drew all ten digits, hid them with the same settings, and kept the digit whose result looked most like the hidden one. Random guessing would get about one digit in ten right.
+
+<Compare
+  columns={4}
+  items={[
+    {
+      src: numberOriginal,
+      alt: `The number ${m.number.digits} in black on white`,
+      label: 'Original',
+    },
+    {
+      src: numberBlur,
+      alt: 'The same number blurred into soft gray smudges',
+      label: 'Blur, strength 50',
+      note: `${result('blur', 50).correct} of ${digits} digits recovered`,
+    },
+    {
+      src: numberPixelate,
+      alt: 'The same number pixelated into rows of gray squares',
+      label: 'Pixelate, strength 50',
+      note: `${result('pixelate', 50).correct} of ${digits} digits recovered`,
+    },
+    {
+      src: numberCover,
+      alt: 'The same area covered by a solid black box',
+      label: 'Cover',
+      note: 'Nothing to recover',
+    },
+  ]}
+>
+  Pixelated at the default strength, the number still gave away every digit to a simple guessing
+  method.
+</Compare>
+
+| Effect   | Strength 20                                                   | Strength 50                                                   | Strength 80                                                   |
+| -------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| Blur     | {result('blur', 20).correct} of {digits} digits recovered     | {result('blur', 50).correct} of {digits} digits recovered     | {result('blur', 80).correct} of {digits} digits recovered     |
+| Pixelate | {result('pixelate', 20).correct} of {digits} digits recovered | {result('pixelate', 50).correct} of {digits} digits recovered | {result('pixelate', 80).correct} of {digits} digits recovered |
+| Cover    | Nothing to recover                                            | Nothing to recover                                            | Nothing to recover                                            |
+
+Our test made it easy for the guesser, who knew the font, the size and where each digit sat. Real photos are messier, but people who try to read blurred text also use better methods than ours. The safe rule is simple: blur or pixelate faces and backgrounds, and cover anything that must stay secret, such as passwords, card numbers, addresses and ID numbers.
+
+## How to blur part of a photo online
+
+Imagefold’s [Blur image](/blur-image/) tool works in any browser, on a phone or a computer. The photo is processed on your device and never uploaded.
+
+1. Open Blur image and choose a JPG, PNG or WebP photo.
+2. Draw a box over the face, plate or text with the mouse, or select **Add area** and drag the box into place. Resize it by its corners.
+3. Add an area for each further detail, up to 20.
+4. Under **Effect**, choose **Blur**, **Pixelate** or **Cover**, then set the **Strength**, or the **Cover color** for a solid box. The same effect is used for every area.
+5. Check the preview, then download the image.
+
+The tool does not find faces for you: you mark each area yourself, so look over the whole photo first. To blur everything, for a soft background behind text, choose **Apply to the whole image**.
+
+The hidden areas are part of the saved pixels, not a layer someone could move away. The image keeps its size and format, JPG and WebP are saved at 92% quality, and EXIF data, including the GPS location, is not copied. Your original file stays as it was.
+
+## How to blur a face on iPhone
+
+The Photos app has no blur brush, but it has two ways to hide part of a picture.
+
+**Markup, on any iPhone.** Open the photo, tap **Edit**, then **Markup**. Tap the add button to place a shape, or draw over the detail with a pen. Tapping the same pen again changes its opacity, so set it to full and go over the area until nothing shows through. Tap **Done**.
+
+**Clean Up, on newer iPhones.** Clean Up needs Apple Intelligence: an iPhone 15 Pro, iPhone 15 Pro Max or any iPhone 16 model or later, with iOS 18.1 or later. Tap **Edit**, then **Tools**, then **Clean Up**, and brush over what you want to remove. Apple’s guide for Photos on Mac says that if you brush over a person’s face, it may be blurred with a pixelated effect. We didn’t find this in Apple’s iPhone guide, so check the result before you share it.
+
+Photos keeps your original: you can undo the edit or revert to the original later. That means the unedited photo is still in your library.
+
+## How to blur a face on Android
+
+**Google Photos.** Open the photo, tap **Edit**, then **Markup**, then **Redact**, and mark the sensitive details. Google says that people you share the photo with cannot undo the edit or uncover the hidden pixels. Choose **Save as copy** to keep the original untouched, or **Save** to change the original, which you can still revert later. Google Photos is free on Android, and its help page says most editing tools need Android 8.0 or later and at least 3 GB of RAM.
+
+**Samsung Gallery.** We found no guide from Samsung for blurring or pixelating part of a photo in the Gallery app. Samsung documents Galaxy AI features such as the object eraser and background blur, which remove or soften things rather than hide a chosen detail. On a Galaxy phone, use Google Photos or an online tool instead.
+
+## How to hide part of a photo on Windows and Mac
+
+**Windows.** For screenshots, the Snipping Tool can hide text for you: after you take a snip, select **Text actions**, then **Quick redact** to hide email addresses and phone numbers. Microsoft says the text recognition happens on your device. We found no blur tool for photos in Microsoft’s guides, so use an online tool for a face.
+
+**Mac.** In Preview, open the image and show the Markup toolbar. Click **Shapes**, drag a rectangle over the detail, then use **Fill Color** to fill it with a solid color. In the Photos app, Clean Up may pixelate a face you brush over, as on iPhone, on Macs that support Apple Intelligence.
+
+## Before you share the photo
+
+<Callout title="Check what the picture still gives away" kind="tip">
+  Zoom in on the edges of each hidden area. A box that misses the tip of a nose or the last digit of
+  a plate gives away more than you think.
+</Callout>
+
+- **Look beyond the obvious detail.** Reflections in windows and sunglasses, screens in the background, name badges, house numbers and street signs can show as much as a face.
+- **Remove the location.** A photo from a phone often carries its GPS location in its EXIF data. Imagefold’s blurred copy leaves it out, but a copy from another app may not. Read [how to remove metadata from a photo](/blog/remove-metadata-from-photos/), or check the file with the [Remove metadata](/remove-metadata/) tool.
+- **Crop instead, when you can.** If the detail is at the edge of the picture, [cropping](/crop-image/) it out removes it completely.
+- **Keep the original private.** The unedited photo still exists on your phone or computer. Share only the edited copy.
+
+## Key takeaways
+
+- Blur and pixelate hide faces well, but hidden text can often be worked out again. In our test, a simple method recovered {result('pixelate', 50).correct} of {digits} digits pixelated at the default strength.
+- Use a solid cover for passwords, card numbers, addresses and ID numbers.
+- Google Photos has a Redact tool in Markup. On iPhone and Mac, use Markup or Preview shapes, or Clean Up on a face.
+- The original photo stays in your library, and the copy may still carry its location.

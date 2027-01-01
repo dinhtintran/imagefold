@@ -1,0 +1,63 @@
+{
+  "generator": {
+    "script": "scripts/generate-blog-blur.mjs",
+    "sharp": "0.35.5"
+  },
+  "face": {
+    "area": {
+      "width": 265,
+      "height": 280
+    },
+    "strength": 50,
+    "blur": {
+      "radius": 38.1
+    },
+    "pixelate": {
+      "block": 31.3,
+      "grid": [8, 9]
+    }
+  },
+  "number": {
+    "digits": "482917",
+    "width": 360,
+    "height": 120,
+    "attack": [
+      {
+        "effect": "blur",
+        "strength": 20,
+        "guess": "482917",
+        "correct": 6
+      },
+      {
+        "effect": "blur",
+        "strength": 50,
+        "guess": "486057",
+        "correct": 3
+      },
+      {
+        "effect": "blur",
+        "strength": 80,
+        "guess": "988867",
+        "correct": 2
+      },
+      {
+        "effect": "pixelate",
+        "strength": 20,
+        "guess": "482917",
+        "correct": 6
+      },
+      {
+        "effect": "pixelate",
+        "strength": 50,
+        "guess": "482917",
+        "correct": 6
+      },
+      {
+        "effect": "pixelate",
+        "strength": 80,
+        "guess": "405927",
+        "correct": 3
+      }
+    ]
+  }
+}

@@ -1521,5 +1521,6 @@
   "mergeSideBySideGuideIntro": "Not sure whether to choose Match or Keep original?",
   "compressLimitGuideIntro": "Need to get under a form’s limit?",
   "resizeLimitGuideIntro": "Need the file under a set number of KB rather than a pixel size?",
-  "watermarkHeading": "Add a watermark to a photo"
+  "watermarkHeading": "Add a watermark to a photo",
+  "blurHowToGuideIntro": "How well does each effect hide text? We tested it."
 }
