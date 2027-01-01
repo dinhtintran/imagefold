@@ -142,7 +142,11 @@ test('crop pages use one clear phrase in the title and H1, without paired synony
   page,
 }) => {
   for (const [path, heading, title] of [
-    ['/es/crop-image/', 'Recortar una imagen online', 'Recortar una imagen online gratis'],
+    [
+      '/es/crop-image/',
+      'Recortar una imagen online',
+      'Recortar una imagen online gratis: JPG, PNG y WebP',
+    ],
     ['/pt-br/crop-image/', 'Recortar foto online', 'Recortar foto online grátis, sem upload'],
     ['/crop-image/', 'Crop image online', 'Crop an Image Online for Free: JPG, PNG and WebP'],
   ] as const) {
@@ -251,5 +255,25 @@ test('batch size limits in the FAQ use the same unit as the tool', async ({ page
   ] as const) {
     await page.goto(path);
     await expect(page.locator('#tool-faq ~ div')).toContainText(unit);
+test('the English watermark page uses the searched phrase in its H1 and keeps the tool name', async ({
+  page,
+}) => {
+  await page.goto('/watermark-image/');
+  await expect(page.locator('h1')).toHaveText('Add a watermark to a photo');
+  await page.goto('/tools/');
+  await expect(page.locator('main a[href="/watermark-image/"]').first()).toContainText(
+    'Watermark image',
+  );
+});
+
+test('resize pages link to the KB limit guide', async ({ page }) => {
+  for (const [path, href] of [
+    ['/resize-image/', '/blog/compress-image-to-100kb/'],
+    ['/fr/resize-image/', '/fr/blog/compress-image-to-100kb/'],
+    ['/es/resize-image/', '/es/blog/compress-image-to-100kb/'],
+    ['/pt-br/resize-image/', '/pt-br/blog/compress-image-to-100kb/'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(1);
   }
 });

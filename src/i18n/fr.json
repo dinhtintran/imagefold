@@ -1519,5 +1519,7 @@
   "svgGuide": "À quoi sert le SVG, et quand l’éviter, dans notre guide des formats d’image",
   "gifGuide": "Pourquoi le GIF se limite à 256 couleurs, dans notre guide des formats d’image",
   "mergeSideBySideGuideIntro": "Vous hésitez entre Aligner et Garder l’original ?",
-  "compressLimitGuideIntro": "Besoin de passer sous la limite d’un formulaire ?"
+  "compressLimitGuideIntro": "Besoin de passer sous la limite d’un formulaire ?",
+  "resizeLimitGuideIntro": "Le fichier doit passer sous un poids en ko plutôt qu’une taille en pixels ?",
+  "watermarkHeading": "Ajouter un filigrane"
 }

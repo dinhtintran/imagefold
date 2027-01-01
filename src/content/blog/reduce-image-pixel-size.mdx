@@ -190,13 +190,13 @@ Measured against the original photo at the same viewing size, the resized copy s
 
 There is no single right size; it depends on where the image ends up.
 
-| Where the image goes | Pixel size to aim for                                              | Why                                                                                         |
-| -------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| A web page or blog   | The widest size it is shown at, about twice that for sharp screens | High-density screens draw each CSS pixel with two or more device pixels, so they need more. |
-| An upload form       | The maximum width, height or file size the form states             | Larger files are rejected or shrunk by the site anyway.                                     |
-| Social media         | The size the platform recommends in its help pages                 | Platforms resize what you upload, so a huge file only makes the upload slower.              |
-| Email or chat        | 50 percent or less of a phone photo                                | Still fills a screen, and the message stays light.                                          |
-| Printing             | Print width in inches × the PPI your printer asks for              | Print needs far more pixels than a screen, so do not reduce photos meant for print.         |
+| Where the image goes | Pixel size to aim for                                              | Why                                                                                                                                                  |
+| -------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A web page or blog   | The widest size it is shown at, about twice that for sharp screens | High-density screens draw each CSS pixel with two or more device pixels, so they need more.                                                          |
+| An upload form       | The maximum width, height or file size the form states             | Larger files are rejected or shrunk by the site anyway. For a limit in KB, see [how to compress an image to 100 KB](/blog/compress-image-to-100kb/). |
+| Social media         | The size the platform recommends in its help pages                 | Platforms resize what you upload, so a huge file only makes the upload slower.                                                                       |
+| Email or chat        | 50 percent or less of a phone photo                                | Still fills a screen, and the message stays light.                                                                                                   |
+| Printing             | Print width in inches × the PPI your printer asks for              | Print needs far more pixels than a screen, so do not reduce photos meant for print.                                                                  |
 
 For websites, the numbers come from how browsers work. MDN's guide to [responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images) explains that a screen with two device pixels per CSS pixel needs an image twice as wide to look sharp. Going further than that is waste: Google's Lighthouse audit, [Properly size images](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images), flags images that are bigger than the size they are rendered at, counting the device pixel ratio, because the extra bytes are wasted and slow the page down.
 

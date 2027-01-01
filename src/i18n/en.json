@@ -1519,5 +1519,7 @@
   "svgGuide": "What SVG is good for, and when to avoid it, in our image formats guide",
   "gifGuide": "Why GIF is limited to 256 colors, in our image formats guide",
   "mergeSideBySideGuideIntro": "Not sure whether to choose Match or Keep original?",
-  "compressLimitGuideIntro": "Need to get under a form’s limit?"
+  "compressLimitGuideIntro": "Need to get under a form’s limit?",
+  "resizeLimitGuideIntro": "Need the file under a set number of KB rather than a pixel size?",
+  "watermarkHeading": "Add a watermark to a photo"
 }
